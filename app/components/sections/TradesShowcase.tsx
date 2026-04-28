@@ -136,9 +136,15 @@ export default function TradesShowcase() {
 
         <Reveal delay={0.1}>
           <p className="text-center font-poppins italic font-semibold text-[clamp(20px,2.4vw,28px)] leading-[36.4px] tracking-[-0.5px] text-[var(--color-haiti)] max-w-[846px]">
-            From the trades floor to the treatment room —
+            {t({
+              en: "From the trades floor to the treatment room —",
+              nl: "Van de werkplaats tot de behandelruimte —",
+            })}
             <br className="hidden sm:block" aria-hidden />
-            Growth Rocket works the way your business actually runs.
+            {t({
+              en: "Growth Rocket works the way your business actually runs.",
+              nl: "Growth Rocket werkt zoals jouw bedrijf echt werkt.",
+            })}
           </p>
         </Reveal>
 

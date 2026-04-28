@@ -1,6 +1,8 @@
 "use client";
 import clsx from "clsx";
+import { usePathname, useRouter } from "next/navigation";
 import { useLanguage } from "./LanguageProvider";
+import { localizedHref, stripLocalePrefix } from "./locale-href";
 import type { Locale } from "./config";
 
 const OPTIONS: { code: Locale; label: string }[] = [
@@ -10,6 +12,20 @@ const OPTIONS: { code: Locale; label: string }[] = [
 
 export default function LanguageToggle({ className }: { className?: string }) {
   const { locale, setLocale } = useLanguage();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const handleClick = (next: Locale) => {
+    if (next === locale) return;
+    setLocale(next);
+
+    const cleanPath = stripLocalePrefix(pathname || "/");
+    const target =
+      next === "nl" ? localizedHref(cleanPath, "nl") : cleanPath;
+
+    router.push(target);
+    router.refresh();
+  };
 
   return (
     <div
@@ -26,7 +42,7 @@ export default function LanguageToggle({ className }: { className?: string }) {
           <button
             key={opt.code}
             type="button"
-            onClick={() => setLocale(opt.code)}
+            onClick={() => handleClick(opt.code)}
             aria-pressed={active}
             aria-label={opt.code === "en" ? "English" : "Nederlands"}
             className={clsx(

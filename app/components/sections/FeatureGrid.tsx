@@ -8,7 +8,7 @@ import type { Translation } from "../../i18n/config";
 type Feature = {
   icon: string;
   title: Translation;
-  desc: string;
+  desc: Translation;
   accent?: boolean;
 };
 
@@ -19,27 +19,42 @@ const FEATURES: Feature[] = [
       en: "Professional website",
       nl: "Professionele website voor je bedrijf",
     },
-    desc: "Designed, built, and deployed — a site that feels made for your business.",
+    desc: {
+      en: "Designed, built, and deployed — a site that feels made for your business.",
+      nl: "Ontworpen, gebouwd en live gezet — een website die echt bij jouw bedrijf past.",
+    },
   },
   {
     icon: "/figma/feat-2.svg",
     title: { en: "Enquiry capture", nl: "Aanvragen automatisch verzamelen" },
-    desc: "Structured forms with the fields that matter for your service.",
+    desc: {
+      en: "Structured forms with the fields that matter for your service.",
+      nl: "Duidelijke formulieren met de velden die belangrijk zijn voor jouw werk.",
+    },
   },
   {
     icon: "/figma/feat-3.svg",
     title: { en: "Booking system", nl: "Online afspraken laten inplannen" },
-    desc: "Let customers pick a time — confirmed automatically, zero back-and-forth.",
+    desc: {
+      en: "Let customers pick a time — confirmed automatically, zero back-and-forth.",
+      nl: "Laat klanten zelf een tijd kiezen — automatisch bevestigd, zonder heen en weer berichten.",
+    },
   },
   {
     icon: "/figma/feat-4.svg",
     title: { en: "WhatsApp connect", nl: "Direct contact via WhatsApp" },
-    desc: "A one-tap chat button for customers already using WhatsApp.",
+    desc: {
+      en: "A one-tap chat button for customers already using WhatsApp.",
+      nl: "Een chatknop met één tik voor klanten die al WhatsApp gebruiken.",
+    },
   },
   {
     icon: "/figma/feat-5.svg",
     title: { en: "Growth Rocket Hub", nl: "Growth Rocket Hub" },
-    desc: "One dashboard to see every enquiry and booking at a glance.",
+    desc: {
+      en: "One dashboard to see every enquiry and booking at a glance.",
+      nl: "Eén dashboard om alle aanvragen en boekingen in één oogopslag te zien.",
+    },
   },
   {
     icon: "/figma/feat-6.svg",
@@ -47,12 +62,18 @@ const FEATURES: Feature[] = [
       en: "EU hosting + SSL",
       nl: "Veilige hosting in Europa (AVG-proof)",
     },
-    desc: "Secure European hosting, GDPR-ready, encrypted out of the box.",
+    desc: {
+      en: "Secure European hosting, GDPR-ready, encrypted out of the box.",
+      nl: "Veilige Europese hosting, AVG-proof en standaard versleuteld.",
+    },
   },
   {
     icon: "/figma/feat-7.svg",
     title: { en: "Content updates", nl: "Wij passen je website voor je aan" },
-    desc: "Send us changes, we make them. No dashboard to learn, no wait.",
+    desc: {
+      en: "Send us changes, we make them. No dashboard to learn, no wait.",
+      nl: "Stuur je wijzigingen naar ons, wij regelen het. Geen dashboard om te leren, geen wachttijd.",
+    },
   },
   {
     icon: "/figma/feat-8.svg",
@@ -60,12 +81,18 @@ const FEATURES: Feature[] = [
       en: "Monthly maintenance",
       nl: "Maandelijks onderhoud en updates",
     },
-    desc: "Updates, backups, security — handled for you every single month.",
+    desc: {
+      en: "Updates, backups, security — handled for you every single month.",
+      nl: "Updates, back-ups en beveiliging — elke maand voor je geregeld.",
+    },
   },
   {
     icon: "/figma/feat-9.svg",
     title: { en: "Ticket support", nl: "Snelle ondersteuning wanneer nodig" },
-    desc: "Email and ticket support from people who actually know your site.",
+    desc: {
+      en: "Email and ticket support from people who actually know your site.",
+      nl: "Ondersteuning via e-mail en tickets door mensen die je website kennen.",
+    },
   },
 ];
 
@@ -80,7 +107,7 @@ export default function FeatureGrid() {
         <div className="flex flex-col gap-[18px] items-center max-w-[912px] w-full">
           <Reveal>
             <span className="font-poppins font-semibold uppercase text-[13px] leading-[19.5px] tracking-[2px] text-[var(--color-violet-42)]">
-              What you get
+              {t({ en: "What you get", nl: "Wat je krijgt" })}
             </span>
           </Reveal>
           <Reveal delay={0.05}>
@@ -98,8 +125,10 @@ export default function FeatureGrid() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="text-center font-poppins text-[16px] leading-[1.4] tracking-[0.16px] text-[var(--color-dolphin)]">
-              Nine core capabilities that come standard with every Growth Rocket
-              plan.
+              {t({
+                en: "Nine core capabilities that come standard with every Growth Rocket plan.",
+                nl: "Negen kernfuncties die standaard bij elk Growth Rocket-pakket horen.",
+              })}
             </p>
           </Reveal>
         </div>
@@ -135,7 +164,7 @@ export default function FeatureGrid() {
                 </h3>
               </div>
               <p className="relative font-poppins text-[13px] leading-[20.8px] text-[var(--color-slate-500)]">
-                {f.desc}
+                {t(f.desc)}
               </p>
             </Reveal>
           ))}

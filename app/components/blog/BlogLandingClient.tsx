@@ -7,6 +7,8 @@ import { motion, AnimatePresence } from "motion/react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { formatBlogDate } from "../../lib/blog-posts";
 import type { BlogPost } from "../../lib/blog-posts";
+import { useLanguage } from "../../i18n/LanguageProvider";
+import { localizedHref } from "../../i18n/locale-href";
 
 const ITEMS_PER_PAGE = 9;
 
@@ -47,6 +49,7 @@ function CategoryBadge({ category }: { category: string }) {
 }
 
 function FeaturedPost({ post }: { post: BlogPost }) {
+  const { locale } = useLanguage();
   const { color, bg } = getCategoryStyle(post.category);
   const initials = post.authorName
     .split(" ")
@@ -108,7 +111,7 @@ function FeaturedPost({ post }: { post: BlogPost }) {
           </div>
         </div>
         <Link
-          href={`/blog/${post.slug}`}
+          href={localizedHref(`/blog/${post.slug}`, locale)}
           className="bg-[#6b2cc9] text-white rounded-[12px] px-[23px] py-[14.5px] flex items-center gap-[8px] font-semibold text-[15px] self-start shadow-[0px_6px_18px_-8px_rgba(107,44,201,0.6)] hover:opacity-90 transition-opacity"
         >
           Read the article{" "}
@@ -120,6 +123,7 @@ function FeaturedPost({ post }: { post: BlogPost }) {
 }
 
 function PostCard({ post, index }: { post: BlogPost; index: number }) {
+  const { locale } = useLanguage();
   const { bg } = getCategoryStyle(post.category);
   return (
     <motion.div
@@ -156,7 +160,7 @@ function PostCard({ post, index }: { post: BlogPost; index: number }) {
             <span>{post.readTime}</span>
           </div>
           <Link
-            href={`/blog/${post.slug}`}
+            href={localizedHref(`/blog/${post.slug}`, locale)}
             className="text-[#6b2cc9] font-semibold text-[13px] flex items-center gap-[6px] hover:gap-[10px] transition-all"
           >
             Read <ArrowRight size={14} strokeWidth={2.25} aria-hidden />

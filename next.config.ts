@@ -7,6 +7,14 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "www.getgrowthrocket.com",
       },
+      {
+        protocol: "https",
+        hostname: "wordpress-919508-5996429.cloudwaysapps.com",
+      },
+      {
+        protocol: "http",
+        hostname: "wordpress-919508-5996429.cloudwaysapps.com",
+      },
     ],
   },
   async redirects() {
@@ -19,6 +27,26 @@ const nextConfig: NextConfig = {
       {
         source: "/blogs/:slug*",
         destination: "/blog/:slug*",
+        permanent: true,
+      },
+      {
+        source: "/fr/cookie-policy-eu",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/fr/cookie-policy-eu/",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/nl/blog/electrician-website-for-more-calls",
+        destination: "/blog/electrician-website-for-more-calls",
+        permanent: true,
+      },
+      {
+        source: "/nl/blog/electrician-website-for-more-calls/",
+        destination: "/blog/electrician-website-for-more-calls/",
         permanent: true,
       },
     ];

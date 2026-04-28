@@ -1,7 +1,9 @@
 import { cache } from "react";
 
-const WORDPRESS_API_BASE = "https://www.getgrowthrocket.com/wp-json/wp/v2";
+const WORDPRESS_API_BASE =
+  "https://wordpress-919508-5996429.cloudwaysapps.com/wp-json/wp/v2";
 const POSTS_PER_PAGE = 100;
+const MAX_PAGES = 50;
 const FALLBACK_IMAGE = "/figma/hero-dashboard.png";
 
 type WordPressRendered = {
@@ -144,23 +146,46 @@ function mapWordPressPost(post: WordPressPost): BlogPost {
   };
 }
 
-async function fetchWordPressPosts(query?: Record<string, string>) {
+async function fetchWordPressPostsPage(
+  page: number,
+  extra?: Record<string, string>,
+) {
   const params = new URLSearchParams({
     per_page: String(POSTS_PER_PAGE),
+    page: String(page),
     _embed: "1",
-    ...query,
+    ...extra,
   });
 
-  const response = await fetch(`${WORDPRESS_API_BASE}/posts?${params.toString()}`, {
-    next: { revalidate: 3600 },
-  });
+  const response = await fetch(
+    `${WORDPRESS_API_BASE}/posts?${params.toString()}`,
+    { next: { revalidate: 3600 } },
+  );
 
   if (!response.ok) {
-    return [];
+    return { posts: [] as WordPressPost[], totalPages: 0 };
   }
 
+  const totalPages = Number(response.headers.get("x-wp-totalpages") ?? "1");
   const data = (await response.json()) as WordPressPost[];
-  return data.map(mapWordPressPost);
+  return { posts: data, totalPages };
+}
+
+async function fetchWordPressPosts(query?: Record<string, string>) {
+  const all: WordPressPost[] = [];
+  const first = await fetchWordPressPostsPage(1, query);
+  all.push(...first.posts);
+
+  const totalPages = Math.min(first.totalPages || 1, MAX_PAGES);
+  if (totalPages > 1) {
+    const pages = Array.from({ length: totalPages - 1 }, (_, i) => i + 2);
+    const rest = await Promise.all(
+      pages.map((page) => fetchWordPressPostsPage(page, query)),
+    );
+    for (const r of rest) all.push(...r.posts);
+  }
+
+  return all.map(mapWordPressPost);
 }
 
 const getCachedWordPressPosts = cache(async () => fetchWordPressPosts());

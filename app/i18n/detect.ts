@@ -33,6 +33,9 @@ export async function detectInitialLocale(): Promise<Locale> {
   const cookieStore = await cookies();
   const headerList = await headers();
 
+  const fromProxy = headerList.get("x-locale");
+  if (isLocale(fromProxy)) return fromProxy;
+
   const cookieLocale = cookieStore.get(LOCALE_COOKIE)?.value;
   if (isLocale(cookieLocale)) return cookieLocale;
 
@@ -45,4 +48,9 @@ export async function detectInitialLocale(): Promise<Locale> {
   if (fromGeo) return fromGeo;
 
   return DEFAULT_LOCALE;
+}
+
+export async function detectInitialPathname(): Promise<string | null> {
+  const headerList = await headers();
+  return headerList.get("x-pathname");
 }
