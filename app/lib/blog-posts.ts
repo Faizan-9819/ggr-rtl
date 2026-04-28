@@ -29,6 +29,9 @@ type WordPressPost = {
   excerpt: WordPressRendered;
   content: WordPressRendered;
   yoast_head_json?: WordPressYoastHeadJson;
+  acf?: {
+    blogs_categories?: string[];
+  };
   _embedded?: {
     author?: WordPressAuthor[];
     "wp:featuredmedia"?: WordPressFeaturedMedia[];
@@ -46,6 +49,7 @@ export type BlogPost = {
   publishedAt: string;
   readTime: string;
   category: string;
+  acfCategories: string[];
   authorName: string;
   description: string;
   coverImage: string;
@@ -139,6 +143,9 @@ function mapWordPressPost(post: WordPressPost): BlogPost {
     post._embedded?.["wp:term"]
       ?.flat()
       .find((t: WordPressTerm) => t.taxonomy === "category")?.name ?? "Blog";
+  const acfCategories: string[] = Array.isArray(post.acf?.blogs_categories)
+    ? post.acf.blogs_categories
+    : [];
   const featuredImage =
     post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ??
     post.yoast_head_json?.og_image?.[0]?.url ??
@@ -155,6 +162,7 @@ function mapWordPressPost(post: WordPressPost): BlogPost {
     publishedAt: post.date,
     readTime: formatReadTime(post.content.rendered),
     category,
+    acfCategories,
     authorName: post._embedded?.author?.[0]?.name ?? "Growth Rocket",
     description: decodeHtml(post.yoast_head_json?.description ?? excerpt),
     coverImage: featuredImage,

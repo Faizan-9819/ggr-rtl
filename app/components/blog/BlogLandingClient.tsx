@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { formatBlogDate } from "../../lib/blog-posts";
@@ -48,9 +48,25 @@ function CategoryBadge({ category }: { category: string }) {
   );
 }
 
+/** Return the primary display category for a post (first ACF category, or WP fallback) */
+function getPrimaryCategory(post: BlogPost): string {
+  return post.acfCategories.length > 0 ? post.acfCategories[0] : post.category;
+}
+
+/** Custom hook for debounced value */
+function useDebouncedValue<T>(value: T, delay: number): T {
+  const [debounced, setDebounced] = useState(value);
+  useEffect(() => {
+    const timer = setTimeout(() => setDebounced(value), delay);
+    return () => clearTimeout(timer);
+  }, [value, delay]);
+  return debounced;
+}
+
 function FeaturedPost({ post }: { post: BlogPost }) {
   const { locale } = useLanguage();
-  const { color, bg } = getCategoryStyle(post.category);
+  const primaryCat = getPrimaryCategory(post);
+  const { color, bg } = getCategoryStyle(primaryCat);
   const initials = post.authorName
     .split(" ")
     .map((n) => n[0])
@@ -85,7 +101,7 @@ function FeaturedPost({ post }: { post: BlogPost }) {
               className="w-[5px] h-[5px] rounded-[2.5px] opacity-65"
               style={{ backgroundColor: color }}
             />
-            {post.category}
+            {primaryCat}
           </div>
           <div className="text-[11px] font-bold text-[#9a97ab] tracking-[1.54px] uppercase">
             FEATURED · {post.readTime.replace(" read", "")} READ
@@ -124,7 +140,8 @@ function FeaturedPost({ post }: { post: BlogPost }) {
 
 function PostCard({ post, index }: { post: BlogPost; index: number }) {
   const { locale } = useLanguage();
-  const { bg } = getCategoryStyle(post.category);
+  const primaryCat = getPrimaryCategory(post);
+  const { bg } = getCategoryStyle(primaryCat);
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -146,7 +163,7 @@ function PostCard({ post, index }: { post: BlogPost; index: number }) {
         />
       </div>
       <div className="p-[22px] flex flex-col flex-1">
-        <CategoryBadge category={post.category} />
+        <CategoryBadge category={primaryCat} />
         <h3 className="mt-[10px] text-[18px] font-bold tracking-[-0.09px] leading-[23.4px] text-[#0d0b1f] mb-[10px] line-clamp-3">
           {post.title}
         </h3>
@@ -174,25 +191,37 @@ function PostCard({ post, index }: { post: BlogPost; index: number }) {
 export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchInput, setSearchInput] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
-  const allCategories = useMemo(() => {
+  // Debounce search query by 300ms
+  const debouncedSearch = useDebouncedValue(searchInput, 300);
+
+  // Build all unique ACF categories across every blog post, sorted alphabetically
+  const allAcfCategories = useMemo(() => {
     const map = new Map<string, number>();
-    posts.forEach((p) => map.set(p.category, (map.get(p.category) ?? 0) + 1));
-    return Array.from(map.entries()).map(([name, count]) => ({ name, count }));
+    posts.forEach((p) => {
+      p.acfCategories.forEach((cat) => {
+        map.set(cat, (map.get(cat) ?? 0) + 1);
+      });
+    });
+    return Array.from(map.entries())
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([name, count]) => ({ name, count }));
   }, [posts]);
 
   const filteredPosts = useMemo(() => {
     return posts.filter((p) => {
-      const matchCat = !selectedCategory || p.category === selectedCategory;
+      // Match against ACF categories — a post matches if ANY of its acfCategories equals selectedCategory
+      const matchCat =
+        !selectedCategory || p.acfCategories.includes(selectedCategory);
       const matchSearch =
-        !searchQuery ||
-        p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
+        !debouncedSearch ||
+        p.title.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
+        p.excerpt.toLowerCase().includes(debouncedSearch.toLowerCase());
       return matchCat && matchSearch;
     });
-  }, [posts, selectedCategory, searchQuery]);
+  }, [posts, selectedCategory, debouncedSearch]);
 
   const featuredPost = posts[0];
   const regularPosts = filteredPosts.filter(
@@ -216,7 +245,8 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  const dropdownCategories = Object.keys(CATEGORY_STYLES);
+  // Dynamic dropdown categories from ACF fields
+  const dropdownCategories = allAcfCategories;
 
   return (
     <div className="min-h-screen bg-white">
@@ -236,7 +266,7 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
             transition={{ duration: 0.6 }}
           >
             <div className="text-[11px] font-bold text-[#6b2cc9] tracking-[1.98px] uppercase mb-[15.3px]">
-              INSIGHTS & GUIDES
+              INSIGHTS &amp; GUIDES
             </div>
             <h1 className="flex gap-[10px] lg:gap-[14px] items-start mb-[15.3px] flex-wrap text-[30px] sm:text-[40px] lg:text-[56px] font-bold tracking-[-1px] lg:tracking-[-2px] leading-tight text-[#0a0516]">
               <span>From the</span>
@@ -298,11 +328,11 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
                     transition={{ duration: 0.2 }}
                     className="absolute top-full mt-2 left-0 bg-white rounded-lg shadow-lg border border-[#e3dff0] py-2 min-w-[280px] z-50"
                   >
-                    {dropdownCategories.map((name) => (
+                    {dropdownCategories.map(({ name }) => (
                       <button
                         key={name}
                         onClick={() => handleCategoryClick(name)}
-                        className="w-full text-left px-4 py-2.5 hover:bg-gray-50 transition-colors text-[#6b6880] text-[14px] border-b border-[#ece8f5] last:border-b-0"
+                        className={`w-full text-left px-4 py-2.5 hover:bg-gray-50 transition-colors text-[14px] border-b border-[#ece8f5] last:border-b-0 ${selectedCategory === name ? "bg-[#f2eefc] text-[#6b2cc9] font-semibold" : "text-[#6b6880]"}`}
                       >
                         {name}
                       </button>
@@ -312,8 +342,8 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
               </AnimatePresence>
             </div>
 
-            {/* Top category pills */}
-            {allCategories.slice(0, 4).map((cat) => (
+            {/* Top category pills — first 4 ACF categories */}
+            {allAcfCategories.slice(0, 4).map((cat) => (
               <motion.button
                 key={cat.name}
                 onClick={() => handleCategoryClick(cat.name)}
@@ -329,7 +359,7 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
             ))}
           </div>
 
-          {/* Search */}
+          {/* Search — input updates instantly, filtering is debounced */}
           <div className="bg-white rounded-[999px] px-[15px] py-[10px] lg:py-[11px] flex items-center gap-[10px] border border-[#e3dff0] w-full lg:w-auto lg:min-w-[260px]">
             <svg className="w-[16px] h-[16px]" fill="none" viewBox="0 0 16 16">
               <path
@@ -347,9 +377,9 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
             <input
               type="text"
               placeholder="Search articles…"
-              value={searchQuery}
+              value={searchInput}
               onChange={(e) => {
-                setSearchQuery(e.target.value);
+                setSearchInput(e.target.value);
                 setCurrentPage(1);
               }}
               className="flex-1 outline-none text-[14px] text-[#1a1530] placeholder-[#9a97ab]"
@@ -359,7 +389,7 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
       </div>
 
       {/* Featured */}
-      {featuredPost && !selectedCategory && !searchQuery && (
+      {featuredPost && !selectedCategory && !debouncedSearch && (
         <div className="px-4 sm:px-6 lg:px-[80px] lg:px-[160px] mt-[32px] lg:mt-[55px] mb-[48px] lg:mb-[80px]">
           <FeaturedPost post={featuredPost} />
         </div>
@@ -386,7 +416,7 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
 
           <AnimatePresence mode="wait">
             <motion.div
-              key={currentPage}
+              key={`${currentPage}-${selectedCategory}-${debouncedSearch}`}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
