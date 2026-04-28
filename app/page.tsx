@@ -11,7 +11,7 @@ import FAQ from "./components/sections/FAQ";
 import FloatingBlobs from "./components/FloatingBlobs";
 import JsonLd from "./components/JsonLd";
 import { buildFaqJsonLd } from "./lib/faqs";
-
+//
 export default function Home() {
   const openLeadForm = () => {
     if (typeof window !== "undefined") {
