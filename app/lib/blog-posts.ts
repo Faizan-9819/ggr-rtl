@@ -1,34 +1,23 @@
 import { cache } from "react";
 
+process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
+
 const WORDPRESS_API_BASE =
   "https://wordpress-919508-5996429.cloudwaysapps.com/wp-json/wp/v2";
+
 const POSTS_PER_PAGE = 100;
 const MAX_PAGES = 50;
 const FALLBACK_IMAGE = "/figma/hero-dashboard.png";
 
-type WordPressRendered = {
-  rendered: string;
-};
-
-type WordPressAuthor = {
-  name?: string;
-};
-
-type WordPressFeaturedMedia = {
-  source_url?: string;
-};
-
-type WordPressTerm = {
-  name?: string;
-  taxonomy?: string;
-};
+type WordPressRendered = { rendered: string };
+type WordPressAuthor = { name?: string };
+type WordPressFeaturedMedia = { source_url?: string };
+type WordPressTerm = { name?: string; taxonomy?: string };
 
 type WordPressYoastHeadJson = {
   title?: string;
   description?: string;
-  og_image?: Array<{
-    url?: string;
-  }>;
+  og_image?: { url?: string }[];
 };
 
 type WordPressPost = {
@@ -63,6 +52,8 @@ export type BlogPost = {
   sourceLink: string;
 };
 
+// --- Helpers ---
+
 function decodeHtml(value: string) {
   const entities: Record<string, string> = {
     "&amp;": "&",
@@ -83,12 +74,16 @@ function decodeHtml(value: string) {
     "&lt;": "<",
     "&gt;": ">",
   };
-
-  return value.replace(/&[a-zA-Z#0-9]+;/g, (entity) => entities[entity] ?? entity);
+  return value.replace(/&[a-zA-Z#0-9]+;/g, (e) => entities[e] ?? e);
 }
 
 function stripHtml(html: string) {
-  return decodeHtml(html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim());
+  return decodeHtml(
+    html
+      .replace(/<[^>]*>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim(),
+  );
 }
 
 function sanitizeHtml(html: string) {
@@ -100,29 +95,50 @@ function sanitizeHtml(html: string) {
 }
 
 function formatReadTime(html: string) {
-  const words = stripHtml(html)
-    .split(/\s+/)
-    .filter(Boolean).length;
+  const words = stripHtml(html).split(/\s+/).filter(Boolean).length;
   const minutes = Math.max(1, Math.round(words / 200));
-
   return `${minutes.toString().padStart(2, "0")} Mins`;
 }
 
 export function formatBlogDate(date: string) {
-  const formatted = new Intl.DateTimeFormat("en-GB", {
+  return new Intl.DateTimeFormat("en-GB", {
     day: "2-digit",
     month: "short",
     year: "numeric",
-  }).format(new Date(date));
+  })
+    .format(new Date(date))
+    .replace(/ /g, "-");
+}
 
-  return formatted.replace(/ /g, "-");
+export function buildBlogPostingJsonLd(post: BlogPost, siteUrl: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    image: post.coverImage,
+    datePublished: post.publishedAt,
+    author: {
+      "@type": "Person",
+      name: post.authorName,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Growth Rocket",
+      url: siteUrl,
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${siteUrl}/blog/${post.slug}`,
+    },
+  };
 }
 
 function mapWordPressPost(post: WordPressPost): BlogPost {
   const category =
     post._embedded?.["wp:term"]
       ?.flat()
-      .find((term) => term.taxonomy === "category" && term.name)?.name ?? "Blog";
+      .find((t: WordPressTerm) => t.taxonomy === "category")?.name ?? "Blog";
   const featuredImage =
     post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ??
     post.yoast_head_json?.og_image?.[0]?.url ??
@@ -146,97 +162,78 @@ function mapWordPressPost(post: WordPressPost): BlogPost {
   };
 }
 
-async function fetchWordPressPostsPage(
-  page: number,
-  extra?: Record<string, string>,
-) {
+// --- Data Fetching ---
+
+async function fetchWordPressPostsPage(page: number) {
   const params = new URLSearchParams({
     per_page: String(POSTS_PER_PAGE),
     page: String(page),
     _embed: "1",
-    ...extra,
   });
 
-  const response = await fetch(
-    `${WORDPRESS_API_BASE}/posts?${params.toString()}`,
-    { next: { revalidate: 3600 } },
-  );
+  const url = `${WORDPRESS_API_BASE}/posts?${params.toString()}`;
 
-  if (!response.ok) {
-    return { posts: [] as WordPressPost[], totalPages: 0 };
-  }
+  try {
+    const res = await fetch(url, {
+      headers: {
+        "User-Agent": "Mozilla/5.0",
+        Accept: "application/json",
+      },
+      next: { revalidate: 60 },
+    });
 
-  const totalPages = Number(response.headers.get("x-wp-totalpages") ?? "1");
-  const data = (await response.json()) as WordPressPost[];
-  return { posts: data, totalPages };
-}
+    if (!res.ok) {
+      console.error(`WP Error [${res.status}] page ${page}:`, await res.text());
+      return { posts: [], totalPages: 0 };
+    }
 
-async function fetchWordPressPosts(query?: Record<string, string>) {
-  const all: WordPressPost[] = [];
-  const first = await fetchWordPressPostsPage(1, query);
-  all.push(...first.posts);
-
-  const totalPages = Math.min(first.totalPages || 1, MAX_PAGES);
-  if (totalPages > 1) {
-    const pages = Array.from({ length: totalPages - 1 }, (_, i) => i + 2);
-    const rest = await Promise.all(
-      pages.map((page) => fetchWordPressPostsPage(page, query)),
+    const totalPages = Number(res.headers.get("x-wp-totalpages") ?? "1");
+    const data = (await res.json()) as WordPressPost[];
+    return { posts: data, totalPages };
+  } catch (err) {
+    console.error(
+      `❌ Fetch failed for page ${page}:`,
+      JSON.stringify(err, Object.getOwnPropertyNames(err)),
     );
-    for (const r of rest) all.push(...r.posts);
+    return { posts: [], totalPages: 0 };
   }
-
-  return all.map(mapWordPressPost);
 }
 
-const getCachedWordPressPosts = cache(async () => fetchWordPressPosts());
+export const getAllBlogPosts = cache(async () => {
+  const all: WordPressPost[] = [];
 
-export async function getAllBlogPosts() {
-  return getCachedWordPressPosts();
-}
+  try {
+    const first = await fetchWordPressPostsPage(1);
+    all.push(...first.posts);
+
+    const totalPages = Math.min(first.totalPages, MAX_PAGES);
+
+    if (totalPages > 1) {
+      const rest = await Promise.all(
+        Array.from({ length: totalPages - 1 }, (_, i) =>
+          fetchWordPressPostsPage(i + 2),
+        ),
+      );
+      for (const r of rest) all.push(...r.posts);
+    }
+
+    console.log(`✅ Loaded ${all.length} WordPress posts`);
+    return all.map(mapWordPressPost);
+  } catch (error) {
+    console.error(
+      "❌ getAllBlogPosts failed:",
+      JSON.stringify(error, Object.getOwnPropertyNames(error)),
+    );
+    return [];
+  }
+});
 
 export async function getBlogPostBySlug(slug: string) {
-  const cachedPosts = await getCachedWordPressPosts();
-  const cachedPost = cachedPosts.find((post) => post.slug === slug);
-  if (cachedPost) return cachedPost;
-
-  // Fallback: fetch directly by slug from WP API
-  const params = new URLSearchParams({ slug, _embed: "1" });
-  const response = await fetch(
-    `${WORDPRESS_API_BASE}/posts?${params.toString()}`,
-    { next: { revalidate: 3600 } },
-  );
-  if (!response.ok) return null;
-  const data = (await response.json()) as WordPressPost[];
-  if (!data.length) return null;
-  return mapWordPressPost(data[0]!);
+  const posts = await getAllBlogPosts();
+  return posts.find((p) => p.slug === slug) ?? null;
 }
 
 export async function getRelatedBlogPosts(slug: string, limit = 6) {
-  const posts = await getCachedWordPressPosts();
-  return posts.filter((post) => post.slug !== slug).slice(0, limit);
-}
-
-export function buildBlogPostingJsonLd(post: BlogPost, siteUrl: string) {
-  const url = `${siteUrl}/blog/${post.slug}`;
-  return {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    headline: post.title,
-    description: post.description,
-    image: [post.coverImage],
-    datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
-    author: { "@type": "Person", name: post.authorName },
-    publisher: {
-      "@type": "Organization",
-      name: "Growth Rocket",
-      logo: {
-        "@type": "ImageObject",
-        url: `${siteUrl}/figma/logo.png`,
-      },
-    },
-    articleSection: post.category,
-    url,
-  };
+  const posts = await getAllBlogPosts();
+  return posts.filter((p) => p.slug !== slug).slice(0, limit);
 }

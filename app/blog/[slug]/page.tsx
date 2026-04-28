@@ -17,8 +17,7 @@ import {
 import { detectInitialLocale } from "../../i18n/detect";
 import { localizedHref } from "../../i18n/locale-href";
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.getgrowthrocket.com";
+const SITE_URL = "http://wordpress-919508-5996429.cloudwaysapps.com";
 
 type Heading = { id: string; text: string; level: number };
 
