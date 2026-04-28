@@ -3,30 +3,56 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 import { ChevronDown, Check, Loader2, X } from "lucide-react";
+import { useLanguage } from "../i18n/LanguageProvider";
+import type { Translation } from "../i18n/config";
 
 interface LeadFormProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-const INDUSTRIES = [
-  "Electrician",
-  "Plumber",
-  "HVAC / Heating Technician",
-  "Solar Panel Installer",
-  "EV Charging Installer",
-  "Handyman",
-  "Painter",
-  "Carpenter",
-  "Tiler",
-  "Roofer",
-  "Construction Contractor",
-  "Hair Salon / Barber",
-  "Beauty Salon / Spa",
-  "Nail Salon",
-  "Massage Therapist",
-  "Fitness Trainer / Gym",
-  "Other",
+const INDUSTRIES: { value: string; label: Translation }[] = [
+  { value: "Electrician", label: { en: "Electrician", nl: "Elektricien" } },
+  { value: "Plumber", label: { en: "Plumber", nl: "Loodgieter" } },
+  {
+    value: "HVAC / Heating Technician",
+    label: { en: "HVAC / Heating Technician", nl: "HVAC / Verwarmingsmonteur" },
+  },
+  {
+    value: "Solar Panel Installer",
+    label: { en: "Solar Panel Installer", nl: "Zonnepaneel-installateur" },
+  },
+  {
+    value: "EV Charging Installer",
+    label: { en: "EV Charging Installer", nl: "Laadpaal-installateur" },
+  },
+  { value: "Handyman", label: { en: "Handyman", nl: "Klusjesman" } },
+  { value: "Painter", label: { en: "Painter", nl: "Schilder" } },
+  { value: "Carpenter", label: { en: "Carpenter", nl: "Timmerman" } },
+  { value: "Tiler", label: { en: "Tiler", nl: "Tegelzetter" } },
+  { value: "Roofer", label: { en: "Roofer", nl: "Dakdekker" } },
+  {
+    value: "Construction Contractor",
+    label: { en: "Construction Contractor", nl: "Aannemer" },
+  },
+  {
+    value: "Hair Salon / Barber",
+    label: { en: "Hair Salon / Barber", nl: "Kapsalon / Barbier" },
+  },
+  {
+    value: "Beauty Salon / Spa",
+    label: { en: "Beauty Salon / Spa", nl: "Schoonheidssalon / Spa" },
+  },
+  { value: "Nail Salon", label: { en: "Nail Salon", nl: "Nagelsalon" } },
+  {
+    value: "Massage Therapist",
+    label: { en: "Massage Therapist", nl: "Massagetherapeut" },
+  },
+  {
+    value: "Fitness Trainer / Gym",
+    label: { en: "Fitness Trainer / Gym", nl: "Fitnesstrainer / Sportschool" },
+  },
+  { value: "Other", label: { en: "Other", nl: "Anders" } },
 ];
 
 // Validation Regex
@@ -37,6 +63,7 @@ const REGEX = {
 };
 
 export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
+  const { t } = useLanguage();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -77,14 +104,24 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
     if (name === "phone" && value) {
       if (value === "+") return true; // Allow initial + without error
       if (!REGEX.phone.test(value))
-        error = "Please enter a valid international phone number";
+        error = t({
+          en: "Please enter a valid international phone number",
+          nl: "Voer een geldig internationaal telefoonnummer in",
+        });
     }
     if (name === "email" && value) {
       if (!REGEX.email.test(value))
-        error = "Please enter a valid email address";
+        error = t({
+          en: "Please enter a valid email address",
+          nl: "Voer een geldig e-mailadres in",
+        });
     }
     if (name === "websiteUrl" && value) {
-      if (!REGEX.url.test(value)) error = "Please enter a valid website URL";
+      if (!REGEX.url.test(value))
+        error = t({
+          en: "Please enter a valid website URL",
+          nl: "Voer een geldige website-URL in",
+        });
     }
     setFieldErrors((prev) => ({ ...prev, [name]: error }));
     return error === "";
@@ -149,7 +186,12 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
       );
 
       if (!response.ok) {
-        throw new Error("Failed to submit enquiry. Please try again.");
+        throw new Error(
+          t({
+            en: "Failed to submit enquiry. Please try again.",
+            nl: "Verzenden van de aanvraag is mislukt. Probeer het opnieuw.",
+          }),
+        );
       }
 
       setIsSuccess(true);
@@ -171,7 +213,9 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
         onClose();
       }, 3000);
     } catch (err: any) {
-      setError(err.message || "Something went wrong.");
+      setError(
+        err.message || t({ en: "Something went wrong.", nl: "Er ging iets mis." }),
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -207,7 +251,7 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
                 {/* Header */}
                 <div className="flex w-full justify-between items-center px-6 lg:px-10 pt-6 lg:pt-6 pb-4 bg-white sticky top-0 z-10">
                   <h2 className="font-poppins font-semibold text-[28px] text-[var(--color-haiti)]">
-                    Let&apos;s connect
+                    {t({ en: "Let's connect", nl: "Laten we contact opnemen" })}
                   </h2>
                   <button
                     onClick={onClose}
@@ -228,10 +272,13 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
                         <Check className="w-10 h-10 text-green-500" />
                       </div>
                       <h3 className="text-2xl font-semibold text-slate-800 mb-2">
-                        Message Sent!
+                        {t({ en: "Message Sent!", nl: "Bericht verzonden!" })}
                       </h3>
                       <p className="text-slate-600">
-                        We&apos;ll get back to you shortly.
+                        {t({
+                          en: "We'll get back to you shortly.",
+                          nl: "We nemen zo snel mogelijk contact met je op.",
+                        })}
                       </p>
                     </div>
                   ) : (
@@ -240,7 +287,7 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
                         {/* Full Name */}
                         <div className="space-y-1.5">
                           <label className="text-[13px] font-medium text-slate-700 ml-1">
-                            Full Name
+                            {t({ en: "Full Name", nl: "Volledige naam" })}
                           </label>
                           <input
                             required
@@ -255,7 +302,7 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
                         {/* Phone Number */}
                         <div className="space-y-1.5">
                           <label className="text-[13px] font-medium text-slate-700 ml-1">
-                            Phone Number
+                            {t({ en: "Phone Number", nl: "Telefoonnummer" })}
                           </label>
                           <input
                             required
@@ -276,7 +323,7 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
                         {/* Email Address */}
                         <div className="space-y-1.5">
                           <label className="text-[13px] font-medium text-slate-700 ml-1">
-                            Email Address
+                            {t({ en: "Email Address", nl: "E-mailadres" })}
                           </label>
                           <input
                             required
@@ -296,7 +343,7 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
                         {/* Business Name */}
                         <div className="space-y-1.5">
                           <label className="text-[13px] font-medium text-slate-700 ml-1">
-                            Business Name
+                            {t({ en: "Business Name", nl: "Bedrijfsnaam" })}
                           </label>
                           <input
                             required
@@ -311,7 +358,10 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
                         {/* Industry Dropdown (1/2 width) */}
                         <div className="space-y-1.5">
                           <label className="text-[13px] font-medium text-slate-700 ml-1">
-                            Type of Work / Industry
+                            {t({
+                              en: "Type of Work / Industry",
+                              nl: "Soort werk / Branche",
+                            })}
                           </label>
                           <div className="relative">
                             <select
@@ -322,11 +372,14 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
                               className="w-full h-[41.45px] py-1 pl-4 pr-10 rounded-xl border border-slate-200 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700 bg-white appearance-none cursor-pointer"
                             >
                               <option value="" disabled>
-                                Select Industry
+                                {t({
+                                  en: "Select Industry",
+                                  nl: "Kies een branche",
+                                })}
                               </option>
                               {INDUSTRIES.map((ind) => (
-                                <option key={ind} value={ind}>
-                                  {ind}
+                                <option key={ind.value} value={ind.value}>
+                                  {t(ind.label)}
                                 </option>
                               ))}
                             </select>
@@ -340,7 +393,10 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
                         {/* Service Area (1/2 width) */}
                         <div className="space-y-1.5">
                           <label className="text-[13px] font-medium text-slate-700 ml-1">
-                            Service Area / Location
+                            {t({
+                              en: "Service Area / Location",
+                              nl: "Werkgebied / Locatie",
+                            })}
                           </label>
                           <input
                             required
@@ -356,7 +412,7 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
                         {formData.industry === "Other" && (
                           <div className="space-y-1.5 lg:col-span-2">
                             <label className="text-[13px] font-medium text-slate-700 ml-1">
-                              Please specify
+                              {t({ en: "Please specify", nl: "Specificeer" })}
                             </label>
                             <input
                               required
@@ -372,36 +428,42 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
                         {/* Website Radio */}
                         <div className="space-y-2 lg:space-y-0 lg:col-span-2 lg:flex lg:gap-5 lg:my-1 lg:items-center pt-1">
                           <label className="text-[13px] font-medium text-slate-700 ml-1 mb-0">
-                            Do you currently have a website?
+                            {t({
+                              en: "Do you currently have a website?",
+                              nl: "Heb je op dit moment een website?",
+                            })}
                           </label>
                           <div className="flex gap-4 lg:mt-0 mt-2">
-                            {["Yes", "No"].map((opt) => (
+                            {[
+                              { value: "Yes", label: { en: "Yes", nl: "Ja" } },
+                              { value: "No", label: { en: "No", nl: "Nee" } },
+                            ].map((opt) => (
                               <label
-                                key={opt}
+                                key={opt.value}
                                 className="flex items-center gap-1 cursor-pointer group"
                               >
                                 <div className="relative flex items-center justify-center">
                                   <input
                                     type="radio"
                                     name="hasWebsite"
-                                    value={opt}
-                                    checked={formData.hasWebsite === opt}
+                                    value={opt.value}
+                                    checked={formData.hasWebsite === opt.value}
                                     onChange={handleInputChange}
                                     className="sr-only"
                                   />
                                   <div
                                     className={`w-5 h-5 rounded-full border-2 transition-all ${
-                                      formData.hasWebsite === opt
+                                      formData.hasWebsite === opt.value
                                         ? "border-[var(--color-violet-42)] bg-[var(--color-violet-42)]"
                                         : "border-slate-300 group-hover:border-slate-400"
                                     }`}
                                   />
-                                  {formData.hasWebsite === opt && (
+                                  {formData.hasWebsite === opt.value && (
                                     <div className="absolute w-2 h-2 rounded-full bg-white" />
                                   )}
                                 </div>
                                 <span className="text-slate-600 font-inter text-sm">
-                                  {opt}
+                                  {t(opt.label)}
                                 </span>
                               </label>
                             ))}
@@ -412,7 +474,7 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
                         {formData.hasWebsite === "Yes" && (
                           <div className="space-y-1.5 lg:col-span-2">
                             <label className="text-[13px] font-medium text-slate-700 ml-1">
-                              Website URL
+                              {t({ en: "Website URL", nl: "Website-URL" })}
                             </label>
                             <input
                               required
@@ -433,7 +495,10 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
                         {/* Message */}
                         <div className="space-y-1.5 lg:col-span-2">
                           <label className="text-[13px] font-medium text-slate-700 ml-1">
-                            Message (Optional)
+                            {t({
+                              en: "Message (Optional)",
+                              nl: "Bericht (optioneel)",
+                            })}
                           </label>
                           <textarea
                             name="message"
@@ -459,10 +524,10 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
                         {isSubmitting ? (
                           <>
                             <Loader2 className="animate-spin h-5 w-5 text-white" />
-                            Submitting...
+                            {t({ en: "Submitting...", nl: "Versturen..." })}
                           </>
                         ) : (
-                          "Submit Enquiry"
+                          t({ en: "Submit Enquiry", nl: "Aanvraag versturen" })
                         )}
                       </button>
                     </form>

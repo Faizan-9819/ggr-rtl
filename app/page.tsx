@@ -18,7 +18,7 @@ export default function Home() {
       window.dispatchEvent(new CustomEvent("open-lead-form"));
     }
   };
-
+  //
   const openBookingForm = () => {
     if (typeof window !== "undefined") {
       window.dispatchEvent(new CustomEvent("open-booking-form"));

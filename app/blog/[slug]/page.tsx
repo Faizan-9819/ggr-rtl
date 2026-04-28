@@ -14,9 +14,10 @@ import {
   getBlogPostBySlug,
   getRelatedBlogPosts,
 } from "../../lib/blog-posts";
+import { detectInitialLocale } from "../../i18n/detect";
+import { localizedHref } from "../../i18n/locale-href";
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.getgrowthrocket.com";
+const SITE_URL = "http://wordpress-919508-5996429.cloudwaysapps.com";
 
 type Heading = { id: string; text: string; level: number };
 
@@ -89,6 +90,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   const relatedPosts = await getRelatedBlogPosts(post.slug);
   const { headings, contentWithIds } = extractHeadings(post.contentHtml);
+  const locale = await detectInitialLocale();
 
   return (
     <main className="min-h-screen overflow-x-clip bg-[#f8f9fa] text-[var(--color-haiti)]">
@@ -163,7 +165,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </h2>
             </div>
             <Button
-              href="/blog"
+              href={localizedHref("/blog", locale)}
               variant="primary"
               arrow="up-right"
               className="self-start sm:self-end"

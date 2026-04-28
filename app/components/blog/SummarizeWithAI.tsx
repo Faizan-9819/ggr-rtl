@@ -10,22 +10,22 @@ const PROVIDERS: { name: string; base: string; logo: string }[] = [
   {
     name: "ChatGPT",
     base: "https://chat.openai.com/?q=",
-    logo: "https://www.getgrowthrocket.com/wp-content/uploads/2025/11/ChatGPT.png",
+    logo: "/ChatGPT.png",
   },
   {
     name: "Perplexity",
     base: "https://www.perplexity.ai/?q=",
-    logo: "https://www.getgrowthrocket.com/wp-content/uploads/2025/11/perplexity.png",
+    logo: "/perplexity.png",
   },
   {
     name: "Claude",
     base: "https://claude.ai/?q=",
-    logo: "https://www.getgrowthrocket.com/wp-content/uploads/2025/11/Claude.png",
+    logo: "/Claude.png",
   },
   {
     name: "Grok",
     base: "https://grok.com/?q=",
-    logo: "https://www.getgrowthrocket.com/wp-content/uploads/2025/11/Grok.png",
+    logo: "/Grok.png",
   },
 ];
 

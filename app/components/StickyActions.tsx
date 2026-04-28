@@ -3,8 +3,10 @@
 import { useState, useEffect } from "react";
 import BookingForm from "./BookingForm";
 import LeadForm from "./LeadForm";
+import { useLanguage } from "../i18n/LanguageProvider";
 
 export default function StickyActions() {
+  const { t } = useLanguage();
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [isLeadOpen, setIsLeadOpen] = useState(false);
 
@@ -41,13 +43,13 @@ export default function StickyActions() {
           className="text-[#fff] cursor-pointer rounded-r-[10px] px-[12px] py-[10px] shadow-lg -rotate-180 [writing-mode:vertical-rl] font-poppins font-medium text-[15px] tracking-wide transition-all hover:scale-105 "
           style={{ background: "var(--grad-brand)" }}
         >
-          Book an Appointment
+          {t({ en: "Book an Appointment", nl: "Afspraak maken" })}
         </button>
         <button
           onClick={openLead}
           className="text-[#fff] cursor-pointer rounded-r-[10px] px-[12px] py-[10px] shadow-lg -rotate-180 [writing-mode:vertical-rl] font-poppins font-medium text-[15px] tracking-wide transition-all  hover:scale-105 bg-[#170B33]"
         >
-          Start Now
+          {t({ en: "Start Now", nl: "Start nu" })}
         </button>
       </div>
 
@@ -58,13 +60,13 @@ export default function StickyActions() {
           className="flex-1 h-[52px] flex items-center justify-center text-white font-poppins font-semibold text-[15px] shadow-lg shadow-[var(--color-violet-42)]/20"
           style={{ background: "var(--grad-brand)" }}
         >
-          Book an Appointment
+          {t({ en: "Book an Appointment", nl: "Afspraak maken" })}
         </button>
         <button
           onClick={openLead}
           className="flex-1 h-[52px] flex items-center justify-center text-white font-poppins font-semibold text-[15px] bg-[#0A0516] shadow-lg"
         >
-          Start Now
+          {t({ en: "Start Now", nl: "Start nu" })}
         </button>
       </div>
 

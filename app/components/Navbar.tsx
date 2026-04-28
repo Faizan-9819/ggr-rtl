@@ -11,20 +11,22 @@ import LanguageToggle from "../i18n/LanguageToggle";
 import Button from "./ui/Button";
 
 import { useLanguage } from "../i18n/LanguageProvider";
+import { localizedHref } from "../i18n/locale-href";
+import type { Locale } from "../i18n/config";
 
-const getLinks = (t: any) => [
-  { label: t({ en: "Product", nl: "Product" }), href: "/#product" },
-  { label: t({ en: "Pricing", nl: "Prijzen" }), href: "/#pricing" },
-  { label: t({ en: "Features", nl: "Functies" }), href: "/#features" },
-  { label: t({ en: "Industries", nl: "Branches" }), href: "/#industries" },
-  { label: t({ en: "Blog", nl: "Blog" }), href: "/blog" },
-  { label: t({ en: "FAQ", nl: "FAQ" }), href: "/#faq" },
+const getLinks = (t: any, locale: Locale) => [
+  { label: t({ en: "Product", nl: "Product" }), href: localizedHref("/#product", locale) },
+  { label: t({ en: "Pricing", nl: "Prijzen" }), href: localizedHref("/#pricing", locale) },
+  { label: t({ en: "Features", nl: "Functies" }), href: localizedHref("/#features", locale) },
+  { label: t({ en: "Industries", nl: "Branches" }), href: localizedHref("/#industries", locale) },
+  { label: t({ en: "Blog", nl: "Blog" }), href: localizedHref("/blog", locale) },
+  { label: t({ en: "FAQ", nl: "FAQ" }), href: localizedHref("/#faq", locale) },
 ];
 
-function Logo() {
+function Logo({ locale }: { locale: Locale }) {
   return (
     <Link
-      href="/"
+      href={localizedHref("/", locale)}
       className="flex items-center shrink-0"
       aria-label="Growth Rocket"
     >
@@ -44,8 +46,8 @@ function openLeadForm() {
 }
 
 export default function Navbar() {
-  const { t } = useLanguage();
-  const LINKS = getLinks(t);
+  const { t, locale } = useLanguage();
+  const LINKS = getLinks(t, locale);
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const { scrollY } = useScroll();
@@ -78,7 +80,7 @@ export default function Navbar() {
       className="w-full bg-white border-b border-black/5 sticky top-0 z-50"
     >
       <div className="fix flex items-center justify-between h-[74px]">
-        <Logo />
+        <Logo locale={locale} />
 
         {/* Desktop links */}
         <ul className="hidden lg:flex items-center gap-[28px]">
@@ -164,7 +166,7 @@ export default function Navbar() {
               className="absolute inset-0 flex flex-col"
             >
               <div className="fix flex items-center justify-between h-[74px]">
-                <Logo />
+                <Logo locale={locale} />
                 <button
                   aria-label="Close menu"
                   className="inline-flex items-center justify-center w-10 h-10 rounded-md"

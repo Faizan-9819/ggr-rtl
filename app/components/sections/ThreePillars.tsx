@@ -259,7 +259,7 @@ export default function ThreePillars() {
         {/* Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-[18px] w-full relative">
           <PillarCard
-            eyebrow="01 · Website"
+            eyebrow={t({ en: "01 · Website", nl: "01 · Website" })}
             eyebrowColor="var(--color-violet-42)"
             title={
               <>
@@ -281,7 +281,10 @@ export default function ThreePillars() {
             delay={0}
           />
           <PillarCard
-            eyebrow="02 · Booking & Enquiries"
+            eyebrow={t({
+              en: "02 · Booking & Enquiries",
+              nl: "02 · Boekingen & Aanvragen",
+            })}
             eyebrowColor="var(--color-amber-700)"
             title={t({
               en: "Capture every request. Book every slot.",
@@ -297,7 +300,10 @@ export default function ThreePillars() {
             delay={0.05}
           />
           <PillarCard
-            eyebrow="03 · Management Hub"
+            eyebrow={t({
+              en: "03 · Management Hub",
+              nl: "03 · Beheer Hub",
+            })}
             eyebrowColor="var(--color-blue-700)"
             title={
               <>

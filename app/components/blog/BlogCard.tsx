@@ -1,18 +1,22 @@
+"use client";
 import Image from "next/image";
 import Link from "next/link";
 import type { BlogPost } from "../../lib/blog-posts";
 import { formatBlogDate } from "../../lib/blog-posts";
 import BlogMeta from "./BlogMeta";
 import ArrowIcon from "../ui/ArrowIcon";
+import { useLanguage } from "../../i18n/LanguageProvider";
+import { localizedHref } from "../../i18n/locale-href";
 
 type BlogCardProps = {
   post: BlogPost;
 };
 
 export default function BlogCard({ post }: BlogCardProps) {
+  const { locale } = useLanguage();
   return (
     <Link
-      href={`/blog/${post.slug}`}
+      href={localizedHref(`/blog/${post.slug}`, locale)}
       className="group block overflow-hidden rounded-[28px] border border-[var(--color-violet-92)] transition-transform duration-300 hover:border-[var(--color-violet-76)]"
     >
       <div className="relative aspect-[1.28/1] overflow-hidden bg-[var(--color-haiti)]">

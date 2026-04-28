@@ -209,8 +209,16 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
       })
       .catch((err: unknown) => {
         if (cancelled) return;
-        const msg = err instanceof Error ? err.message : "Failed to load";
-        setSettingsError(`Couldn't load booking options (${msg}).`);
+        const msg =
+          err instanceof Error
+            ? err.message
+            : t({ en: "Failed to load", nl: "Laden mislukt" });
+        setSettingsError(
+          t({
+            en: `Couldn't load booking options (${msg}).`,
+            nl: `Kon de boekingsopties niet laden (${msg}).`,
+          }),
+        );
       })
       .finally(() => {
         if (cancelled) return;
@@ -329,8 +337,16 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
       })
       .catch((err: unknown) => {
         if (cancelled) return;
-        const msg = err instanceof Error ? err.message : "Failed to load";
-        setSlotsError(`Couldn't load available times (${msg}).`);
+        const msg =
+          err instanceof Error
+            ? err.message
+            : t({ en: "Failed to load", nl: "Laden mislukt" });
+        setSlotsError(
+          t({
+            en: `Couldn't load available times (${msg}).`,
+            nl: `Kon beschikbare tijden niet laden (${msg}).`,
+          }),
+        );
       })
       .finally(() => {
         if (cancelled) return;
@@ -384,7 +400,10 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
       });
 
       if (!res.ok) {
-        let msg = `Request failed (${res.status}).`;
+        let msg = t({
+          en: `Request failed (${res.status}).`,
+          nl: `Verzoek mislukt (${res.status}).`,
+        });
         try {
           const data = (await res.json()) as {
             message?: string;
@@ -399,7 +418,10 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
 
       goTo("success");
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Something went wrong.";
+      const msg =
+        err instanceof Error
+          ? err.message
+          : t({ en: "Something went wrong.", nl: "Er ging iets mis." });
       setSubmitError(msg);
     } finally {
       setSubmitting(false);
@@ -435,7 +457,7 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
               className="relative w-full max-w-[600px] bg-white rounded-3xl shadow-2xl pointer-events-auto overflow-hidden flex flex-col max-h-[calc(100vh-24px)]"
               role="dialog"
               aria-modal="true"
-              aria-label="Book an appointment"
+              aria-label={t({ en: "Book an appointment", nl: "Afspraak maken" })}
             >
               {/* Header */}
               <div
@@ -462,22 +484,32 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
                   <div>
                     <p className="font-poppins text-[11px] uppercase tracking-[2px] text-white/70">
                       {step === "success"
-                        ? "All done"
+                        ? t({ en: "All done", nl: "Klaar" })
                         : t({
                             en: "Book an Appointment",
                             nl: "Afspraak maken",
                           })}
                     </p>
                     <h2 className="font-poppins font-semibold text-[clamp(20px,3.8vw,24px)] leading-[1.15] mt-1">
-                      {step === "service" && "Pick a service"}
-                      {step === "slot" && "Choose a date & time"}
-                      {step === "details" && "Your details"}
-                      {step === "success" && "You're booked in 🎉"}
+                      {step === "service" &&
+                        t({ en: "Pick a service", nl: "Kies een dienst" })}
+                      {step === "slot" &&
+                        t({
+                          en: "Choose a date & time",
+                          nl: "Kies een datum & tijd",
+                        })}
+                      {step === "details" &&
+                        t({ en: "Your details", nl: "Jouw gegevens" })}
+                      {step === "success" &&
+                        t({
+                          en: "You're booked in 🎉",
+                          nl: "Je bent ingepland 🎉",
+                        })}
                     </h2>
                   </div>
                   <button
                     onClick={onClose}
-                    aria-label="Close"
+                    aria-label={t({ en: "Close", nl: "Sluiten" })}
                     className="shrink-0 -m-2 p-2 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                   >
                     <svg
@@ -657,6 +689,7 @@ function ServiceStep({
   onServiceChange: (id: number) => void;
   onContinue: () => void;
 }) {
+  const { t } = useLanguage();
   const canContinue = !!serviceId;
 
   return (
@@ -676,13 +709,19 @@ function ServiceStep({
       {!loading && !error && (
         <>
           <p className="font-inter text-[13px] text-[var(--color-dolphin)] -mt-1">
-            Choose what you&apos;d like to book.
+            {t({
+              en: "Choose what you'd like to book.",
+              nl: "Kies wat je wilt boeken.",
+            })}
           </p>
 
           <div className="grid grid-cols-1 gap-2.5">
             {services.length === 0 && (
               <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-[13px] text-slate-600">
-                No services are available right now.
+                {t({
+                  en: "No services are available right now.",
+                  nl: "Er zijn op dit moment geen diensten beschikbaar.",
+                })}
               </div>
             )}
             {services.map((s) => {
@@ -725,7 +764,7 @@ function ServiceStep({
                             <circle cx="12" cy="12" r="10" />
                             <path d="M12 6v6l4 2" />
                           </svg>
-                          {s.durationMinutes} min
+                          {s.durationMinutes} {t({ en: "min", nl: "min" })}
                         </span>
                         {price && (
                           <span className="inline-flex items-center gap-1 text-[var(--color-violet-42)] font-medium">
@@ -773,7 +812,7 @@ function ServiceStep({
               disabled={!canContinue}
               className="btn-primary cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0"
             >
-              Continue →
+              {t({ en: "Continue →", nl: "Doorgaan →" })}
             </button>
           </div>
         </>
@@ -811,6 +850,7 @@ function SlotStep({
   onBack: () => void;
   onContinue: () => void;
 }) {
+  const { t } = useLanguage();
   const slotsRowRef = useRef<HTMLDivElement | null>(null);
 
   // Scroll selected slot into view horizontally
@@ -835,7 +875,10 @@ function SlotStep({
         <div className="flex flex-col items-center justify-center gap-3 py-10 flex-1">
           <Spinner />
           <p className="font-inter text-[13px] text-[var(--color-dolphin)]">
-            Finding available times…
+            {t({
+              en: "Finding available times…",
+              nl: "Beschikbare tijden zoeken…",
+            })}
           </p>
         </div>
       )}
@@ -857,7 +900,7 @@ function SlotStep({
 
           <div>
             <p className="mb-2 font-inter text-[11.5px] uppercase tracking-[1.4px] text-[var(--color-slate-500)] font-semibold">
-              Available times{" "}
+              {t({ en: "Available times", nl: "Beschikbare tijden" })}{" "}
               {selectedDate && (
                 <span className="text-[var(--color-haiti)] normal-case tracking-normal font-medium">
                   · {formatDateShort(selectedDate)}
@@ -868,19 +911,28 @@ function SlotStep({
             {!selectedDate ? (
               <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-5 text-center">
                 <p className="font-inter text-[13px] text-[var(--color-slate-600)]">
-                  Pick a date above to see available times.
+                  {t({
+                    en: "Pick a date above to see available times.",
+                    nl: "Kies hierboven een datum om beschikbare tijden te zien.",
+                  })}
                 </p>
               </div>
             ) : slots.length === 0 ? (
               <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-5 text-center">
                 <p className="font-inter text-[13px] text-[var(--color-slate-600)]">
-                  No times on this day. Try another date.
+                  {t({
+                    en: "No times on this day. Try another date.",
+                    nl: "Geen tijden op deze dag. Probeer een andere datum.",
+                  })}
                 </p>
               </div>
             ) : availableSlots.length === 0 ? (
               <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-5 text-center">
                 <p className="font-inter text-[13px] text-amber-800">
-                  All slots are booked or unavailable on this day.
+                  {t({
+                    en: "All slots are booked or unavailable on this day.",
+                    nl: "Alle tijdvakken zijn geboekt of niet beschikbaar op deze dag.",
+                  })}
                 </p>
               </div>
             ) : (
@@ -923,7 +975,7 @@ function SlotStep({
               onClick={onBack}
               className="btn-secondary cursor-pointer"
             >
-              ← Back
+              {t({ en: "← Back", nl: "← Terug" })}
             </button>
             <button
               type="button"
@@ -931,7 +983,7 @@ function SlotStep({
               disabled={!selectedSlot}
               className="btn-primary cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0"
             >
-              Continue →
+              {t({ en: "Continue →", nl: "Doorgaan →" })}
             </button>
           </div>
         </>
@@ -953,6 +1005,7 @@ function Calendar({
   selectedDate: string | null;
   onSelectDate: (d: string) => void;
 }) {
+  const { t, locale } = useLanguage();
   const todayKey = toLocalDateKey(new Date());
   const minKey = dateRange[0] ?? todayKey;
   const maxKey = dateRange[dateRange.length - 1] ?? todayKey;
@@ -996,7 +1049,7 @@ function Calendar({
   }, [view]);
 
   const monthLabel = new Date(view.year, view.month, 1).toLocaleDateString(
-    undefined,
+    locale === "nl" ? "nl-NL" : "en-US",
     { month: "long", year: "numeric" },
   );
 
@@ -1032,7 +1085,7 @@ function Calendar({
           type="button"
           onClick={prevMonth}
           disabled={!canPrev}
-          aria-label="Previous month"
+          aria-label={t({ en: "Previous month", nl: "Vorige maand" })}
           className="inline-flex items-center justify-center size-[32px] rounded-lg border border-slate-200 text-[var(--color-haiti)] hover:border-[var(--color-violet-76)] hover:bg-[var(--color-violet-98)]/40 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
         >
           <svg
@@ -1055,7 +1108,7 @@ function Calendar({
           type="button"
           onClick={nextMonth}
           disabled={!canNext}
-          aria-label="Next month"
+          aria-label={t({ en: "Next month", nl: "Volgende maand" })}
           className="inline-flex items-center justify-center size-[32px] rounded-lg border border-slate-200 text-[var(--color-haiti)] hover:border-[var(--color-violet-76)] hover:bg-[var(--color-violet-98)]/40 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
         >
           <svg
@@ -1074,7 +1127,9 @@ function Calendar({
       </div>
 
       <div className="grid grid-cols-7 gap-1 mb-1">
-        {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => (
+        {(locale === "nl"
+          ? ["Z", "M", "D", "W", "D", "V", "Z"]
+          : ["S", "M", "T", "W", "T", "F", "S"]).map((d, i) => (
           <div
             key={i}
             className="text-center font-inter text-[10.5px] uppercase tracking-[1px] text-[var(--color-slate-500)] py-1"
@@ -1164,6 +1219,7 @@ function DetailsStep({
   submitting: boolean;
   error: string | null;
 }) {
+  const { t } = useLanguage();
   const [fieldErrors, setFieldErrors] = useState({ phone: "", email: "" });
 
   const validate = (name: string, value: string) => {
@@ -1171,12 +1227,18 @@ function DetailsStep({
     if (name === "phone" && value) {
       if (value === "+") return true;
       if (!/^\+?[0-9\s\-()]{7,20}$/.test(value)) {
-        err = "Please enter a valid international phone number";
+        err = t({
+          en: "Please enter a valid international phone number",
+          nl: "Voer een geldig internationaal telefoonnummer in",
+        });
       }
     }
     if (name === "email" && value) {
       if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(value)) {
-        err = "Please enter a valid email address";
+        err = t({
+          en: "Please enter a valid email address",
+          nl: "Voer een geldig e-mailadres in",
+        });
       }
     }
     setFieldErrors((prev) => ({ ...prev, [name]: err }));
@@ -1233,14 +1295,15 @@ function DetailsStep({
               {service.name}
             </div>
             <div className="font-inter text-[12px] text-[var(--color-dolphin)] truncate">
-              {dateLabel} · {timeLabel} · {service.durationMinutes} min
+              {dateLabel} · {timeLabel} · {service.durationMinutes}{" "}
+              {t({ en: "min", nl: "min" })}
             </div>
           </div>
         </div>
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <Field label="Your name *">
+        <Field label={t({ en: "Your name *", nl: "Jouw naam *" })}>
           <Input
             required
             value={name}
@@ -1248,7 +1311,7 @@ function DetailsStep({
             autoComplete="name"
           />
         </Field>
-        <Field label="Phone">
+        <Field label={t({ en: "Phone", nl: "Telefoon" })}>
           <div className="space-y-1">
             <Input
               type="tel"
@@ -1269,7 +1332,7 @@ function DetailsStep({
           </div>
         </Field>
         <div className="lg:col-span-2">
-          <Field label="Email">
+          <Field label={t({ en: "Email", nl: "E-mail" })}>
             <div className="space-y-1">
               <Input
                 type="email"
@@ -1290,7 +1353,12 @@ function DetailsStep({
           </Field>
         </div>
         <div className="lg:col-span-2">
-          <Field label="Message (optional)">
+          <Field
+            label={t({
+              en: "Message (optional)",
+              nl: "Bericht (optioneel)",
+            })}
+          >
             <textarea
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
@@ -1314,7 +1382,7 @@ function DetailsStep({
           disabled={submitting}
           className="btn-secondary cursor-pointer disabled:opacity-50"
         >
-          ← Back
+          {t({ en: "← Back", nl: "← Terug" })}
         </button>
         <button
           type="submit"
@@ -1324,10 +1392,10 @@ function DetailsStep({
           {submitting ? (
             <span className="inline-flex items-center gap-2">
               <Spinner small />
-              Booking…
+              {t({ en: "Booking…", nl: "Boeken…" })}
             </span>
           ) : (
-            <>Confirm booking</>
+            <>{t({ en: "Confirm booking", nl: "Boeking bevestigen" })}</>
           )}
         </button>
       </div>
@@ -1348,6 +1416,7 @@ function SuccessStep({
   name: string;
   onClose: () => void;
 }) {
+  const { t } = useLanguage();
   const dateLabel = slot
     ? (() => {
         const key =
@@ -1394,11 +1463,14 @@ function SuccessStep({
 
       <div className="flex flex-col gap-1.5">
         <h3 className="font-poppins font-semibold text-[22px] leading-[1.2] text-[var(--color-haiti)]">
-          Thanks{name ? `, ${name.split(" ")[0]}` : ""}!
+          {t({ en: "Thanks", nl: "Bedankt" })}
+          {name ? `, ${name.split(" ")[0]}` : ""}!
         </h3>
         <p className="font-inter text-[14px] leading-[1.5] text-[var(--color-dolphin)] max-w-[420px]">
-          Your booking is in. We&apos;ve sent a confirmation and our team will
-          be in touch shortly.
+          {t({
+            en: "Your booking is in. We've sent a confirmation and our team will be in touch shortly.",
+            nl: "Je boeking is binnen. We hebben een bevestiging gestuurd en ons team neemt zo snel mogelijk contact met je op.",
+          })}
         </p>
       </div>
 
@@ -1406,14 +1478,27 @@ function SuccessStep({
         <div className="w-full max-w-[420px] mt-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-left">
           <div className="grid grid-cols-2 gap-2 text-[13px]">
             {service?.name && (
-              <SummaryRow label="Service" value={service.name} />
+              <SummaryRow
+                label={t({ en: "Service", nl: "Dienst" })}
+                value={service.name}
+              />
             )}
-            {dateLabel && <SummaryRow label="Date" value={dateLabel} />}
-            {timeLabel && <SummaryRow label="Time" value={timeLabel} />}
+            {dateLabel && (
+              <SummaryRow
+                label={t({ en: "Date", nl: "Datum" })}
+                value={dateLabel}
+              />
+            )}
+            {timeLabel && (
+              <SummaryRow
+                label={t({ en: "Time", nl: "Tijd" })}
+                value={timeLabel}
+              />
+            )}
             {service?.durationMinutes && (
               <SummaryRow
-                label="Duration"
-                value={`${service.durationMinutes} min`}
+                label={t({ en: "Duration", nl: "Duur" })}
+                value={`${service.durationMinutes} ${t({ en: "min", nl: "min" })}`}
               />
             )}
           </div>
@@ -1421,7 +1506,7 @@ function SuccessStep({
       )}
 
       <button onClick={onClose} className="btn-primary mt-3 cursor-pointer">
-        Done
+        {t({ en: "Done", nl: "Klaar" })}
       </button>
     </div>
   );

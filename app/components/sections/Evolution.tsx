@@ -205,17 +205,17 @@ import { useLanguage } from "../../i18n/LanguageProvider";
 const getBeforeItems = (t: any) => [
   t({ en: "Enquiries scattered across WhatsApp, email and calls", nl: "Aanvragen verspreid over WhatsApp, e-mail en telefoontjes" }),
   t({ en: "Missed messages and forgotten follow-ups", nl: "Gemiste berichten en vergeten opvolgingen" }),
-  "No structure - just noise",
+  t({ en: "No structure — just noise", nl: "Geen structuur — alleen chaos" }),
   t({ en: "Manual back-and-forth just to set a time", nl: "Heen en weer berichten sturen om een afspraak te maken" }),
   t({ en: "Outdated website nobody maintains", nl: "Verouderde website die niemand bijhoudt" }),
 ];
 
 const getAfterItems = (t: any) => [
   t({ en: "Every enquiry captured with the right details", nl: "Elke aanvraag wordt vastgelegd met de juiste gegevens" }),
-  "One dashboard - see exactly what needs action",
+  t({ en: "One dashboard — see exactly what needs action", nl: "Eén dashboard — zie precies wat aandacht nodig heeft" }),
   t({ en: "Customers book their own appointments", nl: "Klanten plannen zelf hun afspraken" }),
   t({ en: "Professional website, always maintained", nl: "Professionele website, altijd onderhouden" }),
-  "No technical setup - we handle everything",
+  t({ en: "No technical setup — we handle everything", nl: "Geen technische installatie nodig — wij regelen alles" }),
 ];
 
 function ComparePill({
@@ -358,7 +358,10 @@ export default function Evolution() {
         <div className="flex w-full max-w-[912px] flex-col items-center gap-[18px]">
           <Reveal>
             <span className="font-poppins text-[13px] font-semibold uppercase leading-[19.5px] tracking-[2px] text-[var(--color-violet-42)]">
-              Why businesses switch
+              {t({
+                en: "Why businesses switch",
+                nl: "Waarom bedrijven overstappen",
+              })}
             </span>
           </Reveal>
           <Reveal delay={0.05}>
