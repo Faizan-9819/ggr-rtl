@@ -2,134 +2,390 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { TbCookie } from "react-icons/tb";
 
 export const COOKIE_CONSENT_NAME = "gr_cookie_consent";
 export const COOKIE_CONSENT_EVENT = "gr-cookie-consent-changed";
-
 export type ConsentValue = "granted" | "denied" | "pending";
 
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
-function readConsentCookie(): ConsentValue {
-  if (typeof document === "undefined") return "pending";
-  const match = document.cookie.match(
-    new RegExp(`(?:^|; )${COOKIE_CONSENT_NAME}=([^;]+)`),
-  );
-  if (!match) return "pending";
-  const value = decodeURIComponent(match[1]);
-  return value === "granted" || value === "denied" ? value : "pending";
+type Prefs = { analytics: boolean; marketing: boolean; functional: boolean };
+
+const DEFAULT_PREFS: Prefs = { analytics: false, marketing: false, functional: false };
+const ALL_ON: Prefs = { analytics: true, marketing: true, functional: true };
+
+function readStored(): { consent: ConsentValue; prefs: Prefs } {
+  if (typeof document === "undefined") return { consent: "pending", prefs: DEFAULT_PREFS };
+  try {
+    const raw = localStorage.getItem(COOKIE_CONSENT_NAME);
+    if (raw) {
+      // Handle both new JSON format and legacy plain string format
+      try {
+        const parsed = JSON.parse(raw);
+        return { consent: parsed.consent ?? "pending", prefs: parsed.prefs ?? DEFAULT_PREFS };
+      } catch {
+        // Legacy: value was "granted" or "denied" plain string
+        const legacy = raw.trim().replace(/"/g, "");
+        if (legacy === "granted" || legacy === "denied") {
+          return { consent: legacy, prefs: legacy === "granted" ? ALL_ON : DEFAULT_PREFS };
+        }
+      }
+    }
+    // Also check the cookie directly as fallback
+    const cookieMatch = document.cookie.match(new RegExp(`(?:^|; )${COOKIE_CONSENT_NAME}=([^;]+)`));
+    if (cookieMatch) {
+      const v = decodeURIComponent(cookieMatch[1]);
+      if (v === "granted" || v === "denied") {
+        return { consent: v, prefs: v === "granted" ? ALL_ON : DEFAULT_PREFS };
+      }
+    }
+  } catch {}
+  return { consent: "pending", prefs: DEFAULT_PREFS };
 }
 
-function writeConsentCookie(value: "granted" | "denied") {
-  document.cookie = `${COOKIE_CONSENT_NAME}=${value}; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax`;
+function writeStored(consent: "granted" | "denied", prefs: Prefs) {
+  const payload = JSON.stringify({ consent, prefs, timestamp: Date.now() });
+  localStorage.setItem(COOKIE_CONSENT_NAME, payload);
+  document.cookie = `${COOKIE_CONSENT_NAME}=${consent}; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax`;
 }
 
 function clearTrackingCookies() {
   if (typeof document === "undefined") return;
   const all = document.cookie.split(";").map((c) => c.trim().split("=")[0]);
   const host = window.location.hostname;
-  const domains: string[] = [host];
-  const parts = host.split(".");
-  for (let i = 1; i < parts.length; i++) {
-    domains.push(parts.slice(i).join("."));
-  }
-
+  const domains = [host, ...host.split(".").slice(1).map((_, i, a) => a.slice(i).join("."))];
   for (const name of all) {
-    if (
-      name.startsWith("_ga") ||
-      name.startsWith("_gat") ||
-      name.startsWith("_gid") ||
-      name.startsWith("_gcl") ||
-      name.startsWith("_dc_gtm")
-    ) {
-      for (const domain of domains) {
-        document.cookie = `${name}=; path=/; domain=${domain}; expires=Thu, 01 Jan 1970 00:00:00 GMT`;
-        document.cookie = `${name}=; path=/; domain=.${domain}; expires=Thu, 01 Jan 1970 00:00:00 GMT`;
+    if (/^(_ga|_gat|_gid|_gcl|_dc_gtm)/.test(name)) {
+      for (const d of domains) {
+        document.cookie = `${name}=; path=/; domain=${d}; expires=Thu, 01 Jan 1970 00:00:00 GMT`;
+        document.cookie = `${name}=; path=/; domain=.${d}; expires=Thu, 01 Jan 1970 00:00:00 GMT`;
       }
       document.cookie = `${name}=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT`;
     }
   }
 }
 
-function broadcast(value: ConsentValue) {
+function broadcast(consent: ConsentValue) {
   if (typeof window === "undefined") return;
-  window.dispatchEvent(
-    new CustomEvent(COOKIE_CONSENT_EVENT, { detail: { consent: value } }),
+  window.dispatchEvent(new CustomEvent(COOKIE_CONSENT_EVENT, { detail: { consent } }));
+}
+
+// ── Toggle ────────────────────────────────────────────────────────────────────
+function Toggle({
+  checked,
+  onChange,
+  disabled,
+  id,
+}: {
+  checked: boolean;
+  onChange?: (v: boolean) => void;
+  disabled?: boolean;
+  id: string;
+}) {
+  return (
+    <button
+      role="switch"
+      aria-checked={checked}
+      aria-label={id}
+      id={id}
+      disabled={disabled}
+      onClick={() => onChange?.(!checked)}
+      className="relative flex-shrink-0 w-[44px] h-[24px] rounded-full transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-violet-42)] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+      style={{
+        background: checked
+          ? "var(--grad-brand)"
+          : "var(--color-slate-200)",
+      }}
+    >
+      <span
+        className="absolute top-[3px] left-[3px] w-[18px] h-[18px] rounded-full bg-white shadow-sm transition-transform duration-200"
+        style={{ transform: checked ? "translateX(20px)" : "translateX(0)" }}
+      />
+    </button>
   );
 }
 
+// ── Category row ─────────────────────────────────────────────────────────────
+function CategoryRow({
+  label,
+  description,
+  checked,
+  onChange,
+  disabled,
+  id,
+}: {
+  label: string;
+  description: string;
+  checked: boolean;
+  onChange?: (v: boolean) => void;
+  disabled?: boolean;
+  id: string;
+}) {
+  return (
+    <div className="flex items-start justify-between gap-4 py-4 border-b border-[var(--color-slate-200)] last:border-b-0">
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-2 mb-0.5">
+          <label htmlFor={id} className="text-[14px] font-semibold text-[var(--color-haiti)] cursor-pointer">
+            {label}
+          </label>
+          {disabled && (
+            <span className="text-[10px] font-semibold uppercase tracking-wide text-[var(--color-violet-42)] bg-[var(--color-violet-98)] px-2 py-0.5 rounded-full">
+              Always on
+            </span>
+          )}
+        </div>
+        <p className="text-[13px] text-[var(--color-dolphin)] leading-[1.5]">{description}</p>
+      </div>
+      <Toggle id={id} checked={checked} onChange={onChange} disabled={disabled} />
+    </div>
+  );
+}
+
+// ── Preferences Panel ─────────────────────────────────────────────────────────
+function PreferencesPanel({
+  prefs,
+  onPrefsChange,
+  onSave,
+  onAcceptAll,
+  onClose,
+}: {
+  prefs: Prefs;
+  onPrefsChange: (p: Prefs) => void;
+  onSave: () => void;
+  onAcceptAll: () => void;
+  onClose: () => void;
+}) {
+  const set = (key: keyof Prefs) => (v: boolean) =>
+    onPrefsChange({ ...prefs, [key]: v });
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Cookie preferences"
+      className="fixed inset-0 z-[1600] flex items-end sm:items-center justify-center p-0 sm:p-4"
+    >
+      {/* Backdrop */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="absolute inset-0 bg-black/40 backdrop-blur-[2px]"
+        onClick={onClose}
+      />
+
+      {/* Panel */}
+      <motion.div
+        initial={{ y: 40, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        exit={{ y: 40, opacity: 0 }}
+        transition={{ type: "spring", duration: 0.45, bounce: 0.2 }}
+        className="relative w-full sm:max-w-[520px] bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]"
+      >
+        {/* Header */}
+        <div className="flex items-start justify-between gap-3 px-6 pt-6 pb-4 border-b border-[var(--color-slate-200)]">
+          <div>
+            <h2 className="text-[18px] font-bold text-[var(--color-haiti)] leading-tight">
+              Cookie preferences
+            </h2>
+            <p className="text-[13px] text-[var(--color-dolphin)] mt-1 leading-[1.5]">
+              Choose which cookies you allow. Essential cookies are always active.
+            </p>
+          </div>
+          <button
+            onClick={onClose}
+            aria-label="Close preferences"
+            className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full hover:bg-[var(--color-violet-98)] text-[var(--color-dolphin)] hover:text-[var(--color-haiti)] transition-colors cursor-pointer"
+          >
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        {/* Categories */}
+        <div className="flex-1 overflow-y-auto px-6 overscroll-contain">
+          <CategoryRow
+            id="essential"
+            label="Essential"
+            description="Required for the website to function. Cannot be disabled."
+            checked={true}
+            disabled={true}
+          />
+          <CategoryRow
+            id="analytics"
+            label="Analytics"
+            description="Help us understand how visitors interact with the site (e.g. Google Analytics)."
+            checked={prefs.analytics}
+            onChange={set("analytics")}
+          />
+          <CategoryRow
+            id="marketing"
+            label="Marketing"
+            description="Used to deliver relevant ads and track campaign performance."
+            checked={prefs.marketing}
+            onChange={set("marketing")}
+          />
+          <CategoryRow
+            id="functional"
+            label="Functional"
+            description="Enable enhanced features like live chat, video embeds, and personalisation."
+            checked={prefs.functional}
+            onChange={set("functional")}
+          />
+        </div>
+
+        {/* Footer */}
+        <div className="px-6 py-4 border-t border-[var(--color-slate-200)] flex flex-col sm:flex-row gap-2">
+          <button
+            onClick={onAcceptAll}
+            className="btn btn--secondary btn--sm flex-1"
+          >
+            Accept all
+          </button>
+          <button
+            onClick={onSave}
+            className="btn btn--primary btn--sm flex-1"
+          >
+            Save preferences
+          </button>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+// ── Main component ────────────────────────────────────────────────────────────
 export default function CookieConsent() {
-  const [open, setOpen] = useState(false);
+  const [bannerOpen, setBannerOpen] = useState(false);
+  const [panelOpen, setPanelOpen] = useState(false);
+  const [hasInteracted, setHasInteracted] = useState(false);
+  const [prefs, setPrefs] = useState<Prefs>(DEFAULT_PREFS);
 
   useEffect(() => {
-    const stored = readConsentCookie();
-    if (stored === "pending") {
-      setOpen(true);
+    const { consent, prefs: stored } = readStored();
+    if (consent === "pending") {
+      setBannerOpen(true);
+    } else {
+      setHasInteracted(true);
+      setPrefs(stored);
     }
   }, []);
 
-  const accept = () => {
-    writeConsentCookie("granted");
-    broadcast("granted");
-    setOpen(false);
-  };
+  function commit(consent: "granted" | "denied", p: Prefs) {
+    writeStored(consent, p);
+    if (consent === "denied") clearTrackingCookies();
+    broadcast(consent);
+    setBannerOpen(false);
+    setPanelOpen(false);
+    setHasInteracted(true);
+    setPrefs(p);
+  }
 
-  const reject = () => {
-    writeConsentCookie("denied");
-    clearTrackingCookies();
-    broadcast("denied");
-    setOpen(false);
+  const acceptAll = () => commit("granted", ALL_ON);
+  const rejectAll = () => commit("denied", DEFAULT_PREFS);
+  const savePrefs = () => commit(
+    prefs.analytics || prefs.marketing || prefs.functional ? "granted" : "denied",
+    prefs,
+  );
+
+  const openPanel = () => {
+    setBannerOpen(false);
+    setPanelOpen(true);
   };
 
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          initial={{ y: 80, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 80, opacity: 0 }}
-          transition={{ type: "spring", duration: 0.55, bounce: 0.25 }}
-          role="dialog"
-          aria-live="polite"
-          aria-label="Cookie consent"
-          className="fixed bottom-[80px] left-4 right-4 z-[1500] sm:bottom-6 sm:left-auto sm:right-6 lg:bottom-6"
-        >
-          <div className="w-full max-w-[420px] overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl">
-            <p className="font-poppins text-[15px] font-semibold text-[var(--color-haiti)]">
-              We value your privacy
-            </p>
-            <p className="mt-2 font-poppins text-[13px] leading-[1.55] text-[var(--color-dolphin)]">
-              We use cookies to enhance your browsing experience, analyze
-              traffic, and personalize content. By clicking{" "}
-              <span className="font-semibold text-[var(--color-haiti)]">
-                Accept All
-              </span>
-              , you consent to our use of cookies. You can{" "}
-              <span className="font-semibold text-[var(--color-haiti)]">
-                Reject All
-              </span>{" "}
-              to keep only what&apos;s strictly necessary.
-            </p>
-            <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-              <button
-                type="button"
-                onClick={reject}
-                className="h-[44px] flex-1 rounded-[10px] border border-slate-200 bg-white font-poppins text-[14px] font-medium text-[var(--color-haiti)] transition hover:border-slate-300 hover:bg-slate-50 cursor-pointer"
-              >
-                Reject All
-              </button>
-              <button
-                type="button"
-                onClick={accept}
-                className="h-[44px] flex-1 rounded-[10px] font-poppins text-[14px] font-semibold text-white shadow-md shadow-[var(--color-violet-42)]/20 transition hover:-translate-y-[1px] cursor-pointer"
-                style={{ background: "var(--grad-brand)" }}
-              >
-                Accept All
-              </button>
+    <>
+      {/* Banner */}
+      <AnimatePresence>
+        {bannerOpen && (
+          <motion.div
+            initial={{ y: 80, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 80, opacity: 0 }}
+            transition={{ type: "spring", duration: 0.5, bounce: 0.22 }}
+            role="dialog"
+            aria-live="polite"
+            aria-label="Cookie consent"
+            // Desktop: bottom-right card. Mobile: above the 52px sticky bar.
+            className="fixed z-[1500] left-4 right-4 bottom-[calc(52px+12px)] sm:bottom-6 sm:left-auto sm:right-6 sm:w-[420px]"
+          >
+            <div className="rounded-2xl border border-[var(--color-slate-200)] bg-white p-5 shadow-2xl">
+              <p className="text-[15px] font-bold text-[var(--color-haiti)]">
+                We use cookies
+              </p>
+              <p className="mt-1.5 text-[13px] leading-[1.6] text-[var(--color-dolphin)]">
+                We use cookies to make this website work properly and to understand how it&apos;s used.
+                You can accept all, reject non-essential, or choose which ones to allow.{" "}
+                <a href="/cookie-policy" className="underline text-[var(--color-violet-42)] hover:text-[var(--color-violet-58)] font-medium">
+                  Cookie Policy
+                </a>
+                {" · "}
+                <a href="/privacy-policy" className="underline text-[var(--color-violet-42)] hover:text-[var(--color-violet-58)] font-medium">
+                  Privacy Policy
+                </a>
+              </p>
+              <div className="mt-4 flex flex-col gap-2">
+                <button onClick={acceptAll} className="btn btn--primary btn--sm btn--full">
+                  Accept all
+                </button>
+                <div className="flex gap-2">
+                  <button onClick={rejectAll} className="btn btn--secondary btn--sm flex-1">
+                    Reject non-essential
+                  </button>
+                  <button
+                    onClick={openPanel}
+                    className="btn btn--ghost btn--sm flex-1 text-[var(--color-violet-42)] hover:text-[var(--color-violet-58)] font-medium text-[13px]"
+                  >
+                    Manage preferences
+                  </button>
+                </div>
+              </div>
             </div>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Preferences Panel */}
+      <AnimatePresence>
+        {panelOpen && (
+          <PreferencesPanel
+            prefs={prefs}
+            onPrefsChange={setPrefs}
+            onSave={savePrefs}
+            onAcceptAll={acceptAll}
+            onClose={() => setPanelOpen(false)}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* FAB — always visible after first interaction, also shown while banner is open so user can jump straight to panel */}
+      <AnimatePresence>
+        {(hasInteracted || bannerOpen) && !panelOpen && (
+          <motion.div
+            initial={{ scale: 0, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0, opacity: 0 }}
+            transition={{ type: "spring", duration: 0.4, bounce: 0.3 }}
+            // Desktop: bottom-right. Mobile: above the 52px sticky bar.
+            className="fixed z-[1400] bottom-[calc(52px+12px)] right-4 sm:bottom-6 sm:right-6 group"
+          >
+            <button
+              onClick={() => setPanelOpen(true)}
+              aria-label="Manage cookies"
+              className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg shadow-[var(--color-violet-42)]/25 transition-transform hover:scale-110 active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-violet-42)]"
+              style={{ background: "var(--grad-brand)" }}
+            >
+              <TbCookie className="w-5 h-5 text-white" />
+            </button>
+            {/* Tooltip */}
+            <span className="pointer-events-none absolute bottom-full right-0 mb-2 whitespace-nowrap rounded-lg bg-[var(--color-haiti)] px-3 py-1.5 text-[12px] font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity duration-150 shadow-md">
+              Manage cookies
+            </span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
