@@ -544,15 +544,18 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
           width: 6px;
         }
         .custom-scrollbar::-webkit-scrollbar-track {
-          background: #f8fafc;
-          border-radius: 10px;
+          background: transparent;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb {
-          background: #cbd5e1;
-          border-radius: 10px;
+          background: linear-gradient(180deg, #5b219f 0%, #922698 100%);
+          border-radius: 999px;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: #94a3b8;
+          background: linear-gradient(180deg, #7c3aed 0%, #a21caf 100%);
+        }
+        .custom-scrollbar {
+          scrollbar-width: thin;
+          scrollbar-color: #7c2ba0 transparent;
         }
       `}</style>
     </>

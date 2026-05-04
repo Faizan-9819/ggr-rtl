@@ -75,7 +75,7 @@ export default function ElectricianClient({ posts }: Props) {
       <Evolution {...electricianEvolutionCards} />
       <EGridCards />
       <ElectricalUse />
-      <CTA2 onStartClick={openLeadForm} />
+      <CTA2 />
       <FeatureGrid
         eyebrow={{ en: "What you get", nl: "Wat je krijgt" }}
         heading={{

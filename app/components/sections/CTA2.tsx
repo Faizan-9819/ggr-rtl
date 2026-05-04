@@ -3,7 +3,7 @@ import Reveal from "../Reveal";
 import Button from "../ui/Button";
 import { useLanguage } from "../../i18n/LanguageProvider";
 
-export default function CTA({ onStartClick }: { onStartClick?: () => void }) {
+export default function CTA() {
   const { t } = useLanguage();
   return (
     <section
@@ -52,10 +52,10 @@ export default function CTA({ onStartClick }: { onStartClick?: () => void }) {
         </Reveal>
         <Reveal delay={0.1}>
           <div className="flex flex-wrap items-center justify-center gap-[12px] pt-[6px]">
-            <Button onClick={onStartClick} arrow="up-right">
+            <Button href="#pricing" arrow="up-right">
               {t({
                 en: "View Pricing",
-                nl: "Start nu — zo eenvoudig is het",
+                nl: "Bekijk de prijzen",
               })}
             </Button>
             {/* <Button

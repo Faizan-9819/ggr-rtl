@@ -636,18 +636,17 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
             }
             .slots-row::-webkit-scrollbar-track {
               background: transparent;
-              border-radius: 10px;
             }
             .slots-row::-webkit-scrollbar-thumb {
-              background: #c4b5fd;
-              border-radius: 10px;
+              background: linear-gradient(90deg, #5b219f 0%, #922698 100%);
+              border-radius: 999px;
             }
             .slots-row::-webkit-scrollbar-thumb:hover {
-              background: #8a2591;
+              background: linear-gradient(90deg, #7c3aed 0%, #a21caf 100%);
             }
             .slots-row {
               scrollbar-width: thin;
-              scrollbar-color: #c4b5fd transparent;
+              scrollbar-color: #7c2ba0 transparent;
             }
           `}</style>
         </>

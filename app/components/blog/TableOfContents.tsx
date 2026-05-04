@@ -79,15 +79,18 @@ export default function TableOfContents({ headings }: { headings: Heading[] }) {
           width: 5px;
         }
         .toc-scroll::-webkit-scrollbar-track {
-          background: #f1f1f1;
-          border-radius: 10px;
+          background: transparent;
         }
         .toc-scroll::-webkit-scrollbar-thumb {
-          background: #8a2591;
-          border-radius: 10px;
+          background: linear-gradient(180deg, #5b219f 0%, #922698 100%);
+          border-radius: 999px;
         }
         .toc-scroll::-webkit-scrollbar-thumb:hover {
-          background: #781d7d;
+          background: linear-gradient(180deg, #7c3aed 0%, #a21caf 100%);
+        }
+        .toc-scroll {
+          scrollbar-width: thin;
+          scrollbar-color: #7c2ba0 transparent;
         }
       `}</style>
     </aside>
