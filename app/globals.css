@@ -583,6 +583,7 @@ html.lenis body {
 .blog-content .elementor .elementor-button {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   padding: 0.5rem 22px;
   border-radius: 10px;
   background: var(--grad-brand);
@@ -594,6 +595,12 @@ html.lenis body {
   text-decoration: none;
   cursor: pointer;
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  /* arrow slot variables (up-right direction) */
+  --arrow-size: 16px;
+  --tx-out: 100%;
+  --ty-out: -100%;
+  --tx-in: -100%;
+  --ty-in: 100%;
 }
 .blog-content .elementor .elementor-button:hover {
   transform: scale(1.03);
@@ -607,10 +614,48 @@ html.lenis body {
 .blog-content .elementor .elementor-button-text {
   order: 1;
 }
+/* Replace the WordPress icon slot with an animated arrow slot */
 .blog-content .elementor .elementor-button-icon {
   order: 2;
-  display: inline-flex;
-  align-items: center;
+  position: relative;
+  width: var(--arrow-size);
+  height: var(--arrow-size);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+/* Hide whatever icon WordPress put in */
+.blog-content .elementor .elementor-button-icon > * {
+  display: none;
+}
+/* Two pseudo-arrow slots using background-image SVG */
+.blog-content .elementor .elementor-button-icon::before,
+.blog-content .elementor .elementor-button-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 20 20' fill='none'%3E%3Cpath d='M1 13L13 1M13 1H5M13 1V9' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease-out;
+}
+.blog-content .elementor .elementor-button-icon::before {
+  transform: translate(0, 0);
+  opacity: 1;
+}
+.blog-content .elementor .elementor-button-icon::after {
+  transform: translate(var(--tx-in), var(--ty-in));
+  opacity: 0;
+}
+.blog-content .elementor .elementor-button:hover .elementor-button-icon::before {
+  transform: translate(var(--tx-out), var(--ty-out));
+  opacity: 0;
+}
+.blog-content .elementor .elementor-button:hover .elementor-button-icon::after {
+  transform: translate(0, 0);
+  opacity: 1;
 }
 
 @media (max-width: 768px) {

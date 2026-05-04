@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import ArrowIcon from "../ui/ArrowIcon";
 
 const SITE_ORIGIN = "https://www.getgrowthrocket.com";
 
@@ -85,25 +86,10 @@ export default function SummarizeWithAI({
       <button
         type="button"
         onClick={openLeadForm}
-        className="mt-5 inline-flex py-2 w-full items-center justify-center gap-2 rounded-[12px] font-poppins text-[16px] font-semibold text-white shadow-md shadow-[var(--color-violet-42)]/15 transition-transform hover:-translate-y-[1px] cursor-pointer"
-        style={{ background: "var(--grad-brand)" }}
+        className="btn btn--primary btn--md mt-5 w-full justify-center shadow-md shadow-[var(--color-violet-42)]/15 cursor-pointer"
       >
-        <span>Get Started</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-          <path
-            d="M7 17L17 7"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <path
-            d="M9 7H17V15"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        <span className="btn__label">Get Started</span>
+        <ArrowIcon direction="up-right" />
       </button>
     </div>
   );

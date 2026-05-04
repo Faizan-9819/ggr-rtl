@@ -199,10 +199,33 @@
 // }
 import type { CSSProperties, ReactNode } from "react";
 import Reveal from "../Reveal";
-import Parallax from "../Parallax";
 import { useLanguage } from "../../i18n/LanguageProvider";
 
-const getBeforeItems = (t: any) => [
+type LocalizedCopy = {
+  en: string;
+  nl: string;
+};
+
+type Copy = string | LocalizedCopy;
+
+type Translate = (copy: LocalizedCopy) => string;
+
+type EvolutionCardContent = {
+  label?: Copy;
+  title?: Copy;
+  items?: Copy[];
+};
+
+type EvolutionProps = {
+  eyebrow?: Copy;
+  mainTitle?: readonly [Copy, Copy];
+  titleLines?: readonly [Copy, Copy];
+  description?: Copy;
+  beforeCard?: EvolutionCardContent;
+  afterCard?: EvolutionCardContent;
+};
+
+const getBeforeItems = (t: Translate) => [
   t({ en: "Enquiries scattered across WhatsApp, email and calls", nl: "Aanvragen verspreid over WhatsApp, e-mail en telefoontjes" }),
   t({ en: "Missed messages and forgotten follow-ups", nl: "Gemiste berichten en vergeten opvolgingen" }),
   t({ en: "No structure — just noise", nl: "Geen structuur — alleen chaos" }),
@@ -210,13 +233,19 @@ const getBeforeItems = (t: any) => [
   t({ en: "Outdated website nobody maintains", nl: "Verouderde website die niemand bijhoudt" }),
 ];
 
-const getAfterItems = (t: any) => [
+const getAfterItems = (t: Translate) => [
   t({ en: "Every enquiry captured with the right details", nl: "Elke aanvraag wordt vastgelegd met de juiste gegevens" }),
   t({ en: "One dashboard — see exactly what needs action", nl: "Eén dashboard — zie precies wat aandacht nodig heeft" }),
   t({ en: "Customers book their own appointments", nl: "Klanten plannen zelf hun afspraken" }),
   t({ en: "Professional website, always maintained", nl: "Professionele website, altijd onderhouden" }),
   t({ en: "No technical setup — we handle everything", nl: "Geen technische installatie nodig — wij regelen alles" }),
 ];
+
+const resolveCopy = (copy: Copy, t: Translate) =>
+  typeof copy === "string" ? copy : t(copy);
+
+const resolveItems = (items: Copy[], t: Translate) =>
+  items.map((item) => resolveCopy(item, t));
 
 function ComparePill({
   children,
@@ -330,8 +359,62 @@ function CompareCard({
   );
 }
 
-export default function Evolution() {
+export default function Evolution({
+  eyebrow,
+  mainTitle,
+  titleLines,
+  description,
+  beforeCard,
+  afterCard,
+}: EvolutionProps = {}) {
   const { t } = useLanguage();
+  const defaultEyebrow = t({
+    en: "Why businesses switch",
+    nl: "Waarom bedrijven overstappen",
+  });
+  const defaultTitleLines: [string, string] = [
+    t({
+      en: "Stop running your business",
+      nl: "Stop met je bedrijf runnen",
+    }),
+    t({ en: "from your inbox.", nl: "vanuit losse berichten." }),
+  ];
+  const defaultDescription = t({
+    en: "Enquiries scattered across WhatsApp, email, and missed calls - brought into one clear place.",
+    nl: "Aanvragen verspreid over WhatsApp, e-mail en gemiste oproepen worden samengebracht in één duidelijk systeem.",
+  });
+  const resolvedTitleLines = mainTitle
+    ? mainTitle.map((line) => resolveCopy(line, t))
+    : titleLines
+    ? titleLines.map((line) => resolveCopy(line, t))
+    : defaultTitleLines;
+  const resolvedBeforeCard = {
+    label: beforeCard?.label
+      ? resolveCopy(beforeCard.label, t)
+      : t({ en: "Before", nl: "Voor" }),
+    title: beforeCard?.title
+      ? resolveCopy(beforeCard.title, t)
+      : t({
+          en: "Most small businesses live with chaos",
+          nl: "Veel kleine bedrijven werken zonder overzicht",
+        }),
+    items: beforeCard?.items
+      ? resolveItems(beforeCard.items, t)
+      : getBeforeItems(t),
+  };
+  const resolvedAfterCard = {
+    label: afterCard?.label
+      ? resolveCopy(afterCard.label, t)
+      : t({ en: "With Growth Rocket", nl: "Met Growth Rocket" }),
+    title: afterCard?.title
+      ? resolveCopy(afterCard.title, t)
+      : t({
+          en: "One organised place for everything",
+          nl: "Eén centrale plek voor alle aanvragen en afspraken",
+        }),
+    items: afterCard?.items ? resolveItems(afterCard.items, t) : getAfterItems(t),
+  };
+
   return (
     <section
       id="why-businesses-switch"
@@ -358,31 +441,18 @@ export default function Evolution() {
         <div className="flex w-full max-w-[912px] flex-col items-center gap-[18px]">
           <Reveal>
             <span className="font-poppins text-[13px] font-semibold uppercase leading-[19.5px] tracking-[2px] text-[var(--color-violet-42)]">
-              {t({
-                en: "Why businesses switch",
-                nl: "Waarom bedrijven overstappen",
-              })}
+              {eyebrow ? resolveCopy(eyebrow, t) : defaultEyebrow}
             </span>
           </Reveal>
           <Reveal delay={0.05}>
             <h2 className="max-w-[912px] text-center font-poppins text-[clamp(36px,5vw,44px)] font-bold leading-[1.08] tracking-[-1px] text-[var(--color-haiti)]">
-              <span className="block">
-                {t({
-                  en: "Stop running your business",
-                  nl: "Stop met je bedrijf runnen",
-                })}
-              </span>
-              <span className="block">
-                {t({ en: "from your inbox.", nl: "vanuit losse berichten." })}
-              </span>
+              <span className="block">{resolvedTitleLines[0]}</span>
+              <span className="block">{resolvedTitleLines[1]}</span>
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="max-w-[514px] text-center font-poppins text-[16px] leading-[1.4] tracking-[0.16px] text-[var(--color-dolphin)]">
-              {t({
-                en: "Enquiries scattered across WhatsApp, email, and missed calls - brought into one clear place.",
-                nl: "Aanvragen verspreid over WhatsApp, e-mail en gemiste oproepen worden samengebracht in één duidelijk systeem.",
-              })}
+              {description ? resolveCopy(description, t) : defaultDescription}
             </p>
           </Reveal>
         </div>
@@ -390,21 +460,15 @@ export default function Evolution() {
         <div className="grid w-full max-w-[1000px] grid-cols-1 gap-6 lg:gap-[20px] lg:grid-cols-2">
           <CompareCard
             tone="before"
-            label={t({ en: "Before", nl: "Voor" })}
-            title={t({
-              en: "Most small businesses live with chaos",
-              nl: "Veel kleine bedrijven werken zonder overzicht",
-            })}
-            items={getBeforeItems(t)}
+            label={resolvedBeforeCard.label}
+            title={resolvedBeforeCard.title}
+            items={resolvedBeforeCard.items}
           />
           <CompareCard
             tone="after"
-            label={t({ en: "With Growth Rocket", nl: "Met Growth Rocket" })}
-            title={t({
-              en: "One organised place for everything",
-              nl: "Eén centrale plek voor alle aanvragen en afspraken",
-            })}
-            items={getAfterItems(t)}
+            label={resolvedAfterCard.label}
+            title={resolvedAfterCard.title}
+            items={resolvedAfterCard.items}
             delay={0.08}
           />
         </div>
