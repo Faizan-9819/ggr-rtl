@@ -5,6 +5,7 @@ import BlogMeta from "../../components/blog/BlogMeta";
 import RelatedPostsCarousel from "../../components/blog/RelatedPostsCarousel";
 import SummarizeWithAI from "../../components/blog/SummarizeWithAI";
 import TableOfContents from "../../components/blog/TableOfContents";
+import ElementorButtonInterceptor from "../../components/blog/ElementorButtonInterceptor";
 import JsonLd from "../../components/JsonLd";
 import Button from "../../components/ui/Button";
 import {
@@ -94,6 +95,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <main className="min-h-screen overflow-x-clip bg-[#f8f9fa] text-[var(--color-haiti)]">
+      <ElementorButtonInterceptor />
       <JsonLd data={buildBlogPostingJsonLd(post, SITE_URL)} />
       <section className="relative overflow-hidden bg-[radial-gradient(at_center_center,_#922698_0%,_#5B219F_89%)] lg:pb-16 pb-10 pt-24">
         <div className="fix">
@@ -105,6 +107,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <BlogMeta
                 publishedAt={formatBlogDate(post.publishedAt)}
                 readTime={post.readTime}
+                author={post.authorName}
                 variant="light"
               />
             </div>

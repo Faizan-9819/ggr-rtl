@@ -1,6 +1,7 @@
 type BlogMetaProps = {
   publishedAt: string;
   readTime: string;
+  author?: string;
   variant?: 'default' | 'light';
 };
 
@@ -40,12 +41,39 @@ function ClockIcon({ variant = 'default' }: { variant?: 'default' | 'light' }) {
   );
 }
 
-export default function BlogMeta({ publishedAt, readTime, variant = 'default' }: BlogMetaProps) {
+function UserIcon({ variant = 'default' }: { variant?: 'default' | 'light' }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 24 24"
+      className={`size-4 ${variant === 'light' ? 'text-white/90' : 'text-[var(--color-violet-42)]'}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+    </svg>
+  );
+}
+
+export default function BlogMeta({ publishedAt, readTime, author, variant = 'default' }: BlogMetaProps) {
   const textColor = variant === 'light' ? 'text-white/90' : 'text-[var(--color-dolphin)]';
   const dividerColor = variant === 'light' ? 'bg-white/30' : 'bg-[var(--color-slate-200)]';
-  
+
   return (
     <div className={`flex flex-wrap items-center gap-3 font-poppins text-[14px] font-medium ${textColor}`}>
+      {author && (
+        <>
+          <div className="flex items-center gap-2">
+            <UserIcon variant={variant} />
+            <span>{author}</span>
+          </div>
+          <span className={`h-5 w-px ${dividerColor}`} />
+        </>
+      )}
       <div className="flex items-center gap-2">
         <CalendarIcon variant={variant} />
         <span>{publishedAt}</span>

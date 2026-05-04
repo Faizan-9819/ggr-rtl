@@ -31,6 +31,7 @@ type WordPressPost = {
   yoast_head_json?: WordPressYoastHeadJson;
   acf?: {
     blogs_categories?: string[];
+    post_author?: string;
   };
   _embedded?: {
     author?: WordPressAuthor[];
@@ -163,7 +164,7 @@ function mapWordPressPost(post: WordPressPost): BlogPost {
     readTime: formatReadTime(post.content.rendered),
     category,
     acfCategories,
-    authorName: post._embedded?.author?.[0]?.name ?? "Growth Rocket",
+    authorName: post.acf?.post_author || post._embedded?.author?.[0]?.name || "Growth Rocket",
     description: decodeHtml(post.yoast_head_json?.description ?? excerpt),
     coverImage: featuredImage,
     sourceLink: post.link,

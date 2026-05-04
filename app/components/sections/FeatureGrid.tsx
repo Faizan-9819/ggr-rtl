@@ -9,10 +9,9 @@ type Feature = {
   icon: string;
   title: Translation;
   desc: Translation;
-  accent?: boolean;
 };
 
-const FEATURES: Feature[] = [
+const DEFAULT_FEATURES: Feature[] = [
   {
     icon: "/figma/feat-1.svg",
     title: {
@@ -96,8 +95,38 @@ const FEATURES: Feature[] = [
   },
 ];
 
-export default function FeatureGrid() {
+type FeatureGridProps = {
+  eyebrow?: Translation;
+  heading?: { line1: Translation; line2: Translation };
+  subheading?: Translation;
+  features?: Feature[];
+};
+
+export default function FeatureGrid({
+  eyebrow,
+  heading,
+  subheading,
+  features,
+}: FeatureGridProps) {
   const { t } = useLanguage();
+
+  const resolvedEyebrow = eyebrow ?? {
+    en: "What you get",
+    nl: "Wat je krijgt",
+  };
+  const resolvedHeading = heading ?? {
+    line1: {
+      en: "Everything your business needs.",
+      nl: "Alles wat je nodig hebt om online klanten te krijgen.",
+    },
+    line2: { en: "In one place.", nl: "Op één plek." },
+  };
+  const resolvedSubheading = subheading ?? {
+    en: "Nine core capabilities that come standard with every Growth Rocket plan.",
+    nl: "Negen kernfuncties die standaard bij elk Growth Rocket-pakket horen.",
+  };
+  const resolvedFeatures = features ?? DEFAULT_FEATURES;
+
   return (
     <section
       id="features"
@@ -107,34 +136,26 @@ export default function FeatureGrid() {
         <div className="flex flex-col gap-[18px] items-center max-w-[912px] w-full">
           <Reveal>
             <span className="font-poppins font-semibold uppercase text-[13px] leading-[19.5px] tracking-[2px] text-[var(--color-violet-42)]">
-              {t({ en: "What you get", nl: "Wat je krijgt" })}
+              {t(resolvedEyebrow)}
             </span>
           </Reveal>
           <Reveal delay={0.05}>
             <h2 className="text-center font-poppins font-bold text-[clamp(32px,5vw,44px)] leading-[1.09] tracking-[-1px] text-[var(--color-haiti)]">
-              <span className="block">
-                {t({
-                  en: "Everything your business needs.",
-                  nl: "Alles wat je nodig hebt om online klanten te krijgen.",
-                })}
-              </span>
+              <span className="block">{t(resolvedHeading.line1)}</span>
               <span className="block text-grad-brand">
-                {t({ en: "In one place.", nl: "Op één plek." })}
+                {t(resolvedHeading.line2)}
               </span>
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="text-center font-poppins text-[16px] leading-[1.4] tracking-[0.16px] text-[var(--color-dolphin)]">
-              {t({
-                en: "Nine core capabilities that come standard with every Growth Rocket plan.",
-                nl: "Negen kernfuncties die standaard bij elk Growth Rocket-pakket horen.",
-              })}
+              {t(resolvedSubheading)}
             </p>
           </Reveal>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[14px] w-full">
-          {FEATURES.map((f, i) => (
+          {resolvedFeatures.map((f, i) => (
             <Reveal
               key={f.title.en}
               delay={i * 0.04}
@@ -144,19 +165,14 @@ export default function FeatureGrid() {
                 aria-hidden
                 className="absolute inset-0 rounded-[16px] pointer-events-none bg-[var(--color-violet-98)] group-hover:bg-[linear-gradient(170deg,var(--color-violet-98)_0%,var(--color-violet-92)_100%)] transition-colors duration-300"
               />
-              {/* <span className="relative flex items-center justify-center size-[44px] rounded-[12px] bg-white border border-[var(--color-amber-50)]">
-                <Image src={f.icon} alt="" width={22} height={22} />
-
-              </span> */}
               <div className="relative flex items-center gap-[10px] lg:flex-col lg:items-start">
-  <span className="flex items-center justify-center size-[44px] rounded-[12px] bg-white border border-[var(--color-amber-50)] shrink-0">
-    <Image src={f.icon} alt="" width={22} height={22} />
-  </span>
-
-  <h3 className="sm:hidden font-poppins font-semibold text-[18px] leading-[25.5px] tracking-[-0.3px] text-[var(--color-haiti)] lg:pt-[8.6px]">
-    {t(f.title)}
-  </h3>
-</div>
+                <span className="flex items-center justify-center size-[44px] rounded-[12px] bg-white border border-[var(--color-amber-50)] shrink-0">
+                  <Image src={f.icon} alt="" width={22} height={22} />
+                </span>
+                <h3 className="sm:hidden font-poppins font-semibold text-[18px] leading-[25.5px] tracking-[-0.3px] text-[var(--color-haiti)] lg:pt-[8.6px]">
+                  {t(f.title)}
+                </h3>
+              </div>
 
               <div className="relative pt-[8.6px]">
                 <h3 className="hidden sm:block font-poppins font-semibold text-[18px] leading-[25.5px] tracking-[-0.3px] text-[var(--color-haiti)]">

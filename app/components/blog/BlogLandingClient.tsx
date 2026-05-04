@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useState, useMemo, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import ArrowIcon from "../ui/ArrowIcon";
 import { formatBlogDate } from "../../lib/blog-posts";
 import type { BlogPost } from "../../lib/blog-posts";
 import { useLanguage } from "../../i18n/LanguageProvider";
@@ -73,68 +74,70 @@ function FeaturedPost({ post }: { post: BlogPost }) {
     .join("")
     .slice(0, 2);
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: 0.2 }}
-      className="max-w-[1200px] mx-auto bg-white rounded-[18px] lg:rounded-[22px] border border-[#ece8f5] shadow-[0px_10px_40px_-28px_rgba(42,21,104,0.3)] p-[14px] lg:p-[21px] grid lg:grid-cols-[1.05fr_1fr] gap-[20px] lg:gap-[48px]"
-    >
-      <div
-        className="rounded-[14px] lg:rounded-[16px] overflow-hidden min-h-[220px] lg:min-h-[422px] relative"
-        style={{ backgroundColor: bg }}
+    <div className="fix">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.2 }}
+        className="bg-white w-full lg:p-10 p-3.5 rounded-[18px] lg:rounded-[22px] border border-[#ece8f5] shadow-[0px_10px_40px_-28px_rgba(42,21,104,0.3)] grid lg:grid-cols-[1.05fr_1fr] gap-[20px] 2xl:gap-[48px]"
       >
-        <Image
-          src={post.coverImage}
-          alt={post.title}
-          fill
-          sizes="(min-width: 768px) 50vw, 100vw"
-          className="object-cover"
-        />
-      </div>
-      <div className="flex flex-col justify-center py-[12px] lg:py-[24px] px-[6px] lg:px-[24px]">
-        <div className="flex flex-wrap items-center gap-[10px] mb-[10px]">
-          <div
-            className="rounded-[6px] px-[21px] py-[6px] text-[10.5px] font-bold tracking-[1.26px] uppercase flex items-center gap-[11px]"
-            style={{ backgroundColor: bg, color }}
-          >
-            <div
-              className="w-[5px] h-[5px] rounded-[2.5px] opacity-65"
-              style={{ backgroundColor: color }}
-            />
-            {primaryCat}
-          </div>
-          <div className="text-[11px] font-bold text-[#9a97ab] tracking-[1.54px] uppercase">
-            FEATURED · {post.readTime.replace(" read", "")} READ
-          </div>
-        </div>
-        <h2 className="text-[22px] sm:text-[28px] lg:text-[38px] font-extrabold tracking-[-0.5px] lg:tracking-[-0.76px] leading-[1.15] lg:leading-[41px] mb-[14px] lg:mb-[16px] text-[#0d0b1f]">
-          {post.title}
-        </h2>
-        <p className=" line-clamp-3 text-[14px] lg:text-[16px] text-[#6b6880] leading-[22px] lg:leading-[25.6px] mb-[20px] lg:mb-[33px]">
-          {post.excerpt}
-        </p>
-        <div className="flex items-center gap-[14px] mb-[18px]">
-          <div className="w-[40px] h-[40px] bg-[#6b2cc9] rounded-full flex items-center justify-center text-white font-bold text-[13px] border-2 border-white shadow-[0px_0px_0px_1px_#e3dff0]">
-            {initials}
-          </div>
-          <div>
-            <div className="text-[13px] font-semibold text-[#0d0b1f]">
-              {post.authorName}
-            </div>
-            <div className="text-[13px] text-[#9a97ab]">
-              Head of Growth · {formatBlogDate(post.publishedAt)}
-            </div>
-          </div>
-        </div>
-        <Link
-          href={localizedHref(`/blog/${post.slug}`, locale)}
-          className="bg-[#6b2cc9] text-white rounded-[12px] px-[23px] py-[14.5px] flex items-center gap-[8px] font-semibold text-[15px] self-start shadow-[0px_6px_18px_-8px_rgba(107,44,201,0.6)] hover:opacity-90 transition-opacity"
+        <div
+          className="rounded-[14px] lg:rounded-[16px] overflow-hidden min-h-[220px] lg:min-h-[422px] relative"
+          style={{ backgroundColor: bg }}
         >
-          Read the article{" "}
-          <ArrowRight size={16} strokeWidth={2.25} aria-hidden />
-        </Link>
-      </div>
-    </motion.div>
+          <Image
+            src={post.coverImage}
+            alt={post.title}
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+        <div className="flex flex-col justify-center py-[12px] lg:py-[24px] pr-[6px] lg:pr-[24px]">
+          <div className="flex flex-wrap items-center gap-[10px] mb-[10px]">
+            <div
+              className="rounded-[6px] px-[21px] py-[6px] text-[10.5px] font-bold tracking-[1.26px] uppercase flex items-center gap-[11px]"
+              style={{ backgroundColor: bg, color }}
+            >
+              <div
+                className="w-[5px] h-[5px] rounded-[2.5px] opacity-65"
+                style={{ backgroundColor: color }}
+              />
+              {primaryCat}
+            </div>
+            <div className="text-[11px] font-bold text-[#9a97ab] tracking-[1.54px] uppercase">
+              FEATURED · {post.readTime.replace(" read", "")} READ
+            </div>
+          </div>
+          <h2 className="text-[22px] sm:text-[28px] 2xl:text-[38px] font-extrabold tracking-[-0.5px] 2xl:tracking-[-0.76px] leading-[1.15] 2xl:leading-[41px] mb-[14px] 2xl:mb-[16px] text-[#0d0b1f]">
+            {post.title}
+          </h2>
+          <p className=" line-clamp-3 text-[14px] lg:text-[16px] text-[#6b6880] leading-[22px] lg:leading-[25.6px] mb-[20px] lg:mb-[33px]">
+            {post.excerpt}
+          </p>
+          <div className="flex items-center gap-[14px] mb-[18px]">
+            <div className="w-[40px] h-[40px] bg-[#6b2cc9] rounded-full flex items-center justify-center text-white font-bold text-[13px] border-2 border-white shadow-[0px_0px_0px_1px_#e3dff0]">
+              {initials}
+            </div>
+            <div>
+              <div className="text-[13px] font-semibold text-[#0d0b1f]">
+                {post.authorName}
+              </div>
+              <div className="text-[13px] text-[#9a97ab]">
+                {formatBlogDate(post.publishedAt)}
+              </div>
+            </div>
+          </div>
+          <Link
+            href={localizedHref(`/blog/${post.slug}`, locale)}
+            className="btn btn--primary btn--md self-start shadow-[0px_6px_18px_-8px_rgba(107,44,201,0.6)]"
+          >
+            <span className="btn__label">Read the article</span>
+            <ArrowIcon direction="up-right" />
+          </Link>
+        </div>
+      </motion.div>
+    </div>
   );
 }
 
@@ -143,48 +146,47 @@ function PostCard({ post, index }: { post: BlogPost; index: number }) {
   const primaryCat = getPrimaryCategory(post);
   const { bg } = getCategoryStyle(primaryCat);
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: index * 0.1 }}
-      whileHover={{ y: -8 }}
-      className="bg-white rounded-[18px] border border-[#ece8f5] overflow-hidden flex flex-col"
-    >
-      <div
-        className="h-[180px] lg:h-[241px] relative border-b border-[#ece8f5]"
-        style={{ backgroundColor: bg }}
+    <Link href={localizedHref(`/blog/${post.slug}`, locale)}>
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, delay: index * 0.1 }}
+        whileHover={{ y: -8 }}
+        className="bg-white rounded-[18px] border border-[#ece8f5] overflow-hidden flex flex-col h-full cursor-pointer"
       >
-        <Image
-          src={post.coverImage}
-          alt={post.title}
-          fill
-          sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
-          className="object-cover"
-        />
-      </div>
-      <div className="p-[22px] flex flex-col flex-1">
-        <CategoryBadge category={primaryCat} />
-        <h3 className="mt-[10px] text-[18px] font-bold tracking-[-0.09px] leading-[23.4px] text-[#0d0b1f] mb-[10px] line-clamp-3">
-          {post.title}
-        </h3>
-        <p className="text-[14px] text-[#6b6880] leading-[21.7px] mb-auto line-clamp-2">
-          {post.excerpt}
-        </p>
-        <div className="flex items-center justify-between pt-[14px] mt-[14px] border-t border-[#ece8f5]">
-          <div className="flex items-center gap-[10px] text-[12px] text-[#9a97ab]">
-            <span>{formatBlogDate(post.publishedAt)}</span>
-            <div className="w-[3px] h-[3px] rounded-full bg-[#9a97ab] opacity-60" />
-            <span>{post.readTime}</span>
-          </div>
-          <Link
-            href={localizedHref(`/blog/${post.slug}`, locale)}
-            className="text-[#6b2cc9] font-semibold text-[13px] flex items-center gap-[6px] hover:gap-[10px] transition-all"
-          >
-            Read <ArrowRight size={14} strokeWidth={2.25} aria-hidden />
-          </Link>
+        <div
+          className="h-[180px] lg:h-[241px] relative border-b border-[#ece8f5]"
+          style={{ backgroundColor: bg }}
+        >
+          <Image
+            src={post.coverImage}
+            alt={post.title}
+            fill
+            sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
+            className="object-cover"
+          />
         </div>
-      </div>
-    </motion.div>
+        <div className="p-[22px] flex flex-col flex-1">
+          <CategoryBadge category={primaryCat} />
+          <h3 className="mt-[10px] text-[18px] font-bold tracking-[-0.09px] leading-[23.4px] text-[#0d0b1f] mb-[10px] line-clamp-3">
+            {post.title}
+          </h3>
+          <p className="text-[14px] text-[#6b6880] leading-[21.7px] mb-auto line-clamp-2">
+            {post.excerpt}
+          </p>
+          <div className="flex items-center justify-between pt-[14px] mt-[14px] border-t border-[#ece8f5]">
+            <div className="flex items-center gap-[10px] text-[12px] text-[#9a97ab]">
+              <span>{formatBlogDate(post.publishedAt)}</span>
+              <div className="w-[3px] h-[3px] rounded-full bg-[#9a97ab] opacity-60" />
+              <span>{post.readTime}</span>
+            </div>
+            <span className="text-[#6b2cc9] font-semibold text-[13px] flex items-center gap-[6px]">
+              Read <ArrowRight size={14} strokeWidth={2.25} aria-hidden />
+            </span>
+          </div>
+        </div>
+      </motion.div>
+    </Link>
   );
 }
 
@@ -252,14 +254,14 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
     <div className="min-h-screen bg-white">
       {/* Hero */}
       <div
-        className="relative pt-[40px] lg:pt-[77px] pb-[32px] lg:pb-[45px] px-4 sm:px-6 lg:px-[60px] lg:px-[100px]"
+        className="relative pt-[40px] lg:pt-[77px] pb-[32px] lg:pb-[45px] px-4 sm:px-6 plcont prcont"
         style={{
           background:
             "linear-gradient(90deg, rgb(242, 238, 252) 0%, rgb(242, 238, 252) 100%)",
           borderBottom: "1px solid #ece8f5",
         }}
       >
-        <div className="max-w-[1200px] mx-auto">
+        <div className="fix">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -292,14 +294,14 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
 
       {/* Filter Bar */}
       <div
-        className="py-[18px] lg:py-0 lg:h-[90px] flex items-center justify-center px-4 sm:px-6 lg:px-[60px] lg:px-[100px]"
+        className="py-[18px] lg:py-5 lg:h-fit flex items-center justify-center px-4 sm:px-6 plcont prcont"
         style={{
           background:
             "linear-gradient(90deg, rgb(91, 33, 159) 0%, rgb(146, 38, 152) 100%)",
           borderBottom: "1px solid #ece8f5",
         }}
       >
-        <div className="w-full max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-3 lg:gap-4">
+        <div className="w-full fix flex flex-wrap items-center justify-between gap-3 lg:gap-4">
           <div className="flex flex-wrap items-center gap-[8px] lg:gap-[10px]">
             {/* Dropdown */}
             <div className="relative">
@@ -390,15 +392,15 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
 
       {/* Featured */}
       {featuredPost && !selectedCategory && !debouncedSearch && (
-        <div className="px-4 sm:px-6 lg:px-[80px] lg:px-[160px] mt-[32px] lg:mt-[55px] mb-[48px] lg:mb-[80px]">
+        <div className="plcont perspective-origin-center mt-[32px] lg:mt-[55px] mb-[28px] lg:mb-[40px]">
           <FeaturedPost post={featuredPost} />
         </div>
       )}
 
       {/* Latest Posts */}
-      <div className="px-4 sm:px-6 lg:px-[80px] lg:px-[160px] mb-[48px] lg:mb-[80px] lg:mt-[40px]">
-        <div className="max-w-[1200px] mx-auto">
-          <div className="flex flex-wrap items-end justify-between gap-3 mb-[28px] lg:mb-[40px]">
+      <div className="plcont perspective-origin-center mb-[48px] lg:mb-[80px]">
+        <div className="fix">
+          <div className="flex flex-wrap items-end justify-between gap-3 mb-[10px] lg:mb-[28px]">
             <div>
               <div className="text-[11px] font-bold text-[#6b2cc9] tracking-[1.98px] uppercase mb-[6.75px]">
                 ALL ARTICLES
@@ -488,8 +490,15 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
             Start capturing every enquiry and booking more jobs with Growth
             Rocket.
           </p>
-          <button className="bg-white text-[#6b2cc9] rounded-[12px] px-[28px] py-[16px] font-semibold text-[15px] hover:shadow-lg transition-shadow">
-            Book your 14-day trial
+          <button
+            type="button"
+            onClick={() =>
+              window.dispatchEvent(new CustomEvent("open-lead-form"))
+            }
+            className="btn btn--secondary btn--lg"
+          >
+            <span className="btn__label">Book your 14-day trial</span>
+            <ArrowIcon direction="up-right" />
           </button>
         </motion.div>
       </div>

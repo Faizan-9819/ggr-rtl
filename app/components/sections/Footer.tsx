@@ -5,7 +5,12 @@ import { useLanguage } from "../../i18n/LanguageProvider";
 import { localizedHref } from "../../i18n/locale-href";
 import type { Translation } from "../../i18n/config";
 // import { Instagram, Linkedin, Youtube, Twitter } from "lucide-react";
-import { FaInstagram, FaLinkedin, FaYoutube, FaXTwitter } from "react-icons/fa6";
+import {
+  FaInstagram,
+  FaLinkedin,
+  FaYoutube,
+  FaXTwitter,
+} from "react-icons/fa6";
 
 type Column = {
   heading: Translation;
@@ -29,7 +34,10 @@ const COLUMNS: Column[] = [
   {
     heading: { en: "Company", nl: "Bedrijf" },
     links: [
-      { label: { en: "About", nl: "Over ons" }, href: "/#why-businesses-switch" },
+      {
+        label: { en: "About", nl: "Over ons" },
+        href: "/#why-businesses-switch",
+      },
       { label: { en: "Industries", nl: "Branches" }, href: "/#industries" },
       { label: { en: "Contact", nl: "Contact" }, action: "open-lead-form" },
     ],
@@ -39,11 +47,17 @@ const COLUMNS: Column[] = [
     links: [
       { label: { en: "Help centre", nl: "Helpcentrum" }, href: "/#faq" },
       {
-        label: { en: "sales@getgrowthrocket.com", nl: "sales@getgrowthrocket.com" },
+        label: {
+          en: "sales@getgrowthrocket.com",
+          nl: "sales@getgrowthrocket.com",
+        },
         href: "mailto:sales@getgrowthrocket.com",
       },
       {
-        label: { en: "support@getgrowthrocket.com", nl: "support@getgrowthrocket.com" },
+        label: {
+          en: "support@getgrowthrocket.com",
+          nl: "support@getgrowthrocket.com",
+        },
         href: "mailto:support@getgrowthrocket.com",
       },
     ],
@@ -130,55 +144,57 @@ export default function Footer() {
 
               {col.heading.en === "Support" && (
                 <div className="flex items-center gap-[12px] pt-[14px]">
-                 <Link
-    href="https://www.instagram.com/getgrowthrocket/"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Instagram"
-    className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
-  >
-    <FaInstagram size={18} />
-  </Link>
+                  <Link
+                    href="https://www.instagram.com/getgrowthrocket/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                    className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
+                  >
+                    <FaInstagram size={18} />
+                  </Link>
 
-  <Link
-    href="https://www.linkedin.com/company/getgrowthrocket/about/?viewAsMember=true"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="LinkedIn"
-    className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
-  >
-    <FaLinkedin size={18} />
-  </Link>
+                  <Link
+                    href="https://www.linkedin.com/company/getgrowthrocket/about/?viewAsMember=true"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                    className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
+                  >
+                    <FaLinkedin size={18} />
+                  </Link>
 
-  <Link
-    href="https://youtube.com"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="YouTube"
-    className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
-  >
-    <FaYoutube size={18} />
-  </Link>
+                  <Link
+                    href="https://youtube.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="YouTube"
+                    className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
+                  >
+                    <FaYoutube size={18} />
+                  </Link>
 
-  <Link
-    href="https://x.com/getgrowthr56841"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="X / Twitter"
-    className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
-  >
-    <FaXTwitter size={18} />
-  </Link>
+                  <Link
+                    href="https://x.com/getgrowthr56841"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="X / Twitter"
+                    className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
+                  >
+                    <FaXTwitter size={18} />
+                  </Link>
                 </div>
               )}
-
             </Reveal>
           ))}
         </div>
 
         <div className="flex flex-wrap gap-y-[8px] items-center justify-between text-white/55 font-sans text-[12px] leading-[18px]">
           <span>
-            {t({ en: "© 2026 Growth Rocket by", nl: "© 2026 Growth Rocket door" })}{" "}
+            {t({
+              en: "© 2026 Growth Rocket by",
+              nl: "© 2026 Growth Rocket door",
+            })}{" "}
             <a
               href="https://parashifttech.com/"
               target="_blank"
@@ -189,17 +205,34 @@ export default function Footer() {
             </a>
           </span>
           <div className="flex items-center gap-[6px]">
-            <a href="#" className="hover:text-white transition-colors">
+            <a
+              href={localizedHref("/privacy-policy", locale)}
+              className="hover:text-white transition-colors"
+            >
               {t({ en: "Privacy", nl: "Privacy" })}
+            </a>
+            <span>·</span>
+            <a
+              href={localizedHref("/imprint", locale)}
+              className="hover:text-white transition-colors"
+            >
+              {t({ en: "Imprint", nl: "Imprint" })}
+            </a>
+            <span>·</span>
+            <a
+              href={localizedHref("/cookie-policy", locale)}
+              className="hover:text-white transition-colors"
+            >
+              {t({ en: "Cookies", nl: "Cookies" })}
             </a>
             <span>·</span>
             <a href="#" className="hover:text-white transition-colors">
               {t({ en: "Terms", nl: "Voorwaarden" })}
             </a>
-            <span>·</span>
+            {/* <span>·</span>
             <a href="#" className="hover:text-white transition-colors">
               {t({ en: "Disclaimer", nl: "Disclaimer" })}
-            </a>
+            </a> */}
           </div>
         </div>
       </div>
