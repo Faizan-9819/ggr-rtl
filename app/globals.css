@@ -78,11 +78,16 @@
 
 html {
   scroll-behavior: smooth;
-  /* Reserve scrollbar gutter so toggling overflow:hidden on body never shifts layout */
   scrollbar-gutter: stable;
-  /* Brand-styled thin scrollbar (webkit) */
   scrollbar-width: thin;
   scrollbar-color: #c084fc transparent;
+}
+
+/* Applied by JS scroll-lock — keeps scrollbar visible, no layout shift */
+body.scroll-locked {
+  position: fixed;
+  width: 100%;
+  overflow-y: scroll;
 }
 html,
 body {

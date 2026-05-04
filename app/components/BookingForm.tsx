@@ -257,13 +257,16 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
     return () => window.clearTimeout(t);
   }, [isOpen]);
 
-  // Lock body scroll
+  // Lock body scroll (fixed-body trick — no layout shift)
   useEffect(() => {
     if (isOpen) {
-      const prev = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
+      const scrollY = window.scrollY;
+      document.body.style.top = `-${scrollY}px`;
+      document.body.classList.add("scroll-locked");
       return () => {
-        document.body.style.overflow = prev;
+        document.body.classList.remove("scroll-locked");
+        document.body.style.top = "";
+        window.scrollTo(0, scrollY);
       };
     }
   }, [isOpen]);
