@@ -168,7 +168,7 @@ export default function Hero({
                 })}
               </Button>
               <Button
-                href="#how"
+                href="#features"
                 variant="secondary"
                 arrow="right"
                 className="w-full sm:w-auto"

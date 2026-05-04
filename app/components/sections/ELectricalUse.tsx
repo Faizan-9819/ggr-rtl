@@ -241,7 +241,7 @@ export default function ElectricalUse() {
   return (
     <section
       id="product"
-      className="relative bg-[#F5F3FF] lg:py-[100px] py-[60px]"
+      className="relative bg-[#F5F3FF] lg:pb-[100px] pb-[60px]"
     >
       <div className="fix flex flex-col items-center lg:gap-[56px] gap-[28px]">
         {/* Heading block */}
