@@ -86,7 +86,7 @@ export default function ElectricHero({
       }}
     >
       <div className="fix relative flex min-h-[720px] flex-col items-center gap-[34px] px-5 pt-[58px] lg:min-h-[590px] lg:flex-row lg:items-end lg:justify-between lg:gap-[42px] lg:px-0 lg:pt-[56px] ">
-        <div className="relative z-10 w-full max-w-[550px] pt-0 text-center lg:max-w-[540px] lg:pt-[2px] pb-[50px] lg:text-left">
+        <div className="relative z-10 w-full max-w-[550px] pt-0 text-center lg:max-w-[540px] lg:pt-[2px] pb-5 lg:pb-[50px] lg:text-left">
           <Reveal>
             <div className="flex justify-center lg:justify-start">
               <span className="btn-chip inline-flex items-center gap-2 rounded-[40px] border-2 border-gray-100 bg-white p-2">

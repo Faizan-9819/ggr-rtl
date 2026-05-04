@@ -124,7 +124,7 @@ function FeaturedPost({ post }: { post: BlogPost }) {
                 {post.authorName}
               </div>
               <div className="text-[13px] text-[#9a97ab]">
-                Head of Growth · {formatBlogDate(post.publishedAt)}
+                {formatBlogDate(post.publishedAt)}
               </div>
             </div>
           </div>
@@ -492,7 +492,9 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
           </p>
           <button
             type="button"
-            onClick={() => window.dispatchEvent(new CustomEvent("open-lead-form"))}
+            onClick={() =>
+              window.dispatchEvent(new CustomEvent("open-lead-form"))
+            }
             className="btn btn--secondary btn--lg"
           >
             <span className="btn__label">Book your 14-day trial</span>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Reveal from "../Reveal";
 import Parallax from "../Parallax";
 import { useLanguage } from "../../i18n/LanguageProvider";
+import Button from "../ui/Button";
 
 type Plan = {
   eyebrow: string;
@@ -238,17 +239,19 @@ function PlanCard({
           ))}
         </ul>
 
-        <button
-          className={
-            p.buttonVariant === "filled-white"
-              ? "w-full rounded-[10px] bg-white px-[14px] py-[14px] font-sans font-semibold text-[14px] leading-none text-[var(--color-violet-42)] hover:brightness-95 transition-all hover:-translate-y-[1px]"
-              : "w-full rounded-[10px] bg-white border border-[var(--color-violet-42)] px-[14px] py-[14px] font-sans font-semibold text-[14px] leading-none text-[var(--color-violet-42)] hover:bg-[var(--color-violet-98)] transition-all hover:-translate-y-[1px]"
-          }
+        <Button
+          variant={p.buttonVariant === "filled-white" ? "secondary" : "secondary"}
+          arrow="right"
+          fullWidth
           onClick={onStartClick}
-          type="button"
+          style={
+            p.buttonVariant === "filled-white"
+              ? { background: "#ffffff", color: "var(--color-violet-42)", border: "1px solid rgba(255,255,255,0.3)" }
+              : { background: "#ffffff", color: "var(--color-violet-42)", border: "1px solid var(--color-violet-42)" }
+          }
         >
           {p.button}
-        </button>
+        </Button>
       </div>
     </Reveal>
   );
@@ -379,17 +382,19 @@ function AccordionPlanCard({
             </ul>
 
             {/* Button */}
-            <button
+            <Button
+              variant="secondary"
+              arrow="right"
+              fullWidth
               onClick={onStartClick}
-              className={`w-full rounded-[10px] py-[15px] font-sans font-semibold text-[14px] transition-all active:scale-[0.98] ${
+              style={
                 p.buttonVariant === "filled-white"
-                  ? "bg-white text-[var(--color-violet-42)] hover:brightness-95"
-                  : "bg-white border border-[var(--color-violet-42)] text-[var(--color-violet-42)] hover:bg-[var(--color-violet-98)]"
-              }`}
-              type="button"
+                  ? { background: "#ffffff", color: "var(--color-violet-42)", border: "1px solid rgba(255,255,255,0.3)" }
+                  : { background: "#ffffff", color: "var(--color-violet-42)", border: "1px solid var(--color-violet-42)" }
+              }
             >
               {p.button}
-            </button>
+            </Button>
           </div>
         </div>
       </div>

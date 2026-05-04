@@ -107,6 +107,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <BlogMeta
                 publishedAt={formatBlogDate(post.publishedAt)}
                 readTime={post.readTime}
+                author={post.authorName}
                 variant="light"
               />
             </div>
