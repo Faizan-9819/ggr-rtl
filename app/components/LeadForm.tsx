@@ -87,16 +87,18 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
     websiteUrl: "",
   });
 
-  // Prevent scroll when modal is open
+  // Prevent scroll when modal is open (fixed-body trick — no layout shift)
   useEffect(() => {
     if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
+      const scrollY = window.scrollY;
+      document.body.style.top = `-${scrollY}px`;
+      document.body.classList.add("scroll-locked");
+      return () => {
+        document.body.classList.remove("scroll-locked");
+        document.body.style.top = "";
+        window.scrollTo(0, scrollY);
+      };
     }
-    return () => {
-      document.body.style.overflow = "unset";
-    };
   }, [isOpen]);
 
   const validateField = (name: string, value: string) => {
