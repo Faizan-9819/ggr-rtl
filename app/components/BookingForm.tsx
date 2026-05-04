@@ -2,6 +2,7 @@
 import { useLanguage } from "../i18n/LanguageProvider";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Button from "./ui/Button";
 
 interface BookingFormProps {
   isOpen: boolean;
@@ -809,14 +810,14 @@ function ServiceStep({
           </div>
 
           <div className="flex items-center justify-end gap-3 pt-2 mt-auto">
-            <button
-              type="button"
+            <Button
               onClick={onContinue}
               disabled={!canContinue}
-              className="btn-primary cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0"
+              arrow="right"
+              className="cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0"
             >
               {t({ en: "Continue", nl: "Doorgaan" })}
-            </button>
+            </Button>
           </div>
         </>
       )}
@@ -980,14 +981,14 @@ function SlotStep({
             >
               {t({ en: "← Back", nl: "← Terug" })}
             </button>
-            <button
-              type="button"
+            <Button
               onClick={onContinue}
               disabled={!selectedSlot}
-              className="btn-primary cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0"
+              arrow="right"
+              className="cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0"
             >
               {t({ en: "Continue", nl: "Doorgaan" })}
-            </button>
+            </Button>
           </div>
         </>
       )}
