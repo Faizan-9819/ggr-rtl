@@ -30,13 +30,23 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/cookie-policy-eu",
+        destination: "/cookie-policy",
+        permanent: true,
+      },
+      {
+        source: "/cookie-policy-eu/",
+        destination: "/cookie-policy",
+        permanent: true,
+      },
+      {
         source: "/fr/cookie-policy-eu",
-        destination: "/",
+        destination: "/cookie-policy",
         permanent: true,
       },
       {
         source: "/fr/cookie-policy-eu/",
-        destination: "/",
+        destination: "/cookie-policy",
         permanent: true,
       },
       {

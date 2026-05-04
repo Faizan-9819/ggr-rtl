@@ -13,7 +13,7 @@ function PillarCard({
   delay = 0,
   arrowIcon = "./figma/arrow.svg",
 }: {
-  eyebrow: string;
+  eyebrow: React.ReactNode;
   eyebrowColor: string;
   title: React.ReactNode;
   body: string;
