@@ -102,7 +102,7 @@ function BookingMock() {
         <FormField tone="filled">Service needed?</FormField>
         <div className="rounded-[4px] bg-[var(--color-amber-500)] px-[10px] py-[7px] text-center">
           <span className="font-sans font-bold text-[9px] leading-[13.5px] text-white">
-            Send enquiry →
+            Send enquiry
           </span>
         </div>
       </div>

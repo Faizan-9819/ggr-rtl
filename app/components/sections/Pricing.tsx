@@ -95,7 +95,7 @@ const getPlans = (t: any): Plan[] => [
       t({ en: "30-sec intro video", nl: "Introvideo van 30 seconden" }),
       "Free .com domain (1st year)",
     ],
-    button: t({ en: "Start with Pro →", nl: "Start met Pro →" }),
+    button: t({ en: "Start with Pro", nl: "Start met Pro" }),
     buttonVariant: "filled-white",
     cardBg: "#160e30",
     cardBorder: "#160e30",
@@ -240,14 +240,24 @@ function PlanCard({
         </ul>
 
         <Button
-          variant={p.buttonVariant === "filled-white" ? "secondary" : "secondary"}
+          variant={
+            p.buttonVariant === "filled-white" ? "secondary" : "secondary"
+          }
           arrow="right"
           fullWidth
           onClick={onStartClick}
           style={
             p.buttonVariant === "filled-white"
-              ? { background: "#ffffff", color: "var(--color-violet-42)", border: "1px solid rgba(255,255,255,0.3)" }
-              : { background: "#ffffff", color: "var(--color-violet-42)", border: "1px solid var(--color-violet-42)" }
+              ? {
+                  background: "#ffffff",
+                  color: "var(--color-violet-42)",
+                  border: "1px solid rgba(255,255,255,0.3)",
+                }
+              : {
+                  background: "#ffffff",
+                  color: "var(--color-violet-42)",
+                  border: "1px solid var(--color-violet-42)",
+                }
           }
         >
           {p.button}
@@ -389,8 +399,16 @@ function AccordionPlanCard({
               onClick={onStartClick}
               style={
                 p.buttonVariant === "filled-white"
-                  ? { background: "#ffffff", color: "var(--color-violet-42)", border: "1px solid rgba(255,255,255,0.3)" }
-                  : { background: "#ffffff", color: "var(--color-violet-42)", border: "1px solid var(--color-violet-42)" }
+                  ? {
+                      background: "#ffffff",
+                      color: "var(--color-violet-42)",
+                      border: "1px solid rgba(255,255,255,0.3)",
+                    }
+                  : {
+                      background: "#ffffff",
+                      color: "var(--color-violet-42)",
+                      border: "1px solid var(--color-violet-42)",
+                    }
               }
             >
               {p.button}

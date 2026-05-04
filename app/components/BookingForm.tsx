@@ -457,7 +457,10 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
               className="relative w-full max-w-[600px] bg-white rounded-3xl shadow-2xl pointer-events-auto overflow-hidden flex flex-col max-h-[calc(100vh-24px)]"
               role="dialog"
               aria-modal="true"
-              aria-label={t({ en: "Book an appointment", nl: "Afspraak maken" })}
+              aria-label={t({
+                en: "Book an appointment",
+                nl: "Afspraak maken",
+              })}
             >
               {/* Header */}
               <div
@@ -812,7 +815,7 @@ function ServiceStep({
               disabled={!canContinue}
               className="btn-primary cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0"
             >
-              {t({ en: "Continue →", nl: "Doorgaan →" })}
+              {t({ en: "Continue", nl: "Doorgaan" })}
             </button>
           </div>
         </>
@@ -983,7 +986,7 @@ function SlotStep({
               disabled={!selectedSlot}
               className="btn-primary cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0"
             >
-              {t({ en: "Continue →", nl: "Doorgaan →" })}
+              {t({ en: "Continue", nl: "Doorgaan" })}
             </button>
           </div>
         </>
@@ -1129,7 +1132,8 @@ function Calendar({
       <div className="grid grid-cols-7 gap-1 mb-1">
         {(locale === "nl"
           ? ["Z", "M", "D", "W", "D", "V", "Z"]
-          : ["S", "M", "T", "W", "T", "F", "S"]).map((d, i) => (
+          : ["S", "M", "T", "W", "T", "F", "S"]
+        ).map((d, i) => (
           <div
             key={i}
             className="text-center font-inter text-[10.5px] uppercase tracking-[1px] text-[var(--color-slate-500)] py-1"
