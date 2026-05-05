@@ -398,7 +398,7 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
       )}
 
       {/* Latest Posts */}
-      <div className="plcont perspective-origin-center mb-[48px] lg:mb-[80px]">
+      <div className="plcont perspective-origin-center mb-[48px] lg:mb-[80px] mt-[28px] lg:mt-[40px]">
         <div className="fix">
           <div className="flex flex-wrap items-end justify-between gap-3 mb-[10px] lg:mb-[28px]">
             <div>
