@@ -6,10 +6,10 @@ export const metadata: Metadata = {
     "Read the Growth Rocket privacy policy to understand how we collect, use, and protect your personal data.",
 };
 
-const LAST_UPDATED = "[Insert Date]";
-const CONTACT_EMAIL = "[Insert Contact Email]";
-const KVK_NUMBER = "[Insert KvK Number]";
-const VAT_NUMBER = "[Insert VAT Number]";
+const LAST_UPDATED = "02/05/2026";
+const CONTACT_EMAIL = "support@getgrowthrocket.com";
+const KVK_NUMBER = "KvK Number - 42002389";
+const VAT_NUMBER = "VAT Number - NL869232186B01";
 
 type SectionProps = {
   title: string;
@@ -168,13 +168,11 @@ export default function PrivacyPolicyPage() {
 
           <Section title="5. Legal Basis for Processing (GDPR)">
             <p>We process your data based on:</p>
-            <Ul
-              items={[
-                "Consent — when you submit forms or contact us",
-                "Contract — to provide services you request",
-                "Legitimate interest — to improve and operate our services",
-              ]}
-            />
+            <ul className="list-disc pl-5 flex flex-col gap-1.5">
+              <li><span className="font-semibold text-[var(--color-haiti)]">Consent</span> — when you submit forms or contact us</li>
+              <li><span className="font-semibold text-[var(--color-haiti)]">Contract</span> — to provide services you request</li>
+              <li><span className="font-semibold text-[var(--color-haiti)]">Legitimate interest</span> — to improve and operate our services</li>
+            </ul>
           </Section>
 
           <Section title="6. How We Store and Protect Data">

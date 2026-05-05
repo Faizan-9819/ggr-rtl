@@ -27,7 +27,10 @@ const COLUMNS: Column[] = [
     links: [
       { label: { en: "Website", nl: "Website" }, href: "/#product" },
       { label: { en: "Booking", nl: "Boekingen" }, href: "/#pricing" },
-      { label: { en: "The Hub", nl: "Hub" }, href: "https://hub.getgrowthrocket.com/" },
+      {
+        label: { en: "The Hub", nl: "Hub" },
+        href: "https://hub.getgrowthrocket.com/",
+      },
       { label: { en: "Pricing", nl: "Prijzen" }, href: "/#pricing" },
     ],
   },
@@ -225,13 +228,12 @@ export default function Footer() {
             >
               {t({ en: "Cookies", nl: "Cookies" })}
             </a>
-            <span>·</span>
-            <a
+            {/* <a
               href={localizedHref("/privacy-policy", locale)}
               className="hover:text-white transition-colors"
             >
               {t({ en: "Terms", nl: "Voorwaarden" })}
-            </a>
+            </a> */}
             {/* <span>·</span>
             <a href="#" className="hover:text-white transition-colors">
               {t({ en: "Disclaimer", nl: "Disclaimer" })}

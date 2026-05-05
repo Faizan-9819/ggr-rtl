@@ -6,8 +6,8 @@ export const metadata: Metadata = {
     "Learn how Growth Rocket uses cookies and similar tracking technologies on our website.",
 };
 
-const LAST_UPDATED = "[Insert Date]";
-const CONTACT_EMAIL = "[Insert Email]";
+const LAST_UPDATED = "02/05/2026";
+const CONTACT_EMAIL = "support@getgrowthrocket.com";
 
 type SectionProps = { title: string; children: React.ReactNode };
 

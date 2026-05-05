@@ -6,13 +6,13 @@ export const metadata: Metadata = {
     "Company information and legal imprint for Growth Rocket by Parashift Technologies.",
 };
 
-const LAST_UPDATED = "[Insert Date]";
-const CONTACT_EMAIL = "[Insert Contact Email]";
-const PHONE = "[Insert Phone Number]";
-const WEBSITE = "[Insert Website URL]";
-const ADDRESS = "[Insert Registered Business Address]";
-const KVK_NUMBER = "[Insert KvK Number]";
-const VAT_NUMBER = "[Insert VAT Number]";
+const LAST_UPDATED = "02/05/2026";
+const CONTACT_EMAIL = "support@getgrowthrocket.com";
+const PHONE = "+31 85 744 4176";
+const WEBSITE = "https://www.getgrowthrocket.com/";
+const ADDRESS = "Prinses Margrietplantsoen 33, 2595 AM 's-Gravenhage, Netherlands";
+const KVK_NUMBER = "42002389";
+const VAT_NUMBER = "NL869232186B01";
 
 type SectionProps = { title: string; children: React.ReactNode };
 
