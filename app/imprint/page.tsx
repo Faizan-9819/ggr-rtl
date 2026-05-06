@@ -10,7 +10,10 @@ const LAST_UPDATED = "02/05/2026";
 const CONTACT_EMAIL = "support@getgrowthrocket.com";
 const PHONE = "+31 85 744 4176";
 const WEBSITE = "https://www.getgrowthrocket.com/";
-const ADDRESS = "Prinses Margrietplantsoen 33, 2595 AM 's-Gravenhage, Netherlands";
+const ADDRESS_LINES = [
+  "Prinses Margrietplantsoen 33",
+  "2595 AM \u2019s-Gravenhage, Netherlands",
+];
 const KVK_NUMBER = "42002389";
 const VAT_NUMBER = "NL869232186B01";
 
@@ -50,9 +53,7 @@ function InfoRow({
 }) {
   return (
     <li className="flex gap-2">
-      <span className="font-semibold text-[var(--color-haiti)] min-w-[120px]">
-        {label}:
-      </span>
+      <span className="font-semibold text-[var(--color-haiti)] ">{label}:</span>
       <span>
         {href ? (
           <a
@@ -126,7 +127,19 @@ export default function ImprintPage() {
             <p>Growth Rocket is a product operated by:</p>
             <ul className="list-none flex flex-col gap-1.5 pl-0">
               <InfoRow label="Company" value="Parashift Technologies" />
-              <InfoRow label="Address" value={ADDRESS} />
+              <li className="flex gap-2">
+                <span className="font-semibold text-[var(--color-haiti)]">
+                  Address:
+                </span>
+                <span>
+                  {ADDRESS_LINES.map((line, i) => (
+                    <span key={i}>
+                      {line}
+                      {i < ADDRESS_LINES.length - 1 && <br />}
+                    </span>
+                  ))}
+                </span>
+              </li>
             </ul>
           </Section>
 
