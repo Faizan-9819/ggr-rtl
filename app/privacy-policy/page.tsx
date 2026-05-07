@@ -84,11 +84,11 @@ export default function PrivacyPolicyPage() {
       {/* Content */}
       <div className="fix py-[72px]">
         <div className="mx-auto max-w-[780px] flex flex-col gap-10">
-
           <Section title="1. Introduction">
             <p>
-              Growth Rocket (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;) provides managed website and
-              enquiry/booking solutions for small businesses.
+              Growth Rocket (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;)
+              provides managed website and enquiry/booking solutions for small
+              businesses.
             </p>
             <p>This Privacy Policy explains:</p>
             <Ul
@@ -105,15 +105,18 @@ export default function PrivacyPolicyPage() {
           <Section title="2. Who We Are">
             <p>Growth Rocket is operated by:</p>
             <ul className="list-none flex flex-col gap-1.5 pl-0">
-              <li className="font-semibold text-[var(--color-haiti)]">Parashift Technologies</li>
-              <li className="font-semibold text-[var(--color-haiti)]">Parashift Technologies B.V.</li>
+              <li className="font-semibold text-[var(--color-haiti)]">
+                Parashift Technologies B.V.
+              </li>
               <li>World Trade Center</li>
               <li>Prinses Margrietplantsoen 33</li>
               <li>2595 AM &apos;s-Gravenhage, Netherlands</li>
               <li>{KVK_NUMBER}</li>
               <li>{VAT_NUMBER}</li>
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Email:</span>
+                <span className="font-semibold text-[var(--color-haiti)] ">
+                  Email:
+                </span>
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
@@ -169,9 +172,24 @@ export default function PrivacyPolicyPage() {
           <Section title="5. Legal Basis for Processing (GDPR)">
             <p>We process your data based on:</p>
             <ul className="list-disc pl-5 flex flex-col gap-1.5">
-              <li><span className="font-semibold text-[var(--color-haiti)]">Consent</span> — when you submit forms or contact us</li>
-              <li><span className="font-semibold text-[var(--color-haiti)]">Contract</span> — to provide services you request</li>
-              <li><span className="font-semibold text-[var(--color-haiti)]">Legitimate interest</span> — to improve and operate our services</li>
+              <li>
+                <span className="font-semibold text-[var(--color-haiti)]">
+                  Consent
+                </span>{" "}
+                — when you submit forms or contact us
+              </li>
+              <li>
+                <span className="font-semibold text-[var(--color-haiti)]">
+                  Contract
+                </span>{" "}
+                — to provide services you request
+              </li>
+              <li>
+                <span className="font-semibold text-[var(--color-haiti)]">
+                  Legitimate interest
+                </span>{" "}
+                — to improve and operate our services
+              </li>
             </ul>
           </Section>
 
@@ -190,9 +208,7 @@ export default function PrivacyPolicyPage() {
           </Section>
 
           <Section title="7. Data Sharing">
-            <p>
-              We only share data when necessary to provide our services.
-            </p>
+            <p>We only share data when necessary to provide our services.</p>
             <p>This may include:</p>
             <Ul
               items={[
@@ -279,7 +295,9 @@ export default function PrivacyPolicyPage() {
             </p>
             <ul className="list-none flex flex-col gap-1.5 pl-0">
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Email:</span>
+                <span className="font-semibold text-[var(--color-haiti)] ">
+                  Email:
+                </span>
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
@@ -288,12 +306,13 @@ export default function PrivacyPolicyPage() {
                 </a>
               </li>
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Company:</span>
+                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                  Company:
+                </span>
                 <span>Parashift Technologies</span>
               </li>
             </ul>
           </Section>
-
         </div>
       </div>
     </main>

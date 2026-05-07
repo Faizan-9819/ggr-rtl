@@ -302,7 +302,7 @@ export default function CookiePolicyPage() {
                 Growth Rocket / Parashift Technologies
               </li>
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] min-w-[60px]">
+                <span className="font-semibold text-[var(--color-haiti)] ">
                   Email:
                 </span>
                 <a

@@ -8,12 +8,12 @@
 
 Growth Rocket (“we”, “us”, “our”) provides managed website and enquiry/booking solutions for small businesses.
 
-This	 explains:
+This explains:
 
-* What personal data we collect  
-* How we use it  
-* How we store and protect it  
-* Your rights under applicable data protection laws (including GDPR/AVG)
+- What personal data we collect
+- How we use it
+- How we store and protect it
+- Your rights under applicable data protection laws (including GDPR/AVG)
 
 By using our website or services, you agree to this policy.
 
@@ -43,18 +43,18 @@ We collect only the data necessary to provide our services.
 
 ### **🔹 Information you provide directly:**
 
-* Name  
-* Phone number  
-* Email address  
-* Business name  
-* Industry / type of work  
-* Messages or enquiry details
+- Name
+- Phone number
+- Email address
+- Business name
+- Industry / type of work
+- Messages or enquiry details
 
 ### **🔹 Information collected automatically:**
 
-* IP address  
-* Browser type and device  
-* Pages visited and interaction data
+- IP address
+- Browser type and device
+- Pages visited and interaction data
 
 ---
 
@@ -62,12 +62,12 @@ We collect only the data necessary to provide our services.
 
 We use your data to:
 
-* Respond to enquiries and contact requests  
-* Provide and manage Growth Rocket services  
-* Set up and maintain your website  
-* Manage enquiries and bookings through the Hub  
-* Provide support and updates  
-* Improve our website and services
+- Respond to enquiries and contact requests
+- Provide and manage Growth Rocket services
+- Set up and maintain your website
+- Manage enquiries and bookings through the Hub
+- Provide support and updates
+- Improve our website and services
 
 We do **not** sell your personal data.
 
@@ -77,9 +77,9 @@ We do **not** sell your personal data.
 
 We process your data based on:
 
-* **Consent** — when you submit forms or contact us  
-* **Contract** — to provide services you request  
-* **Legitimate interest** — to improve and operate our services
+- **Consent** — when you submit forms or contact us
+- **Contract** — to provide services you request
+- **Legitimate interest** — to improve and operate our services
 
 ---
 
@@ -87,9 +87,9 @@ We process your data based on:
 
 We take appropriate technical and organisational measures to protect your data.
 
-* Data is stored securely on servers located in the **European Union** (where applicable)  
-* Access is restricted to authorised personnel  
-* Data is protected using standard security practices
+- Data is stored securely on servers located in the **European Union** (where applicable)
+- Access is restricted to authorised personnel
+- Data is protected using standard security practices
 
 ---
 
@@ -99,9 +99,9 @@ We only share data when necessary to provide our services.
 
 This may include:
 
-* Hosting providers  
-* Analytics tools  
-* Support and communication tools
+- Hosting providers
+- Analytics tools
+- Support and communication tools
 
 All third-party providers are selected to meet **GDPR/AVG compliance standards**.
 
@@ -111,8 +111,8 @@ All third-party providers are selected to meet **GDPR/AVG compliance standards**
 
 We may use cookies to:
 
-* Understand how our website is used  
-* Improve performance and user experience
+- Understand how our website is used
+- Improve performance and user experience
 
 For more details, please refer to our **Cookie Policy**.
 
@@ -122,9 +122,9 @@ For more details, please refer to our **Cookie Policy**.
 
 We retain personal data only as long as necessary:
 
-* For enquiries: until the request is resolved  
-* For clients: for the duration of the service and reasonable retention thereafter  
-* For legal or administrative purposes, where required
+- For enquiries: until the request is resolved
+- For clients: for the duration of the service and reasonable retention thereafter
+- For legal or administrative purposes, where required
 
 ---
 
@@ -132,11 +132,11 @@ We retain personal data only as long as necessary:
 
 You have the right to:
 
-* Access your personal data  
-* Correct inaccurate data  
-* Request deletion of your data  
-* Restrict or object to processing  
-* Request data portability
+- Access your personal data
+- Correct inaccurate data
+- Request deletion of your data
+- Restrict or object to processing
+- Request data portability
 
 To exercise your rights, contact us at:  
 **support@getgrowthrocket.com**
@@ -165,4 +165,3 @@ If you have questions about this Privacy Policy or your data, contact us:
 **Company:** Parashift Technologies
 
 ---
-
