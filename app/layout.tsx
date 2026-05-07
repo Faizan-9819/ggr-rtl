@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans, Bricolage_Grotesque, Poppins } from "next/font/google";
+import {
+  Inter,
+  Plus_Jakarta_Sans,
+  Bricolage_Grotesque,
+  Poppins,
+} from "next/font/google";
 import "./globals.css";
 import Analytics from "./components/Analytics";
 import CookieConsent from "./components/CookieConsent";
@@ -12,7 +17,7 @@ import { LanguageProvider } from "./i18n/LanguageProvider";
 
 const GTM_ID = "GTM-NRP9SSXD";
 const GA_ID = "G-12W07KV2LM";
-
+//
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
