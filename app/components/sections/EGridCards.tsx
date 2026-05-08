@@ -85,7 +85,7 @@ export default function EGridCards() {
             </span>
           </Reveal>
           <Reveal delay={0.05}>
-            <h2 className="mt-[18px] font-poppins text-[clamp(34px,5vw,47px)] font-bold leading-[1.05] tracking-[-1px] text-[var(--color-haiti)]">
+            <h2 className="mt-[18px] font-poppins text-[clamp(34px,5vw,47px)] font-bold leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
               {t({
                 en: "Built for electricians —",
                 nl: "Gebouwd voor elektriciens —",

@@ -255,7 +255,7 @@ export default function ElectricalUse() {
             </span>
           </Reveal>
           <Reveal delay={0.05}>
-            <h2 className="text-center font-poppins font-bold text-[clamp(32px,5vw,44px)] leading-[1.05] tracking-[-1px] text-[var(--color-haiti)]">
+            <h2 className="text-center font-poppins font-bold text-[clamp(32px,5vw,44px)] leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
               <span className="block">
                 {t({ en: "How electricians use", nl: "Hoe elektriciens" })}
               </span>

@@ -102,7 +102,7 @@ export default function ElectricHero({
           </Reveal>
 
           <Reveal delay={0.05}>
-            <p className="mt-[21px] max-w-[440px] font-poppins text-[20px] font-bold leading-[1.07] tracking-[-0.5px] text-[var(--color-haiti)] sm:text-[24px] lg:mx-0">
+            <p className="mt-[21px] max-w-[440px] font-poppins text-[20px] font-bold leading-[1.2] tracking-[-0.5px] text-[var(--color-haiti)] sm:text-[24px] lg:mx-0">
               {t({
                 en: "A complete website, booking & enquiry system built for electricians.",
                 nl: "Een complete website, boekings- en aanvraagsysteem speciaal gebouwd voor elektriciens.",
@@ -111,7 +111,7 @@ export default function ElectricHero({
           </Reveal>
 
           <Reveal delay={0.1}>
-            <h1 className="mt-[18px] font-poppins text-[40px] font-bold leading-[1.08] tracking-[-1.7px] text-[var(--color-haiti)] sm:text-[clamp(44px,6vw,56px)] lg:max-w-[560px] lg:tracking-[-2px]">
+            <h1 className="mt-[18px] font-poppins text-[40px] font-bold leading-[1.15] tracking-[-1.7px] text-[var(--color-haiti)] sm:text-[clamp(44px,6vw,56px)] lg:max-w-[560px] lg:tracking-[-2px]">
               <span className="block">
                 {t({ en: "Stop missing job", nl: "Mis geen klusaanvragen" })}
               </span>

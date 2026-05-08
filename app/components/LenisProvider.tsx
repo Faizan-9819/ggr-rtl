@@ -6,10 +6,11 @@ import Lenis from "lenis";
 export default function LenisProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.1,
       smoothWheel: true,
-      touchMultiplier: 1.1,
+      touchMultiplier: 1.0,
+      wheelMultiplier: 1.0,
+      syncTouch: false,
     });
 
     let rafId = 0;
@@ -19,8 +20,18 @@ export default function LenisProvider({ children }: { children: ReactNode }) {
     }
     rafId = requestAnimationFrame(raf);
 
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(rafId);
+      } else {
+        rafId = requestAnimationFrame(raf);
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
     return () => {
       cancelAnimationFrame(rafId);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       lenis.destroy();
     };
   }, []);

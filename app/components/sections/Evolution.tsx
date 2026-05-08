@@ -158,7 +158,7 @@
 //           </Reveal>
 //           <Reveal delay={0.05}>
 //             <Parallax offset={20}>
-//               <h2 className="max-w-[912px] text-center font-poppins text-[clamp(36px,5vw,44px)] font-bold leading-[1.08] tracking-[-1px] text-[var(--color-haiti)]">
+//               <h2 className="max-w-[912px] text-center font-poppins text-[clamp(36px,5vw,44px)] font-bold leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
 //                 <span className="block">Stop running your business</span>
 //                 <span className="block">from your inbox.</span>
 //               </h2>
@@ -445,7 +445,7 @@ export default function Evolution({
             </span>
           </Reveal>
           <Reveal delay={0.05}>
-            <h2 className="max-w-[912px] text-center font-poppins text-[clamp(36px,5vw,44px)] font-bold leading-[1.08] tracking-[-1px] text-[var(--color-haiti)]">
+            <h2 className="max-w-[912px] text-center font-poppins text-[clamp(36px,5vw,44px)] font-bold leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
               <span className="block">{resolvedTitleLines[0]}</span>
               <span className="block">{resolvedTitleLines[1]}</span>
             </h2>

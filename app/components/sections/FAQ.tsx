@@ -205,7 +205,13 @@ function HelpCard({ onBookClick }: { onBookClick?: () => void }) {
   );
 }
 
-export default function FAQ({ onBookClick }: { onBookClick?: () => void }) {
+export default function FAQ({
+  onBookClick,
+  items,
+}: {
+  onBookClick?: () => void;
+  items?: FaqEntry[];
+}) {
   const { t } = useLanguage();
   return (
     <section id="faq" className="relative bg-white lg:pt-[100px] pt-[60px]">
@@ -227,7 +233,7 @@ export default function FAQ({ onBookClick }: { onBookClick?: () => void }) {
           </Parallax>
         </div>
 
-        <Accordion items={FAQS} />
+        <Accordion items={items ?? FAQS} />
       </div>
     </section>
   );

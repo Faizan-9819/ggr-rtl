@@ -10,7 +10,7 @@ import CTA from "./components/sections/CTA";
 import FAQ from "./components/sections/FAQ";
 import FloatingBlobs from "./components/FloatingBlobs";
 import JsonLd from "./components/JsonLd";
-import { buildFaqJsonLd } from "./lib/faqs";
+import { buildFaqJsonLd, HOME_FAQS } from "./lib/faqs";
 //
 export default function Home() {
   const openLeadForm = () => {
@@ -27,7 +27,7 @@ export default function Home() {
 
   return (
     <main className="relative min-h-screen bg-white overflow-x-hidden pb-[80px] lg:pb-0">
-      <JsonLd data={buildFaqJsonLd()} />
+      <JsonLd data={buildFaqJsonLd(HOME_FAQS)} />
       <FloatingBlobs />
       <Hero onStartClick={openLeadForm} onBookClick={openBookingForm} />
       <ThreePillars />
@@ -36,7 +36,7 @@ export default function Home() {
       <Pricing onStartClick={openLeadForm} />
       <TradesShowcase />
       <CTA onStartClick={openLeadForm} />
-      <FAQ onBookClick={openBookingForm} />
+      <FAQ onBookClick={openBookingForm} items={HOME_FAQS} />
     </main>
   );
 }

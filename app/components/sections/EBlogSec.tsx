@@ -31,7 +31,7 @@ export default function EBlogSec({ posts }: Props) {
             delay={0.05}
             className="flex sm:justify-between sm:items-end flex-col sm:flex-row gap-[10px]"
           >
-            <h2 className="font-poppins text-[clamp(32px,5vw,44px)] font-bold leading-[1.09] tracking-[-1px] text-[var(--color-haiti)]">
+            <h2 className="font-poppins text-[clamp(32px,5vw,44px)] font-bold leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
               {t({ en: "Ideas for growing", nl: "Ideeen om te groeien" })}
               <br />
               <span className="text-grad-brand">

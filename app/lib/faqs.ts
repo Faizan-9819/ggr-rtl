@@ -521,6 +521,198 @@ export const FAQS: FaqEntry[] = [
   },
 ];
 
+export const HOME_FAQS: FaqEntry[] = [
+  {
+    question: {
+      en: "What is Growth Rocket?",
+      nl: "Wat is Growth Rocket?",
+    },
+    answer: {
+      paragraphs: [
+        {
+          en: "Growth Rocket is a simple, managed website solution for small businesses.",
+          nl: "Growth Rocket is een eenvoudige, beheerde website-oplossing voor kleine bedrijven.",
+        },
+        {
+          en: "We build your website, host it, and maintain it — and help you capture enquiries and bookings, all managed in one place.",
+          nl: "Wij maken je website, hosten deze en onderhouden alles — en helpen je om aanvragen en boekingen te ontvangen, allemaal beheerd op één plek.",
+        },
+      ],
+    },
+  },
+  {
+    question: {
+      en: "What is the Growth Rocket Hub?",
+      nl: "Wat is de Growth Rocket Hub?",
+    },
+    answer: {
+      paragraphs: [
+        {
+          en: "The Growth Rocket Hub is your simple business dashboard. It helps you view enquiries, manage bookings, track customer requests, and keep everything organised in one place — without switching between calls, WhatsApp messages, and emails.",
+          nl: "De Growth Rocket Hub is jouw eenvoudige bedrijfsdashboard. Hier kun je aanvragen bekijken, boekingen beheren, klantverzoeken opvolgen en alles overzichtelijk op één plek houden — zonder constant te schakelen tussen telefoontjes, WhatsApp-berichten en e-mails.",
+        },
+      ],
+    },
+  },
+  {
+    question: {
+      en: "Do I really need a website if I already have a Google Business profile?",
+      nl: "Heb ik een website nodig als ik al een Google Bedrijfsprofiel heb?",
+    },
+    answer: {
+      paragraphs: [
+        {
+          en: "A Google Business profile helps people find you. A website helps them understand your services and contact you with confidence.",
+          nl: "Een Google Bedrijfsprofiel helpt mensen je te vinden. Een website helpt klanten je diensten te begrijpen en contact met je op te nemen met vertrouwen.",
+        },
+        {
+          en: "Both work best together — one drives visibility, the other builds trust and helps convert enquiries.",
+          nl: "Beide werken het beste samen — de één zorgt voor zichtbaarheid, de ander voor vertrouwen en aanvragen.",
+        },
+      ],
+    },
+  },
+  {
+    question: {
+      en: "What do I get with Growth Rocket?",
+      nl: "Wat krijg ik met Growth Rocket?",
+    },
+    answer: {
+      paragraphs: [{ en: "You get:", nl: "Je krijgt:" }],
+      bullets: [
+        { en: "A professional website", nl: "Een professionele website" },
+        { en: "Hosting and security", nl: "Hosting en beveiliging" },
+        { en: "Enquiry and booking setup", nl: "Een systeem voor aanvragen en boekingen" },
+        { en: "Ongoing updates and support", nl: "Doorlopende updates en ondersteuning" },
+        { en: "A simple system (Growth Rocket Hub) to manage everything in one place", nl: "Eén overzichtelijke plek om alles te beheren" },
+      ],
+    },
+  },
+  {
+    question: {
+      en: "How long does it take to get my website live?",
+      nl: "Hoe snel staat mijn website online?",
+    },
+    answer: {
+      paragraphs: [
+        {
+          en: "Most websites are ready within a few days once we receive your details.",
+          nl: "De meeste websites staan binnen enkele dagen online zodra we je gegevens hebben ontvangen.",
+        },
+        {
+          en: "We handle everything, so you don't need to manage the process yourself.",
+          nl: "Wij regelen alles, dus je hoeft zelf niets technisch te doen.",
+        },
+      ],
+    },
+  },
+  {
+    question: {
+      en: "Do I need to manage the website myself?",
+      nl: "Moet ik mijn website zelf beheren?",
+    },
+    answer: {
+      paragraphs: [
+        { en: "No.", nl: "Nee." },
+        {
+          en: "We handle setup, updates, and maintenance for you. If you need changes, you can simply request them.",
+          nl: "Wij verzorgen de installatie, updates en het onderhoud. Als je iets wilt aanpassen, kun je dat eenvoudig aan ons doorgeven.",
+        },
+      ],
+    },
+  },
+  {
+    question: {
+      en: "Will this help me get more customers?",
+      nl: "Helpt dit mij om meer klanten te krijgen?",
+    },
+    answer: {
+      paragraphs: [
+        {
+          en: "Growth Rocket makes it easier for customers to find your business, understand your services, and contact you.",
+          nl: "Growth Rocket maakt het makkelijker voor klanten om je bedrijf te vinden, je diensten te begrijpen en contact met je op te nemen.",
+        },
+        {
+          en: "The actual results depend on your location, demand, and how your business operates.",
+          nl: "Het resultaat hangt af van je locatie, vraag in de markt en hoe je bedrijf werkt.",
+        },
+      ],
+    },
+  },
+  {
+    question: {
+      en: "How do enquiries and bookings work?",
+      nl: "Hoe werken aanvragen en boekingen?",
+    },
+    answer: {
+      paragraphs: [
+        {
+          en: "Your website includes simple ways for customers to contact you — such as forms, calls, or messaging.",
+          nl: "Je website bevat eenvoudige manieren waarop klanten contact met je kunnen opnemen — zoals formulieren, bellen of berichten sturen.",
+        },
+        {
+          en: "All enquiries are organised in one place so you can track and respond easily.",
+          nl: "Alle aanvragen worden overzichtelijk op één plek bewaard, zodat je ze makkelijk kunt bijhouden en beantwoorden.",
+        },
+      ],
+    },
+  },
+  {
+    question: {
+      en: "How much does it cost?",
+      nl: "Wat kost het?",
+    },
+    answer: {
+      paragraphs: [
+        {
+          en: "Growth Rocket is offered at a **fixed yearly price**.",
+          nl: "Growth Rocket wordt aangeboden voor een **vaste jaarlijkse prijs**.",
+        },
+        {
+          en: "This includes your website, hosting, and ongoing support — with no hidden charges.",
+          nl: "Dit omvat je website, hosting en doorlopende ondersteuning — zonder verborgen kosten.",
+        },
+      ],
+    },
+  },
+  {
+    question: {
+      en: "Is there a long-term contract?",
+      nl: "Zit ik vast aan een langdurig contract?",
+    },
+    answer: {
+      paragraphs: [
+        {
+          en: "We offer yearly plans.",
+          nl: "We werken met jaarabonnementen.",
+        },
+        {
+          en: "If you're looking for longer-term options, our team can guide you through **multi-year plans** as well.",
+          nl: "Als je liever een langere looptijd wilt, kunnen we je ook begeleiden bij **meerjarige plannen**.",
+        },
+      ],
+    },
+  },
+  {
+    question: {
+      en: "How do I get started?",
+      nl: "Hoe kan ik starten?",
+    },
+    answer: {
+      paragraphs: [
+        {
+          en: "You can fill out a quick form or reach out on WhatsApp.",
+          nl: "Je kunt een kort formulier invullen of contact opnemen via WhatsApp.",
+        },
+        {
+          en: "We'll guide you through the next steps and can even show you a preview of your website.",
+          nl: "We begeleiden je bij de volgende stappen en kunnen je zelfs een voorbeeld van je website laten zien.",
+        },
+      ],
+    },
+  },
+];
+
 function stripBold(text: string) {
   return text.replace(/\*\*(.+?)\*\*/g, "$1");
 }
