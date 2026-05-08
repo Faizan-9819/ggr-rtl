@@ -37,8 +37,8 @@ export default function CTA() {
         <Reveal>
           <h2 className="text-center font-poppins font-bold text-[clamp(34px,5vw,44px)] leading-[1.15] tracking-[-2px] text-[#faf7ff]">
             {t({
-              en: "From €490/year — Everything in one simple system.",
-              nl: "Klaar om overzicht te krijgen?",
+              en: "From €490/year — Everything for Electricians in one simple system.",
+              nl: "Vanaf €490/jaar — Alles voor elektriciens in één eenvoudig systeem.",
             })}
           </h2>
         </Reveal>
@@ -46,7 +46,7 @@ export default function CTA() {
           <p className="text-center font-poppins text-[16px] leading-[1.4] tracking-[0.16px] text-[#faf7ff] max-w-[810px] ">
             {t({
               en: "Website, enquiries, bookings, and one simple dashboard — all in one place.",
-              nl: "Je website laten maken, aanvragen ontvangen en afspraken beheren — alles in één systeem. Binnen 7 dagen online. Zo simpel is het.",
+              nl: "Website, aanvragen, boekingen en één overzichtelijk dashboard — allemaal op één plek.",
             })}
           </p>
         </Reveal>
@@ -55,7 +55,7 @@ export default function CTA() {
             <Button href="#pricing" arrow="up-right">
               {t({
                 en: "View Pricing",
-                nl: "Bekijk de prijzen",
+                nl: "Bekijk prijzen",
               })}
             </Button>
             {/* <Button

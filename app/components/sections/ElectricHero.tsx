@@ -72,7 +72,7 @@ export default function ElectricHero({
 
   const benefits = [
     { en: "Live in 7 days", nl: "Binnen 7 dagen live" },
-    { en: "One fixed yearly price", nl: "Een vaste prijs per jaar" },
+    { en: "One fixed yearly price", nl: "Eén vaste prijs per jaar" },
     { en: "No technical setup", nl: "Geen technische installatie nodig" },
   ];
 
@@ -105,7 +105,7 @@ export default function ElectricHero({
             <p className="mt-[21px] max-w-[440px] font-poppins text-[20px] font-bold leading-[1.07] tracking-[-0.5px] text-[var(--color-haiti)] sm:text-[24px] lg:mx-0">
               {t({
                 en: "A complete website, booking & enquiry system built for electricians.",
-                nl: "Een complete website, boekings- en aanvraagsysteem gebouwd voor elektriciens.",
+                nl: "Een complete website, boekings- en aanvraagsysteem speciaal gebouwd voor elektriciens.",
               })}
             </p>
           </Reveal>
@@ -113,14 +113,14 @@ export default function ElectricHero({
           <Reveal delay={0.1}>
             <h1 className="mt-[18px] font-poppins text-[40px] font-bold leading-[1.08] tracking-[-1.7px] text-[var(--color-haiti)] sm:text-[clamp(44px,6vw,56px)] lg:max-w-[560px] lg:tracking-[-2px]">
               <span className="block">
-                {t({ en: "Stop missing job", nl: "Mis geen klussen" })}
+                {t({ en: "Stop missing job", nl: "Mis geen klusaanvragen" })}
               </span>
               <span className="block">
-                {t({ en: "enquiries.", nl: "aanvragen meer." })}{" "}
+                {t({ en: "enquiries.", nl: "meer." })}{" "}
                 <span className="text-grad-brand">
                   {t({
                     en: "Stay fully booked instead.",
-                    nl: "Blijf volledig volgeboekt.",
+                    nl: "Blijf juist continu volgeboekt.",
                   })}
                 </span>
               </span>
@@ -131,7 +131,7 @@ export default function ElectricHero({
             <p className="mt-[20px] max-w-[470px] font-poppins text-[16px] leading-[1.42] tracking-[0.16px] text-[var(--color-dolphin)] lg:mx-0">
               {t({
                 en: "No more missed calls. No more WhatsApp chaos. Just a simple system that works while you're on-site.",
-                nl: "Geen gemiste oproepen meer. Geen WhatsApp-chaos. Gewoon een simpel systeem dat werkt terwijl jij op locatie bent.",
+                nl: "Geen gemiste oproepen meer. Geen WhatsApp-chaos meer. Gewoon een simpel systeem dat doorwerkt terwijl jij op locatie bezig bent.",
               })}
             </p>
           </Reveal>
@@ -145,7 +145,7 @@ export default function ElectricHero({
               >
                 {t({
                   en: "Start now — it's simple",
-                  nl: "Start nu — zo eenvoudig is het",
+                  nl: "Start vandaag nog — eenvoudig geregeld",
                 })}
               </Button>
               <Button

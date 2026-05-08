@@ -311,121 +311,14 @@ export type FaqEntry = {
 export const FAQS: FaqEntry[] = [
   {
     question: {
-      en: "What is Growth Rocket?",
-      nl: "Wat is Growth Rocket?",
+      en: "What is Growth Rocket for Electricians?",
+      nl: "Wat is Growth Rocket voor elektriciens?",
     },
     answer: {
       paragraphs: [
         {
-          en: "Growth Rocket is a simple, managed website solution for small businesses.",
-          nl: "Growth Rocket is een eenvoudige, beheerde website-oplossing voor kleine bedrijven.",
-        },
-        {
-          en: "We build your website, host it, and maintain it — and help you capture enquiries and bookings, all managed in one place.",
-          nl: "Wij maken je website, hosten deze en onderhouden alles — en helpen je om aanvragen en boekingen te ontvangen, allemaal beheerd op één plek.",
-        },
-      ],
-    },
-  },
-  {
-    question: {
-      en: "Do I really need a website if I already have a Google Business profile?",
-      nl: "Heb ik een website nodig als ik al een Google Bedrijfsprofiel heb?",
-    },
-    answer: {
-      paragraphs: [
-        {
-          en: "A Google Business profile helps people find you. A website helps them understand your services and contact you with confidence.",
-          nl: "Een Google Bedrijfsprofiel helpt mensen je te vinden. Een website helpt klanten je diensten te begrijpen en contact met je op te nemen met vertrouwen.",
-        },
-        {
-          en: "Both work best together — one drives visibility, the other builds trust and helps convert enquiries.",
-          nl: "Beide werken het beste samen — de één zorgt voor zichtbaarheid, de ander voor vertrouwen en aanvragen.",
-        },
-      ],
-    },
-  },
-  {
-    question: {
-      en: "What do I get with Growth Rocket?",
-      nl: "Wat krijg ik met Growth Rocket?",
-    },
-    answer: {
-      paragraphs: [{ en: "You get:", nl: "Je krijgt:" }],
-      bullets: [
-        { en: "A professional website", nl: "Een professionele website" },
-        { en: "Hosting and security", nl: "Hosting en beveiliging" },
-        { en: "Enquiry and booking setup", nl: "Een systeem voor aanvragen en boekingen" },
-        { en: "Ongoing updates and support", nl: "Doorlopende updates en ondersteuning" },
-        { en: "A simple system (Growth Rocket Hub) to manage everything in one place", nl: "Eén overzichtelijke plek om alles te beheren" },
-      ],
-    },
-  },
-  {
-    question: {
-      en: "How long does it take to get my website live?",
-      nl: "Hoe snel staat mijn website online?",
-    },
-    answer: {
-      paragraphs: [
-        {
-          en: "Most websites are ready within a few days once we receive your details.",
-          nl: "De meeste websites staan binnen enkele dagen online zodra we je gegevens hebben ontvangen.",
-        },
-        {
-          en: "We handle everything, so you don’t need to manage the process yourself.",
-          nl: "Wij regelen alles, dus je hoeft zelf niets technisch te doen.",
-        },
-      ],
-    },
-  },
-  {
-    question: {
-      en: "Do I need to manage the website myself?",
-      nl: "Moet ik mijn website zelf beheren?",
-    },
-    answer: {
-      paragraphs: [
-        { en: "No.", nl: "Nee." },
-        {
-          en: "We handle setup, updates, and maintenance for you. If you need changes, you can simply request them.",
-          nl: "Wij verzorgen de installatie, updates en het onderhoud. Als je iets wilt aanpassen, kun je dat eenvoudig aan ons doorgeven.",
-        },
-      ],
-    },
-  },
-  {
-    question: {
-      en: "Will this help me get more customers?",
-      nl: "Helpt dit mij om meer klanten te krijgen?",
-    },
-    answer: {
-      paragraphs: [
-        {
-          en: "Growth Rocket makes it easier for customers to find your business, understand your services, and contact you.",
-          nl: "Growth Rocket maakt het makkelijker voor klanten om je bedrijf te vinden, je diensten te begrijpen en contact met je op te nemen.",
-        },
-        {
-          en: "The actual results depend on your location, demand, and how your business operates.",
-          nl: "Het resultaat hangt af van je locatie, vraag in de markt en hoe je bedrijf werkt.",
-        },
-      ],
-    },
-  },
-  {
-    question: {
-      en: "How do enquiries and bookings work?",
-      nl: "Hoe werken aanvragen en boekingen?",
-    },
-    answer: {
-      paragraphs: [
-        {
-          en: "Your website includes simple ways for customers to contact you — such as forms, calls, or messaging.",
-          nl: "Je website bevat eenvoudige manieren voor klanten om contact op te nemen — zoals formulieren, bellen of berichten sturen.",
-        },
-        {
-          en: "All enquiries and bookings are organised in one place so you can manage them easily.",
-          nl: "Alle aanvragen en boekingen worden overzichtelijk op één plek verzameld, zodat je ze makkelijk kunt beheren.",
+          en: "Growth Rocket is a managed website and enquiry system designed specifically for electricians. It helps you capture job requests, manage bookings, and present your business professionally online — without needing to manage the technical side yourself.",
+          nl: "Growth Rocket is een beheerd website- en aanvraagsysteem speciaal ontwikkeld voor elektriciens. Het helpt je om klusaanvragen op te vangen, boekingen te beheren en je bedrijf professioneel online te presenteren — zonder dat je zelf de technische kant hoeft te regelen.",
         },
       ],
     },
@@ -438,41 +331,148 @@ export const FAQS: FaqEntry[] = [
     answer: {
       paragraphs: [
         {
-          en: "Growth Rocket Hub is your dashboard where you can view enquiries, manage your business details, and keep everything organised in one place.",
-          nl: "De Growth Rocket Hub is je dashboard waar je alle aanvragen en boekingen kunt bekijken, je bedrijfsgegevens kunt beheren en alles overzichtelijk kunt bijhouden.",
+          en: "The Growth Rocket Hub is your simple business dashboard. It helps you view enquiries, manage bookings, track customer requests, and keep everything organised in one place — without switching between calls, WhatsApp messages, and emails.",
+          nl: "De Growth Rocket Hub is jouw eenvoudige bedrijfsdashboard. Hier kun je aanvragen bekijken, boekingen beheren, klantverzoeken opvolgen en alles overzichtelijk op één plek houden — zonder constant te schakelen tussen telefoontjes, WhatsApp-berichten en e-mails.",
         },
       ],
     },
   },
   {
     question: {
-      en: "How much does it cost?",
+      en: "Do I really need a website if customers already call or WhatsApp me?",
+      nl: "Heb ik echt een website nodig als klanten mij al bellen of WhatsAppen?",
+    },
+    answer: {
+      paragraphs: [
+        {
+          en: "Yes. Most customers search online before they contact an electrician. A professional website helps people trust your business, understand your services, and contact you more easily — especially when you’re busy on-site and can’t answer immediately.",
+          nl: "Ja. De meeste klanten zoeken eerst online voordat ze contact opnemen met een elektricien. Een professionele website helpt mensen jouw bedrijf te vertrouwen, je diensten beter te begrijpen en makkelijker contact op te nemen — vooral wanneer jij op locatie werkt en niet direct kunt opnemen.",
+        },
+      ],
+    },
+  },
+  {
+    question: {
+      en: "Can customers still contact me through WhatsApp?",
+      nl: "Kunnen klanten mij nog steeds via WhatsApp bereiken?",
+    },
+    answer: {
+      paragraphs: [
+        {
+          en: "Absolutely. Your website can include WhatsApp contact options, enquiry forms, and booking requests — all designed to make communication easier and more organised.",
+          nl: "Zeker. Je website kan WhatsApp-contact, aanvraagformulieren en boekingsmogelijkheden bevatten — allemaal ontworpen om communicatie makkelijker en overzichtelijker te maken.",
+        },
+      ],
+    },
+  },
+  {
+    question: {
+      en: "What kind of electrical businesses is this built for?",
+      nl: "Voor wat voor soort elektrotechnische bedrijven is dit bedoeld?",
+    },
+    answer: {
+      paragraphs: [
+        {
+          en: "Growth Rocket works for independent electricians, emergency electricians, maintenance companies, installation specialists, and growing electrical service businesses.",
+          nl: "Growth Rocket werkt voor zelfstandige elektriciens, storingsdiensten, onderhoudsbedrijven, installatiespecialisten en groeiende elektrotechnische bedrijven.",
+        },
+      ],
+    },
+  },
+  {
+    question: {
+      en: "Can I show the areas where I work?",
+      nl: "Kan ik laten zien in welke regio’s ik werk?",
+    },
+    answer: {
+      paragraphs: [
+        {
+          en: "Yes. We can structure your website around your actual service areas so customers clearly understand where you operate.",
+          nl: "Ja. We kunnen je website inrichten op basis van jouw werkgebieden, zodat klanten direct zien waar je actief bent.",
+        },
+      ],
+    },
+  },
+  {
+    question: {
+      en: "What happens if I’m busy and miss a call?",
+      nl: "Wat gebeurt er als ik bezig ben en een oproep mis?",
+    },
+    answer: {
+      paragraphs: [
+        {
+          en: "Your website gives customers other ways to contact you — including enquiry forms and booking requests — so potential jobs are less likely to be lost.",
+          nl: "Je website geeft klanten andere manieren om contact op te nemen — zoals aanvraagformulieren en boekingen — waardoor potentiële opdrachten minder snel verloren gaan.",
+        },
+      ],
+    },
+  },
+  {
+    question: {
+      en: "How do bookings and enquiries work?",
+      nl: "Hoe werken boekingen en aanvragen?",
+    },
+    answer: {
+      paragraphs: [
+        {
+          en: "Customers can send job requests or request appointments through your website. All enquiries are organised in one place inside the Growth Rocket Hub.",
+          nl: "Klanten kunnen via je website klusaanvragen sturen of afspraken aanvragen. Alle aanvragen worden overzichtelijk verzameld in de Growth Rocket Hub.",
+        },
+      ],
+    },
+  },
+  {
+    question: {
+      en: "Do I need technical knowledge to use this?",
+      nl: "Heb ik technische kennis nodig om dit te gebruiken?",
+    },
+    answer: {
+      paragraphs: [
+        {
+          en: "No. We handle the setup, hosting, maintenance, and updates for you. You focus on your electrical work — we handle the system behind it.",
+          nl: "Nee. Wij regelen de installatie, hosting, onderhoud en updates voor je. Jij focust op je elektrotechnische werk — wij regelen het systeem erachter.",
+        },
+      ],
+    },
+  },
+  {
+    question: {
+      en: "How long does it take to get my electrician website live?",
+      nl: "Hoe lang duurt het voordat mijn elektricien-website live staat?",
+    },
+    answer: {
+      paragraphs: [
+        {
+          en: "Most electrician websites are ready within a few days after we receive your business details and content.",
+          nl: "De meeste websites voor elektriciens staan binnen enkele dagen live nadat we je bedrijfsinformatie en content hebben ontvangen.",
+        },
+      ],
+    },
+  },
+  {
+    question: {
+      en: "Can I update services or add new information later?",
+      nl: "Kan ik later diensten aanpassen of nieuwe informatie toevoegen?",
+    },
+    answer: {
+      paragraphs: [
+        {
+          en: "Yes. Simply send us the changes you want, and we’ll update the website for you.",
+          nl: "Ja. Stuur ons gewoon de wijzigingen door, dan passen wij de website voor je aan.",
+        },
+      ],
+    },
+  },
+  {
+    question: {
+      en: "How much does Growth Rocket cost?",
       nl: "Wat kost Growth Rocket?",
     },
     answer: {
       paragraphs: [
         {
-          en: "Growth Rocket is offered at a fixed yearly price.",
-          nl: "Growth Rocket werkt met een vaste prijs per jaar.",
-        },
-        {
-          en: "This includes your website, hosting, and ongoing support — with no hidden charges.",
-          nl: "Dit is inclusief je website, hosting en ondersteuning — zonder verborgen kosten.",
-        },
-      ],
-    },
-  },
-  {
-    question: {
-      en: "Will my price change after the first year?",
-      nl: "Verandert de prijs na het eerste jaar?",
-    },
-    answer: {
-      paragraphs: [
-        { en: "No.", nl: "Nee." },
-        {
-          en: "As long as you continue with the same plan, your renewal price remains the same.",
-          nl: "Zolang je hetzelfde pakket blijft gebruiken, blijft de prijs hetzelfde als in het eerste jaar.",
+          en: "Growth Rocket works with a fixed yearly price that includes your website, hosting, maintenance, and support — with no hidden charges.",
+          nl: "Growth Rocket werkt met een vaste jaarlijkse prijs inclusief website, hosting, onderhoud en support — zonder verborgen kosten.",
         },
       ],
     },
@@ -480,72 +480,27 @@ export const FAQS: FaqEntry[] = [
   {
     question: {
       en: "Is there a long-term contract?",
-      nl: "Is er een langlopend contract?",
+      nl: "Zit ik vast aan een langdurig contract?",
     },
     answer: {
       paragraphs: [
         {
-          en: "We offer yearly plans.",
-          nl: "We werken met jaarabonnementen.",
-        },
-        {
-          en: "If you’re looking for longer-term options, our team can guide you through multi-year plans.",
-          nl: "Als je langere afspraken wilt maken, kan ons team je informeren over opties voor meerdere jaren.",
+          en: "We work with yearly plans. If you prefer longer-term options, our team can also guide you through multi-year plans.",
+          nl: "We werken met jaarabonnementen. Als je liever een langere looptijd wilt, kunnen we je ook begeleiden bij meerjarige plannen.",
         },
       ],
     },
   },
   {
     question: {
-      en: "Can I choose a design or template?",
-      nl: "Kan ik een ontwerp of template kiezen?",
-    },
-    answer: {
-      paragraphs: [
-        { en: "Yes.", nl: "Ja." },
-        {
-          en: "We have a range of professional layouts for different industries.",
-          nl: "We hebben verschillende professionele layouts voor diverse branches.",
-        },
-        {
-          en: "Based on your business, we’ll suggest suitable options for you to choose from.",
-          nl: "Op basis van je bedrijf adviseren we passende opties waar je uit kunt kiezen.",
-        },
-      ],
-    },
-  },
-  {
-    question: {
-      en: "What if I don’t see a template for my industry?",
-      nl: "Wat als er geen template is voor mijn branche?",
+      en: "What if I don’t have photos or content for my website yet?",
+      nl: "Wat als ik nog geen foto’s of content voor mijn website heb?",
     },
     answer: {
       paragraphs: [
         {
-          en: "That’s not a problem.",
-          nl: "Dat is geen probleem.",
-        },
-        {
-          en: "We can adapt existing layouts to fit your business.",
-          nl: "We hebben ervaring met verschillende soorten bedrijven en kunnen bestaande layouts aanpassen aan jouw situatie.",
-        },
-      ],
-    },
-  },
-  {
-    question: {
-      en: "Is there a refund policy?",
-      nl: "Is er een terugbetalingsbeleid?",
-    },
-    answer: {
-      paragraphs: [
-        {
-          en: "Since the service is set up on a yearly basis, there are no mid-term refunds.",
-          nl: "Omdat de dienst op jaarbasis wordt aangeboden, zijn er geen tussentijdse terugbetalingen mogelijk.",
-        },
-        {
-          en: "You can choose not to continue from the next year.",
-          nl: "Je kunt er wel voor kiezen om het volgende jaar niet te verlengen.",
+          en: "No problem. We’ll guide you on what’s needed and help structure the website professionally with the information available.",
+          nl: "Geen probleem. We begeleiden je bij wat nodig is en helpen de website professioneel op te bouwen met de informatie die beschikbaar is.",
         },
       ],
     },
@@ -553,17 +508,13 @@ export const FAQS: FaqEntry[] = [
   {
     question: {
       en: "How do I get started?",
-      nl: "Hoe kan ik beginnen?",
+      nl: "Hoe kan ik starten?",
     },
     answer: {
       paragraphs: [
         {
-          en: "You can fill out a quick form or reach out on WhatsApp.",
-          nl: "Je kunt een korte aanvraag indienen via het formulier of contact opnemen via WhatsApp.",
-        },
-        {
-          en: "We’ll guide you step by step and can even show you a preview of your website.",
-          nl: "We begeleiden je stap voor stap en kunnen ook een preview van je website laten zien.",
+          en: "You can contact us through WhatsApp or fill in a simple form. We’ll guide you through the next steps and help you get your system live quickly.",
+          nl: "Je kunt contact opnemen via WhatsApp of een eenvoudig formulier invullen. Daarna begeleiden we je stap voor stap om je systeem snel live te krijgen.",
         },
       ],
     },
