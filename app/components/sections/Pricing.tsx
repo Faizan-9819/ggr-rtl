@@ -451,7 +451,7 @@ export default function Pricing({
 
           <Reveal delay={0.05}>
             <Parallax offset={20}>
-              <h2 className="text-center font-poppins font-bold text-[clamp(32px,5vw,44px)] leading-[1.09] tracking-[-1px] text-[var(--color-haiti)]">
+              <h2 className="text-center font-poppins font-bold text-[clamp(32px,5vw,44px)] leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
                 {t({
                   en: "One yearly price.",
                   nl: "Eén vaste prijs per jaar.",

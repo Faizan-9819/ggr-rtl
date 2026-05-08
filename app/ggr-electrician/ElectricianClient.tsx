@@ -23,30 +23,41 @@ type Props = {
 };
 
 const electricianEvolutionCards = {
-  eyebrow: "Why businesses switch",
-  mainTitle: ["Stop running your business", "from your phone."] as const,
-  description:
-    "Most electricians lose jobs not because of skill - but because of missed communication.",
+  eyebrow: { en: "Why businesses switch", nl: "Waarom bedrijven overstappen" },
+  mainTitle: [
+    { en: "Stop running your business", nl: "Stop met je hele bedrijf runnen" },
+    { en: "from your phone.", nl: "vanaf je telefoon." },
+  ] as const,
+  description: {
+    en: "Most electricians lose jobs not because of skill but because of missed communication.",
+    nl: "De meeste elektriciens verliezen opdrachten niet door gebrek aan vakmanschap, maar door gemiste communicatie.",
+  },
   beforeCard: {
-    label: "Before",
-    title: "Most electricians live with chaos:",
+    label: { en: "Before", nl: "Voorheen" },
+    title: {
+      en: "Most electricians live with chaos:",
+      nl: "Voor veel elektriciens ziet de dagelijkse chaos er zo uit:",
+    },
     items: [
-      "Missed calls while on-site",
-      "WhatsApp messages getting buried",
-      "No clear system to track enquiries",
-      "Endless back-and-forth to schedule jobs",
-      "Outdated or no website",
+      { en: "Missed calls while on-site", nl: "Gemiste oproepen terwijl je op locatie werkt" },
+      { en: "WhatsApp messages getting buried", nl: "WhatsApp-berichten die ondergesneeuwd raken" },
+      { en: "No clear system to track enquiries", nl: "Geen duidelijk systeem om aanvragen bij te houden" },
+      { en: "Endless back-and-forth to schedule jobs", nl: "Eindeloos heen-en-weer berichten om afspraken in te plannen" },
+      { en: "Outdated or no website", nl: "Een verouderde website — of helemaal geen website" },
     ],
   },
   afterCard: {
-    label: "With Growth Rocket",
-    title: "One organised system for everything",
+    label: { en: "With Growth Rocket", nl: "Met Growth Rocket" },
+    title: {
+      en: "One organised system for everything",
+      nl: "Één overzichtelijk systeem voor alles",
+    },
     items: [
-      "Every enquiry captured with the right details",
-      "Clear dashboard - no confusion",
-      "One dashboard - see exactly what needs action",
-      "Professional website, always maintained",
-      "You focus on work - we handle the system",
+      { en: "Every enquiry captured with the right details", nl: "Elke aanvraag wordt netjes opgeslagen met de juiste gegevens" },
+      { en: "Clear dashboard — no confusion", nl: "Een duidelijk dashboard zonder verwarring" },
+      { en: "One dashboard — see exactly what needs action", nl: "Eén dashboard waarop je direct ziet wat aandacht nodig heeft" },
+      { en: "Professional website, always maintained", nl: "Een professionele website die altijd onderhouden wordt" },
+      { en: "You focus on work — we handle the system", nl: "Jij focust op het werk — wij regelen het systeem" },
     ],
   },
 };
@@ -81,13 +92,13 @@ export default function ElectricianClient({ posts }: Props) {
         heading={{
           line1: {
             en: "Everything your electrical business needs.",
-            nl: "Alles wat je elektrisch bedrijf nodig heeft.",
+            nl: "Alles wat jouw elektrotechnisch bedrijf nodig heeft.",
           },
           line2: { en: "In one place.", nl: "Op één plek." },
         }}
         subheading={{
           en: "Nine core capabilities that come standard with every Growth Rocket plan.",
-          nl: "Negen kernfuncties die standaard bij elk Growth Rocket-pakket horen.",
+          nl: "Negen essentiële functies die standaard inbegrepen zijn bij elk Growth Rocket pakket.",
         }}
         features={[
           {
@@ -95,15 +106,15 @@ export default function ElectricianClient({ posts }: Props) {
             title: { en: "Professional website", nl: "Professionele website" },
             desc: {
               en: "Designed, built, and deployed — a site that feels made for your business.",
-              nl: "Ontworpen, gebouwd en live gezet — een website die bij jouw bedrijf past.",
+              nl: "Ontworpen, gebouwd en live gezet als een website die echt past bij jouw bedrijf.",
             },
           },
           {
             icon: "/figma/feat-2.svg",
-            title: { en: "Enquiry capture", nl: "Aanvragen vastleggen" },
+            title: { en: "Enquiry capture", nl: "Aanvraagregistratie" },
             desc: {
               en: "Capture the right details for every electrical job.",
-              nl: "Leg de juiste details vast voor elke elektrische klus.",
+              nl: "Verzamel direct de juiste gegevens voor elke elektrotechnische opdracht.",
             },
           },
           {
@@ -111,7 +122,7 @@ export default function ElectricianClient({ posts }: Props) {
             title: { en: "Booking system", nl: "Boekingssysteem" },
             desc: {
               en: "Let customers pick a time — confirmed automatically, zero back-and-forth.",
-              nl: "Laat klanten zelf een tijd kiezen — automatisch bevestigd.",
+              nl: "Laat klanten zelf een tijd kiezen met automatische bevestiging, zonder eindeloos heen-en-weer contact.",
             },
           },
           {
@@ -119,7 +130,7 @@ export default function ElectricianClient({ posts }: Props) {
             title: { en: "WhatsApp connect", nl: "WhatsApp-koppeling" },
             desc: {
               en: "A one-tap chat button for urgent enquiries and quick communication.",
-              nl: "Een chatknop voor dringende aanvragen en snelle communicatie.",
+              nl: "Een directe chatknop voor spoedaanvragen en snelle communicatie.",
             },
           },
           {
@@ -135,7 +146,7 @@ export default function ElectricianClient({ posts }: Props) {
             title: { en: "EU hosting + SSL", nl: "EU-hosting + SSL" },
             desc: {
               en: "Secure European hosting, GDPR-ready, fully managed.",
-              nl: "Veilige Europese hosting, AVG-proof, volledig beheerd.",
+              nl: "Veilige Europese hosting, AVG-proof en volledig beheerd.",
             },
           },
           {
@@ -143,7 +154,7 @@ export default function ElectricianClient({ posts }: Props) {
             title: { en: "Content updates", nl: "Contentupdates" },
             desc: {
               en: "Send us changes, we make them. No dashboard to learn, no wait.",
-              nl: "Stuur je wijzigingen, wij regelen het. Geen dashboard nodig.",
+              nl: "Stuur je wijzigingen naar ons, wij regelen de rest. Geen ingewikkeld dashboard, geen wachttijden.",
             },
           },
           {
@@ -151,15 +162,15 @@ export default function ElectricianClient({ posts }: Props) {
             title: { en: "Monthly maintenance", nl: "Maandelijks onderhoud" },
             desc: {
               en: "Updates, backups, security — handled for you every single month.",
-              nl: "Updates, back-ups en beveiliging — elke maand geregeld.",
+              nl: "Updates, back-ups en beveiliging worden elke maand volledig voor je geregeld.",
             },
           },
           {
             icon: "/figma/feat-9.svg",
-            title: { en: "Ticket support", nl: "Ticketondersteuning" },
+            title: { en: "Ticket support", nl: "Ticket support" },
             desc: {
               en: "Email and ticket support from people who understand your system.",
-              nl: "E-mail- en ticketondersteuning van mensen die jouw systeem kennen.",
+              nl: "E-mail- en ticketsupport van mensen die jouw systeem écht begrijpen.",
             },
           },
         ]}

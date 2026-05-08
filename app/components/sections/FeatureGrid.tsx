@@ -140,7 +140,7 @@ export default function FeatureGrid({
             </span>
           </Reveal>
           <Reveal delay={0.05}>
-            <h2 className="text-center font-poppins font-bold text-[clamp(32px,5vw,44px)] leading-[1.09] tracking-[-1px] text-[var(--color-haiti)]">
+            <h2 className="text-center font-poppins font-bold text-[clamp(32px,5vw,44px)] leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
               <span className="block">{t(resolvedHeading.line1)}</span>
               <span className="block text-grad-brand">
                 {t(resolvedHeading.line2)}

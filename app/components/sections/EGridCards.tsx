@@ -17,10 +17,10 @@ type Card = {
 const CARDS: Card[] = [
   {
     icon: CalendarDays,
-    title: { en: "Scheduled service jobs", nl: "Geplande serviceklussen" },
+    title: { en: "Scheduled service jobs", nl: "Ingeplande serviceklussen" },
     desc: {
       en: "Customers book a slot that fits, without back-and-forth.",
-      nl: "Klanten boeken zelf een moment dat past, zonder heen-en-weer berichten.",
+      nl: "Klanten boeken zelf een passend moment, zonder eindeloos heen-en-weer contact.",
     },
     tone: "bg-[#FFF1E7] border-[#FFD9BF]",
     iconColor: "text-[#E8742B]",
@@ -28,10 +28,10 @@ const CARDS: Card[] = [
   },
   {
     icon: MapPin,
-    title: { en: "Local service areas", nl: "Lokale servicegebieden" },
+    title: { en: "Local service areas", nl: "Lokale werkgebieden" },
     desc: {
-      en: "Structure your service areas properly - so your website reflects where you actually operate.",
-      nl: "Zet je servicegebieden helder neer, zodat je website laat zien waar je echt werkt.",
+      en: "Structure your service areas properly — so your website reflects where you actually operate.",
+      nl: "Richt je servicegebieden goed in, zodat je website duidelijk laat zien waar je daadwerkelijk actief bent.",
     },
     tone: "bg-[#FFF1E7] border-[#FFD9BF]",
     iconColor: "text-[#E8742B]",
@@ -39,10 +39,10 @@ const CARDS: Card[] = [
   },
   {
     icon: Zap,
-    title: { en: "Emergency callouts", nl: "Spoedaanvragen" },
+    title: { en: "Emergency callouts", nl: "Spoedoproepen" },
     desc: {
-      en: "Urgent enquiries get through - even when you're mid-job.",
-      nl: "Spoedaanvragen komen binnen, ook wanneer je midden in een klus zit.",
+      en: "Urgent enquiries get through — even when you're mid-job.",
+      nl: "Dringende aanvragen komen gewoon binnen, zelfs terwijl je midden in een klus zit.",
     },
     tone: "bg-[#F0E7FF] border-[#D9C6FF]",
     iconColor: "text-[var(--color-violet-42)]",
@@ -50,10 +50,10 @@ const CARDS: Card[] = [
   },
   {
     icon: FileText,
-    title: { en: "Quote-based work", nl: "Werk op offertebasis" },
+    title: { en: "Quote-based work", nl: "Offertewerk" },
     desc: {
       en: "Capture the right job details for an accurate, fast quote.",
-      nl: "Verzamel de juiste klusgegevens voor een snelle, duidelijke offerte.",
+      nl: "Verzamel direct de juiste informatie voor een snelle en nauwkeurige offerte.",
     },
     tone: "bg-[#E9F8EF] border-[#BDE8CF]",
     iconColor: "text-[#278F55]",
@@ -63,8 +63,8 @@ const CARDS: Card[] = [
     icon: RefreshCw,
     title: { en: "Repeat customers", nl: "Terugkerende klanten" },
     desc: {
-      en: "Keep every contact on record - easy follow-ups, easy rebookings.",
-      nl: "Bewaar elk contact overzichtelijk, met simpele opvolging en herboekingen.",
+      en: "Keep every contact on record — easy follow-ups, easy rebookings.",
+      nl: "Bewaar alle contactgegevens overzichtelijk voor makkelijke opvolging en snelle herhaalboekingen.",
     },
     tone: "bg-[#E9F1FF] border-[#C6DAFF]",
     iconColor: "text-[#3F74DF]",
@@ -81,20 +81,20 @@ export default function EGridCards() {
         <div className="max-w-[520px]">
           <Reveal>
             <span className="font-poppins text-[12px] font-semibold uppercase leading-[18px] tracking-[2px] text-[#9A2BA4]">
-              {t({ en: "Built for the trade", nl: "Gemaakt voor het vak" })}
+              {t({ en: "Built for the trade", nl: "Gebouwd voor het vak" })}
             </span>
           </Reveal>
           <Reveal delay={0.05}>
-            <h2 className="mt-[18px] font-poppins text-[clamp(34px,5vw,47px)] font-bold leading-[1.05] tracking-[-1px] text-[var(--color-haiti)]">
+            <h2 className="mt-[18px] font-poppins text-[clamp(34px,5vw,47px)] font-bold leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
               {t({
-                en: "Built for electricians -",
-                nl: "Gemaakt voor elektriciens -",
+                en: "Built for electricians —",
+                nl: "Gebouwd voor elektriciens —",
               })}
               <br />
               <span className="text-grad-brand">
                 {t({
                   en: "not generic businesses.",
-                  nl: "niet voor generieke bedrijven.",
+                  nl: "niet voor algemene bedrijven.",
                 })}
               </span>
             </h2>
@@ -102,8 +102,8 @@ export default function EGridCards() {
           <Reveal delay={0.1}>
             <p className="mt-[22px] max-w-[440px] font-poppins text-[15px] leading-[1.45] tracking-[0.1px] text-[var(--color-dolphin)]">
               {t({
-                en: "Growth Rocket is designed around how electrical businesses actually work - from emergency callouts at 10pm to recurring maintenance with your best clients.",
-                nl: "Growth Rocket is ontworpen rond hoe elektriciens echt werken - van spoedklussen in de avond tot terugkerend onderhoud voor vaste klanten.",
+                en: "Growth Rocket is designed around how electrical businesses actually work — from emergency callouts at 10pm to recurring maintenance with your best clients.",
+                nl: "Growth Rocket is ontwikkeld rondom hoe elektrotechnische bedrijven écht werken — van spoedoproepen om 22:00 uur tot terugkerend onderhoud voor vaste klanten.",
               })}
             </p>
           </Reveal>

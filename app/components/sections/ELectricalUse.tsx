@@ -114,7 +114,7 @@ function BookingMock() {
         <FormField tone="filled">Service needed?</FormField>
         <div className="rounded-[4px] bg-[var(--color-amber-500)] px-[10px] py-[7px] text-center">
           <span className="font-sans font-bold text-[9px] leading-[13.5px] text-white">
-            Send enquiry →
+            Send enquiry
           </span>
         </div>
       </div>
@@ -250,17 +250,17 @@ export default function ElectricalUse() {
             <span className="font-poppins font-semibold uppercase text-[13px] leading-[19.5px] tracking-[2px] text-[var(--color-violet-42)]">
               {t({
                 en: "The customer journey",
-                nl: "Het Growth Rocket systeem",
+                nl: "De klantreis",
               })}
             </span>
           </Reveal>
           <Reveal delay={0.05}>
-            <h2 className="text-center font-poppins font-bold text-[clamp(32px,5vw,44px)] leading-[1.05] tracking-[-1px] text-[var(--color-haiti)]">
+            <h2 className="text-center font-poppins font-bold text-[clamp(32px,5vw,44px)] leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
               <span className="block">
-                {t({ en: "How electricians use", nl: "Drie onderdelen." })}
+                {t({ en: "How electricians use", nl: "Hoe elektriciens" })}
               </span>
               <span className="block text-grad-brand">
-                {t({ en: "Growth Rocket.", nl: "Eén compleet systeem." })}
+                {t({ en: "Growth Rocket.", nl: "Growth Rocket gebruiken." })}
               </span>
             </h2>
           </Reveal>
@@ -268,7 +268,7 @@ export default function ElectricalUse() {
             <p className="text-center font-poppins text-[16px] leading-[1.4] tracking-[0.16px] text-[var(--color-dolphin)] max-w-[840px]">
               {t({
                 en: "From the first Google search to the job getting done — every step handled in one simple flow.",
-                nl: "Een website die voor je werkt, een manier om aanvragen en boekingen vast te leggen, en één plek om alles te beheren.",
+                nl: "Van de eerste Google-zoekopdracht tot het afronden van de klus — alles verloopt in één eenvoudig proces.",
               })}
             </p>
           </Reveal>
@@ -281,7 +281,7 @@ export default function ElectricalUse() {
             eyebrow={
               <>
                 <span className="text-black">01</span>{" "}
-                {t({ en: "Step one", nl: "Website" })}
+                {t({ en: "Step one", nl: "Stap één" })}
               </>
             }
             eyebrowColor="var(--color-violet-42)"
@@ -289,15 +289,15 @@ export default function ElectricalUse() {
               <>
                 {t({
                   en: "Get seen.",
-                  nl: "Professionele website",
+                  nl: "Word gevonden.",
                 })}
                 <br />
-                {t({ en: "Get chosen.", nl: "— volledig beheerd." })}
+                {t({ en: "Get chosen.", nl: "Word gekozen." })}
               </>
             }
             body={t({
               en: "When customers are searching for electrical services, your business is presented clearly — helping them choose you.",
-              nl: "Mobielvriendelijk, veilig en altijd up-to-date. Wij bouwen je website, hosten deze en onderhouden alles — zonder dat jij technische kennis nodig hebt.",
+              nl: "Als klanten zoeken naar elektrische diensten, wordt jouw bedrijf duidelijk gepresenteerd — zodat ze voor jou kiezen.",
             })}
             bg="#fff"
             borderColor="var(--color-violet-98)"
@@ -309,7 +309,7 @@ export default function ElectricalUse() {
             eyebrow={
               <>
                 <span className="text-black">02</span>{" "}
-                {t({ en: "Step two", nl: "Aanvragen & boekingen" })}
+                {t({ en: "Step two", nl: "Stap twee" })}
               </>
             }
             eyebrowColor="var(--color-violet-42)"
@@ -317,15 +317,15 @@ export default function ElectricalUse() {
               <>
                 {t({
                   en: "They book or",
-                  nl: "Professionele website",
+                  nl: "Ze boeken direct of",
                 })}
                 <br />
-                {t({ en: "send a request.", nl: "— volledig beheerd." })}
+                {t({ en: "send a request.", nl: "sturen een aanvraag." })}
               </>
             }
             body={t({
               en: "Customers pick a time or submit a job enquiry — even after hours.",
-              nl: "Mobielvriendelijk, veilig en altijd up-to-date. Wij bouwen je website, hosten deze en onderhouden alles — zonder dat jij technische kennis nodig hebt.",
+              nl: "Klanten kiezen een tijd of sturen een klusaanvraag — ook buiten kantooruren.",
             })}
             bg="#fff"
             borderColor="var(--color-violet-98)"
@@ -336,8 +336,8 @@ export default function ElectricalUse() {
             arrowIcon="/figma/tick.svg"
             eyebrow={
               <>
-                <span className="text-black">01</span>{" "}
-                {t({ en: "Step one", nl: "Website" })}
+                <span className="text-black">03</span>{" "}
+                {t({ en: "Step three", nl: "Stap drie" })}
               </>
             }
             eyebrowColor="var(--color-violet-42)"
@@ -345,15 +345,15 @@ export default function ElectricalUse() {
               <>
                 {t({
                   en: "You see it all",
-                  nl: "You see it all",
+                  nl: "Jij ziet alles",
                 })}
                 <br />
-                {t({ en: "in one place.", nl: "— volledig beheerd." })}
+                {t({ en: "in one place.", nl: "op één centrale plek." })}
               </>
             }
             body={t({
               en: "You respond, schedule, and get the job done — without missing anything.",
-              nl: "You respond, schedule, and get the job done — without missing anything.",
+              nl: "Jij reageert, plant in en rondt de klus af — zonder iets te missen.",
             })}
             bg="#fff"
             borderColor="var(--color-violet-98)"
