@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useSpring, useTransform, useMotionValue } from "framer-motion";
+import { useEffect } from "react";
 import Reveal from "../Reveal";
 import Parallax from "../Parallax";
 import Button from "../ui/Button";
@@ -37,25 +38,6 @@ function HeroCard() {
   );
 }
 
-function CalendarWidget() {
-  return (
-    <motion.div
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ delay: 0.6, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      className="hidden lg:block absolute right-[-60px] top-[290px] w-[200px] h-[200px] overflow-hidden z-0"
-    >
-      <Image
-        src="/figma/calender.svg"
-        alt=""
-        width={200}
-        height={200}
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-      />
-    </motion.div>
-  );
-}
-
 export default function Hero({
   onStartClick,
   onBookClick,
@@ -64,6 +46,37 @@ export default function Hero({
   onBookClick?: () => void;
 }) {
   const { t } = useLanguage();
+
+  // Normalized mouse position -1..1
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+
+  useEffect(() => {
+    const onMove = (e: MouseEvent) => {
+      mx.set((e.clientX / window.innerWidth) * 2 - 1);
+      my.set((e.clientY / window.innerHeight) * 2 - 1);
+    };
+    window.addEventListener("mousemove", onMove, { passive: true });
+    return () => window.removeEventListener("mousemove", onMove);
+  }, [mx, my]);
+
+  // Shared spring — snappy but still smooth
+  const sx = useSpring(mx, { stiffness: 100, damping: 16, mass: 0.5 });
+  const sy = useSpring(my, { stiffness: 100, damping: 16, mass: 0.5 });
+
+  // Each element gets its own transform from the same spring (reverse = negate)
+  const blob1X = useTransform(sx, (v) => v * -38);
+  const blob1Y = useTransform(sy, (v) => v * -28);
+
+  const blob2X = useTransform(sx, (v) => v * 28);
+  const blob2Y = useTransform(sy, (v) => v * 22);
+
+  const calX = useTransform(sx, (v) => v * -22);
+  const calY = useTransform(sy, (v) => v * -16);
+
+  const tiktokX = useTransform(sx, (v) => v * 18);
+  const tiktokY = useTransform(sy, (v) => v * 14);
+
   return (
     <section
       id="top"
@@ -73,28 +86,46 @@ export default function Hero({
           "linear-gradient(to bottom, #ffffff 0%, var(--color-violet-98) 100%)",
       }}
     >
-      {/* <span className="hero-border-l bg-[rgba(148,163,184,.2)]" />
-      <span className="hero-border-r bg-[rgba(148,163,184,.2)]" /> */}
-
-      <div
+      {/* violet blob */}
+      <motion.div
         aria-hidden
-        className="pointer-events-none absolute top-[407px] -right-[101px] w-[289px] h-[270px] opacity-80"
+        className="pointer-events-none absolute top-[407px] -right-[201px] w-[589px] h-[470px] opacity-80"
         style={{
           background:
             "radial-gradient(50% 50% at 50% 50%, rgba(124,58,237,0.45) 0%, rgba(124,58,237,0) 70%)",
+          x: blob1X,
+          y: blob1Y,
         }}
       />
-      <div
+      {/* amber blob */}
+      <motion.div
         aria-hidden
         className="pointer-events-none absolute -top-[110px] -left-[137px] w-[396px] h-[422px] rotate-[37deg] opacity-70"
         style={{
           background:
             "radial-gradient(50% 50% at 50% 50%, rgba(254,215,170,0.6) 0%, rgba(254,215,170,0) 70%)",
+          x: blob2X,
+          y: blob2Y,
         }}
       />
 
       <div className="fix border-x-2 border-[rgba(148,163,184,.2)] relative lg:pt-[60px] pt-[60px]">
-        <CalendarWidget />
+        {/* Calendar widget — inline to receive mouse values */}
+        <motion.div
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.6, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="hidden lg:block absolute right-[-60px] top-[290px] w-[200px] h-[200px] overflow-hidden z-0"
+          style={{ x: calX, y: calY }}
+        >
+          <Image
+            src="/figma/calender.svg"
+            alt=""
+            width={200}
+            height={200}
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+          />
+        </motion.div>
 
         <Reveal>
           <div className="flex justify-center">
@@ -102,7 +133,10 @@ export default function Hero({
               <span className="chip-badge px-5 pt-1.5 pb-1 inline-flex items-center justify-center rounded-[10px]">
                 {t({ en: "NEW", nl: "NIEUW" })}
               </span>
-              {t({ en: "Now with booking & Hub dashboard", nl: "Nu met boekingssysteem en Hub-dashboard" })}
+              {t({
+                en: "Now with booking & Hub dashboard",
+                nl: "Nu met boekingssysteem en Hub-dashboard",
+              })}
             </span>
           </div>
         </Reveal>
@@ -163,7 +197,7 @@ export default function Hero({
                 className="w-full sm:w-auto"
               >
                 {t({
-                  en: "Start now — it’s simple",
+                  en: "Start now — it's simple",
                   nl: "Start nu — zo eenvoudig is het",
                 })}
               </Button>
@@ -214,6 +248,8 @@ export default function Hero({
           style={{
             backgroundImage:
               "linear-gradient(135deg, rgba(255,212,206,.3) 0%, rgba(255,255,255,.157) 48%, rgba(255,237,234,.3) 100%)",
+            x: tiktokX,
+            y: tiktokY,
           }}
         >
           <Image

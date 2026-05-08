@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { ChevronDown, Check, Loader2, X } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageProvider";
 import type { Translation } from "../i18n/config";
+import { lenisStop, lenisStart } from "./LenisProvider";
 
 interface LeadFormProps {
   isOpen: boolean;
@@ -87,16 +88,13 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
     websiteUrl: "",
   });
 
-  // Prevent scroll when modal is open (fixed-body trick — no layout shift)
   useEffect(() => {
     if (isOpen) {
-      const scrollY = window.scrollY;
-      document.body.style.top = `-${scrollY}px`;
-      document.body.classList.add("scroll-locked");
+      lenisStop();
+      document.body.style.overflow = "hidden";
       return () => {
-        document.body.classList.remove("scroll-locked");
-        document.body.style.top = "";
-        window.scrollTo(0, scrollY);
+        document.body.style.overflow = "";
+        lenisStart();
       };
     }
   }, [isOpen]);

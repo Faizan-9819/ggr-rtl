@@ -3,6 +3,7 @@ import { useLanguage } from "../i18n/LanguageProvider";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Button from "./ui/Button";
+import { lenisStop, lenisStart } from "./LenisProvider";
 
 interface BookingFormProps {
   isOpen: boolean;
@@ -257,16 +258,13 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
     return () => window.clearTimeout(t);
   }, [isOpen]);
 
-  // Lock body scroll (fixed-body trick — no layout shift)
   useEffect(() => {
     if (isOpen) {
-      const scrollY = window.scrollY;
-      document.body.style.top = `-${scrollY}px`;
-      document.body.classList.add("scroll-locked");
+      lenisStop();
+      document.body.style.overflow = "hidden";
       return () => {
-        document.body.classList.remove("scroll-locked");
-        document.body.style.top = "";
-        window.scrollTo(0, scrollY);
+        document.body.style.overflow = "";
+        lenisStart();
       };
     }
   }, [isOpen]);

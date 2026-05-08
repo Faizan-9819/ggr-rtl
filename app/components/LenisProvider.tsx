@@ -3,15 +3,27 @@
 import { ReactNode, useEffect } from "react";
 import Lenis from "lenis";
 
+// Global singleton so modals can stop/start lenis without a context
+let _lenis: Lenis | null = null;
+
+export function lenisStop() {
+  _lenis?.stop();
+}
+export function lenisStart() {
+  _lenis?.start();
+}
+
 export default function LenisProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const lenis = new Lenis({
-      lerp: 0.1,
+      lerp: 0.08,
       smoothWheel: true,
-      touchMultiplier: 1.0,
-      wheelMultiplier: 1.0,
+      wheelMultiplier: 1,
+      touchMultiplier: 1,
       syncTouch: false,
     });
+
+    _lenis = lenis;
 
     let rafId = 0;
     function raf(time: number) {
@@ -20,19 +32,10 @@ export default function LenisProvider({ children }: { children: ReactNode }) {
     }
     rafId = requestAnimationFrame(raf);
 
-    const onVisibilityChange = () => {
-      if (document.hidden) {
-        cancelAnimationFrame(rafId);
-      } else {
-        rafId = requestAnimationFrame(raf);
-      }
-    };
-    document.addEventListener("visibilitychange", onVisibilityChange);
-
     return () => {
       cancelAnimationFrame(rafId);
-      document.removeEventListener("visibilitychange", onVisibilityChange);
       lenis.destroy();
+      _lenis = null;
     };
   }, []);
 
