@@ -36,6 +36,14 @@ export async function detectInitialLocale(): Promise<Locale> {
   const fromProxy = headerList.get("x-locale");
   if (isLocale(fromProxy)) return fromProxy;
 
+  // Detect from URL path — /nl or /nl/* means Dutch regardless of cookie/header
+  const pathname =
+    headerList.get("x-pathname") ??
+    headerList.get("x-invoke-path") ??
+    headerList.get("x-matched-path") ??
+    "";
+  if (pathname === "/nl" || pathname.startsWith("/nl/")) return "nl";
+
   const cookieLocale = cookieStore.get(LOCALE_COOKIE)?.value;
   if (isLocale(cookieLocale)) return cookieLocale;
 

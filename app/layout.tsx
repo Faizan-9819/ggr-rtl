@@ -47,25 +47,30 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Growth Rocket - Not just a website. A complete business system.",
+  icons: { icon: "/favicon.ico" },
+  title: "Professional Websites for Small Businesses | Growth Rocket",
   description:
-    "Your website, your enquiries, and your bookings - all in one managed system. Built for small businesses who want simple, not complicated.",
+    "A professional website for your small business — built, hosted and managed for you. Fixed yearly price, live in 7 days. See how it works.",
   alternates: {
     canonical: "/",
+    languages: {
+      en: `${SITE_URL}/`,
+      nl: `${SITE_URL}/nl/`,
+    },
   },
   openGraph: {
     type: "website",
     url: SITE_URL,
     siteName: "Growth Rocket",
-    title: "Growth Rocket - Not just a website. A complete business system.",
+    title: "Professional Websites for Small Businesses | Growth Rocket",
     description:
-      "Your website, your enquiries, and your bookings - all in one managed system. Built for small businesses who want simple, not complicated.",
+      "A professional website for your small business — built, hosted and managed for you. Fixed yearly price, live in 7 days. See how it works.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Growth Rocket - Not just a website. A complete business system.",
+    title: "Professional Websites for Small Businesses | Growth Rocket",
     description:
-      "Your website, your enquiries, and your bookings - all in one managed system. Built for small businesses who want simple, not complicated.",
+      "A professional website for your small business — built, hosted and managed for you. Fixed yearly price, live in 7 days. See how it works.",
   },
 };
 

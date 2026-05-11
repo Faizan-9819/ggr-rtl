@@ -3,9 +3,11 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useState,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
 import { LOCALE_COOKIE, type Locale, type Translation } from "./config";
 
 type LanguageContextValue = {
@@ -29,7 +31,15 @@ export function LanguageProvider({
   initialLocale: Locale;
   children: ReactNode;
 }) {
+  const pathname = usePathname();
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
+
+  useEffect(() => {
+    const next: Locale =
+      pathname === "/nl" || pathname.startsWith("/nl/") ? "nl" : "en";
+    setLocaleState(next);
+    if (typeof document !== "undefined") document.documentElement.lang = next;
+  }, [pathname]);
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);

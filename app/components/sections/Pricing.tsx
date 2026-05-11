@@ -26,6 +26,7 @@ type Plan = {
   cardBg: string;
   cardBorder: string;
   recommended?: boolean;
+  recommendedLabel?: string;
 };
 
 const getPlans = (t: any): Plan[] => [
@@ -40,7 +41,7 @@ const getPlans = (t: any): Plan[] => [
     priceColor: "#263040",
     strike: "€349",
     strikeColor: "#6b7280",
-    period: "per year",
+    period: t({ en: "per year", nl: "per jaar" }),
     periodColor: "var(--color-dolphin)",
     divider: "var(--color-slate-200)",
     checkBg: "#efe7fb",
@@ -55,7 +56,7 @@ const getPlans = (t: any): Plan[] => [
         en: "WhatsApp enquiry connect",
         nl: "WhatsApp-koppeling voor aanvragen",
       }),
-      "Secure EU hosting + SSL",
+      t({ en: "Secure EU hosting + SSL", nl: "Veilige EU-hosting + SSL" }),
       t({ en: "GDPR-compliant setup", nl: "AVG-proof installatie" }),
       t({ en: "Monthly maintenance", nl: "Maandelijks onderhoud" }),
     ],
@@ -75,14 +76,14 @@ const getPlans = (t: any): Plan[] => [
     priceColor: "#ffffff",
     strike: "€690",
     strikeColor: "rgba(255,255,255,0.35)",
-    period: "per year",
+    period: t({ en: "per year", nl: "per jaar" }),
     periodColor: "#d1d5db",
     divider: "rgba(255,255,255,0.1)",
     checkBg: "rgba(255,229,102,0.2)",
     checkColor: "var(--color-amber-200)",
     textColor: "#d1d5db",
     features: [
-      "Everything in Basic +",
+      t({ en: "Everything in Basic +", nl: "Alles uit Basic +" }),
       t({ en: "Up to 8-page website", nl: "Tot 8 pagina’s website" }),
       t({
         en: "Booking & appointment system",
@@ -93,13 +94,14 @@ const getPlans = (t: any): Plan[] => [
         nl: "Growth Rocket Hub-dashboard",
       }),
       t({ en: "30-sec intro video", nl: "Introvideo van 30 seconden" }),
-      "Free .com domain (1st year)",
+      t({ en: "Free .com domain (1st year)", nl: "Gratis .com domein (1e jaar)" }),
     ],
     button: t({ en: "Start with Pro", nl: "Start met Pro" }),
     buttonVariant: "filled-white",
     cardBg: "#160e30",
     cardBorder: "#160e30",
     recommended: true,
+    recommendedLabel: t({ en: "Recommended", nl: "Aanbevolen" }),
   },
   {
     eyebrow: "Custom",
@@ -174,7 +176,7 @@ function PlanCard({
           aria-hidden
           className="absolute left-[26px] -top-[13px] rounded-[100px] px-[14px] py-[4px] font-sans font-bold text-[10px] leading-[15px] tracking-[0.3px] bg-[var(--color-amber-200)] text-[var(--color-violet-21)]"
         >
-          Recommended
+          {p.recommendedLabel}
         </span>
       )}
 
@@ -320,8 +322,8 @@ function AccordionPlanCard({
                 {p.eyebrow}
               </span>
               {p.recommended && (
-                <span className="rounded-full bg-[var(--color-amber-200)] text-[var(--color-violet-21)] text-[10px] font-bold px-3 py-0.5 tracking-wider">
-                  RECOMMENDED
+                <span className="rounded-full bg-[var(--color-amber-200)] text-[var(--color-violet-21)] text-[10px] font-bold px-3 py-0.5 tracking-wider uppercase">
+                  {p.recommendedLabel}
                 </span>
               )}
             </div>

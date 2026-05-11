@@ -66,6 +66,7 @@ function useDebouncedValue<T>(value: T, delay: number): T {
 
 function FeaturedPost({ post }: { post: BlogPost }) {
   const { locale } = useLanguage();
+  const ui = BLOG_UI[locale] ?? BLOG_UI.en;
   const primaryCat = getPrimaryCategory(post);
   const { color, bg } = getCategoryStyle(primaryCat);
   const initials = post.authorName
@@ -106,7 +107,7 @@ function FeaturedPost({ post }: { post: BlogPost }) {
               {primaryCat}
             </div>
             <div className="text-[11px] font-bold text-[#9a97ab] tracking-[1.54px] uppercase">
-              FEATURED · {post.readTime.replace(" read", "")} READ
+              {ui.featuredLabel} · {post.readTime.replace(" read", "").replace(" lezen", "").replace(" min", "")} {ui.featuredLabel}
             </div>
           </div>
           <h2 className="text-[22px] sm:text-[28px] 2xl:text-[38px] font-extrabold tracking-[-0.5px] 2xl:tracking-[-0.76px] leading-[1.15] 2xl:leading-[41px] mb-[14px] 2xl:mb-[16px] text-[#0d0b1f]">
@@ -132,7 +133,7 @@ function FeaturedPost({ post }: { post: BlogPost }) {
             href={localizedHref(`/blog/${post.slug}`, locale)}
             className="btn btn--primary btn--md self-start shadow-[0px_6px_18px_-8px_rgba(107,44,201,0.6)]"
           >
-            <span className="btn__label">Read the article</span>
+            <span className="btn__label">{ui.readArticle}</span>
             <ArrowIcon direction="up-right" />
           </Link>
         </div>
@@ -143,6 +144,7 @@ function FeaturedPost({ post }: { post: BlogPost }) {
 
 function PostCard({ post, index }: { post: BlogPost; index: number }) {
   const { locale } = useLanguage();
+  const ui = BLOG_UI[locale] ?? BLOG_UI.en;
   const primaryCat = getPrimaryCategory(post);
   const { bg } = getCategoryStyle(primaryCat);
   return (
@@ -181,7 +183,7 @@ function PostCard({ post, index }: { post: BlogPost; index: number }) {
               <span>{post.readTime}</span>
             </div>
             <span className="text-[#6b2cc9] font-semibold text-[13px] flex items-center gap-[6px]">
-              Read <ArrowRight size={14} strokeWidth={2.25} aria-hidden />
+              {ui.read} <ArrowRight size={14} strokeWidth={2.25} aria-hidden />
             </span>
           </div>
         </div>
@@ -190,7 +192,52 @@ function PostCard({ post, index }: { post: BlogPost; index: number }) {
   );
 }
 
+const BLOG_UI = {
+  en: {
+    eyebrow: "INSIGHTS & GUIDES",
+    heroFrom: "From the",
+    heroBlog: "blog.",
+    heroDesc:
+      "Practical guides on growing a service business online — bookings, websites, and enquiries written for the trade. No fluff, no filler.",
+    industries: "Industries",
+    searchPlaceholder: "Search articles…",
+    featuredLabel: "FEATURED",
+    allArticles: "ALL ARTICLES",
+    latestPosts: "Latest posts",
+    showing: (a: number, b: number, total: number) =>
+      `Showing ${a}–${b} of ${total} articles`,
+    readArticle: "Read the article",
+    read: "Read",
+    ctaHeading: "Ready to get organised?",
+    ctaBody:
+      "Start capturing every enquiry and booking more jobs with Growth Rocket.",
+    ctaButton: "Book your 14-day trial",
+  },
+  nl: {
+    eyebrow: "INZICHTEN & GIDSEN",
+    heroFrom: "Van de",
+    heroBlog: "blog.",
+    heroDesc:
+      "Praktische gidsen voor het laten groeien van een servicebedrijf online — websites, boekingen en aanvragen voor de vakman. Zonder omhaal, zonder opvulling.",
+    industries: "Sectoren",
+    searchPlaceholder: "Artikelen zoeken…",
+    featuredLabel: "UITGELICHT",
+    allArticles: "ALLE ARTIKELEN",
+    latestPosts: "Nieuwste berichten",
+    showing: (a: number, b: number, total: number) =>
+      `${a}–${b} van ${total} artikelen`,
+    readArticle: "Lees het artikel",
+    read: "Lezen",
+    ctaHeading: "Klaar om te beginnen?",
+    ctaBody:
+      "Mis geen enkele aanvraag meer en boek meer opdrachten met Growth Rocket.",
+    ctaButton: "Start je 14-daagse proef",
+  },
+};
+
 export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
+  const { locale } = useLanguage();
+  const ui = BLOG_UI[locale] ?? BLOG_UI.en;
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [searchInput, setSearchInput] = useState("");
@@ -268,10 +315,10 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
             transition={{ duration: 0.6 }}
           >
             <div className="text-[11px] font-bold text-[#6b2cc9] tracking-[1.98px] uppercase mb-[15.3px]">
-              INSIGHTS &amp; GUIDES
+              {ui.eyebrow}
             </div>
             <h1 className="flex gap-[10px] lg:gap-[14px] items-start mb-[15.3px] flex-wrap text-[30px] sm:text-[40px] lg:text-[56px] font-bold tracking-[-1px] lg:tracking-[-2px] leading-tight text-[#0a0516]">
-              <span>From the</span>
+              <span>{ui.heroFrom}</span>
               <span
                 style={{
                   background: "linear-gradient(to right, #5b219f, #922698)",
@@ -280,13 +327,11 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
                   backgroundClip: "text",
                 }}
               >
-                blog.
+                {ui.heroBlog}
               </span>
             </h1>
             <div className="text-[15px] lg:text-[17px] text-[#6b6880] leading-[24px] lg:leading-[26.35px] max-w-[620px]">
-              Practical guides on growing a service business online — bookings,
-              websites, and enquiries written for the trade. No fluff, no
-              filler.
+              {ui.heroDesc}
             </div>
           </motion.div>
         </div>
@@ -309,7 +354,7 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                 className="bg-black text-white rounded-[999px] px-[19px] py-[11px] flex items-center gap-[8px]  font-semibold text-[13px] hover:bg-gray-900 transition-colors"
               >
-                Industries
+                {ui.industries}
                 <svg
                   className={`w-[11px] h-[6.5px] transition-transform ${isDropdownOpen ? "rotate-180" : ""}`}
                   fill="none"
@@ -378,7 +423,7 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
             </svg>
             <input
               type="text"
-              placeholder="Search articles…"
+              placeholder={ui.searchPlaceholder}
               value={searchInput}
               onChange={(e) => {
                 setSearchInput(e.target.value);
@@ -403,16 +448,14 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
           <div className="flex flex-wrap items-end justify-between gap-3 mb-[10px] lg:mb-[28px]">
             <div>
               <div className="text-[11px] font-bold text-[#6b2cc9] tracking-[1.98px] uppercase mb-[6.75px]">
-                ALL ARTICLES
+                {ui.allArticles}
               </div>
               <h2 className="text-[28px] font-extrabold tracking-[-0.28px] leading-[43.4px] text-[#0d0b1f]">
-                Latest posts
+                {ui.latestPosts}
               </h2>
             </div>
             <div className="text-[13px] text-[#6b6880]">
-              Showing {startIndex + 1}–
-              {Math.min(startIndex + ITEMS_PER_PAGE, regularPosts.length)} of{" "}
-              {regularPosts.length} articles
+              {ui.showing(startIndex + 1, Math.min(startIndex + ITEMS_PER_PAGE, regularPosts.length), regularPosts.length)}
             </div>
           </div>
 
@@ -484,11 +527,10 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
           className="max-w-[600px] mx-auto"
         >
           <h2 className="text-white text-[26px] sm:text-[32px] lg:text-[42px] font-extrabold mb-[16px] lg:mb-[20px]">
-            Ready to get organised?
+            {ui.ctaHeading}
           </h2>
           <p className="text-white/90 text-[14px] lg:text-[16px] mb-[24px] lg:mb-[30px]">
-            Start capturing every enquiry and booking more jobs with Growth
-            Rocket.
+            {ui.ctaBody}
           </p>
           <button
             type="button"
@@ -497,7 +539,7 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
             }
             className="btn btn--secondary btn--lg"
           >
-            <span className="btn__label">Book your 14-day trial</span>
+            <span className="btn__label">{ui.ctaButton}</span>
             <ArrowIcon direction="up-right" />
           </button>
         </motion.div>
