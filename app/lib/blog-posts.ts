@@ -8,6 +8,7 @@ const WORDPRESS_API_BASE =
 const POSTS_PER_PAGE = 100;
 const MAX_PAGES = 50;
 const FALLBACK_IMAGE = "/figma/hero-dashboard.png";
+export const SITE_URL = "https://www.getgrowthrocket.com";
 
 type WordPressRendered = { rendered: string };
 type WordPressAuthor = { name?: string };
@@ -56,6 +57,12 @@ export type BlogPost = {
   coverImage: string;
   sourceLink: string;
 };
+
+function normalizeImageUrl(url: string) {
+  if (!url) return `${SITE_URL}${FALLBACK_IMAGE}`;
+  if (url.startsWith("http://") || url.startsWith("https://")) return url;
+  return `${SITE_URL}${url.startsWith("/") ? url : `/${url}`}`;
+}
 
 // --- Helpers ---
 
@@ -121,7 +128,7 @@ export function buildBlogPostingJsonLd(post: BlogPost, siteUrl: string) {
     "@type": "BlogPosting",
     headline: post.title,
     description: post.description,
-    image: post.coverImage,
+    image: normalizeImageUrl(post.coverImage),
     datePublished: post.publishedAt,
     author: {
       "@type": "Person",

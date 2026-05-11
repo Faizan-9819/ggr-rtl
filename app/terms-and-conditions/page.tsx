@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import JsonLd from "../components/JsonLd";
+import { buildPageSchema } from "../lib/seo";
 
 export const metadata: Metadata = {
   title: "Terms and Conditions — Growth Rocket",
@@ -40,6 +43,13 @@ function Ul({ items }: { items: string[] }) {
 export default function TermsAndConditionsPage() {
   return (
     <main className="min-h-screen bg-white">
+      <JsonLd
+        data={buildPageSchema(
+          "/terms-and-conditions",
+          "Terms and Conditions - Growth Rocket",
+          "Read the Growth Rocket Terms and Conditions that govern the use of our Website-as-a-Service platform."
+        )}
+      />
       {/* Hero */}
       <section
         className="relative overflow-hidden pt-[72px] pb-[56px]"
@@ -259,12 +269,12 @@ export default function TermsAndConditionsPage() {
           <Section title="9. Data Protection">
             <p>
               We process personal data in line with our{" "}
-              <a
+              <Link
                 href="/privacy-policy"
                 className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
               >
                 Privacy Policy
-              </a>{" "}
+              </Link>{" "}
               and applicable data protection laws. If you collect personal data
               through your website, you are the data controller. We act as a
               data processor on your behalf. A separate Data Processing

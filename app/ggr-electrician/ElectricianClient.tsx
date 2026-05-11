@@ -9,6 +9,7 @@ import FAQ from "../components/sections/FAQ";
 import FloatingBlobs from "../components/FloatingBlobs";
 import JsonLd from "../components/JsonLd";
 import { buildFaqJsonLd } from "../lib/faqs";
+import { buildPageSchema } from "../lib/seo";
 import CTA2 from "../components/sections/CTA2";
 import ElectricalUse from "../components/sections/ELectricalUse";
 import EGridCards from "../components/sections/EGridCards";
@@ -77,6 +78,13 @@ export default function ElectricianClient({ posts }: Props) {
 
   return (
     <main className="relative min-h-screen overflow-x-hidden bg-white lg:pb-0">
+      <JsonLd
+        data={buildPageSchema(
+          "/ggr-electrician",
+          "Electrician Website & Booking System | Growth Rocket",
+          "Managed websites and enquiry systems for electricians in the Netherlands."
+        )}
+      />
       <JsonLd data={buildFaqJsonLd()} />
       <FloatingBlobs />
       {/* <Hero onStartClick={openLeadForm} onBookClick={openBookingForm} /> */}

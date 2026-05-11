@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { TbCookie } from "react-icons/tb";
 import { lenisStop, lenisStart } from "./LenisProvider";
@@ -367,19 +368,17 @@ export default function CookieConsent() {
                 We use cookies to make this website work properly and to
                 understand how it&apos;s used. You can accept all, reject
                 non-essential, or choose which ones to allow.{" "}
-                <a
-                  href="/cookie-policy"
+                <Link href="/cookie-policy"
                   className="underline text-[var(--color-violet-42)] hover:text-[var(--color-violet-58)] font-medium"
                 >
                   Cookie Policy
-                </a>
+                </Link>
                 {" · "}
-                <a
-                  href="/privacy-policy"
+                <Link href="/privacy-policy"
                   className="underline text-[var(--color-violet-42)] hover:text-[var(--color-violet-58)] font-medium"
                 >
                   Privacy Policy
-                </a>
+                </Link>
               </p>
               <div className="mt-4 flex flex-col gap-2">
                 <button
@@ -450,3 +449,5 @@ export default function CookieConsent() {
     </>
   );
 }
+
+

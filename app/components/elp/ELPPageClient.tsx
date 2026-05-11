@@ -15,6 +15,7 @@ import Button from "../ui/Button";
 import BuiltForElectricians from "./BuiltForElectricians";
 import HeroELP from "./HeroELP";
 import { buildFaqJsonLd } from "../../lib/faqs";
+import { buildPageSchema } from "../../lib/seo";
 import { localizedHref } from "../../i18n/locale-href";
 import type { Locale } from "../../i18n/config";
 
@@ -35,6 +36,13 @@ export default function ELPPageClient({
 
   return (
     <main className="relative min-h-screen bg-white overflow-x-hidden pb-[80px] lg:pb-0">
+      <JsonLd
+        data={buildPageSchema(
+          "/elp",
+          "Electrician Landing Page Services | Growth Rocket",
+          "Electrician-focused website funnels, enquiry capture, and booking workflows by Growth Rocket."
+        )}
+      />
       <JsonLd data={buildFaqJsonLd()} />
       <FloatingBlobs />
       <HeroELP onStartClick={openLeadForm} onBookClick={openBookingForm} />
