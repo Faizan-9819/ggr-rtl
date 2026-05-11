@@ -3,37 +3,56 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { TbCookie } from "react-icons/tb";
+import { lenisStop, lenisStart } from "./LenisProvider";
 
 export const COOKIE_CONSENT_NAME = "gr_cookie_consent";
 export const COOKIE_CONSENT_EVENT = "gr-cookie-consent-changed";
 export type ConsentValue = "granted" | "denied" | "pending";
+export type ConsentPrefs = {
+  analytics: boolean;
+  marketing: boolean;
+  functional: boolean;
+};
 
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
-type Prefs = { analytics: boolean; marketing: boolean; functional: boolean };
+type Prefs = ConsentPrefs;
 
-const DEFAULT_PREFS: Prefs = { analytics: false, marketing: false, functional: false };
+const DEFAULT_PREFS: Prefs = {
+  analytics: false,
+  marketing: false,
+  functional: false,
+};
 const ALL_ON: Prefs = { analytics: true, marketing: true, functional: true };
 
 function readStored(): { consent: ConsentValue; prefs: Prefs } {
-  if (typeof document === "undefined") return { consent: "pending", prefs: DEFAULT_PREFS };
+  if (typeof document === "undefined")
+    return { consent: "pending", prefs: DEFAULT_PREFS };
   try {
     const raw = localStorage.getItem(COOKIE_CONSENT_NAME);
     if (raw) {
       // Handle both new JSON format and legacy plain string format
       try {
         const parsed = JSON.parse(raw);
-        return { consent: parsed.consent ?? "pending", prefs: parsed.prefs ?? DEFAULT_PREFS };
+        return {
+          consent: parsed.consent ?? "pending",
+          prefs: parsed.prefs ?? DEFAULT_PREFS,
+        };
       } catch {
         // Legacy: value was "granted" or "denied" plain string
         const legacy = raw.trim().replace(/"/g, "");
         if (legacy === "granted" || legacy === "denied") {
-          return { consent: legacy, prefs: legacy === "granted" ? ALL_ON : DEFAULT_PREFS };
+          return {
+            consent: legacy,
+            prefs: legacy === "granted" ? ALL_ON : DEFAULT_PREFS,
+          };
         }
       }
     }
     // Also check the cookie directly as fallback
-    const cookieMatch = document.cookie.match(new RegExp(`(?:^|; )${COOKIE_CONSENT_NAME}=([^;]+)`));
+    const cookieMatch = document.cookie.match(
+      new RegExp(`(?:^|; )${COOKIE_CONSENT_NAME}=([^;]+)`),
+    );
     if (cookieMatch) {
       const v = decodeURIComponent(cookieMatch[1]);
       if (v === "granted" || v === "denied") {
@@ -54,7 +73,13 @@ function clearTrackingCookies() {
   if (typeof document === "undefined") return;
   const all = document.cookie.split(";").map((c) => c.trim().split("=")[0]);
   const host = window.location.hostname;
-  const domains = [host, ...host.split(".").slice(1).map((_, i, a) => a.slice(i).join("."))];
+  const domains = [
+    host,
+    ...host
+      .split(".")
+      .slice(1)
+      .map((_, i, a) => a.slice(i).join(".")),
+  ];
   for (const name of all) {
     if (/^(_ga|_gat|_gid|_gcl|_dc_gtm)/.test(name)) {
       for (const d of domains) {
@@ -66,9 +91,11 @@ function clearTrackingCookies() {
   }
 }
 
-function broadcast(consent: ConsentValue) {
+function broadcast(consent: ConsentValue, prefs: Prefs) {
   if (typeof window === "undefined") return;
-  window.dispatchEvent(new CustomEvent(COOKIE_CONSENT_EVENT, { detail: { consent } }));
+  window.dispatchEvent(
+    new CustomEvent(COOKIE_CONSENT_EVENT, { detail: { consent, prefs } }),
+  );
 }
 
 // ── Toggle ────────────────────────────────────────────────────────────────────
@@ -93,9 +120,7 @@ function Toggle({
       onClick={() => onChange?.(!checked)}
       className="relative flex-shrink-0 w-[44px] h-[24px] rounded-full transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-violet-42)] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
       style={{
-        background: checked
-          ? "var(--grad-brand)"
-          : "var(--color-slate-200)",
+        background: checked ? "var(--grad-brand)" : "var(--color-slate-200)",
       }}
     >
       <span
@@ -126,7 +151,10 @@ function CategoryRow({
     <div className="flex items-start justify-between gap-4 py-4 border-b border-[var(--color-slate-200)] last:border-b-0">
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 mb-0.5">
-          <label htmlFor={id} className="text-[14px] font-semibold text-[var(--color-haiti)] cursor-pointer">
+          <label
+            htmlFor={id}
+            className="text-[14px] font-semibold text-[var(--color-haiti)] cursor-pointer"
+          >
             {label}
           </label>
           {disabled && (
@@ -135,9 +163,16 @@ function CategoryRow({
             </span>
           )}
         </div>
-        <p className="text-[13px] text-[var(--color-dolphin)] leading-[1.5]">{description}</p>
+        {/* <p className="text-[13px] text-[var(--color-dolphin)] leading-[1.5]">
+          {description}
+        </p> */}
       </div>
-      <Toggle id={id} checked={checked} onChange={onChange} disabled={disabled} />
+      <Toggle
+        id={id}
+        checked={checked}
+        onChange={onChange}
+        disabled={disabled}
+      />
     </div>
   );
 }
@@ -189,9 +224,9 @@ function PreferencesPanel({
             <h2 className="text-[18px] font-bold text-[var(--color-haiti)] leading-tight">
               Cookie preferences
             </h2>
-            <p className="text-[13px] text-[var(--color-dolphin)] mt-1 leading-[1.5]">
+            {/* <p className="text-[13px] text-[var(--color-dolphin)] mt-1 leading-[1.5]">
               Choose which cookies you allow. Essential cookies are always active.
-            </p>
+            </p> */}
           </div>
           <button
             onClick={onClose}
@@ -199,7 +234,12 @@ function PreferencesPanel({
             className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full hover:bg-[var(--color-violet-98)] text-[var(--color-dolphin)] hover:text-[var(--color-haiti)] transition-colors cursor-pointer"
           >
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-              <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              <path
+                d="M1 1l12 12M13 1L1 13"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
             </svg>
           </button>
         </div>
@@ -209,28 +249,28 @@ function PreferencesPanel({
           <CategoryRow
             id="essential"
             label="Essential"
-            description="Required for the website to function. Cannot be disabled."
+            description="Required for the website to function. Includes gr_cookie_consent (stores your cookie choice, 1 year) and NEXT_LOCALE (remembers your language preference, 1 year). Cannot be disabled."
             checked={true}
             disabled={true}
           />
           <CategoryRow
             id="analytics"
             label="Analytics"
-            description="Help us understand how visitors interact with the site (e.g. Google Analytics)."
+            description="Help us understand how visitors use the site. Includes _ga and _ga_* (Google Analytics 4, distinguish users, 2 years), _gid (session tracking, 24 hours), _gat_* (request throttle, 1 minute), and _dc_gtm_* (Google Tag Manager, 1 minute)."
             checked={prefs.analytics}
             onChange={set("analytics")}
           />
           <CategoryRow
             id="marketing"
             label="Marketing"
-            description="Used to deliver relevant ads and track campaign performance."
+            description="Used to show relevant ads and measure campaign performance. Includes _gcl_au (Google Ads conversion linker, 3 months) and any ad-network cookies loaded via Google Tag Manager (e.g. Meta Pixel _fbp, Google Ads)."
             checked={prefs.marketing}
             onChange={set("marketing")}
           />
           <CategoryRow
             id="functional"
             label="Functional"
-            description="Enable enhanced features like live chat, video embeds, and personalisation."
+            description="Enable enhanced features such as embedded videos, maps, or third-party widgets loaded on the site. These cookies are set by those services, not by us directly."
             checked={prefs.functional}
             onChange={set("functional")}
           />
@@ -244,10 +284,7 @@ function PreferencesPanel({
           >
             Accept all
           </button>
-          <button
-            onClick={onSave}
-            className="btn btn--primary btn--sm flex-1"
-          >
+          <button onClick={onSave} className="btn btn--primary btn--sm flex-1">
             Save preferences
           </button>
         </div>
@@ -273,10 +310,18 @@ export default function CookieConsent() {
     }
   }, []);
 
+  // Lock scroll whenever the panel is open (same pattern as form modals)
+  useEffect(() => {
+    if (panelOpen) {
+      lenisStop();
+      return () => lenisStart();
+    }
+  }, [panelOpen]);
+
   function commit(consent: "granted" | "denied", p: Prefs) {
     writeStored(consent, p);
     if (consent === "denied") clearTrackingCookies();
-    broadcast(consent);
+    broadcast(consent, p);
     setBannerOpen(false);
     setPanelOpen(false);
     setHasInteracted(true);
@@ -285,10 +330,13 @@ export default function CookieConsent() {
 
   const acceptAll = () => commit("granted", ALL_ON);
   const rejectAll = () => commit("denied", DEFAULT_PREFS);
-  const savePrefs = () => commit(
-    prefs.analytics || prefs.marketing || prefs.functional ? "granted" : "denied",
-    prefs,
-  );
+  const savePrefs = () =>
+    commit(
+      prefs.analytics || prefs.marketing || prefs.functional
+        ? "granted"
+        : "denied",
+      prefs,
+    );
 
   const openPanel = () => {
     setBannerOpen(false);
@@ -316,22 +364,35 @@ export default function CookieConsent() {
                 We use cookies
               </p>
               <p className="mt-1.5 text-[13px] leading-[1.6] text-[var(--color-dolphin)]">
-                We use cookies to make this website work properly and to understand how it&apos;s used.
-                You can accept all, reject non-essential, or choose which ones to allow.{" "}
-                <a href="/cookie-policy" className="underline text-[var(--color-violet-42)] hover:text-[var(--color-violet-58)] font-medium">
+                We use cookies to make this website work properly and to
+                understand how it&apos;s used. You can accept all, reject
+                non-essential, or choose which ones to allow.{" "}
+                <a
+                  href="/cookie-policy"
+                  className="underline text-[var(--color-violet-42)] hover:text-[var(--color-violet-58)] font-medium"
+                >
                   Cookie Policy
                 </a>
                 {" · "}
-                <a href="/privacy-policy" className="underline text-[var(--color-violet-42)] hover:text-[var(--color-violet-58)] font-medium">
+                <a
+                  href="/privacy-policy"
+                  className="underline text-[var(--color-violet-42)] hover:text-[var(--color-violet-58)] font-medium"
+                >
                   Privacy Policy
                 </a>
               </p>
               <div className="mt-4 flex flex-col gap-2">
-                <button onClick={acceptAll} className="btn btn--primary btn--sm btn--full">
+                <button
+                  onClick={acceptAll}
+                  className="btn btn--primary btn--sm btn--full"
+                >
                   Accept all
                 </button>
                 <div className="flex gap-2">
-                  <button onClick={rejectAll} className="btn btn--secondary btn--sm flex-1">
+                  <button
+                    onClick={rejectAll}
+                    className="btn btn--secondary btn--sm flex-1"
+                  >
                     Reject non-essential
                   </button>
                   <button

@@ -234,9 +234,9 @@ export default function Hero({
         </Reveal>
 
         <div className="mt-[36px]">
-          <Parallax offset={30}>
-            <HeroCard />
-          </Parallax>
+          {/* <Parallax offset={30}> */}
+          <HeroCard />
+          {/* </Parallax> */}
         </div>
 
         <motion.div
