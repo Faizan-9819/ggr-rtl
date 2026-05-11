@@ -43,6 +43,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: now,
     changeFrequency: route === "/" ? "daily" : "weekly",
     priority: route === "/" ? 1 : 0.7,
+    alternates: {
+      languages: {
+        en: `${SITE_URL}${route === "/" ? "" : route}`,
+        nl: `${SITE_URL}/nl${route === "/" ? "" : route}`,
+        "x-default": `${SITE_URL}${route === "/" ? "" : route}`,
+      },
+    },
   }));
 
   const blogUrls: MetadataRoute.Sitemap = posts.map((post) => ({
@@ -50,6 +57,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(post.publishedAt),
     changeFrequency: "weekly",
     priority: 0.8,
+    alternates: {
+      languages: {
+        en: `${SITE_URL}/blog/${post.slug}`,
+        nl: `${SITE_URL}/nl/blog/${post.slug}`,
+        "x-default": `${SITE_URL}/blog/${post.slug}`,
+      },
+    },
   }));
 
   return [...staticUrls, ...blogUrls];

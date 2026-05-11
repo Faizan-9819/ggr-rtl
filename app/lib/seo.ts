@@ -5,15 +5,22 @@ export const SITE_URL = "https://www.getgrowthrocket.com";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/figma/hero-dashboard.png`;
 
 function stripHtml(value: string) {
-  return value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  return value
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function cleanQuestion(value: string) {
-  return stripHtml(value).replace(/^q\d+[.:\s-]*/i, "").trim();
+  return stripHtml(value)
+    .replace(/^q\d+[.:\s-]*/i, "")
+    .trim();
 }
 
 function cleanAnswer(value: string) {
-  return stripHtml(value).replace(/^a\d+[.:\s-]*/i, "").trim();
+  return stripHtml(value)
+    .replace(/^a\d+[.:\s-]*/i, "")
+    .trim();
 }
 
 export function toAbsoluteUrl(url: string) {
@@ -22,7 +29,11 @@ export function toAbsoluteUrl(url: string) {
   return `${SITE_URL}${url.startsWith("/") ? url : `/${url}`}`;
 }
 
-export function buildPageSchema(path: string, name: string, description: string) {
+export function buildPageSchema(
+  path: string,
+  name: string,
+  description: string,
+) {
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -69,7 +80,9 @@ export function buildBlogFaqJsonLdFromHtml(contentHtml: string) {
   if (!faqSectionMatch?.[1]) return null;
 
   const faqSection = faqSectionMatch[1];
-  const qaMatches = [...faqSection.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h3\b|$)/gi)];
+  const qaMatches = [
+    ...faqSection.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h3\b|$)/gi),
+  ];
 
   const mainEntity = qaMatches
     .map(([, questionHtml, answerHtml]) => ({

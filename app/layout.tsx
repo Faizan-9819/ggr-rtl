@@ -60,7 +60,14 @@ export const metadata: Metadata = {
     title: "Growth Rocket - Not just a website. A complete business system.",
     description:
       "Your website, your enquiries, and your bookings - all in one managed system. Built for small businesses who want simple, not complicated.",
-    images: [{ url: "/figma/hero-dashboard.png" }],
+    images: [{ url: "/figma/icons/logos/logoblack.svg" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Growth Rocket - Not just a website. A complete business system.",
+    description:
+      "Your website, your enquiries, and your bookings - all in one managed system. Built for small businesses who want simple, not complicated.",
+    images: ["/figma/icons/logos/logoblack.svg"],
   },
 };
 
