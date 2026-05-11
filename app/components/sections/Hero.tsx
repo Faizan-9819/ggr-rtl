@@ -31,8 +31,8 @@ function HeroCard() {
         aria-hidden
       />
       <div className="relative z-20 bg-white rounded-[14px] overflow-hidden shadow-[0_-20px_60px_0_rgba(46,16,101,0.12)] grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] min-h-[280px]">
-        <img src="/figma/leftimg.jpg" alt="Growth Rocket website example on mobile" />
-        <img src="/figma/rightimg.jpg" alt="Dashboard for managing enquiries" />
+        <img src="/figma/leftimg.jpg" alt="" />
+        <img src="/figma/rightimg.jpg" alt="" />
       </div>
     </Reveal>
   );
@@ -146,23 +146,25 @@ export default function Hero({
             <h1 className="mx-auto mt-[18px] text-center font-poppins text-[24px] font-bold leading-[1.15] tracking-[-0.8px] text-[var(--color-haiti)] sm:text-[clamp(36px,7vw,56px)] sm:leading-[1.15] sm:tracking-[-2px]">
               <span className="block">
                 {t({
-                  en: "A website for your business.",
-                  nl: "Een website voor uw bedrijf.",
+                  en: "Not just a website.",
+                  nl: "Niet alleen een website.",
                 })}
               </span>
               <span className="hidden sm:flex sm:flex-wrap sm:items-baseline sm:justify-center sm:gap-x-[0.25em] border-b-2 border-[rgba(148,163,184,.2)] pb-1">
+                <span>{t({ en: "A", nl: "Een" })}</span>
                 <span className="text-grad-brand">
                   {t({
-                    en: "Built, managed and live in 7 days.",
-                    nl: "Gebouwd, beheerd en live in 7 dagen.",
+                    en: "complete business system",
+                    nl: "compleet systeem voor je bedrijf",
                   })}
                 </span>
               </span>
               <span className="sm:hidden">
+                <span>{t({ en: "A ", nl: "Een " })}</span>
                 <span className="text-grad-brand">
                   {t({
-                    en: "Built, managed and live in 7 days.",
-                    nl: "Gebouwd, beheerd en live in 7 dagen.",
+                    en: "complete business system",
+                    nl: "compleet systeem voor je bedrijf",
                   })}
                 </span>
               </span>

@@ -33,18 +33,18 @@ export default function HomeClient() {
         data={buildPageSchema(
           "/",
           "Professional Websites for Small Businesses | Growth Rocket",
-          "A professional website for your small business — built, hosted and managed for you. Fixed yearly price, live in 7 days. See how it works."
+          "A professional website for your small business — built, hosted and managed for you. Fixed yearly price, live in 7 days. See how it works.",
         )}
       />
       <JsonLd data={buildFaqJsonLd(HOME_FAQS)} />
       <LocaleMeta
         title={{
           en: "Professional Websites for Small Businesses | Growth Rocket",
-          nl: "Beheerde Websites voor Kleine Bedrijven | Growth Rocket",
+          nl: "Professional Websites for Small Businesses | Growth Rocket",
         }}
         description={{
           en: "A professional website for your small business — built, hosted and managed for you. Fixed yearly price, live in 7 days. See how it works.",
-          nl: "Een professionele website voor uw bedrijf — gebouwd, gehost en beheerd voor u. Vaste jaarprijs, live in 7 dagen. Bekijk hoe het werkt.",
+          nl: "A professional website for your small business — built, hosted and managed for you. Fixed yearly price, live in 7 days. See how it works.",
         }}
       />
       <FloatingBlobs />

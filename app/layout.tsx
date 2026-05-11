@@ -47,6 +47,7 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  icons: { icon: "/favicon.ico" },
   title: "Professional Websites for Small Businesses | Growth Rocket",
   description:
     "A professional website for your small business — built, hosted and managed for you. Fixed yearly price, live in 7 days. See how it works.",

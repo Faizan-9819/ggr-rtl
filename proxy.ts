@@ -45,9 +45,10 @@ export function proxy(request: NextRequest) {
   const browserLocale = parseAcceptLanguage(
     request.headers.get("accept-language"),
   );
-  const targetLocale = cookieLocale ?? browserLocale ?? "en";
 
-  if (targetLocale === "nl") {
+  // Only auto-redirect on first visit (no cookie). If user has a cookie they've
+  // made an explicit choice via the toggle — never override it with a redirect.
+  if (!cookieLocale && browserLocale === "nl") {
     const redirectUrl = request.nextUrl.clone();
     const nlSlugMap: Record<string, string> = {
       "/website-for-electricians": "/website-voor-elektriciens",
