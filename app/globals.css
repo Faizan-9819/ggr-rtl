@@ -125,11 +125,9 @@ body {
 * {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: smooth !important
-  ;
 }
 
-/* Lenis — prevent native scroll smoothing from fighting us. */
+/* Lenis — prevent native scroll-behavior from fighting JS-driven scroll */
 html.lenis,
 html.lenis body {
   height: auto;

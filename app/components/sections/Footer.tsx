@@ -228,16 +228,13 @@ export default function Footer() {
             >
               {t({ en: "Cookies", nl: "Cookies" })}
             </a>
-            {/* <a
-              href={localizedHref("/privacy-policy", locale)}
+            <span>·</span>
+            <a
+              href={localizedHref("/terms-and-conditions", locale)}
               className="hover:text-white transition-colors"
             >
               {t({ en: "Terms", nl: "Voorwaarden" })}
-            </a> */}
-            {/* <span>·</span>
-            <a href="#" className="hover:text-white transition-colors">
-              {t({ en: "Disclaimer", nl: "Disclaimer" })}
-            </a> */}
+            </a>
           </div>
         </div>
       </div>

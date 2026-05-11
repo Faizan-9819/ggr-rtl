@@ -1,10 +1,10 @@
 "use client";
 
-import { ReactNode, useEffect } from "react";
-import Lenis from "lenis";
+import { ReactNode, useCallback } from "react";
+import { ReactLenis, type LenisRef } from "lenis/react";
 
-// Global singleton so modals can stop/start lenis without a context
-let _lenis: Lenis | null = null;
+// Global pointer so modals can stop/start scroll without a context
+let _lenis: LenisRef["lenis"] | null = null;
 
 export function lenisStop() {
   _lenis?.stop();
@@ -14,30 +14,13 @@ export function lenisStart() {
 }
 
 export default function LenisProvider({ children }: { children: ReactNode }) {
-  useEffect(() => {
-    const lenis = new Lenis({
-      lerp: 0.08,
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1,
-      syncTouch: false,
-    });
-
-    _lenis = lenis;
-
-    let rafId = 0;
-    function raf(time: number) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-    rafId = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
-      _lenis = null;
-    };
+  const setRef = useCallback((node: LenisRef | null) => {
+    _lenis = node?.lenis ?? null;
   }, []);
 
-  return <>{children}</>;
+  return (
+    <ReactLenis ref={setRef} root>
+      {children}
+    </ReactLenis>
+  );
 }

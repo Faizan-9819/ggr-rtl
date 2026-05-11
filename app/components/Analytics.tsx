@@ -5,17 +5,33 @@ import { useEffect, useState } from "react";
 import {
   COOKIE_CONSENT_EVENT,
   COOKIE_CONSENT_NAME,
+  type ConsentPrefs,
   type ConsentValue,
 } from "./CookieConsent";
 
-function readConsentCookie(): ConsentValue {
-  if (typeof document === "undefined") return "pending";
-  const match = document.cookie.match(
-    new RegExp(`(?:^|; )${COOKIE_CONSENT_NAME}=([^;]+)`),
-  );
-  if (!match) return "pending";
-  const value = decodeURIComponent(match[1]);
-  return value === "granted" || value === "denied" ? value : "pending";
+type StoredConsent = { consent: ConsentValue; prefs: ConsentPrefs };
+
+const DEFAULT_PREFS: ConsentPrefs = { analytics: false, marketing: false, functional: false };
+
+function readStoredConsent(): StoredConsent {
+  if (typeof document === "undefined") return { consent: "pending", prefs: DEFAULT_PREFS };
+  try {
+    const raw = localStorage.getItem(COOKIE_CONSENT_NAME);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed.consent === "granted" || parsed.consent === "denied") {
+        return { consent: parsed.consent, prefs: parsed.prefs ?? DEFAULT_PREFS };
+      }
+    }
+    // Fallback: check the plain cookie value (legacy or SSR-set)
+    const match = document.cookie.match(new RegExp(`(?:^|; )${COOKIE_CONSENT_NAME}=([^;]+)`));
+    if (match) {
+      const v = decodeURIComponent(match[1]);
+      if (v === "granted") return { consent: "granted", prefs: { analytics: true, marketing: true, functional: true } };
+      if (v === "denied") return { consent: "denied", prefs: DEFAULT_PREFS };
+    }
+  } catch {}
+  return { consent: "pending", prefs: DEFAULT_PREFS };
 }
 
 export default function Analytics({
@@ -25,27 +41,35 @@ export default function Analytics({
   gtmId: string;
   gaId: string;
 }) {
-  const [consent, setConsent] = useState<ConsentValue>("pending");
+  const [prefs, setPrefs] = useState<ConsentPrefs>(DEFAULT_PREFS);
+  const [resolved, setResolved] = useState(false);
 
   useEffect(() => {
-    setConsent(readConsentCookie());
+    const { prefs: stored } = readStoredConsent();
+    setPrefs(stored);
+    setResolved(true);
 
     const handler = (event: Event) => {
-      const next = (event as CustomEvent<{ consent?: ConsentValue }>).detail
-        ?.consent;
-      if (next) setConsent(next);
+      const detail = (event as CustomEvent<{ consent?: ConsentValue; prefs?: ConsentPrefs }>).detail;
+      if (detail?.prefs) {
+        setPrefs(detail.prefs);
+      } else if (detail?.consent === "granted") {
+        setPrefs({ analytics: true, marketing: true, functional: true });
+      } else if (detail?.consent === "denied") {
+        setPrefs(DEFAULT_PREFS);
+      }
     };
 
     window.addEventListener(COOKIE_CONSENT_EVENT, handler);
     return () => window.removeEventListener(COOKIE_CONSENT_EVENT, handler);
   }, []);
 
-  if (consent !== "granted") return null;
+  if (!resolved) return null;
 
   return (
     <>
-      <GoogleTagManager gtmId={gtmId} />
-      <GoogleAnalytics gaId={gaId} />
+      {prefs.analytics && <GoogleAnalytics gaId={gaId} />}
+      {prefs.marketing && <GoogleTagManager gtmId={gtmId} />}
     </>
   );
 }
