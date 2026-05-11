@@ -132,14 +132,14 @@ export default function Footer() {
                     : localizedHref(rawHref, locale);
                   return (
                     <li key={l.label.en}>
-                      <a
+                      <Link
                         href={href}
                         target={isExternal ? "_blank" : undefined}
                         rel={isExternal ? "noopener noreferrer" : undefined}
                         className={linkClasses}
                       >
                         {t(l.label)}
-                      </a>
+                      </Link>
                     </li>
                   );
                 })}
@@ -208,36 +208,39 @@ export default function Footer() {
             </a>
           </span>
           <div className="flex items-center gap-[6px]">
-            <a
+            <Link
               href={localizedHref("/privacy-policy", locale)}
               className="hover:text-white transition-colors"
             >
               {t({ en: "Privacy", nl: "Privacy" })}
-            </a>
+            </Link>
             <span>·</span>
-            <a
+            <Link
               href={localizedHref("/imprint", locale)}
               className="hover:text-white transition-colors"
             >
               {t({ en: "Imprint", nl: "Imprint" })}
-            </a>
+            </Link>
             <span>·</span>
-            <a
+            <Link
               href={localizedHref("/cookie-policy", locale)}
               className="hover:text-white transition-colors"
             >
               {t({ en: "Cookies", nl: "Cookies" })}
-            </a>
+            </Link>
             <span>·</span>
-            <a
+            <Link
               href={localizedHref("/terms-and-conditions", locale)}
               className="hover:text-white transition-colors"
             >
               {t({ en: "Terms", nl: "Voorwaarden" })}
-            </a>
+            </Link>
           </div>
         </div>
       </div>
     </footer>
   );
 }
+
+
+

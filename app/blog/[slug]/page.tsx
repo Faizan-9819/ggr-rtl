@@ -15,10 +15,13 @@ import {
   getBlogPostBySlug,
   getRelatedBlogPosts,
 } from "../../lib/blog-posts";
+import {
+  buildBlogFaqJsonLdFromHtml,
+  buildBlogPostingMetadata,
+  buildPageSchema,
+} from "../../lib/seo";
 import { detectInitialLocale } from "../../i18n/detect";
 import { localizedHref } from "../../i18n/locale-href";
-
-const SITE_URL = "http://wordpress-919508-5996429.cloudwaysapps.com";
 
 type Heading = { id: string; text: string; level: number };
 
@@ -69,16 +72,7 @@ export async function generateMetadata({
     notFound();
   }
 
-  return {
-    title: post.title,
-    description: post.description,
-    openGraph: {
-      title: post.title,
-      description: post.description,
-      type: "article",
-      images: [{ url: post.coverImage }],
-    },
-  };
+  return buildBlogPostingMetadata(post);
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
@@ -92,11 +86,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const relatedPosts = await getRelatedBlogPosts(post.slug);
   const { headings, contentWithIds } = extractHeadings(post.contentHtml);
   const locale = await detectInitialLocale();
+  const faqSchema = buildBlogFaqJsonLdFromHtml(post.contentHtml);
 
   return (
     <main className="min-h-screen overflow-x-clip bg-[#f8f9fa] text-[var(--color-haiti)]">
       <ElementorButtonInterceptor />
-      <JsonLd data={buildBlogPostingJsonLd(post, SITE_URL)} />
+      <JsonLd data={buildPageSchema(`/blog/${post.slug}`, post.title, post.description)} />
+      <JsonLd data={buildBlogPostingJsonLd(post, "https://www.getgrowthrocket.com")} />
+      {faqSchema ? <JsonLd data={faqSchema} /> : null}
       <section className="relative overflow-hidden bg-[radial-gradient(at_center_center,_#922698_0%,_#5B219F_89%)] lg:pb-16 pb-10 pt-24">
         <div className="fix">
           <div className="mx-auto max-w-4xl text-center">

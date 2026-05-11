@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd from "../components/JsonLd";
+import { buildPageSchema } from "../lib/seo";
 
 export const metadata: Metadata = {
   title: "Imprint — Growth Rocket",
@@ -73,6 +75,13 @@ function InfoRow({
 export default function ImprintPage() {
   return (
     <main className="min-h-screen bg-white">
+      <JsonLd
+        data={buildPageSchema(
+          "/imprint",
+          "Imprint - Growth Rocket",
+          "Company information and legal imprint for Growth Rocket by Parashift Technologies."
+        )}
+      />
       {/* Hero */}
       <section
         className="relative overflow-hidden pt-[72px] pb-[56px]"

@@ -8,16 +8,18 @@ import {
 import "./globals.css";
 import Analytics from "./components/Analytics";
 import CookieConsent from "./components/CookieConsent";
+import JsonLd from "./components/JsonLd";
 import LenisProvider from "./components/LenisProvider";
 import StickyActions from "./components/StickyActions";
 import Navbar from "./components/Navbar";
 import Footer from "./components/sections/Footer";
 import { detectInitialLocale } from "./i18n/detect";
 import { LanguageProvider } from "./i18n/LanguageProvider";
+import { buildOrganizationSchema, buildWebsiteSchema, SITE_URL } from "./lib/seo";
 
 const GTM_ID = "GTM-NRP9SSXD";
 const GA_ID = "G-12W07KV2LM";
-//
+
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
@@ -44,9 +46,22 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Growth Rocket — Not just a website. A complete business system.",
+  metadataBase: new URL(SITE_URL),
+  title: "Growth Rocket - Not just a website. A complete business system.",
   description:
-    "Your website, your enquiries, and your bookings — all in one managed system. Built for small businesses who want simple, not complicated.",
+    "Your website, your enquiries, and your bookings - all in one managed system. Built for small businesses who want simple, not complicated.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "Growth Rocket",
+    title: "Growth Rocket - Not just a website. A complete business system.",
+    description:
+      "Your website, your enquiries, and your bookings - all in one managed system. Built for small businesses who want simple, not complicated.",
+    images: [{ url: "/figma/hero-dashboard.png" }],
+  },
 };
 
 export default async function RootLayout({
@@ -62,6 +77,8 @@ export default async function RootLayout({
       className={`${inter.variable} ${jakarta.variable} ${bricolage.variable} ${poppins.variable}`}
     >
       <body className="antialiased">
+        <JsonLd data={buildWebsiteSchema()} />
+        <JsonLd data={buildOrganizationSchema()} />
         <LanguageProvider initialLocale={locale}>
           <LenisProvider>
             <Navbar />

@@ -11,6 +11,7 @@ import FAQ from "./components/sections/FAQ";
 import FloatingBlobs from "./components/FloatingBlobs";
 import JsonLd from "./components/JsonLd";
 import { buildFaqJsonLd, HOME_FAQS } from "./lib/faqs";
+import { buildPageSchema } from "./lib/seo";
 //
 export default function Home() {
   const openLeadForm = () => {
@@ -27,6 +28,13 @@ export default function Home() {
 
   return (
     <main className="relative min-h-screen bg-white overflow-x-hidden pb-[80px] lg:pb-0">
+      <JsonLd
+        data={buildPageSchema(
+          "/",
+          "Growth Rocket - Not just a website. A complete business system.",
+          "Your website, your enquiries, and your bookings - all in one managed system."
+        )}
+      />
       <JsonLd data={buildFaqJsonLd(HOME_FAQS)} />
       <FloatingBlobs />
       <Hero onStartClick={openLeadForm} onBookClick={openBookingForm} />

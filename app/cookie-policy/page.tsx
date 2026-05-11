@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import JsonLd from "../components/JsonLd";
+import { buildPageSchema } from "../lib/seo";
 
 export const metadata: Metadata = {
   title: "Cookie Policy — Growth Rocket",
@@ -56,6 +59,9 @@ function CookieType({
 export default function CookiePolicyPage() {
   return (
     <main className="min-h-screen bg-white">
+      <JsonLd
+        data={buildPageSchema("/cookie-policy", "Cookie Policy - Growth Rocket", "Learn how Growth Rocket uses cookies and similar tracking technologies on our website.")}
+      />
       {/* Hero */}
       <section
         className="relative overflow-hidden pt-[72px] pb-[56px]"
@@ -262,12 +268,11 @@ export default function CookiePolicyPage() {
             <p>
               Any personal data collected via cookies is handled in accordance
               with our{" "}
-              <a
-                href="/privacy-policy"
+              <Link href="/privacy-policy"
                 className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
               >
                 Privacy Policy
-              </a>
+              </Link>
               . We ensure:
             </p>
             <Ul
@@ -309,7 +314,7 @@ export default function CookiePolicyPage() {
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
                 >
-                  {CONTACT_EMAIL}
+                  {CONTACT_EMAIL}`r
                 </a>
               </li>
             </ul>
@@ -326,3 +331,6 @@ export default function CookiePolicyPage() {
     </main>
   );
 }
+
+
+

@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import JsonLd from "../components/JsonLd";
+import { buildPageSchema } from "../lib/seo";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — Growth Rocket",
@@ -42,6 +45,13 @@ function Ul({ items }: { items: string[] }) {
 export default function PrivacyPolicyPage() {
   return (
     <main className="min-h-screen bg-white">
+      <JsonLd
+        data={buildPageSchema(
+          "/privacy-policy",
+          "Privacy Policy - Growth Rocket",
+          "Read the Growth Rocket privacy policy to understand how we collect, use, and protect your personal data."
+        )}
+      />
       {/* Hero */}
       <section
         className="relative overflow-hidden pt-[72px] pb-[56px]"
@@ -233,12 +243,12 @@ export default function PrivacyPolicyPage() {
             />
             <p>
               For more details, please refer to our{" "}
-              <a
+              <Link
                 href="/cookie-policy"
                 className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
               >
                 Cookie Policy
-              </a>
+              </Link>
               .
             </p>
           </Section>
