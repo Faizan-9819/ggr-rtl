@@ -16,7 +16,11 @@ function Check() {
   );
 }
 
-function ElectricHeroVisual() {
+function ElectricHeroVisual({
+  t,
+}: {
+  t: (e: { en: string; nl: string }) => string;
+}) {
   return (
     <Reveal
       delay={0.12}
@@ -34,7 +38,10 @@ function ElectricHeroVisual() {
 
       <Image
         src="/figma/bigweb.png"
-        alt=""
+        alt={t({
+          en: "Example website for electrician on mobile",
+          nl: "Voorbeeld website voor elektricien op mobiel",
+        })}
         width={536}
         height={587}
         priority
@@ -43,7 +50,10 @@ function ElectricHeroVisual() {
 
       <Image
         src="/figma/smallweb.png"
-        alt=""
+        alt={t({
+          en: "Growth Rocket Hub dashboard for electrical contractors",
+          nl: "Dashboard Growth Rocket Hub voor installateurs",
+        })}
         width={378}
         height={291}
         priority
@@ -113,14 +123,16 @@ export default function ElectricHero({
           <Reveal delay={0.1}>
             <h1 className="mt-[18px] font-poppins text-[40px] font-bold leading-[1.15] tracking-[-1.7px] text-[var(--color-haiti)] sm:text-[clamp(44px,6vw,56px)] lg:max-w-[560px] lg:tracking-[-2px]">
               <span className="block">
-                {t({ en: "Stop missing job", nl: "Mis geen klusaanvragen" })}
+                {t({
+                  en: "A website for electricians",
+                  nl: "Een website voor elektriciens",
+                })}
               </span>
               <span className="block">
-                {t({ en: "enquiries.", nl: "meer." })}{" "}
                 <span className="text-grad-brand">
                   {t({
-                    en: "Stay fully booked instead.",
-                    nl: "Blijf juist continu volgeboekt.",
+                    en: "that works for your business.",
+                    nl: "die werkt voor uw bedrijf.",
                   })}
                 </span>
               </span>
@@ -137,7 +149,7 @@ export default function ElectricHero({
           </Reveal>
 
           <Reveal delay={0.2}>
-            <div className="mt-[22px] flex w-full flex-col justify-center gap-[12px] sm:flex-row lg:justify-start">
+            <div className="mt-[22px] flex w-full flex-col justify-center gap-[12px] sm:flex-row lg:justify-start flex-wrap">
               <Button
                 onClick={onStartClick}
                 arrow="right"
@@ -174,7 +186,7 @@ export default function ElectricHero({
         </div>
 
         <div className="w-full flex-1 lg:pt-0">
-          <ElectricHeroVisual />
+          <ElectricHeroVisual t={t} />
         </div>
       </div>
     </section>

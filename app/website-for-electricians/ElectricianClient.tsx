@@ -18,6 +18,7 @@ import type { BlogPost } from "../lib/blog-posts";
 import ElectricHero from "../components/sections/ElectricHero";
 import PillarSec from "./PillarSec";
 import BrandProofSec from "./BrandProofSec";
+import LocaleMeta from "../components/LocaleMeta";
 
 type Props = {
   posts: BlogPost[];
@@ -80,10 +81,20 @@ export default function ElectricianClient({ posts }: Props) {
     <main className="relative min-h-screen overflow-x-hidden bg-white lg:pb-0">
       <JsonLd
         data={buildPageSchema(
-          "/ggr-electrician",
-          "Electrician Website & Booking System | Growth Rocket",
-          "Managed websites and enquiry systems for electricians in the Netherlands."
+          "/website-for-electricians",
+          "Website for Electricians — Built & Managed for You | Growth Rocket",
+          "A professional website for your electrical business. Built, hosted and managed for you — fixed yearly price, live in 7 days."
         )}
+      />
+      <LocaleMeta
+        title={{
+          en: "Website for Electricians — Built & Managed for You | Growth Rocket",
+          nl: "Website voor Elektriciens — All-in vanaf €490/jaar | Growth Rocket",
+        }}
+        description={{
+          en: "A professional website for your electrical business. Built, hosted and managed for you — fixed yearly price, live in 7 days.",
+          nl: "Een professionele website voor uw elektriciensbedrijf. Gebouwd, gehost en beheerd voor u — vaste jaarprijs, live in 7 dagen.",
+        }}
       />
       <JsonLd data={buildFaqJsonLd()} />
       <FloatingBlobs />

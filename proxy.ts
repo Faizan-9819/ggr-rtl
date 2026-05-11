@@ -20,29 +20,17 @@ function parseAcceptLanguage(header: string | null): "en" | "nl" | null {
   return null;
 }
 
-// Paths that should never auto-redirect to the /nl prefix even when the
-// resolved locale is Dutch. Blog posts are English-only content, and one of
-// them has a configured legacy redirect (/nl/blog/electrician-... /blog/...)
-// in next.config.ts; without this guard we'd ping-pong between the two.
-function isLocaleAgnostic(pathname: string): boolean {
-  return /^\/blog\/[^/]+/.test(pathname);
-}
-
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const startsWithNl =
     pathname === NL_PREFIX || pathname.startsWith(`${NL_PREFIX}/`);
 
   if (startsWithNl) {
-    const stripped = pathname.slice(NL_PREFIX.length) || "/";
-    const rewriteUrl = request.nextUrl.clone();
-    rewriteUrl.pathname = stripped;
-
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set("x-locale", "nl");
     requestHeaders.set("x-pathname", pathname);
 
-    const response = NextResponse.rewrite(rewriteUrl, {
+    const response = NextResponse.next({
       request: { headers: requestHeaders },
     });
     response.cookies.set(LOCALE_COOKIE, "nl", {
@@ -59,10 +47,14 @@ export function proxy(request: NextRequest) {
   );
   const targetLocale = cookieLocale ?? browserLocale ?? "en";
 
-  if (targetLocale === "nl" && !isLocaleAgnostic(pathname)) {
+  if (targetLocale === "nl") {
     const redirectUrl = request.nextUrl.clone();
+    const nlSlugMap: Record<string, string> = {
+      "/website-for-electricians": "/website-voor-elektriciens",
+    };
+    const mappedPath = nlSlugMap[pathname] ?? pathname;
     redirectUrl.pathname =
-      `${NL_PREFIX}${pathname === "/" ? "" : pathname}` || NL_PREFIX;
+      `${NL_PREFIX}${mappedPath === "/" ? "" : mappedPath}` || NL_PREFIX;
     redirectUrl.search = search;
     return NextResponse.redirect(redirectUrl);
   }

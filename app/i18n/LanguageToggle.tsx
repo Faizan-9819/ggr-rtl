@@ -20,8 +20,7 @@ export default function LanguageToggle({ className }: { className?: string }) {
     setLocale(next);
 
     const cleanPath = stripLocalePrefix(pathname || "/");
-    const target =
-      next === "nl" ? localizedHref(cleanPath, "nl") : cleanPath;
+    const target = localizedHref(cleanPath, next);
 
     router.push(target);
     router.refresh();
