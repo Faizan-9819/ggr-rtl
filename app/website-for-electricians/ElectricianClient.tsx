@@ -41,11 +41,26 @@ const electricianEvolutionCards = {
       nl: "Voor veel elektriciens ziet de dagelijkse chaos er zo uit:",
     },
     items: [
-      { en: "Missed calls while on-site", nl: "Gemiste oproepen terwijl je op locatie werkt" },
-      { en: "WhatsApp messages getting buried", nl: "WhatsApp-berichten die ondergesneeuwd raken" },
-      { en: "No clear system to track enquiries", nl: "Geen duidelijk systeem om aanvragen bij te houden" },
-      { en: "Endless back-and-forth to schedule jobs", nl: "Eindeloos heen-en-weer berichten om afspraken in te plannen" },
-      { en: "Outdated or no website", nl: "Een verouderde website — of helemaal geen website" },
+      {
+        en: "Missed calls while on-site",
+        nl: "Gemiste oproepen terwijl je op locatie werkt",
+      },
+      {
+        en: "WhatsApp messages getting buried",
+        nl: "WhatsApp-berichten die ondergesneeuwd raken",
+      },
+      {
+        en: "No clear system to track enquiries",
+        nl: "Geen duidelijk systeem om aanvragen bij te houden",
+      },
+      {
+        en: "Endless back-and-forth to schedule jobs",
+        nl: "Eindeloos heen-en-weer berichten om afspraken in te plannen",
+      },
+      {
+        en: "Outdated or no website",
+        nl: "Een verouderde website — of helemaal geen website",
+      },
     ],
   },
   afterCard: {
@@ -55,11 +70,26 @@ const electricianEvolutionCards = {
       nl: "Één overzichtelijk systeem voor alles",
     },
     items: [
-      { en: "Every enquiry captured with the right details", nl: "Elke aanvraag wordt netjes opgeslagen met de juiste gegevens" },
-      { en: "Clear dashboard — no confusion", nl: "Een duidelijk dashboard zonder verwarring" },
-      { en: "One dashboard — see exactly what needs action", nl: "Eén dashboard waarop je direct ziet wat aandacht nodig heeft" },
-      { en: "Professional website, always maintained", nl: "Een professionele website die altijd onderhouden wordt" },
-      { en: "You focus on work — we handle the system", nl: "Jij focust op het werk — wij regelen het systeem" },
+      {
+        en: "Every enquiry captured with the right details",
+        nl: "Elke aanvraag wordt netjes opgeslagen met de juiste gegevens",
+      },
+      {
+        en: "Clear dashboard — no confusion",
+        nl: "Een duidelijk dashboard zonder verwarring",
+      },
+      {
+        en: "One dashboard — see exactly what needs action",
+        nl: "Eén dashboard waarop je direct ziet wat aandacht nodig heeft",
+      },
+      {
+        en: "Professional website, always maintained",
+        nl: "Een professionele website die altijd onderhouden wordt",
+      },
+      {
+        en: "You focus on work — we handle the system",
+        nl: "Jij focust op het werk — wij regelen het systeem",
+      },
     ],
   },
 };
@@ -83,7 +113,7 @@ export default function ElectricianClient({ posts }: Props) {
         data={buildPageSchema(
           "/website-for-electricians",
           "Website for Electricians — Built & Managed for You | Growth Rocket",
-          "A professional website for your electrical business. Built, hosted and managed for you — fixed yearly price, live in 7 days."
+          "A professional website for your electrical business. Built, hosted and managed for you — fixed yearly price, live in 7 days.",
         )}
       />
       <LocaleMeta
