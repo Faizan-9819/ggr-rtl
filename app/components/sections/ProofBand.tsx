@@ -81,7 +81,7 @@ function Testimonial() {
 function StatItem({ stat }: { stat: Stat }) {
   const { t } = useLanguage();
   return (
-    <div className="flex lg:border-r lg:border-r-black last:border-r-0 py-10 flex-col items-center text-center lg:text-left gap-[4px]">
+    <div className="flex first:pl-0 last:pr-0 px-5 lg:px-10 lg:border-r lg:border-[#dddddd] last:border-r-0 py-10 flex-col items-center text-center lg:text-left gap-[4px]">
       <CountUp
         to={stat.to}
         prefix={stat.prefix}
@@ -99,7 +99,7 @@ export default function ProofBand() {
   return (
     <section>
       <div className="fix">
-        <Reveal className="relative mx-auto box-border w-full max-w-[1080px] rounded-tl-[20px] rounded-tr-[20px] mt-10 border border-[#ebebeb] px-[24px] py-[36px] sm:px-[60px] sm:py-[64px] bg-white shadow-[0_8px_32px_rgba(0,0,0,0.04)]">
+        <Reveal className="relative mx-auto box-border w-full max-w-[1080px] rounded-tl-[20px] rounded-tr-[20px] mt-10 border border-[#ebebeb] px-[24px] py-[36px] sm:px-[60px] sm:py-[42px] bg-white shadow-[0_8px_32px_rgba(0,0,0,0.04)]">
           {/* <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-[48px] items-center"> */}
           <div className="grid grid-cols-1 items-center">
             {/* <Testimonial /> */}
