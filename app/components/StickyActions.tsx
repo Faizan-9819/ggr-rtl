@@ -37,7 +37,7 @@ export default function StickyActions() {
   return (
     <>
       {/* Desktop Sticky Buttons */}
-      <div className="hidden lg:flex flex-col gap-6 fixed right-0 top-1/2 -translate-y-1/2 z-[1000]">
+      <div className="gr-sticky-actions hidden lg:flex flex-col gap-6 fixed right-0 top-1/2 -translate-y-1/2 z-[1000]">
         <button
           onClick={openBooking}
           className="text-[#fff] cursor-pointer rounded-r-[10px] px-[12px] py-[10px] shadow-lg -rotate-180 [writing-mode:vertical-rl] font-poppins font-medium text-[15px] tracking-wide transition-all hover:scale-105 "
@@ -54,7 +54,7 @@ export default function StickyActions() {
       </div>
 
       {/* Mobile Bottom Bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-[1000] flex bg-white/80 backdrop-blur-md shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+      <div className="gr-sticky-actions lg:hidden fixed bottom-0 left-0 right-0 z-[1000] flex bg-white/80 backdrop-blur-md shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
         <button
           onClick={openBooking}
           className="flex-1 h-[52px] flex items-center justify-center text-white font-poppins font-semibold text-[15px] shadow-lg shadow-[var(--color-violet-42)]/20"

@@ -721,7 +721,7 @@ function ServiceStep({
 
           <div className="grid grid-cols-1 gap-2.5">
             {services.length === 0 && (
-              <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-[13px] text-slate-600">
+              <div className="rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-[13px] text-slate-600">
                 {t({
                   en: "No services are available right now.",
                   nl: "Er zijn op dit moment geen diensten beschikbaar.",
@@ -740,7 +740,7 @@ function ServiceStep({
                     "group relative text-left rounded-xl border px-4 py-3.5 transition-all cursor-pointer " +
                     (active
                       ? "border-[var(--color-violet-42)] bg-[var(--color-violet-98)] shadow-[0_8px_24px_-12px_rgba(91,33,182,0.35)]"
-                      : "border-slate-200 hover:border-[var(--color-violet-76)] hover:bg-[var(--color-violet-98)]/40")
+                      : "border-slate-300 hover:border-[var(--color-violet-76)] hover:bg-[var(--color-violet-98)]/40")
                   }
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -854,7 +854,7 @@ function SlotStep({
   onBack: () => void;
   onContinue: () => void;
 }) {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const slotsRowRef = useRef<HTMLDivElement | null>(null);
 
   // Scroll selected slot into view horizontally
@@ -903,6 +903,14 @@ function SlotStep({
           />
 
           <div>
+            {selectedDate && (
+              <p className="mb-1 font-inter font-semibold text-[13px] text-[var(--color-haiti)]">
+                {dateFromKey(selectedDate).toLocaleDateString(
+                  locale === "nl" ? "nl-NL" : "en-US",
+                  { month: "long", year: "numeric" },
+                )}
+              </p>
+            )}
             <p className="mb-2 font-inter text-[11.5px] uppercase tracking-[1.4px] text-[var(--color-slate-500)] font-semibold">
               {t({ en: "Available times", nl: "Beschikbare tijden" })}{" "}
               {selectedDate && (
@@ -913,7 +921,7 @@ function SlotStep({
             </p>
 
             {!selectedDate ? (
-              <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-5 text-center">
+              <div className="rounded-xl border border-slate-300 bg-slate-50 px-4 py-5 text-center">
                 <p className="font-inter text-[13px] text-[var(--color-slate-600)]">
                   {t({
                     en: "Pick a date above to see available times.",
@@ -922,7 +930,7 @@ function SlotStep({
                 </p>
               </div>
             ) : slots.length === 0 ? (
-              <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-5 text-center">
+              <div className="rounded-xl border border-slate-300 bg-slate-50 px-4 py-5 text-center">
                 <p className="font-inter text-[13px] text-[var(--color-slate-600)]">
                   {t({
                     en: "No times on this day. Try another date.",
@@ -962,7 +970,7 @@ function SlotStep({
                         "shrink-0 rounded-xl border px-4 py-2.5 font-inter font-medium text-[13px] whitespace-nowrap transition-colors cursor-pointer " +
                         (active
                           ? "border-[var(--color-violet-42)] bg-[var(--color-violet-42)] text-white shadow-[0_8px_20px_-10px_rgba(91,33,182,0.6)]"
-                          : "border-slate-200 bg-white text-[var(--color-haiti)] hover:border-[var(--color-violet-76)] hover:bg-[var(--color-violet-98)]/40")
+                          : "border-slate-300 bg-white text-[var(--color-haiti)] hover:border-[var(--color-violet-76)] hover:bg-[var(--color-violet-98)]/40")
                       }
                     >
                       {formatTimeFromStartsAt(slot)}
@@ -1083,14 +1091,14 @@ function Calendar({
     });
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-3 lg:p-4">
+    <div className="rounded-2xl border border-slate-300 bg-white p-3 lg:p-4">
       <div className="flex items-center justify-between mb-3">
         <button
           type="button"
           onClick={prevMonth}
           disabled={!canPrev}
           aria-label={t({ en: "Previous month", nl: "Vorige maand" })}
-          className="inline-flex items-center justify-center size-[32px] rounded-lg border border-slate-200 text-[var(--color-haiti)] hover:border-[var(--color-violet-76)] hover:bg-[var(--color-violet-98)]/40 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          className="inline-flex items-center justify-center size-[32px] rounded-lg border border-slate-300 text-[var(--color-haiti)] hover:border-[var(--color-violet-76)] hover:bg-[var(--color-violet-98)]/40 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
         >
           <svg
             width="14"
@@ -1113,7 +1121,7 @@ function Calendar({
           onClick={nextMonth}
           disabled={!canNext}
           aria-label={t({ en: "Next month", nl: "Volgende maand" })}
-          className="inline-flex items-center justify-center size-[32px] rounded-lg border border-slate-200 text-[var(--color-haiti)] hover:border-[var(--color-violet-76)] hover:bg-[var(--color-violet-98)]/40 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          className="inline-flex items-center justify-center size-[32px] rounded-lg border border-slate-300 text-[var(--color-haiti)] hover:border-[var(--color-violet-76)] hover:bg-[var(--color-violet-98)]/40 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
         >
           <svg
             width="14"
@@ -1368,7 +1376,7 @@ function DetailsStep({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               rows={3}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-[14px] text-[var(--color-haiti)] resize-none"
+              className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-[14px] text-[var(--color-haiti)] resize-none"
             />
           </Field>
         </div>
@@ -1480,7 +1488,7 @@ function SuccessStep({
       </div>
 
       {(service || slot) && (
-        <div className="w-full max-w-[420px] mt-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-left">
+        <div className="w-full max-w-[420px] mt-2 rounded-2xl border border-slate-300 bg-white px-4 py-3 text-left">
           <div className="grid grid-cols-2 gap-2 text-[13px]">
             {service?.name && (
               <SummaryRow
@@ -1547,7 +1555,7 @@ function Input({
         "w-full h-[46px] px-4 rounded-xl border focus:ring-2 outline-none transition-all font-inter text-[14px] text-[var(--color-haiti)] " +
         (error
           ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
-          : "border-slate-200 focus:border-[var(--color-violet-42)] focus:ring-[var(--color-violet-42)]/20") +
+          : "border-slate-300 focus:border-[var(--color-violet-42)] focus:ring-[var(--color-violet-42)]/20") +
         (props.placeholder ? " placeholder:text-slate-400" : "") +
         " " +
         (props.className ?? "")

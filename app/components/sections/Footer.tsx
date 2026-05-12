@@ -4,20 +4,22 @@ import Reveal from "../Reveal";
 import { useLanguage } from "../../i18n/LanguageProvider";
 import { localizedHref } from "../../i18n/locale-href";
 import type { Translation } from "../../i18n/config";
+import { Mail, Phone } from "lucide-react";
 // import { Instagram, Linkedin, Youtube, Twitter } from "lucide-react";
 import {
   FaInstagram,
   FaLinkedin,
+  FaWhatsapp,
   FaYoutube,
-  FaXTwitter,
 } from "react-icons/fa6";
+import { RiTwitterXFill } from "react-icons/ri";
+import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
 
 type Column = {
   heading: Translation;
   links: {
     label: Translation;
     href?: string;
-    action?: "open-lead-form";
   }[];
 };
 
@@ -42,36 +44,14 @@ const COLUMNS: Column[] = [
         href: "/#why-businesses-switch",
       },
       { label: { en: "Industries", nl: "Branches" }, href: "/#industries" },
-      { label: { en: "Contact", nl: "Contact" }, action: "open-lead-form" },
+      { label: { en: "Contact", nl: "Contact" }, href: "/contact" },
     ],
   },
   {
-    heading: { en: "Support", nl: "Support" },
-    links: [
-      { label: { en: "Help centre", nl: "Helpcentrum" }, href: "/#faq" },
-      {
-        label: {
-          en: "sales@getgrowthrocket.com",
-          nl: "sales@getgrowthrocket.com",
-        },
-        href: "mailto:sales@getgrowthrocket.com",
-      },
-      {
-        label: {
-          en: "support@getgrowthrocket.com",
-          nl: "support@getgrowthrocket.com",
-        },
-        href: "mailto:support@getgrowthrocket.com",
-      },
-    ],
+    heading: { en: "Support", nl: "Steun" },
+    links: [{ label: { en: "Help centre", nl: "Helpcentrum" }, href: "/#faq" }],
   },
 ];
-
-function openLeadForm() {
-  if (typeof window !== "undefined") {
-    window.dispatchEvent(new CustomEvent("open-lead-form"));
-  }
-}
 
 export default function Footer() {
   const { t, locale } = useLanguage();
@@ -112,19 +92,6 @@ export default function Footer() {
                 {col.links.map((l) => {
                   const linkClasses =
                     "font-sans text-[13px] leading-[19.5px] text-white/50 hover:text-white transition-colors text-left cursor-pointer";
-                  if (l.action === "open-lead-form") {
-                    return (
-                      <li key={l.label.en}>
-                        <button
-                          type="button"
-                          onClick={openLeadForm}
-                          className={linkClasses}
-                        >
-                          {t(l.label)}
-                        </button>
-                      </li>
-                    );
-                  }
                   const rawHref = l.href ?? "#";
                   const isExternal = rawHref.startsWith("http");
                   const href = isExternal
@@ -146,47 +113,82 @@ export default function Footer() {
               </ul>
 
               {col.heading.en === "Support" && (
-                <div className="flex items-center gap-[12px] pt-[14px]">
-                  <Link
-                    href="https://www.instagram.com/getgrowthrocket/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Instagram"
-                    className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
-                  >
-                    <FaInstagram size={18} />
-                  </Link>
+                <>
+                  <ul className="flex flex-col gap-[7px] pt-[2px]">
+                    {CONTACT_INFO.emails.map((email) => (
+                      <li key={email}>
+                        <a
+                          href={`mailto:${email}`}
+                          className="flex items-center gap-2 font-sans text-[13px] leading-[19.5px] text-white/50 hover:text-white transition-colors"
+                        >
+                          <Mail size={14} aria-hidden="true" />
+                          <span className="break-all">{email}</span>
+                        </a>
+                      </li>
+                    ))}
+                    <li>
+                      <a
+                        href={phoneHref(CONTACT_INFO.phone)}
+                        className="flex items-center gap-2 font-sans text-[13px] leading-[19.5px] text-white/50 hover:text-white transition-colors"
+                      >
+                        <Phone size={14} aria-hidden="true" />
+                        <span>{CONTACT_INFO.phone}</span>
+                      </a>
+                    </li>
+                  </ul>
 
-                  <Link
-                    href="https://www.linkedin.com/company/getgrowthrocket/about/?viewAsMember=true"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="LinkedIn"
-                    className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
-                  >
-                    <FaLinkedin size={18} />
-                  </Link>
+                  <div className="flex items-center gap-[12px] pt-[14px]">
+                    <Link
+                      href="https://www.instagram.com/getgrowthrocket/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Instagram"
+                      className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
+                    >
+                      <FaInstagram size={18} />
+                    </Link>
 
-                  <Link
-                    href="https://youtube.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="YouTube"
-                    className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
-                  >
-                    <FaYoutube size={18} />
-                  </Link>
+                    <Link
+                      href="https://www.linkedin.com/company/getgrowthrocket/about/?viewAsMember=true"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="LinkedIn"
+                      className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
+                    >
+                      <FaLinkedin size={18} />
+                    </Link>
 
-                  <Link
-                    href="https://x.com/getgrowthr56841"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="X / Twitter"
-                    className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
-                  >
-                    <FaXTwitter size={18} />
-                  </Link>
-                </div>
+                    <Link
+                      href="https://youtube.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="YouTube"
+                      className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
+                    >
+                      <FaYoutube size={18} />
+                    </Link>
+
+                    <Link
+                      href="https://x.com/getgrowthr56841"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="X / Twitter"
+                      className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
+                    >
+                      <RiTwitterXFill size={18} />
+                    </Link>
+
+                    <Link
+                      href="https://wa.me/31857444176"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="WhatsApp"
+                      className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
+                    >
+                      <FaWhatsapp size={18} />
+                    </Link>
+                  </div>
+                </>
               )}
             </Reveal>
           ))}
@@ -196,7 +198,7 @@ export default function Footer() {
           <span>
             {t({
               en: "© 2026 Growth Rocket by",
-              nl: "© 2026 Growth Rocket door",
+              nl: "© 2026 Growth Rocket deur",
             })}{" "}
             <a
               href="https://parashifttech.com/"
@@ -219,7 +221,7 @@ export default function Footer() {
               href={localizedHref("/imprint", locale)}
               className="hover:text-white transition-colors"
             >
-              {t({ en: "Imprint", nl: "Imprint" })}
+              {t({ en: "Imprint", nl: "Colofon" })}
             </Link>
             <span>·</span>
             <Link
@@ -241,6 +243,3 @@ export default function Footer() {
     </footer>
   );
 }
-
-
-

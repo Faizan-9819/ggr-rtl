@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "../components/JsonLd";
 import { buildPageSchema } from "../lib/seo";
+import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
 
 export const metadata: Metadata = {
   title: "Terms and Conditions — Growth Rocket",
@@ -10,7 +11,6 @@ export const metadata: Metadata = {
 };
 
 const LAST_UPDATED = "06/05/2026";
-const CONTACT_EMAIL = "support@getgrowthrocket.com";
 
 type SectionProps = {
   title: string;
@@ -356,30 +356,35 @@ export default function TermsAndConditionsPage() {
             <p>For questions about these Terms, contact us:</p>
             <ul className="list-none flex flex-col gap-1.5 pl-0">
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)]">
-                  Email:
-                </span>
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
-                >
-                  {CONTACT_EMAIL}
-                </a>
-              </li>
-              <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
-                  Company:
-                </span>
+                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Company:</span>
                 <span>Parashift Technologies B.V.</span>
               </li>
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
-                  Address:
-                </span>
+                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Address:</span>
                 <span>
                   World Trade Center, Prinses Margrietplantsoen 33, 2595
                   AM&nbsp;&apos;s-Gravenhage, Netherlands
                 </span>
+              </li>
+              {CONTACT_INFO.emails.map((email) => (
+                <li key={email} className="flex gap-2">
+                  <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Email:</span>
+                  <a
+                    href={`mailto:${email}`}
+                    className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
+                  >
+                    {email}
+                  </a>
+                </li>
+              ))}
+              <li className="flex gap-2">
+                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Phone:</span>
+                <a
+                  href={phoneHref(CONTACT_INFO.phone)}
+                  className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
+                >
+                  {CONTACT_INFO.phone}
+                </a>
               </li>
             </ul>
           </Section>

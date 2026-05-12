@@ -56,7 +56,7 @@ export default function SummarizeWithAI({
 
   return (
     <div
-      className={`lg:rounded-2xl lg:bg-white p-5 lg:shadow-sm lg:border border-slate-200/80 ${className}`}
+      className={`lg:rounded-2xl lg:bg-white p-5 lg:shadow-sm lg:border border-slate-300/80 ${className}`}
     >
       <p className="font-poppins lg:block hidden text-[15px] font-medium text-[var(--color-violet-42)]">
         Summarize this blog post with:
