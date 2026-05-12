@@ -1,7 +1,7 @@
 import { getAllBlogPosts } from "@/app/lib/blog-posts";
 import { SITE_URL } from "@/app/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 type StaticPage = {
   path: string;
@@ -70,7 +70,6 @@ export async function GET() {
   return new Response(xml, {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "no-store, max-age=0",
     },
   });
 }

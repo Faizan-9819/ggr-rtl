@@ -190,13 +190,19 @@ async function fetchWordPressPostsPage(page: number) {
   const url = `${WORDPRESS_API_BASE}/posts?${params.toString()}`;
 
   try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10_000);
+
     const res = await fetch(url, {
       headers: {
         "User-Agent": "Mozilla/5.0",
         Accept: "application/json",
       },
-      next: { revalidate: 60 },
+      next: { revalidate: 3600 },
+      signal: controller.signal,
     });
+
+    clearTimeout(timeout);
 
     if (!res.ok) {
       console.error(`WP Error [${res.status}] page ${page}:`, await res.text());

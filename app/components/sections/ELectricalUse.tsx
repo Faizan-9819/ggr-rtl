@@ -60,9 +60,9 @@ function WebsiteMock() {
   return (
     <div className="bg-[linear-gradient(180deg,_#F5F3FF_0%,_#F4EEFE_100%)] overflow-hidden rounded-[16px]  pt-[16px] pb-[16px] px-[16px] flex flex-col border border-[#E7E1F5]">
       {/* chrome */}
-      {/* <img src="./figma/img1.png"></img> */}
+      {/* <img src="/figma/img1.png"></img> */}
       <div className="flex ">
-        <img src="./figma/img1.png"></img>
+        <img src="/figma/img1.png"></img>
         {/* <span className="block size-[5px] rounded-[2.5px] bg-white/20" />
         <span className="block size-[5px] rounded-[2.5px] bg-white/20" />
         <span className="block size-[5px] rounded-[2.5px] bg-white/20" />  */}
@@ -103,7 +103,7 @@ function BookingMock() {
   return (
     <div className="bg-[linear-gradient(180deg,_#F5F3FF_0%,_#F4EEFE_100%)] overflow-hidden rounded-[16px]  pt-[16px] pb-[16px] px-[16px] flex flex-col border border-[#E7E1F5]">
       <div className="flex ">
-        <img src="./figma/img2.png"></img>
+        <img src="/figma/img2.png"></img>
         {/* <span className="block size-[5px] rounded-[2.5px] bg-white/20" />
         <span className="block size-[5px] rounded-[2.5px] bg-white/20" />
         <span className="block size-[5px] rounded-[2.5px] bg-white/20" />  */}
@@ -162,7 +162,7 @@ function HubMock() {
   return (
     <div className="bg-[linear-gradient(180deg,_#F5F3FF_0%,_#F4EEFE_100%)] overflow-hidden rounded-[16px]  pt-[16px] pb-[16px] px-[16px] flex flex-col border border-[#E7E1F5]">
       <div className="flex ">
-        <img src="./figma/img3.png"></img>
+        <img src="/figma/img3.png"></img>
       </div>
       {/* <div className="flex items-center justify-between px-[2px]">
         <span className="font-bricolage font-bold text-[10px] leading-[15px] text-[var(--color-haiti)]">

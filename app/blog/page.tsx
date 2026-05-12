@@ -4,6 +4,8 @@ import BlogLandingClient from "../components/blog/BlogLandingClient";
 import JsonLd from "../components/JsonLd";
 import { buildPageSchema } from "../lib/seo";
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: "Blogs - Growth Rocket",
   description: "Live Growth Rocket blog posts loaded from the WordPress API.",

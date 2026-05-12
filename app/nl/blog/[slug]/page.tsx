@@ -48,6 +48,8 @@ function extractHeadings(html: string): {
   return { headings, contentWithIds };
 }
 
+export const revalidate = 3600;
+
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
 };

@@ -20,7 +20,6 @@ import {
   buildBlogPostingMetadata,
   buildPageSchema,
 } from "../../lib/seo";
-import { detectInitialLocale } from "../../i18n/detect";
 import { localizedHref } from "../../i18n/locale-href";
 
 type Heading = { id: string; text: string; level: number };
@@ -49,6 +48,8 @@ function extractHeadings(html: string): {
 
   return { headings, contentWithIds };
 }
+
+export const revalidate = 3600;
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
@@ -85,7 +86,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   const relatedPosts = await getRelatedBlogPosts(post.slug);
   const { headings, contentWithIds } = extractHeadings(post.contentHtml);
-  const locale = await detectInitialLocale();
   const faqSchema = buildBlogFaqJsonLdFromHtml(post.contentHtml);
 
   return (
@@ -165,7 +165,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </h2>
             </div>
             <Button
-              href={localizedHref("/blog", locale)}
+              href={localizedHref("/blog", "en")}
               variant="primary"
               arrow="up-right"
               className="self-start sm:self-end"
