@@ -228,10 +228,16 @@ export default function LeadEnquiryForm({
   }
 
   return (
-    <form className={["space-y-2", className].filter(Boolean).join(" ")} onSubmit={handleSubmit}>
+    <form
+      className={["space-y-2", className].filter(Boolean).join(" ")}
+      onSubmit={handleSubmit}
+    >
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
         <div className="space-y-1.5">
-          <label htmlFor={fieldId("name")} className="text-[13px] font-medium text-slate-700 ml-1">
+          <label
+            htmlFor={fieldId("name")}
+            className="text-[13px] font-medium text-slate-700 ml-1"
+          >
             {t({ en: "Full Name", nl: "Volledige naam" })}
           </label>
           <input
@@ -246,7 +252,10 @@ export default function LeadEnquiryForm({
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor={fieldId("phone")} className="text-[13px] font-medium text-slate-700 ml-1">
+          <label
+            htmlFor={fieldId("phone")}
+            className="text-[13px] font-medium text-slate-700 ml-1"
+          >
             {t({ en: "Phone Number", nl: "Telefoonnummer" })}
           </label>
           <input
@@ -267,7 +276,10 @@ export default function LeadEnquiryForm({
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor={fieldId("email")} className="text-[13px] font-medium text-slate-700 ml-1">
+          <label
+            htmlFor={fieldId("email")}
+            className="text-[13px] font-medium text-slate-700 ml-1"
+          >
             {t({ en: "Email Address", nl: "E-mailadres" })}
           </label>
           <input
@@ -287,7 +299,10 @@ export default function LeadEnquiryForm({
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor={fieldId("businessName")} className="text-[13px] font-medium text-slate-700 ml-1">
+          <label
+            htmlFor={fieldId("businessName")}
+            className="text-[13px] font-medium text-slate-700 ml-1"
+          >
             {t({ en: "Business Name", nl: "Bedrijfsnaam" })}
           </label>
           <input
@@ -302,7 +317,10 @@ export default function LeadEnquiryForm({
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor={fieldId("industry")} className="text-[13px] font-medium text-slate-700 ml-1">
+          <label
+            htmlFor={fieldId("industry")}
+            className="text-[13px] font-medium text-slate-700 ml-1"
+          >
             {t({
               en: "Type of Work / Industry",
               nl: "Soort werk / Branche",
@@ -334,7 +352,10 @@ export default function LeadEnquiryForm({
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor={fieldId("serviceArea")} className="text-[13px] font-medium text-slate-700 ml-1">
+          <label
+            htmlFor={fieldId("serviceArea")}
+            className="text-[13px] font-medium text-slate-700 ml-1"
+          >
             {t({
               en: "Service Area / Location",
               nl: "Werkgebied / Locatie",
@@ -353,7 +374,10 @@ export default function LeadEnquiryForm({
 
         {formData.industry === "Other" && (
           <div className="space-y-1.5 lg:col-span-2">
-            <label htmlFor={fieldId("industryOther")} className="text-[13px] font-medium text-slate-700 ml-1">
+            <label
+              htmlFor={fieldId("industryOther")}
+              className="text-[13px] font-medium text-slate-700 ml-1"
+            >
               {t({ en: "Please specify", nl: "Specificeer" })}
             </label>
             <input
@@ -380,7 +404,10 @@ export default function LeadEnquiryForm({
               { value: "Yes", label: { en: "Yes", nl: "Ja" } },
               { value: "No", label: { en: "No", nl: "Nee" } },
             ].map((opt) => (
-              <label key={opt.value} className="flex items-center gap-1 cursor-pointer group">
+              <label
+                key={opt.value}
+                className="flex items-center gap-1 cursor-pointer group"
+              >
                 <div className="relative flex items-center justify-center">
                   <input
                     type="radio"
@@ -411,7 +438,10 @@ export default function LeadEnquiryForm({
 
         {formData.hasWebsite === "Yes" && (
           <div className="space-y-1.5 lg:col-span-2">
-            <label htmlFor={fieldId("websiteUrl")} className="text-[13px] font-medium text-slate-700 ml-1">
+            <label
+              htmlFor={fieldId("websiteUrl")}
+              className="text-[13px] font-medium text-slate-700 ml-1"
+            >
               {t({ en: "Website URL", nl: "Website-URL" })}
             </label>
             <input
@@ -432,7 +462,10 @@ export default function LeadEnquiryForm({
         )}
 
         <div className="space-y-1.5 lg:col-span-2">
-          <label htmlFor={fieldId("message")} className="text-[13px] font-medium text-slate-700 ml-1">
+          <label
+            htmlFor={fieldId("message")}
+            className="text-[13px] font-medium text-slate-700 ml-1"
+          >
             {t({
               en: "Message (Optional)",
               nl: "Bericht (optioneel)",
@@ -449,16 +482,14 @@ export default function LeadEnquiryForm({
         </div>
       </div>
 
-      {error && (
-        <p className="text-red-500 text-[13px] font-medium">{error}</p>
-      )}
+      {error && <p className="text-red-500 text-[13px] font-medium">{error}</p>}
 
       <Button
         disabled={isSubmitting}
         type="submit"
         variant="primary"
         fullWidth
-        className="mt-4 shadow-lg shadow-[var(--color-violet-42)]/20 h-[52px]"
+        className="mt-4 flex gap-2 items-center shadow-lg shadow-[var(--color-violet-42)]/20 h-[52px]"
       >
         {isSubmitting ? (
           <>

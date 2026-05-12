@@ -10,8 +10,8 @@ import {
   FaInstagram,
   FaLinkedin,
   FaYoutube,
-  FaXTwitter,
 } from "react-icons/fa6";
+import { RiTwitterXFill } from "react-icons/ri";
 import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
 
 type Column = {
@@ -174,7 +174,7 @@ export default function Footer() {
                       aria-label="X / Twitter"
                       className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
                     >
-                      <FaXTwitter size={18} />
+                      <RiTwitterXFill size={18} />
                     </Link>
                   </div>
                 </>
