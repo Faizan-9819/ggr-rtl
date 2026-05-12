@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { TbCookie } from "react-icons/tb";
 import { lenisStop, lenisStart } from "./LenisProvider";
+import { useLanguage } from "../i18n/LanguageProvider";
 
 export const COOKIE_CONSENT_NAME = "gr_cookie_consent";
 export const COOKIE_CONSENT_EVENT = "gr-cookie-consent-changed";
@@ -140,6 +141,7 @@ function CategoryRow({
   onChange,
   disabled,
   id,
+  alwaysOnLabel = "Always on",
 }: {
   label: string;
   description: string;
@@ -147,6 +149,7 @@ function CategoryRow({
   onChange?: (v: boolean) => void;
   disabled?: boolean;
   id: string;
+  alwaysOnLabel?: string;
 }) {
   return (
     <div className="flex items-start justify-between gap-4 py-4 border-b border-[var(--color-slate-200)] last:border-b-0">
@@ -160,7 +163,7 @@ function CategoryRow({
           </label>
           {disabled && (
             <span className="text-[10px] font-semibold uppercase tracking-wide text-[var(--color-violet-42)] bg-[var(--color-violet-98)] px-2 py-0.5 rounded-full">
-              Always on
+              {alwaysOnLabel}
             </span>
           )}
         </div>
@@ -192,6 +195,7 @@ function PreferencesPanel({
   onAcceptAll: () => void;
   onClose: () => void;
 }) {
+  const { t } = useLanguage();
   const set = (key: keyof Prefs) => (v: boolean) =>
     onPrefsChange({ ...prefs, [key]: v });
 
@@ -199,7 +203,7 @@ function PreferencesPanel({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Cookie preferences"
+      aria-label={t({ en: "Cookie preferences", nl: "Cookievoorkeuren" })}
       className="fixed inset-0 z-[1600] flex items-end sm:items-center justify-center p-0 sm:p-4"
     >
       {/* Backdrop */}
@@ -223,15 +227,12 @@ function PreferencesPanel({
         <div className="flex items-start justify-between gap-3 px-6 pt-6 pb-4 border-b border-[var(--color-slate-200)]">
           <div>
             <h2 className="text-[18px] font-bold text-[var(--color-haiti)] leading-tight">
-              Cookie preferences
+              {t({ en: "Cookie preferences", nl: "Cookievoorkeuren" })}
             </h2>
-            {/* <p className="text-[13px] text-[var(--color-dolphin)] mt-1 leading-[1.5]">
-              Choose which cookies you allow. Essential cookies are always active.
-            </p> */}
           </div>
           <button
             onClick={onClose}
-            aria-label="Close preferences"
+            aria-label={t({ en: "Close preferences", nl: "Voorkeuren sluiten" })}
             className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full hover:bg-[var(--color-violet-98)] text-[var(--color-dolphin)] hover:text-[var(--color-haiti)] transition-colors cursor-pointer"
           >
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -249,29 +250,30 @@ function PreferencesPanel({
         <div className="flex-1 overflow-y-auto px-6 overscroll-contain">
           <CategoryRow
             id="essential"
-            label="Essential"
-            description="Required for the website to function. Includes gr_cookie_consent (stores your cookie choice, 1 year) and NEXT_LOCALE (remembers your language preference, 1 year). Cannot be disabled."
+            label={t({ en: "Essential", nl: "Essentieel" })}
+            description=""
             checked={true}
             disabled={true}
+            alwaysOnLabel={t({ en: "Always on", nl: "Altijd aan" })}
           />
           <CategoryRow
             id="analytics"
-            label="Analytics"
-            description="Help us understand how visitors use the site. Includes _ga and _ga_* (Google Analytics 4, distinguish users, 2 years), _gid (session tracking, 24 hours), _gat_* (request throttle, 1 minute), and _dc_gtm_* (Google Tag Manager, 1 minute)."
+            label={t({ en: "Analytics", nl: "Analyse" })}
+            description=""
             checked={prefs.analytics}
             onChange={set("analytics")}
           />
           <CategoryRow
             id="marketing"
-            label="Marketing"
-            description="Used to show relevant ads and measure campaign performance. Includes _gcl_au (Google Ads conversion linker, 3 months) and any ad-network cookies loaded via Google Tag Manager (e.g. Meta Pixel _fbp, Google Ads)."
+            label={t({ en: "Marketing", nl: "Marketing" })}
+            description=""
             checked={prefs.marketing}
             onChange={set("marketing")}
           />
           <CategoryRow
             id="functional"
-            label="Functional"
-            description="Enable enhanced features such as embedded videos, maps, or third-party widgets loaded on the site. These cookies are set by those services, not by us directly."
+            label={t({ en: "Functional", nl: "Functioneel" })}
+            description=""
             checked={prefs.functional}
             onChange={set("functional")}
           />
@@ -283,10 +285,10 @@ function PreferencesPanel({
             onClick={onAcceptAll}
             className="btn btn--secondary btn--sm flex-1"
           >
-            Accept all
+            {t({ en: "Accept all", nl: "Alles accepteren" })}
           </button>
           <button onClick={onSave} className="btn btn--primary btn--sm flex-1">
-            Save preferences
+            {t({ en: "Save preferences", nl: "Voorkeuren opslaan" })}
           </button>
         </div>
       </motion.div>
@@ -296,6 +298,7 @@ function PreferencesPanel({
 
 // ── Main component ────────────────────────────────────────────────────────────
 export default function CookieConsent() {
+  const { t } = useLanguage();
   const [bannerOpen, setBannerOpen] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
@@ -362,22 +365,23 @@ export default function CookieConsent() {
           >
             <div className="rounded-2xl border border-[var(--color-slate-200)] bg-white p-5 shadow-2xl">
               <p className="text-[15px] font-bold text-[var(--color-haiti)]">
-                We use cookies
+                {t({ en: "We use cookies", nl: "Wij gebruiken cookies" })}
               </p>
               <p className="mt-1.5 text-[13px] leading-[1.6] text-[var(--color-dolphin)]">
-                We use cookies to make this website work properly and to
-                understand how it&apos;s used. You can accept all, reject
-                non-essential, or choose which ones to allow.{" "}
-                <Link href="/cookie-policy"
+                {t({
+                  en: "We use cookies to make this website work properly and to understand how it's used. You can accept all, reject non-essential, or choose which ones to allow.",
+                  nl: "Wij gebruiken cookies om deze website goed te laten werken en te begrijpen hoe deze wordt gebruikt. Je kunt alles accepteren, niet-essentiële cookies weigeren of zelf kiezen welke je toestaat.",
+                })}{" "}
+                <Link href={t({ en: "/cookie-policy", nl: "/nl/cookie-policy" })}
                   className="underline text-[var(--color-violet-42)] hover:text-[var(--color-violet-58)] font-medium"
                 >
-                  Cookie Policy
+                  {t({ en: "Cookie Policy", nl: "Cookiebeleid" })}
                 </Link>
                 {" · "}
-                <Link href="/privacy-policy"
+                <Link href={t({ en: "/privacy-policy", nl: "/nl/privacy-policy" })}
                   className="underline text-[var(--color-violet-42)] hover:text-[var(--color-violet-58)] font-medium"
                 >
-                  Privacy Policy
+                  {t({ en: "Privacy Policy", nl: "Privacybeleid" })}
                 </Link>
               </p>
               <div className="mt-4 flex flex-col gap-2">
@@ -385,20 +389,20 @@ export default function CookieConsent() {
                   onClick={acceptAll}
                   className="btn btn--primary btn--sm btn--full"
                 >
-                  Accept all
+                  {t({ en: "Accept all", nl: "Alles accepteren" })}
                 </button>
                 <div className="flex gap-2">
                   <button
                     onClick={rejectAll}
                     className="btn btn--secondary btn--sm flex-1"
                   >
-                    Reject non-essential
+                    {t({ en: "Reject non-essential", nl: "Niet-essentieel weigeren" })}
                   </button>
                   <button
                     onClick={openPanel}
                     className="btn btn--ghost btn--sm flex-1 text-[var(--color-violet-42)] hover:text-[var(--color-violet-58)] font-medium text-[13px]"
                   >
-                    Manage preferences
+                    {t({ en: "Manage preferences", nl: "Voorkeuren beheren" })}
                   </button>
                 </div>
               </div>
@@ -433,7 +437,7 @@ export default function CookieConsent() {
           >
             <button
               onClick={() => setPanelOpen(true)}
-              aria-label="Manage cookies"
+              aria-label={t({ en: "Manage cookies", nl: "Cookies beheren" })}
               className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg shadow-[var(--color-violet-42)]/25 transition-transform hover:scale-110 active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-violet-42)]"
               style={{ background: "var(--grad-brand)" }}
             >
@@ -441,7 +445,7 @@ export default function CookieConsent() {
             </button>
             {/* Tooltip */}
             <span className="pointer-events-none absolute bottom-full right-0 mb-2 whitespace-nowrap rounded-lg bg-[var(--color-haiti)] px-3 py-1.5 text-[12px] font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity duration-150 shadow-md">
-              Manage cookies
+              {t({ en: "Manage cookies", nl: "Cookies beheren" })}
             </span>
           </motion.div>
         )}

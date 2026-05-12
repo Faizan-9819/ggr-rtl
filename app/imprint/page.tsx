@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "../components/JsonLd";
 import { buildPageSchema } from "../lib/seo";
+import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
 
 export const metadata: Metadata = {
   title: "Imprint — Growth Rocket",
@@ -9,8 +10,6 @@ export const metadata: Metadata = {
 };
 
 const LAST_UPDATED = "02/05/2026";
-const CONTACT_EMAIL = "support@getgrowthrocket.com";
-const PHONE = "+31 85 744 4176";
 const WEBSITE = "https://www.getgrowthrocket.com/";
 const ADDRESS_LINES = [
   "Prinses Margrietplantsoen 33",
@@ -164,12 +163,10 @@ export default function ImprintPage() {
 
           <Section title="3. Contact Information">
             <ul className="list-none flex flex-col gap-1.5 pl-0">
-              <InfoRow
-                label="Email"
-                value={CONTACT_EMAIL}
-                href={`mailto:${CONTACT_EMAIL}`}
-              />
-              <InfoRow label="Phone" value={PHONE} href={`tel:${PHONE}`} />
+              {CONTACT_INFO.emails.map((email) => (
+                <InfoRow key={email} label="Email" value={email} href={`mailto:${email}`} />
+              ))}
+              <InfoRow label="Phone" value={CONTACT_INFO.phone} href={phoneHref(CONTACT_INFO.phone)} />
               <InfoRow label="Website" value={WEBSITE} href={WEBSITE} />
             </ul>
           </Section>
@@ -233,13 +230,12 @@ export default function ImprintPage() {
             <p>For any legal or general enquiries:</p>
             <ul className="list-none flex flex-col gap-1.5 pl-0">
               <li className="font-semibold text-[var(--color-haiti)]">
-                Parashift Technologies
+                Parashift Technologies B.V.
               </li>
-              <InfoRow
-                label="Email"
-                value={CONTACT_EMAIL}
-                href={`mailto:${CONTACT_EMAIL}`}
-              />
+              {CONTACT_INFO.emails.map((email) => (
+                <InfoRow key={email} label="Email" value={email} href={`mailto:${email}`} />
+              ))}
+              <InfoRow label="Phone" value={CONTACT_INFO.phone} href={phoneHref(CONTACT_INFO.phone)} />
             </ul>
           </Section>
 

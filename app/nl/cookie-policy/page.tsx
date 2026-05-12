@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "../../components/JsonLd";
 import { buildPageSchema } from "../../lib/seo";
+import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
 
 export const metadata: Metadata = {
   title: "Cookiebeleid — Growth Rocket",
@@ -15,8 +16,6 @@ export const metadata: Metadata = {
     },
   },
 };
-
-const CONTACT_EMAIL = "support@getgrowthrocket.com";
 
 type SectionProps = { title: string; children: React.ReactNode };
 
@@ -292,17 +291,26 @@ export default function NlCookiePolicyPage() {
             </p>
             <ul className="list-none flex flex-col gap-1.5 pl-0">
               <li className="font-semibold text-[var(--color-haiti)]">
-                Growth Rocket / Parashift Technologies
+                Growth Rocket / Parashift Technologies B.V.
               </li>
+              {CONTACT_INFO.emails.map((email) => (
+                <li key={email} className="flex gap-2">
+                  <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">E-mail:</span>
+                  <a
+                    href={`mailto:${email}`}
+                    className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
+                  >
+                    {email}
+                  </a>
+                </li>
+              ))}
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)]">
-                  E-mail:
-                </span>
+                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Telefoon:</span>
                 <a
-                  href={`mailto:${CONTACT_EMAIL}`}
+                  href={phoneHref(CONTACT_INFO.phone)}
                   className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
                 >
-                  {CONTACT_EMAIL}
+                  {CONTACT_INFO.phone}
                 </a>
               </li>
             </ul>

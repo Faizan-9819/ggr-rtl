@@ -31,7 +31,7 @@ type Plan = {
 
 const getPlans = (t: any): Plan[] => [
   {
-    eyebrow: "Basic",
+    eyebrow: t({ en: "Basic", nl: "Basis" }),
     eyebrowColor: "var(--color-violet-42)",
     desc: t({
       en: "Get online fast with a professional one-page website.",
@@ -66,7 +66,7 @@ const getPlans = (t: any): Plan[] => [
     cardBorder: "var(--color-slate-200)",
   },
   {
-    eyebrow: "Pro",
+    eyebrow: t({ en: "Pro", nl: "Pro" }),
     eyebrowColor: "var(--color-kournikova)",
     desc: t({
       en: "Everything you need to capture and manage enquiries.",
@@ -83,7 +83,7 @@ const getPlans = (t: any): Plan[] => [
     checkColor: "var(--color-amber-200)",
     textColor: "#d1d5db",
     features: [
-      t({ en: "Everything in Basic +", nl: "Alles uit Basic +" }),
+      t({ en: "Everything in Basic +", nl: "Alles uit Basis +" }),
       t({ en: "Up to 8-page website", nl: "Tot 8 pagina’s website" }),
       t({
         en: "Booking & appointment system",
@@ -94,7 +94,10 @@ const getPlans = (t: any): Plan[] => [
         nl: "Growth Rocket Hub-dashboard",
       }),
       t({ en: "30-sec intro video", nl: "Introvideo van 30 seconden" }),
-      t({ en: "Free .com domain (1st year)", nl: "Gratis .com domein (1e jaar)" }),
+      t({
+        en: "Free .com domain (1st year)",
+        nl: "Gratis .com domein (1e jaar)",
+      }),
     ],
     button: t({ en: "Start with Pro", nl: "Start met Pro" }),
     buttonVariant: "filled-white",
@@ -104,7 +107,7 @@ const getPlans = (t: any): Plan[] => [
     recommendedLabel: t({ en: "Recommended", nl: "Aanbevolen" }),
   },
   {
-    eyebrow: "Custom",
+    eyebrow: t({ en: "Custom", nl: "Op maat" }),
     eyebrowColor: "var(--color-violet-42)",
     desc: t({
       en: "Bespoke design and advanced features, built around you.",
@@ -287,7 +290,7 @@ function AccordionPlanCard({
         className={`rounded-[18px] overflow-hidden border transition-all duration-300 ${
           isOpen
             ? "border-violet-500 shadow-xl"
-            : "border-slate-200 hover:border-slate-300"
+            : "border-slate-300 hover:border-slate-300"
         }`}
         style={{ background: p.cardBg }}
       >
@@ -330,7 +333,7 @@ function AccordionPlanCard({
 
             {/* Description - Always visible */}
             <p
-              className="font-poppins text-[13px] leading-[20px] line-clamp-2 pr-8"
+              className="font-poppins text-[13px] leading-[20px]"
               style={{ color: p.textColor }}
             >
               {p.desc}

@@ -5,7 +5,12 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { IconType } from "react-icons";
-import { FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa6";
+import {
+  FaInstagram,
+  FaLinkedin,
+  FaWhatsapp,
+  FaYoutube,
+} from "react-icons/fa6";
 import { RiTwitterXFill } from "react-icons/ri";
 import LeadEnquiryForm from "../LeadEnquiryForm";
 import Button from "../ui/Button";
@@ -20,26 +25,24 @@ const COPY = {
   en: {
     eyebrow: "Contact",
     title: "Contact Us",
-    intro:
-      "Talk to us about your website, bookings, Growth Rocket Hub, support needs, or partnership questions. We will route your message to the right person.",
+    intro: "Connect With Us",
     addressLabel: "Address",
     emailLabel: "Email",
     phoneLabel: "Phone",
     followUsLabel: "Follow us",
     bookAppointmentLabel: "Book an Appointment",
-    formLabel: "Send an enquiry",
+    formLabel: "Let's Connect",
   },
   nl: {
     eyebrow: "Contact",
-    title: "Contact opnemen met Growth Rocket",
-    intro:
-      "Neem contact met ons op over uw website, boekingen, Growth Rocket Hub, support of samenwerkingsvragen. Wij zorgen dat uw bericht bij de juiste persoon terechtkomt.",
+    title: "Neem contact op",
+    intro: "Kom met ons in contact",
     addressLabel: "Adres",
     emailLabel: "E-mail",
     phoneLabel: "Telefoon",
     followUsLabel: "Volg ons",
     bookAppointmentLabel: "Afspraak maken",
-    formLabel: "Verstuur een aanvraag",
+    formLabel: "Laten we contact leggen.",
   },
 } as const;
 
@@ -51,6 +54,7 @@ const socialIcons: Record<
   LinkedIn: FaLinkedin,
   YouTube: FaYoutube,
   "X / Twitter": RiTwitterXFill,
+  WhatsApp: FaWhatsapp,
 };
 
 const parentVariants: Variants = {
@@ -83,13 +87,13 @@ function ContactRow({
   return (
     <motion.div
       variants={itemVariants}
-      className="rounded-[18px] border border-[var(--color-slate-200)] bg-white px-5 py-4"
+      className="rounded-[18px] last:pb-0 pb-4"
     >
-      <div className="min-w-0 flex flex-col gap-3">
+      <div className="min-w-0 flex flex-col gap-2">
         <h3 className="font-poppins text-[16px] text-grad-brand font-semibold leading-[19.5px]">
           {label}
         </h3>
-        <div className="mt-1 flex flex-col gap-1 font-poppins text-[14px] leading-[1.6] text-[var(--color-dolphin)]">
+        <div className="flex flex-col gap-1 font-poppins text-[16px] leading-[1.6] text-[var(--color-dolphin)]">
           {children}
         </div>
       </div>
@@ -145,13 +149,16 @@ export default function ContactPageContent({
 
       <section className="py-[56px] lg:py-[72px]">
         <div className="fix relative">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-[48px]">
+          <div className="flex flex-col gap-12 lg:gap-8 lg:flex-row lg:items-start lg:gap-[48px]">
             <motion.div
               variants={parentVariants}
               initial="hidden"
               animate="show"
-              className="flex flex-1 flex-col gap-6 lg:max-w-[500px]"
+              className="flex flex-1 flex-col lg:gap-6 pt-8 lg:max-w-[500px]"
             >
+              <h2 className="mb-5 font-poppins font-medium text-[clamp(22px,5vw,30px)] leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
+                {copy.intro}
+              </h2>
               <div className="flex flex-col gap-3">
                 <ContactRow
                   icon={<MapPin size={20} />}
@@ -217,9 +224,9 @@ export default function ContactPageContent({
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={social.label}
-                          className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-slate-200)] bg-white text-black/70 transition-all duration-200 hover:scale-110 hover:text-[var(--color-violet-42)]"
+                          className="flex items-center justify-center rounded-xl bg-white text-black/70 transition-all duration-200 hover:scale-110 hover:text-[var(--color-violet-42)]"
                         >
-                          <Icon size={18} />
+                          <Icon size={20} />
                         </Link>
                       );
                     })}
@@ -230,7 +237,7 @@ export default function ContactPageContent({
                   <Button
                     onClick={openBookingForm}
                     arrow="up-right"
-                    className="w-full sm:w-auto"
+                    className="w-full sm:w-full py-3!"
                   >
                     {copy.bookAppointmentLabel}
                   </Button>
@@ -243,11 +250,11 @@ export default function ContactPageContent({
               initial="hidden"
               animate="show"
               transition={{ delay: 0.12 }}
-              className="w-full flex-1 rounded-[24px] border border-[var(--color-slate-200)] bg-white p-5 sm:p-6 lg:p-8"
+              className="w-full flex-1 rounded-[24px] bg-[var(--color-violet-98)] p-5 sm:p-6 lg:p-8"
             >
-              {/* <p className="mb-5 font-poppins text-[22px] font-semibold leading-[1.25] tracking-[-0.3px] text-[var(--color-haiti)]">
+              <h2 className="mb-5 font-poppins font-medium text-[clamp(22px,5vw,30px)] leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
                 {copy.formLabel}
-              </p> */}
+              </h2>
               <LeadEnquiryForm idPrefix={`contact-${locale}`} />
             </motion.div>
           </div>

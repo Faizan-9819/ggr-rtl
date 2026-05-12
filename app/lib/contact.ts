@@ -30,6 +30,10 @@ export const CONTACT_INFO = {
       label: "X / Twitter",
       href: "https://x.com/getgrowthr56841",
     },
+    {
+      label: "WhatsApp",
+      href: "https://wa.me/31857444176",
+    },
   ],
 } as const;
 

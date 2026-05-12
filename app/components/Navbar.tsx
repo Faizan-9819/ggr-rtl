@@ -21,6 +21,7 @@ const getLinks = (t: any, locale: Locale) => [
   { label: t({ en: "Industries", nl: "Branches" }), href: localizedHref("/#industries", locale) },
   { label: t({ en: "Blog", nl: "Blog" }), href: localizedHref("/blog", locale) },
   { label: t({ en: "FAQ", nl: "FAQ" }), href: localizedHref("/#faq", locale) },
+  { label: t({ en: "Contact", nl: "Contact" }), href: localizedHref("/contact", locale) },
 ];
 
 function Logo({ locale }: { locale: Locale }) {
@@ -111,7 +112,7 @@ export default function Navbar() {
             {t({ en: "Sign in", nl: "Inloggen" })}
           </a> */}
           <Button size="sm" arrow="right" href="https://hub.getgrowthrocket.com/">
-            {t({ en: "Vendor Login", nl: "Vendor Login" })}
+            {t({ en: "Vendor Login", nl: "Leverancier inloggen" })}
           </Button>
         </div>
 
@@ -232,7 +233,7 @@ export default function Navbar() {
                     arrow="up-right"
                     fullWidth
                   >
-                    {t({ en: "Vendor Login", nl: "Vendor Login" })}
+                    {t({ en: "Vendor Login", nl: "Leverancier inloggen" })}
                   </Button>
                 </div>
               </div>

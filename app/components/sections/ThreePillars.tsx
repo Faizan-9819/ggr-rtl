@@ -53,6 +53,7 @@ function PillarCard({
 }
 
 function WebsiteMock() {
+  const { t } = useLanguage();
   return (
     <div className="bg-white max-h-[180px] overflow-hidden rounded-t-[14px] shadow-[0_-6px_20px_0_rgba(0,0,0,0.04)] pt-[16px] pb-[45px] px-[16px] flex flex-col">
       {/* chrome */}
@@ -70,11 +71,11 @@ function WebsiteMock() {
           }}
         >
           <p className="font-bricolage font-extrabold text-[13px] leading-[14.95px] tracking-[-0.3px]">
-            <span className="text-white">Your Business. </span>
-            <span className="text-[var(--color-amber-200)]">Online.</span>
+            <span className="text-white">{t({ en: "Your Business. ", nl: "Jouw Bedrijf. " })}</span>
+            <span className="text-[var(--color-amber-200)]">{t({ en: "Online.", nl: "Online." })}</span>
           </p>
           <p className="font-sans text-[8px] leading-[12px] text-white/60">
-            Professional. Secure. Always live.
+            {t({ en: "Professional. Secure. Always live.", nl: "Professioneel. Veilig. Altijd online." })}
           </p>
         </div>
         <div className="grid grid-cols-3 gap-[4px] h-[26px]">
@@ -94,15 +95,16 @@ function WebsiteMock() {
 }
 
 function BookingMock() {
+  const { t } = useLanguage();
   return (
     <div className="bg-white h-[180px] max-h-[180px] overflow-hidden relative rounded-t-[14px] shadow-[0_-6px_20px_0_rgba(0,0,0,0.04)]">
       <div className="absolute left-[16px] right-[16px] top-[16px] rounded-[6px] bg-white border border-[var(--color-slate-200)] p-[11px] flex flex-col gap-[5px]">
         <FormField tone="border">Emma Mitchell</FormField>
         <FormField tone="border">emma@email.com</FormField>
-        <FormField tone="filled">Service needed?</FormField>
+        <FormField tone="filled">{t({ en: "Service needed?", nl: "Welke dienst nodig?" })}</FormField>
         <div className="rounded-[4px] bg-[var(--color-amber-500)] px-[10px] py-[7px] text-center">
           <span className="font-sans font-bold text-[9px] leading-[13.5px] text-white">
-            Send enquiry
+            {t({ en: "Send enquiry", nl: "Aanvraag sturen" })}
           </span>
         </div>
       </div>
@@ -147,37 +149,38 @@ function FormField({
 }
 
 function HubMock() {
+  const { t } = useLanguage();
   return (
     <div className="bg-white max-h-[180px] overflow-hidden rounded-t-[14px] shadow-[0_-6px_20px_0_rgba(0,0,0,0.04)] pt-[16px] pb-[56px] px-[16px] flex flex-col gap-[6px]">
       <div className="flex items-center justify-between px-[2px]">
         <span className="font-bricolage font-bold text-[10px] leading-[15px] text-[var(--color-haiti)]">
-          Your Hub
+          {t({ en: "Your Hub", nl: "Jouw Hub" })}
         </span>
         <span className="px-[6px] py-[2px] rounded-[100px] bg-[var(--color-blue-700)] font-sans font-bold text-[8px] leading-[12px] text-white">
-          3 new
+          {t({ en: "3 new", nl: "3 nieuw" })}
         </span>
       </div>
       <HubPreviewRow
         initials="EM"
         initialsBg="var(--color-blue-700)"
-        name="Emma M. — quote"
-        badge="New"
+        name={t({ en: "Emma M. — quote", nl: "Emma M. — offerte" })}
+        badge={t({ en: "New", nl: "Nieuw" })}
         badgeBg="var(--color-blue-150)"
         badgeColor="var(--color-blue-900)"
       />
       <HubPreviewRow
         initials="TJ"
         initialsBg="var(--color-amber-500)"
-        name="Tom J. — booking"
-        badge="Confirmed"
+        name={t({ en: "Tom J. — booking", nl: "Tom J. — boeking" })}
+        badge={t({ en: "Confirmed", nl: "Bevestigd" })}
         badgeBg="var(--color-green-100)"
         badgeColor="var(--color-green-800)"
       />
       <HubPreviewRow
         initials="SR"
         initialsBg="#6b7280"
-        name="Sophie R. — follow-up"
-        badge="New"
+        name={t({ en: "Sophie R. — follow-up", nl: "Sophie R. — opvolging" })}
+        badge={t({ en: "New", nl: "Nieuw" })}
         badgeBg="var(--color-blue-150)"
         badgeColor="var(--color-blue-900)"
       />

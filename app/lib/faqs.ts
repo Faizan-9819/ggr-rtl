@@ -332,7 +332,7 @@ export const FAQS: FaqEntry[] = [
       paragraphs: [
         {
           en: "The Growth Rocket Hub is your simple business dashboard. It helps you view enquiries, manage bookings, track customer requests, and keep everything organised in one place — without switching between calls, WhatsApp messages, and emails.",
-          nl: "De Growth Rocket Hub is jouw eenvoudige bedrijfsdashboard. Hier kun je aanvragen bekijken, boekingen beheren, klantverzoeken opvolgen en alles overzichtelijk op één plek houden — zonder constant te schakelen tussen telefoontjes, WhatsApp-berichten en e-mails.",
+          nl: "De Growth Rocket Hub is jouw eenvoudige bedrijfsdashboard. Hier kun je aanvragen bekijken, boekingen beheren, klantverzoeken opvolgen en alles overzichtelijk op één plek houden — zonder voortdurend te schakelen tussen telefoontjes, WhatsApp-berichten en e-mails.",
         },
       ],
     },
@@ -549,7 +549,7 @@ export const HOME_FAQS: FaqEntry[] = [
       paragraphs: [
         {
           en: "The Growth Rocket Hub is your simple business dashboard. It helps you view enquiries, manage bookings, track customer requests, and keep everything organised in one place — without switching between calls, WhatsApp messages, and emails.",
-          nl: "De Growth Rocket Hub is jouw eenvoudige bedrijfsdashboard. Hier kun je aanvragen bekijken, boekingen beheren, klantverzoeken opvolgen en alles overzichtelijk op één plek houden — zonder constant te schakelen tussen telefoontjes, WhatsApp-berichten en e-mails.",
+          nl: "De Growth Rocket Hub is jouw eenvoudige bedrijfsdashboard. Hier kun je aanvragen bekijken, boekingen beheren, klantverzoeken opvolgen en alles overzichtelijk op één plek houden — zonder voortdurend te schakelen tussen telefoontjes, WhatsApp-berichten en e-mails.",
         },
       ],
     },

@@ -4,7 +4,6 @@ import { Check, ChevronDown, Loader2 } from "lucide-react";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { useLanguage } from "../i18n/LanguageProvider";
 import type { Translation } from "../i18n/config";
-import Button from "./ui/Button";
 
 type LeadEnquiryFormProps = {
   idPrefix?: string;
@@ -192,11 +191,7 @@ export default function LeadEnquiryForm({
       }
 
       setIsSuccess(true);
-      setTimeout(() => {
-        setIsSuccess(false);
-        resetForm();
-        onSuccessComplete?.();
-      }, 3000);
+      onSuccessComplete?.();
     } catch (err: unknown) {
       setError(
         err instanceof Error
@@ -247,7 +242,7 @@ export default function LeadEnquiryForm({
             type="text"
             value={formData.name}
             onChange={handleInputChange}
-            className="w-full h-fit p-2 rounded-xl border border-slate-200 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700"
+            className="w-full h-fit p-2 rounded-xl border border-slate-300 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700"
           />
         </div>
 
@@ -266,7 +261,7 @@ export default function LeadEnquiryForm({
             placeholder="+31 85 744 4176"
             value={formData.phone}
             onChange={handleInputChange}
-            className={`w-full h-fit p-2 rounded-xl border ${fieldErrors.phone ? "border-red-500" : "border-slate-200"} focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700 placeholder:text-slate-400`}
+            className={`w-full h-fit p-2 rounded-xl border ${fieldErrors.phone ? "border-red-500" : "border-slate-300"} focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700 placeholder:text-slate-400`}
           />
           {fieldErrors.phone && (
             <p className="text-red-500 text-[11px] font-medium ml-1">
@@ -289,7 +284,7 @@ export default function LeadEnquiryForm({
             type="email"
             value={formData.email}
             onChange={handleInputChange}
-            className={`w-full h-fit p-2 rounded-xl border ${fieldErrors.email ? "border-red-500" : "border-slate-200"} focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700`}
+            className={`w-full h-fit p-2 rounded-xl border ${fieldErrors.email ? "border-red-500" : "border-slate-300"} focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700`}
           />
           {fieldErrors.email && (
             <p className="text-red-500 text-[11px] font-medium ml-1">
@@ -312,7 +307,7 @@ export default function LeadEnquiryForm({
             type="text"
             value={formData.businessName}
             onChange={handleInputChange}
-            className="w-full h-fit p-2 rounded-xl border border-slate-200 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700"
+            className="w-full h-fit p-2 rounded-xl border border-slate-300 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700"
           />
         </div>
 
@@ -333,7 +328,7 @@ export default function LeadEnquiryForm({
               name="industry"
               value={formData.industry}
               onChange={handleInputChange}
-              className="w-full h-[41.45px] py-1 pl-4 pr-10 rounded-xl border border-slate-200 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700 bg-white appearance-none cursor-pointer"
+              className="w-full h-[41.45px] py-1 pl-4 pr-10 rounded-xl border border-slate-300 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700 appearance-none cursor-pointer"
             >
               <option value="" disabled>
                 {t({ en: "Select Industry", nl: "Kies een branche" })}
@@ -368,7 +363,7 @@ export default function LeadEnquiryForm({
             type="text"
             value={formData.serviceArea}
             onChange={handleInputChange}
-            className="w-full h-fit p-2 rounded-xl border border-slate-200 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700"
+            className="w-full h-fit p-2 rounded-xl border border-slate-300 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700"
           />
         </div>
 
@@ -387,7 +382,7 @@ export default function LeadEnquiryForm({
               type="text"
               value={formData.industryOther}
               onChange={handleInputChange}
-              className="w-full h-fit p-2 rounded-xl border border-slate-200 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700"
+              className="w-full h-fit p-2 rounded-xl border border-slate-300 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700"
             />
           </div>
         )}
@@ -421,7 +416,7 @@ export default function LeadEnquiryForm({
                     className={`w-5 h-5 rounded-full border-2 transition-all ${
                       formData.hasWebsite === opt.value
                         ? "border-[var(--color-violet-42)] bg-[var(--color-violet-42)]"
-                        : "border-slate-300 group-hover:border-slate-400"
+                        : "border-slate-300 group-hover:border-slate-300"
                     }`}
                   />
                   {formData.hasWebsite === opt.value && (
@@ -451,7 +446,7 @@ export default function LeadEnquiryForm({
               type="text"
               value={formData.websiteUrl}
               onChange={handleInputChange}
-              className={`w-full h-fit p-2 rounded-xl border ${fieldErrors.websiteUrl ? "border-red-500" : "border-slate-200"} focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700`}
+              className={`w-full h-fit p-2 rounded-xl border ${fieldErrors.websiteUrl ? "border-red-500" : "border-slate-300"} focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700`}
             />
             {fieldErrors.websiteUrl && (
               <p className="text-red-500 text-[11px] font-medium ml-1">
@@ -477,29 +472,27 @@ export default function LeadEnquiryForm({
             rows={3}
             value={formData.message}
             onChange={handleInputChange}
-            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-sm text-slate-700 resize-none"
+            className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-sm text-slate-700 resize-none"
           />
         </div>
       </div>
 
       {error && <p className="text-red-500 text-[13px] font-medium">{error}</p>}
 
-      <Button
+      <button
         disabled={isSubmitting}
         type="submit"
-        variant="primary"
-        fullWidth
-        className="mt-4 flex gap-2 items-center shadow-lg shadow-[var(--color-violet-42)]/20 h-[52px]"
+        className="btn btn--primary btn--md btn--full mt-4 flex items-center justify-center gap-2 shadow-lg shadow-[var(--color-violet-42)]/20 h-[52px] disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {isSubmitting ? (
           <>
-            <Loader2 className="animate-spin h-5 w-5 text-white" />
-            {t({ en: "Submitting...", nl: "Versturen..." })}
+            <Loader2 className="animate-spin h-5 w-5 shrink-0" />
+            <span>{t({ en: "Submitting...", nl: "Versturen..." })}</span>
           </>
         ) : (
-          t({ en: "Submit Enquiry", nl: "Aanvraag versturen" })
+          <span>{t({ en: "Submit Enquiry", nl: "Aanvraag versturen" })}</span>
         )}
-      </Button>
+      </button>
     </form>
   );
 }

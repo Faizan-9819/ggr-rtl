@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "../components/JsonLd";
 import { buildPageSchema } from "../lib/seo";
+import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — Growth Rocket",
@@ -10,7 +11,6 @@ export const metadata: Metadata = {
 };
 
 const LAST_UPDATED = "02/05/2026";
-const CONTACT_EMAIL = "support@getgrowthrocket.com";
 const KVK_NUMBER = "KvK Number - 42002389";
 const VAT_NUMBER = "VAT Number - NL869232186B01";
 
@@ -123,15 +123,24 @@ export default function PrivacyPolicyPage() {
               <li>2595 AM &apos;s-Gravenhage, Netherlands</li>
               <li>{KVK_NUMBER}</li>
               <li>{VAT_NUMBER}</li>
+              {CONTACT_INFO.emails.map((email) => (
+                <li key={email} className="flex gap-2">
+                  <span className="font-semibold text-[var(--color-haiti)]">Email:</span>
+                  <a
+                    href={`mailto:${email}`}
+                    className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
+                  >
+                    {email}
+                  </a>
+                </li>
+              ))}
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] ">
-                  Email:
-                </span>
+                <span className="font-semibold text-[var(--color-haiti)]">Phone:</span>
                 <a
-                  href={`mailto:${CONTACT_EMAIL}`}
+                  href={phoneHref(CONTACT_INFO.phone)}
                   className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
                 >
-                  {CONTACT_EMAIL}
+                  {CONTACT_INFO.phone}
                 </a>
               </li>
             </ul>
@@ -276,12 +285,18 @@ export default function PrivacyPolicyPage() {
               ]}
             />
             <p>To exercise your rights, contact us at:</p>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
-            >
-              {CONTACT_EMAIL}
-            </a>
+            <ul className="list-none flex flex-col gap-1.5 pl-0">
+              {CONTACT_INFO.emails.map((email) => (
+                <li key={email}>
+                  <a
+                    href={`mailto:${email}`}
+                    className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
+                  >
+                    {email}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </Section>
 
           <Section title="11. Third-Party Links">
@@ -305,21 +320,28 @@ export default function PrivacyPolicyPage() {
             </p>
             <ul className="list-none flex flex-col gap-1.5 pl-0">
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] ">
-                  Email:
-                </span>
+                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Company:</span>
+                <span>Parashift Technologies B.V.</span>
+              </li>
+              {CONTACT_INFO.emails.map((email) => (
+                <li key={email} className="flex gap-2">
+                  <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Email:</span>
+                  <a
+                    href={`mailto:${email}`}
+                    className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
+                  >
+                    {email}
+                  </a>
+                </li>
+              ))}
+              <li className="flex gap-2">
+                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Phone:</span>
                 <a
-                  href={`mailto:${CONTACT_EMAIL}`}
+                  href={phoneHref(CONTACT_INFO.phone)}
                   className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
                 >
-                  {CONTACT_EMAIL}
+                  {CONTACT_INFO.phone}
                 </a>
-              </li>
-              <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
-                  Company:
-                </span>
-                <span>Parashift Technologies</span>
               </li>
             </ul>
           </Section>

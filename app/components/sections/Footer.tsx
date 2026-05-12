@@ -9,6 +9,7 @@ import { Mail, Phone } from "lucide-react";
 import {
   FaInstagram,
   FaLinkedin,
+  FaWhatsapp,
   FaYoutube,
 } from "react-icons/fa6";
 import { RiTwitterXFill } from "react-icons/ri";
@@ -47,7 +48,7 @@ const COLUMNS: Column[] = [
     ],
   },
   {
-    heading: { en: "Support", nl: "Support" },
+    heading: { en: "Support", nl: "Steun" },
     links: [{ label: { en: "Help centre", nl: "Helpcentrum" }, href: "/#faq" }],
   },
 ];
@@ -176,6 +177,16 @@ export default function Footer() {
                     >
                       <RiTwitterXFill size={18} />
                     </Link>
+
+                    <Link
+                      href="https://wa.me/31857444176"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="WhatsApp"
+                      className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
+                    >
+                      <FaWhatsapp size={18} />
+                    </Link>
                   </div>
                 </>
               )}
@@ -187,7 +198,7 @@ export default function Footer() {
           <span>
             {t({
               en: "© 2026 Growth Rocket by",
-              nl: "© 2026 Growth Rocket door",
+              nl: "© 2026 Growth Rocket deur",
             })}{" "}
             <a
               href="https://parashifttech.com/"
@@ -210,7 +221,7 @@ export default function Footer() {
               href={localizedHref("/imprint", locale)}
               className="hover:text-white transition-colors"
             >
-              {t({ en: "Imprint", nl: "Imprint" })}
+              {t({ en: "Imprint", nl: "Colofon" })}
             </Link>
             <span>·</span>
             <Link
