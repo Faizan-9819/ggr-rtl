@@ -3,30 +3,50 @@ import { SITE_URL } from "@/app/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-const staticPages = [
-  { en: "/", nl: "/nl/", priority: 1, changefreq: "daily" },
-  { en: "/blog", nl: "/nl/blog", priority: 0.8, changefreq: "weekly" },
-  { en: "/website-for-electricians", nl: "/nl/website-voor-elektriciens", priority: 0.9, changefreq: "weekly" },
-  { en: "/cookie-policy", nl: "/nl/cookie-policy", priority: 0.4, changefreq: "monthly" },
-  { en: "/privacy-policy", nl: "/nl/privacy-policy", priority: 0.4, changefreq: "monthly" },
-  { en: "/imprint", nl: "/nl/imprint", priority: 0.3, changefreq: "monthly" },
-  { en: "/terms-and-conditions", nl: "/nl/terms-and-conditions", priority: 0.3, changefreq: "monthly" },
+type StaticPage = {
+  path: string;
+  priority: number;
+  changefreq: "daily" | "weekly" | "monthly";
+};
+
+const staticPages: StaticPage[] = [
+  { path: "/", priority: 1, changefreq: "daily" },
+  { path: "/nl/", priority: 1, changefreq: "daily" },
+  { path: "/blog", priority: 0.8, changefreq: "weekly" },
+  { path: "/nl/blog", priority: 0.8, changefreq: "weekly" },
+  { path: "/website-for-electricians", priority: 0.9, changefreq: "weekly" },
+  { path: "/nl/website-voor-elektriciens", priority: 0.9, changefreq: "weekly" },
+  { path: "/cookie-policy", priority: 0.4, changefreq: "monthly" },
+  { path: "/nl/cookie-policy", priority: 0.4, changefreq: "monthly" },
+  { path: "/privacy-policy", priority: 0.4, changefreq: "monthly" },
+  { path: "/nl/privacy-policy", priority: 0.4, changefreq: "monthly" },
+  { path: "/imprint", priority: 0.3, changefreq: "monthly" },
+  { path: "/nl/imprint", priority: 0.3, changefreq: "monthly" },
+  { path: "/terms-and-conditions", priority: 0.3, changefreq: "monthly" },
+  { path: "/nl/terms-and-conditions", priority: 0.3, changefreq: "monthly" },
 ];
 
-function esc(s: string) {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function esc(value: string) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&apos;");
 }
 
-function urlBlock(loc: string, en: string, nl: string, lastmod: string, changefreq: string, priority: number) {
-  return `  <url>
-    <loc>${esc(loc)}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>${changefreq}</changefreq>
-    <priority>${priority.toFixed(1)}</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="${esc(en)}"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="${esc(nl)}"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(en)}"/>
-  </url>`;
+function fullUrl(path: string) {
+  if (!path || path === "/") return `${SITE_URL}/`;
+  return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+function urlBlock(
+  loc: string,
+  lastmod: string,
+  changefreq: "daily" | "weekly" | "monthly",
+  priority: number,
+) {
+  return `  <url>\n    <loc>${esc(loc)}</loc>\n    <lastmod>${esc(lastmod)}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority.toFixed(1)}</priority>\n  </url>`;
 }
 
 export async function GET() {
@@ -36,29 +56,21 @@ export async function GET() {
   const blocks: string[] = [];
 
   for (const page of staticPages) {
-    const en = page.en === "/" ? SITE_URL : `${SITE_URL}${page.en}`;
-    const nl = `${SITE_URL}${page.nl}`;
-    blocks.push(urlBlock(en, en, nl, now, page.changefreq, page.priority));
-    blocks.push(urlBlock(nl, en, nl, now, page.changefreq, page.priority));
+    blocks.push(urlBlock(fullUrl(page.path), now, page.changefreq, page.priority));
   }
 
   for (const post of posts) {
     const lastmod = new Date(post.publishedAt).toISOString();
-    const en = `${SITE_URL}/blog/${post.slug}`;
-    const nl = `${SITE_URL}/nl/blog/${post.slug}`;
-    blocks.push(urlBlock(en, en, nl, lastmod, "weekly", 0.8));
-    blocks.push(urlBlock(nl, en, nl, lastmod, "weekly", 0.8));
+    blocks.push(urlBlock(fullUrl(`/blog/${post.slug}`), lastmod, "weekly", 0.8));
+    blocks.push(urlBlock(fullUrl(`/nl/blog/${post.slug}`), lastmod, "weekly", 0.8));
   }
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${blocks.join("\n")}
-</urlset>`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${blocks.join("\n")}\n</urlset>`;
 
   return new Response(xml, {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+      "Cache-Control": "no-store, max-age=0",
     },
   });
 }
