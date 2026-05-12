@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { getAllBlogPosts } from "../../lib/blog-posts";
 import ElectricianClient from "@/app/website-for-electricians/ElectricianClient";
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: "Website voor Elektriciens — All-in vanaf €490/jaar | Growth Rocket",
   description:

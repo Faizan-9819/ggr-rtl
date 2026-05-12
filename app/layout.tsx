@@ -13,7 +13,6 @@ import LenisProvider from "./components/LenisProvider";
 import StickyActions from "./components/StickyActions";
 import Navbar from "./components/Navbar";
 import Footer from "./components/sections/Footer";
-import { detectInitialLocale } from "./i18n/detect";
 import { LanguageProvider } from "./i18n/LanguageProvider";
 import { buildOrganizationSchema, buildWebsiteSchema, SITE_URL } from "./lib/seo";
 
@@ -74,22 +73,20 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const locale = await detectInitialLocale();
-
   return (
     <html
-      lang={locale}
+      lang="en"
       className={`${inter.variable} ${jakarta.variable} ${bricolage.variable} ${poppins.variable}`}
     >
       <body className="antialiased">
         <JsonLd data={buildWebsiteSchema()} />
         <JsonLd data={buildOrganizationSchema()} />
-        <LanguageProvider initialLocale={locale}>
+        <LanguageProvider initialLocale="en">
           <LenisProvider>
             <Navbar />
             {children}
