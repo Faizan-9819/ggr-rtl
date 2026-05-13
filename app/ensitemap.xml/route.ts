@@ -19,7 +19,7 @@ export async function GET() {
     .filter((p) => !p.slug.startsWith("nl-") && !p.slug.includes("/nl/"))
     .map((p) => ({
       url: `${SITE_URL}/blog/${p.slug}`,
-      lastmod: p.date ? p.date.slice(0, 10) : undefined,
+      lastmod: p.publishedAt ? p.publishedAt.slice(0, 10) : undefined,
       priority: "0.7",
       changefreq: "monthly",
     }));
