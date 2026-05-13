@@ -1,7 +1,7 @@
 "use client";
 import type { CSSProperties, ReactNode } from "react";
 import Reveal from "@/app/components/Reveal";
-import { opportunityBad, opportunityGood } from "@/app/partners/data";
+import { opportunityBad, opportunityGood } from "@/app/partner-network/data";
 
 function ComparePill({
   children,

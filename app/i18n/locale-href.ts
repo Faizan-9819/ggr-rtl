@@ -5,6 +5,7 @@ const NL_PREFIX = "/nl";
 // Pages whose slug changes between EN and NL
 const NL_SLUG_MAP: Record<string, string> = {
   "/website-for-electricians": "/website-voor-elektriciens",
+  "/partner-network": "/partnernetwerk",
 };
 
 const EN_SLUG_MAP: Record<string, string> = Object.fromEntries(

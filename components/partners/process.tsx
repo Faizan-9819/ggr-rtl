@@ -1,6 +1,6 @@
 "use client";
 import Reveal from "@/app/components/Reveal";
-import { processSteps } from "@/app/partners/data";
+import { processSteps } from "@/app/partner-network/data";
 
 export default function Process() {
   return (
@@ -30,7 +30,8 @@ export default function Process() {
             aria-hidden
             className="hidden lg:block absolute left-[calc(12.5%+32px)] right-[calc(12.5%+32px)] h-px top-[32px]"
             style={{
-              background: "repeating-linear-gradient(to right, var(--color-violet-92) 0 6px, transparent 6px 12px)",
+              background:
+                "repeating-linear-gradient(to right, var(--color-violet-92) 0 6px, transparent 6px 12px)",
             }}
           />
 
@@ -39,7 +40,10 @@ export default function Process() {
               <div className="relative z-10 flex flex-col items-center text-center gap-[16px]">
                 <div
                   className="w-[64px] h-[64px] rounded-[18px] bg-white flex items-center justify-center font-poppins font-bold text-[20px] shadow-[0_8px_24px_-8px_rgba(91,33,182,0.28)]"
-                  style={{ color: "var(--color-violet-42)", border: "1.5px solid var(--color-violet-92)" }}
+                  style={{
+                    color: "var(--color-violet-42)",
+                    border: "1.5px solid var(--color-violet-92)",
+                  }}
                 >
                   {step.n}
                 </div>
@@ -58,7 +62,8 @@ export default function Process() {
 
         <Reveal delay={0.15}>
           <p className="text-center mt-[48px] font-poppins text-[16px] leading-[1.4] tracking-[0.16px] text-[var(--color-dolphin)]">
-            No technical work. No project management. You focus on introductions.
+            No technical work. No project management. You focus on
+            introductions.
           </p>
         </Reveal>
       </div>

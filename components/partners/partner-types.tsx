@@ -1,17 +1,30 @@
 "use client";
 import Reveal from "@/app/components/Reveal";
-import { partnerTypes } from "@/app/partners/data";
-import { Users, PenTool, GraduationCap, Globe, Briefcase, Building2 } from "lucide-react";
+import { partnerTypes } from "@/app/partner-network/data";
+import {
+  Users,
+  PenTool,
+  GraduationCap,
+  Globe,
+  Briefcase,
+  Building2,
+} from "lucide-react";
 
 const ICONS = [Users, PenTool, GraduationCap, Globe, Briefcase, Building2];
 
 const CARD_TONES = [
-  { bg: "bg-[#F0E7FF] border-[#D9C6FF]", iconColor: "text-[var(--color-violet-42)]" },
+  {
+    bg: "bg-[#F0E7FF] border-[#D9C6FF]",
+    iconColor: "text-[var(--color-violet-42)]",
+  },
   { bg: "bg-[#FFF1E7] border-[#FFD9BF]", iconColor: "text-[#E8742B]" },
   { bg: "bg-[#E9F8EF] border-[#BDE8CF]", iconColor: "text-[#278F55]" },
   { bg: "bg-[#E9F1FF] border-[#C6DAFF]", iconColor: "text-[#3F74DF]" },
   { bg: "bg-[#FFF1E7] border-[#FFD9BF]", iconColor: "text-[#E8742B]" },
-  { bg: "bg-[#F0E7FF] border-[#D9C6FF]", iconColor: "text-[var(--color-violet-42)]" },
+  {
+    bg: "bg-[#F0E7FF] border-[#D9C6FF]",
+    iconColor: "text-[var(--color-violet-42)]",
+  },
 ];
 
 export default function PartnerTypes() {
@@ -38,7 +51,8 @@ export default function PartnerTypes() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-[22px] max-w-[440px] font-poppins text-[15px] leading-[1.45] tracking-[0.1px] text-[var(--color-dolphin)]">
-              No quotas. No exclusivity. Refer at your own pace and build a recurring stream of income alongside your existing work.
+              No quotas. No exclusivity. Refer at your own pace and build a
+              recurring stream of income alongside your existing work.
             </p>
           </Reveal>
           <Reveal delay={0.15}>

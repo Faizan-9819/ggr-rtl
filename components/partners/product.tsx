@@ -1,6 +1,6 @@
 "use client";
 import Reveal from "@/app/components/Reveal";
-import { productCards } from "@/app/partners/data";
+import { productCards } from "@/app/partner-network/data";
 import {
   Globe,
   FileText,

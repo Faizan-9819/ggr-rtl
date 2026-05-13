@@ -1,6 +1,6 @@
 "use client";
 import Reveal from "@/app/components/Reveal";
-import { visionSteps } from "@/app/partners/data";
+import { visionSteps } from "@/app/partner-network/data";
 
 export default function BiggerVision() {
   return (
@@ -21,7 +21,9 @@ export default function BiggerVision() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="max-w-[514px] font-poppins text-[16px] leading-[1.4] tracking-[0.16px] text-[var(--color-dolphin)]">
-              Growth Rocket is long-term digital infrastructure for small businesses. The partner network is part of how this ecosystem scales.
+              Growth Rocket is long-term digital infrastructure for small
+              businesses. The partner network is part of how this ecosystem
+              scales.
             </p>
           </Reveal>
         </div>
@@ -32,7 +34,8 @@ export default function BiggerVision() {
             aria-hidden
             className="hidden lg:block absolute top-[9px] left-[calc(12.5%+4px)] right-[calc(12.5%+4px)] h-px"
             style={{
-              background: "linear-gradient(to right, transparent, var(--color-violet-92), transparent)",
+              background:
+                "linear-gradient(to right, transparent, var(--color-violet-92), transparent)",
             }}
           />
 

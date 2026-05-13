@@ -9,6 +9,7 @@ type LeadEnquiryFormProps = {
   idPrefix?: string;
   onSuccessComplete?: () => void;
   className?: string;
+  submitLabel?: Translation;
 };
 
 const INDUSTRIES: { value: string; label: Translation }[] = [
@@ -84,6 +85,7 @@ export default function LeadEnquiryForm({
   idPrefix = "lead",
   onSuccessComplete,
   className,
+  submitLabel,
 }: LeadEnquiryFormProps) {
   const { t } = useLanguage();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -490,7 +492,7 @@ export default function LeadEnquiryForm({
             <span>{t({ en: "Submitting...", nl: "Versturen..." })}</span>
           </>
         ) : (
-          <span>{t({ en: "Submit Enquiry", nl: "Aanvraag versturen" })}</span>
+          <span>{t(submitLabel ?? { en: "Submit Enquiry", nl: "Aanvraag versturen" })}</span>
         )}
       </button>
     </form>

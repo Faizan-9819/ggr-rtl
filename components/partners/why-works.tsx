@@ -1,6 +1,6 @@
 "use client";
 import Reveal from "@/app/components/Reveal";
-import { whyWorksItems } from "@/app/partners/data";
+import { whyWorksItems } from "@/app/partner-network/data";
 import {
   Globe,
   TrendingUp,
