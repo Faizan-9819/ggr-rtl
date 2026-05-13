@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { IconType } from "react-icons";
@@ -15,7 +15,6 @@ import { RiTwitterXFill } from "react-icons/ri";
 import LeadEnquiryForm from "../LeadEnquiryForm";
 import Button from "../ui/Button";
 import { CONTACT_INFO, phoneHref } from "../../lib/contact";
-import { FiMail, FiPhone } from "react-icons/fi";
 
 type ContactPageContentProps = {
   locale: "en" | "nl";
@@ -46,15 +45,11 @@ const COPY = {
   },
 } as const;
 
-const socialIcons: Record<
-  (typeof CONTACT_INFO.socialLinks)[number]["label"],
-  IconType
-> = {
+const socialIcons: Record<string, IconType> = {
   Instagram: FaInstagram,
   LinkedIn: FaLinkedin,
   YouTube: FaYoutube,
   "X / Twitter": RiTwitterXFill,
-  WhatsApp: FaWhatsapp,
 };
 
 const parentVariants: Variants = {
@@ -90,7 +85,8 @@ function ContactRow({
       className="rounded-[18px] last:pb-0 pb-4"
     >
       <div className="min-w-0 flex flex-col gap-2">
-        <h3 className="font-poppins text-[16px] text-grad-brand font-semibold leading-[19.5px]">
+        <h3 className="font-poppins text-[16px] text-grad-brand font-semibold leading-[19.5px] flex items-center gap-2">
+          {icon}
           {label}
         </h3>
         <div className="flex flex-col gap-1 font-poppins text-[16px] leading-[1.6] text-[var(--color-dolphin)]">
@@ -161,7 +157,7 @@ export default function ContactPageContent({
               </h2>
               <div className="flex flex-col gap-3">
                 <ContactRow
-                  icon={<MapPin size={20} />}
+                  icon={<MapPin size={18} className="text-[var(--color-violet-42)] shrink-0" />}
                   label={copy.addressLabel}
                 >
                   <address className="not-italic">
@@ -173,63 +169,84 @@ export default function ContactPageContent({
                   </address>
                 </ContactRow>
 
-                <ContactRow icon={<Mail size={20} />} label={copy.emailLabel}>
-                  {CONTACT_INFO.emails.map((email) => (
-                    <span className="flex gap-2 items-center">
-                      <span className="">
-                        <FiMail className="w-5 h-5 text-[var(--color-violet-42)]  " />
-                      </span>
+                <ContactRow
+                  icon={
+                    <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] text-[var(--color-violet-42)] shrink-0" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <path d="m2 7 10 7 10-7" />
+                    </svg>
+                  }
+                  label={copy.emailLabel}
+                >
+                  <span className="flex flex-col gap-1">
+                    <span className="flex flex-wrap items-baseline gap-1">
+                      <span className="font-semibold text-[var(--color-haiti)]">Sales:</span>
                       <a
-                        key={email}
-                        href={`mailto:${email}`}
-                        className="break-words text-black underline transition-colors hover:text-[var(--color-violet-58)]"
+                        href={`mailto:${CONTACT_INFO.emails[0]}`}
+                        className="break-words underline transition-colors hover:text-[var(--color-violet-58)]"
                       >
-                        {email}
+                        {CONTACT_INFO.emails[0]}
                       </a>
                     </span>
-                  ))}
-                </ContactRow>
-
-                <ContactRow icon={<Phone size={20} />} label={copy.phoneLabel}>
-                  {/* <a
-                      href={phoneHref(CONTACT_INFO.phone)}
-                    className="underline text-black transition-colors hover:text-[var(--color-violet-58)]"
-                  >
-                    {CONTACT_INFO.phone}
-                  </a> */}
-                  <span className="flex gap-2 items-center">
-                    <span className="">
-                      <FiPhone className="w-5 h-5 text-[var(--color-violet-42)]  " />
+                    <span className="flex flex-wrap items-baseline gap-1">
+                      <span className="font-semibold text-[var(--color-haiti)]">Support:</span>
+                      <a
+                        href={`mailto:${CONTACT_INFO.emails[1]}`}
+                        className="break-words underline transition-colors hover:text-[var(--color-violet-58)]"
+                      >
+                        {CONTACT_INFO.emails[1]}
+                      </a>
                     </span>
-                    <a
-                      href={phoneHref(CONTACT_INFO.phone)}
-                      className="break-words text-black underline transition-colors hover:text-[var(--color-violet-58)]"
-                    >
-                      {CONTACT_INFO.phone}
-                    </a>
                   </span>
                 </ContactRow>
 
                 <ContactRow
-                  icon={<FaInstagram size={20} />}
+                  icon={<Phone size={18} className="text-[var(--color-violet-42)] shrink-0" />}
+                  label={copy.phoneLabel}
+                >
+                  <div className="flex flex-col gap-1">
+                    <a
+                      href={`https://wa.me/${CONTACT_INFO.phone.replace(/[^\d]/g, "")}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 break-words underline transition-colors hover:text-[var(--color-violet-58)]"
+                    >
+                      <FaWhatsapp className="w-4 h-4 text-black shrink-0" />
+                      {CONTACT_INFO.phone}
+                    </a>
+                    <a
+                      href={phoneHref(CONTACT_INFO.phone)}
+                      className="flex items-center gap-2 break-words underline transition-colors hover:text-[var(--color-violet-58)]"
+                    >
+                      <Phone size={16} className="shrink-0" />
+                      {CONTACT_INFO.phone}
+                    </a>
+                  </div>
+                </ContactRow>
+
+                <ContactRow
+                  icon={<FaInstagram size={18} className="text-[var(--color-violet-42)] shrink-0" />}
                   label={copy.followUsLabel}
                 >
                   <div className="flex items-center gap-[12px]">
-                    {CONTACT_INFO.socialLinks.map((social) => {
-                      const Icon = socialIcons[social.label];
-                      return (
-                        <Link
-                          key={social.label}
-                          href={social.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={social.label}
-                          className="flex items-center justify-center rounded-xl bg-white text-black/70 transition-all duration-200 hover:scale-110 hover:text-[var(--color-violet-42)]"
-                        >
-                          <Icon size={20} />
-                        </Link>
-                      );
-                    })}
+                    {CONTACT_INFO.socialLinks
+                      .filter((s) => s.label !== "WhatsApp")
+                      .map((social) => {
+                        const Icon = socialIcons[social.label];
+                        if (!Icon) return null;
+                        return (
+                          <Link
+                            key={social.label}
+                            href={social.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={social.label}
+                            className="flex items-center justify-center rounded-xl bg-white text-black/70 transition-all duration-200 hover:scale-110 hover:text-[var(--color-violet-42)]"
+                          >
+                            <Icon size={20} />
+                          </Link>
+                        );
+                      })}
                   </div>
                 </ContactRow>
 

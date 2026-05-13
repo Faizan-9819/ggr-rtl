@@ -6,7 +6,7 @@ import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
 export const metadata: Metadata = {
   title: "Impressum — Growth Rocket",
   description:
-    "Bedrijfsinformatie en wettelijk impressum voor Growth Rocket door Parashift Technologies.",
+    "Bedrijfsinformatie en wettelijk impressum voor Growth Rocket door Parashift Technologies B.V.",
   alternates: {
     canonical: "https://www.getgrowthrocket.com/nl/imprint",
     languages: {
@@ -84,7 +84,7 @@ export default function NlImprintPage() {
         data={buildPageSchema(
           "/nl/imprint",
           "Impressum - Growth Rocket",
-          "Bedrijfsinformatie en wettelijk impressum voor Growth Rocket door Parashift Technologies."
+          "Bedrijfsinformatie en wettelijk impressum voor Growth Rocket door Parashift Technologies B.V.",
         )}
       />
       <section
@@ -124,7 +124,7 @@ export default function NlImprintPage() {
           <Section title="1. Bedrijfsgegevens">
             <p>Growth Rocket is een product beheerd door:</p>
             <ul className="list-none flex flex-col gap-1.5 pl-0">
-              <InfoRow label="Bedrijf" value="Parashift Technologies" />
+              <InfoRow label="Bedrijf" value="Parashift Technologies B.V." />
               <li className="flex gap-2">
                 <span className="font-semibold text-[var(--color-haiti)]">
                   Adres:
@@ -143,10 +143,7 @@ export default function NlImprintPage() {
 
           <Section title="2. Wettelijke Registratie">
             <ul className="list-none flex flex-col gap-1.5 pl-0">
-              <InfoRow
-                label="KvK-nummer"
-                value={KVK_NUMBER}
-              />
+              <InfoRow label="KvK-nummer" value={KVK_NUMBER} />
               <InfoRow label="BTW-nummer" value={VAT_NUMBER} />
             </ul>
           </Section>
@@ -154,9 +151,18 @@ export default function NlImprintPage() {
           <Section title="3. Contactgegevens">
             <ul className="list-none flex flex-col gap-1.5 pl-0">
               {CONTACT_INFO.emails.map((email) => (
-                <InfoRow key={email} label="E-mail" value={email} href={`mailto:${email}`} />
+                <InfoRow
+                  key={email}
+                  label="E-mail"
+                  value={email}
+                  href={`mailto:${email}`}
+                />
               ))}
-              <InfoRow label="Telefoon" value={CONTACT_INFO.phone} href={phoneHref(CONTACT_INFO.phone)} />
+              <InfoRow
+                label="Telefoon"
+                value={CONTACT_INFO.phone}
+                href={phoneHref(CONTACT_INFO.phone)}
+              />
               <InfoRow label="Website" value={WEBSITE} href={WEBSITE} />
             </ul>
           </Section>
@@ -186,25 +192,33 @@ export default function NlImprintPage() {
 
           <Section title="6. Aansprakelijkheid voor Content">
             <p>
-              Wij streven ernaar de informatie op deze website nauwkeurig en actueel te houden. Wij garanderen echter niet de volledigheid, nauwkeurigheid of betrouwbaarheid van de content.
+              Wij streven ernaar de informatie op deze website nauwkeurig en
+              actueel te houden. Wij garanderen echter niet de volledigheid,
+              nauwkeurigheid of betrouwbaarheid van de content.
             </p>
           </Section>
 
           <Section title="7. Aansprakelijkheid voor Links">
             <p>
-              Deze website kan links bevatten naar externe websites. Wij zijn niet verantwoordelijk voor de content of het privacybeleid van websites van derden.
+              Deze website kan links bevatten naar externe websites. Wij zijn
+              niet verantwoordelijk voor de content of het privacybeleid van
+              websites van derden.
             </p>
           </Section>
 
           <Section title="8. Intellectueel Eigendom">
             <p>
-              Alle content op deze website, inclusief tekst, ontwerp en structuur, is eigendom van of in licentie gegeven aan Parashift Technologies, tenzij anders vermeld. Ongeoorloofd gebruik, reproductie of verspreiding is niet toegestaan.
+              Alle content op deze website, inclusief tekst, ontwerp en
+              structuur, is eigendom van of in licentie gegeven aan Parashift
+              Technologies, tenzij anders vermeld. Ongeoorloofd gebruik,
+              reproductie of verspreiding is niet toegestaan.
             </p>
           </Section>
 
           <Section title="9. Toepasselijk Recht">
             <p>
-              Deze website en haar diensten worden beheerst door de toepasselijke wetgeving in de Europese Unie / Nederland.
+              Deze website en haar diensten worden beheerst door de
+              toepasselijke wetgeving in de Europese Unie / Nederland.
             </p>
           </Section>
 
@@ -215,9 +229,18 @@ export default function NlImprintPage() {
                 Parashift Technologies B.V.
               </li>
               {CONTACT_INFO.emails.map((email) => (
-                <InfoRow key={email} label="E-mail" value={email} href={`mailto:${email}`} />
+                <InfoRow
+                  key={email}
+                  label="E-mail"
+                  value={email}
+                  href={`mailto:${email}`}
+                />
               ))}
-              <InfoRow label="Telefoon" value={CONTACT_INFO.phone} href={phoneHref(CONTACT_INFO.phone)} />
+              <InfoRow
+                label="Telefoon"
+                value={CONTACT_INFO.phone}
+                href={phoneHref(CONTACT_INFO.phone)}
+              />
             </ul>
           </Section>
         </div>
