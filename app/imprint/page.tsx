@@ -6,7 +6,7 @@ import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
 export const metadata: Metadata = {
   title: "Imprint — Growth Rocket",
   description:
-    "Company information and legal imprint for Growth Rocket by Parashift Technologies.",
+    "Company information and legal imprint for Growth Rocket by Parashift Technologies B.V.",
 };
 
 const LAST_UPDATED = "02/05/2026";
@@ -78,7 +78,7 @@ export default function ImprintPage() {
         data={buildPageSchema(
           "/imprint",
           "Imprint - Growth Rocket",
-          "Company information and legal imprint for Growth Rocket by Parashift Technologies."
+          "Company information and legal imprint for Growth Rocket by Parashift Technologies B.V.",
         )}
       />
       {/* Hero */}
@@ -134,7 +134,7 @@ export default function ImprintPage() {
           <Section title="1. Company Details">
             <p>Growth Rocket is a product operated by:</p>
             <ul className="list-none flex flex-col gap-1.5 pl-0">
-              <InfoRow label="Company" value="Parashift Technologies" />
+              <InfoRow label="Company" value="Parashift Technologies B.V." />
               <li className="flex gap-2">
                 <span className="font-semibold text-[var(--color-haiti)]">
                   Address:
@@ -164,9 +164,18 @@ export default function ImprintPage() {
           <Section title="3. Contact Information">
             <ul className="list-none flex flex-col gap-1.5 pl-0">
               {CONTACT_INFO.emails.map((email) => (
-                <InfoRow key={email} label="Email" value={email} href={`mailto:${email}`} />
+                <InfoRow
+                  key={email}
+                  label="Email"
+                  value={email}
+                  href={`mailto:${email}`}
+                />
               ))}
-              <InfoRow label="Phone" value={CONTACT_INFO.phone} href={phoneHref(CONTACT_INFO.phone)} />
+              <InfoRow
+                label="Phone"
+                value={CONTACT_INFO.phone}
+                href={phoneHref(CONTACT_INFO.phone)}
+              />
               <InfoRow label="Website" value={WEBSITE} href={WEBSITE} />
             </ul>
           </Section>
@@ -213,7 +222,7 @@ export default function ImprintPage() {
           <Section title="8. Intellectual Property">
             <p>
               All content on this website, including text, design, and
-              structure, is owned by or licensed to Parashift Technologies
+              structure, is owned by or licensed to Parashift Technologies B.V.
               unless stated otherwise. Unauthorised use, reproduction, or
               distribution is not permitted.
             </p>
@@ -233,9 +242,18 @@ export default function ImprintPage() {
                 Parashift Technologies B.V.
               </li>
               {CONTACT_INFO.emails.map((email) => (
-                <InfoRow key={email} label="Email" value={email} href={`mailto:${email}`} />
+                <InfoRow
+                  key={email}
+                  label="Email"
+                  value={email}
+                  href={`mailto:${email}`}
+                />
               ))}
-              <InfoRow label="Phone" value={CONTACT_INFO.phone} href={phoneHref(CONTACT_INFO.phone)} />
+              <InfoRow
+                label="Phone"
+                value={CONTACT_INFO.phone}
+                href={phoneHref(CONTACT_INFO.phone)}
+              />
             </ul>
           </Section>
 

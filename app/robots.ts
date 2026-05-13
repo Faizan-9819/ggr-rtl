@@ -7,7 +7,10 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    sitemap: [
+      `${SITE_URL}/ensitemap.xml`,
+      `${SITE_URL}/nlsitemap.xml`,
+    ],
     host: SITE_URL,
   };
 }
