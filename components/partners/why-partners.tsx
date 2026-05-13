@@ -1,11 +1,14 @@
 "use client";
 import Reveal from "@/app/components/Reveal";
-import { whyPartnerItems } from "@/app/partners/data";
+import { whyPartnerItems } from "@/app/partner-network/data";
 import { RefreshCw, TrendingUp, Users, Headphones, Heart } from "lucide-react";
 
 const ICONS = [RefreshCw, TrendingUp, Users, Headphones, Heart];
 const CARD_TONES = [
-  { bg: "bg-[#F0E7FF] border-[#D9C6FF]", iconColor: "text-[var(--color-violet-42)]" },
+  {
+    bg: "bg-[#F0E7FF] border-[#D9C6FF]",
+    iconColor: "text-[var(--color-violet-42)]",
+  },
   { bg: "bg-[#FFF1E7] border-[#FFD9BF]", iconColor: "text-[#E8742B]" },
   { bg: "bg-[#E9F8EF] border-[#BDE8CF]", iconColor: "text-[#278F55]" },
   { bg: "bg-[#E9F1FF] border-[#C6DAFF]", iconColor: "text-[#3F74DF]" },

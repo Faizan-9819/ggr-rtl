@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Reveal from "@/app/components/Reveal";
 import Parallax from "@/app/components/Parallax";
 import Button from "@/app/components/ui/Button";
-import { partnerFaqs } from "@/app/partners/data";
+import { partnerFaqs } from "@/app/partner-network/data";
 
 function ToggleIcon({ open }: { open: boolean }) {
   return (
@@ -164,7 +164,7 @@ function HelpCard() {
 
 export default function PartnersFAQ() {
   return (
-    <section id="faq" className="relative bg-[#faf7ff] lg:pt-[50px] pt-[30px]">
+    <section id="faq" className="relative bg-[#faf7ff] lg:pt-[100px] pt-[60px]">
       <div className="fix grid grid-cols-1 lg:grid-cols-[472px_1fr] gap-x-[60px] gap-y-[40px] items-start">
         <div className="flex flex-col gap-[24px]">
           <Reveal>

@@ -272,7 +272,10 @@ export default function ContactPageContent({
               <h2 className="mb-5 font-poppins font-medium text-[clamp(22px,5vw,30px)] leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
                 {copy.formLabel}
               </h2>
-              <LeadEnquiryForm idPrefix={`contact-${locale}`} />
+              <LeadEnquiryForm
+                idPrefix={`contact-${locale}`}
+                submitLabel={{ en: "Submit", nl: "Versturen" }}
+              />
             </motion.div>
           </div>
         </div>

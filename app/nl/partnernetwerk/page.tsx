@@ -10,17 +10,22 @@ import WhyPartners from "@/components/partners/why-partners";
 import BiggerVision from "@/components/partners/bigger-vision";
 import PartnersFAQ from "@/components/partners/faq";
 import PartnersCTA from "@/components/partners/cta";
+import PartnerInterest from "@/components/partners/partner-interest";
 
 export const metadata: Metadata = {
-  title: "Partner Network | Growth Rocket",
+  title: "Partnernetwerk | Growth Rocket",
   description:
-    "Join the Growth Rocket Partner Network. Refer small businesses, earn recurring commissions, and help them grow online.",
+    "Word onderdeel van het Growth Rocket Partnernetwerk. Verwijs kleine bedrijven, verdien terugkerende commissies en help ze online groeien.",
   alternates: {
-    canonical: "https://www.getgrowthrocket.com/partners",
+    canonical: "https://www.getgrowthrocket.com/nl/partnernetwerk",
+    languages: {
+      en: "https://www.getgrowthrocket.com/partner-network",
+      nl: "https://www.getgrowthrocket.com/nl/partnernetwerk",
+    },
   },
 };
 
-export default function PartnersPage() {
+export default function NlPartnernetwerkPage() {
   return (
     <main>
       <PartnersHero />
@@ -34,6 +39,7 @@ export default function PartnersPage() {
       <BiggerVision />
       <PartnersFAQ />
       <PartnersCTA />
+      <PartnerInterest />
     </main>
   );
 }

@@ -7,9 +7,11 @@ const NL_PREFIX = "/nl";
 // Map of EN paths that have different NL slugs
 const EN_TO_NL: Record<string, string> = {
   "/website-for-electricians": "/website-voor-elektriciens",
+  "/partner-network": "/partnernetwerk",
 };
 const NL_TO_EN: Record<string, string> = {
   "/website-voor-elektriciens": "/website-for-electricians",
+  "/partnernetwerk": "/partner-network",
 };
 
 function toNlPath(enPath: string): string {
