@@ -164,7 +164,7 @@ function HelpCard() {
 
 export default function PartnersFAQ() {
   return (
-    <section id="faq" className="relative bg-[#faf7ff] lg:pt-[100px] pt-[60px]">
+    <section id="faq" className="relative bg-[#faf7ff] pt-[60px] lg:pt-[100px]">
       <div className="fix grid grid-cols-1 lg:grid-cols-[472px_1fr] gap-x-[60px] gap-y-[40px] items-start">
         <div className="flex flex-col gap-[24px]">
           <Reveal>

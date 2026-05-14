@@ -33,7 +33,7 @@ export default function PartnerTypes() {
       id="partners"
       className="relative overflow-hidden bg-[#F6F3FF] py-[60px] lg:py-[92px]"
     >
-      <div className="fix grid items-start gap-[34px] lg:grid-cols-[0.9fr_1.1fr] lg:gap-[78px]">
+      <div className="fix grid items-start gap-[34px] lg:grid-cols-[0.9fr_1.1fr] lg:gap-[56px]">
         <div className="max-w-[520px]">
           <Reveal>
             <span className="font-poppins text-[12px] font-semibold uppercase leading-[18px] tracking-[2px] text-[#9A2BA4]">
@@ -41,7 +41,7 @@ export default function PartnerTypes() {
             </span>
           </Reveal>
           <Reveal delay={0.05}>
-            <h2 className="mt-[18px] font-poppins text-[clamp(34px,5vw,47px)] font-bold leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
+            <h2 className="mt-[18px] font-poppins text-[clamp(32px,5vw,44px)] font-bold leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
               If you have trust with
               <br />
               <span className="text-grad-brand">small businesses,</span>
@@ -50,7 +50,7 @@ export default function PartnerTypes() {
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="mt-[22px] max-w-[440px] font-poppins text-[15px] leading-[1.45] tracking-[0.1px] text-[var(--color-dolphin)]">
+            <p className="mt-[22px] max-w-[440px] font-poppins text-[16px] leading-[1.4] tracking-[0.16px] text-[var(--color-dolphin)]">
               No quotas. No exclusivity. Refer at your own pace.
             </p>
           </Reveal>

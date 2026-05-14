@@ -13,7 +13,7 @@ function ComparePill({
 }) {
   return (
     <span
-      className="inline-flex w-fit items-center rounded-[100px] px-[28px] py-[10px] font-poppins text-[16px] font-medium uppercase tracking-[1.5px]"
+      className="inline-flex w-fit items-center rounded-[100px] px-[28px] py-[10px] font-poppins text-[13px] lg:text-[16px] font-medium uppercase tracking-[1.5px]"
       style={{ background, color }}
     >
       {children}
@@ -72,10 +72,10 @@ function CommissionCard({
           className="font-poppins font-bold leading-none tracking-[-0.04em] flex items-end gap-[4px]"
           style={{ color: dark ? "#ffffff" : "var(--color-haiti)" }}
         >
-          <span style={{ fontSize: 84 }}>{amount}</span>
+          <span className="lg:text-[84px] text-[62px]">{amount}</span>
           <span
-            className="font-semibold pb-[6px]"
-            style={{ fontSize: 38, color: supColor }}
+            className="font-semibold lg:text-[38px] text-[28px] pb-[6px]"
+            style={{ color: supColor }}
           >
             {amountSup}
           </span>
@@ -150,7 +150,7 @@ export default function Commission() {
             </span>
           </Reveal>
           <Reveal delay={0.05}>
-            <h2 className="max-w-[912px] text-center font-poppins text-[clamp(36px,5vw,44px)] font-bold leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
+            <h2 className="max-w-[912px] text-center font-poppins text-[clamp(32px,5vw,44px)] font-bold leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
               Transparent and recurring.
             </h2>
           </Reveal>
@@ -189,7 +189,7 @@ export default function Commission() {
             delay={0.1}
           />
         </div>
-        <p>
+        <p className="text-center">
           Excludes domain bookings, standalone hosting, and pass-through
           infrastructure services.
         </p>

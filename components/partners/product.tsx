@@ -16,9 +16,9 @@ export default function Product() {
   return (
     <section
       id="product"
-      className="relative overflow-hidden bg-white py-[60px] lg:py-[92px]"
+      className="relative overflow-hidden bg-white pb-[60px] lg:pb-[92px] lg:pt-[50px]"
     >
-      <div className="fix flex flex-col lg:gap-[78px]">
+      <div className="fix flex flex-col gap-[28px] lg:gap-[56px]">
         <div className="flex flex-col items-center">
           <Reveal>
             <span className="font-poppins text-[12px] font-semibold uppercase leading-[18px] tracking-[2px] text-[#9A2BA4]">
@@ -26,14 +26,14 @@ export default function Product() {
             </span>
           </Reveal>
           <Reveal delay={0.05}>
-            <h2 className="mt-[18px] text-center font-poppins text-[clamp(34px,5vw,47px)] font-bold leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
+            <h2 className="mt-[18px] text-center font-poppins text-[clamp(32px,5vw,44px)] font-bold leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
               A simple website & enquiry
               <br />
               system for small businesses.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="mt-[22px] max-w-[640px] text-center  font-poppins text-[15px] leading-[1.45] md:text-[19px] tracking-[0.1px] text-[var(--color-dolphin)]">
+            <p className="mt-[22px] max-w-[640px] text-center font-poppins text-[16px] leading-[1.4] tracking-[0.16px] text-[var(--color-dolphin)]">
               Growth Rocket helps small businesses establish a professional
               online presence — while making it easier to capture, organise, and
               respond to enquiries from one place.
@@ -41,7 +41,7 @@ export default function Product() {
           </Reveal>
         </div>
 
-        <div className="grid grid-cols-1 gap-[14px] sm:grid-cols-3 mt-5">
+        <div className="grid grid-cols-1 gap-[18px] sm:grid-cols-3">
           {productCards.map((card, index) => {
             const Icon = ICONS[index % ICONS.length];
             return (
@@ -79,7 +79,7 @@ export default function Product() {
           })}
         </div>
         <Reveal>
-          <p className="text-center font-poppins text-[15px] leading-[1.45] md:text-[17px] tracking-[0.1px] text-[var(--color-dolphin)] mt-5 lg:mt-[-10px]">
+          <p className="text-center lg:-mt-5 font-poppins text-[16px] leading-[1.4] tracking-[0.16px] text-[var(--color-dolphin)]">
             All managed in one simple system.
           </p>
         </Reveal>

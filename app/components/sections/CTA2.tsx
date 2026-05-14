@@ -35,7 +35,7 @@ export default function CTA() {
 
       <div className="fix flex flex-col items-center gap-[18px] max-w-[1000px]">
         <Reveal>
-          <h2 className="text-center font-poppins font-bold text-[clamp(34px,5vw,44px)] leading-[1.15] tracking-[-2px] text-[#faf7ff]">
+          <h2 className="text-center font-poppins font-bold text-[clamp(32px,5vw,44px)] leading-[1.15] tracking-[-2px] text-[#faf7ff]">
             {t({
               en: "From €490/year — Everything for Electricians in one simple system.",
               nl: "Vanaf €490/jaar — Alles voor elektriciens in één eenvoudig systeem.",

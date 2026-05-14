@@ -89,6 +89,7 @@ function mapPost(post: WordPressPost): BlogPost {
 }
 
 export async function getNlBlogPosts(): Promise<BlogPost[]> {
+  process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
   try {
     const firstRes = await fetch(
       `${WORDPRESS_API_BASE}/posts?per_page=100&page=1&_embed=1`,

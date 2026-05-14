@@ -30,7 +30,7 @@
 // }) {
 //   return (
 //     <span
-//       className="inline-flex w-fit items-center rounded-[100px] px-[28px] py-[10px] font-poppins text-[16px] font-medium uppercase tracking-[1.5px]"
+//       className="inline-flex w-fit items-center rounded-[100px] px-[28px] py-[10px] font-poppins text-[13px] lg:text-[16px] font-medium uppercase tracking-[1.5px]"
 //       style={{ background, color }}
 //     >
 //       {children}
@@ -158,7 +158,7 @@
 //           </Reveal>
 //           <Reveal delay={0.05}>
 //             <Parallax offset={20}>
-//               <h2 className="max-w-[912px] text-center font-poppins text-[clamp(36px,5vw,44px)] font-bold leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
+//               <h2 className="max-w-[912px] text-center font-poppins text-[clamp(32px,5vw,44px)] font-bold leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
 //                 <span className="block">Stop running your business</span>
 //                 <span className="block">from your inbox.</span>
 //               </h2>
@@ -226,19 +226,46 @@ type EvolutionProps = {
 };
 
 const getBeforeItems = (t: Translate) => [
-  t({ en: "Enquiries scattered across WhatsApp, email and calls", nl: "Aanvragen verspreid over WhatsApp, e-mail en telefoontjes" }),
-  t({ en: "Missed messages and forgotten follow-ups", nl: "Gemiste berichten en vergeten opvolgingen" }),
+  t({
+    en: "Enquiries scattered across WhatsApp, email and calls",
+    nl: "Aanvragen verspreid over WhatsApp, e-mail en telefoontjes",
+  }),
+  t({
+    en: "Missed messages and forgotten follow-ups",
+    nl: "Gemiste berichten en vergeten opvolgingen",
+  }),
   t({ en: "No structure — just noise", nl: "Geen structuur — alleen chaos" }),
-  t({ en: "Manual back-and-forth just to set a time", nl: "Heen en weer berichten sturen om een afspraak te maken" }),
-  t({ en: "Outdated website nobody maintains", nl: "Verouderde website die niemand bijhoudt" }),
+  t({
+    en: "Manual back-and-forth just to set a time",
+    nl: "Heen en weer berichten sturen om een afspraak te maken",
+  }),
+  t({
+    en: "Outdated website nobody maintains",
+    nl: "Verouderde website die niemand bijhoudt",
+  }),
 ];
 
 const getAfterItems = (t: Translate) => [
-  t({ en: "Every enquiry captured with the right details", nl: "Elke aanvraag wordt vastgelegd met de juiste gegevens" }),
-  t({ en: "One dashboard — see exactly what needs action", nl: "Eén dashboard — zie precies wat aandacht nodig heeft" }),
-  t({ en: "Customers book their own appointments", nl: "Klanten plannen zelf hun afspraken" }),
-  t({ en: "Professional website, always maintained", nl: "Professionele website, altijd onderhouden" }),
-  t({ en: "No technical setup — we handle everything", nl: "Geen technische installatie nodig — wij regelen alles" }),
+  t({
+    en: "Every enquiry captured with the right details",
+    nl: "Elke aanvraag wordt vastgelegd met de juiste gegevens",
+  }),
+  t({
+    en: "One dashboard — see exactly what needs action",
+    nl: "Eén dashboard — zie precies wat aandacht nodig heeft",
+  }),
+  t({
+    en: "Customers book their own appointments",
+    nl: "Klanten plannen zelf hun afspraken",
+  }),
+  t({
+    en: "Professional website, always maintained",
+    nl: "Professionele website, altijd onderhouden",
+  }),
+  t({
+    en: "No technical setup — we handle everything",
+    nl: "Geen technische installatie nodig — wij regelen alles",
+  }),
 ];
 
 const resolveCopy = (copy: Copy, t: Translate) =>
@@ -258,7 +285,7 @@ function ComparePill({
 }) {
   return (
     <span
-      className="inline-flex w-fit items-center rounded-[100px] px-[28px] py-[10px] font-poppins text-[16px] font-medium uppercase tracking-[1.5px]"
+      className="inline-flex w-fit items-center rounded-[100px] px-[28px] py-[10px] font-poppins text-[13px] lg:text-[16px] font-medium uppercase tracking-[1.5px]"
       style={{ background, color }}
     >
       {children}
@@ -386,8 +413,8 @@ export default function Evolution({
   const resolvedTitleLines = mainTitle
     ? mainTitle.map((line) => resolveCopy(line, t))
     : titleLines
-    ? titleLines.map((line) => resolveCopy(line, t))
-    : defaultTitleLines;
+      ? titleLines.map((line) => resolveCopy(line, t))
+      : defaultTitleLines;
   const resolvedBeforeCard = {
     label: beforeCard?.label
       ? resolveCopy(beforeCard.label, t)
@@ -412,7 +439,9 @@ export default function Evolution({
           en: "One organised place for everything",
           nl: "Eén centrale plek voor alle aanvragen en afspraken",
         }),
-    items: afterCard?.items ? resolveItems(afterCard.items, t) : getAfterItems(t),
+    items: afterCard?.items
+      ? resolveItems(afterCard.items, t)
+      : getAfterItems(t),
   };
 
   return (
@@ -445,7 +474,7 @@ export default function Evolution({
             </span>
           </Reveal>
           <Reveal delay={0.05}>
-            <h2 className="max-w-[912px] text-center font-poppins text-[clamp(36px,5vw,44px)] font-bold leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
+            <h2 className="max-w-[912px] text-center font-poppins text-[clamp(32px,5vw,44px)] font-bold leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
               <span className="block">{resolvedTitleLines[0]}</span>
               <span className="block">{resolvedTitleLines[1]}</span>
             </h2>

@@ -35,8 +35,11 @@ export default function CTA({ onStartClick }: { onStartClick?: () => void }) {
 
       <div className="fix flex flex-col items-center gap-[18px] max-w-[1000px]">
         <Reveal>
-          <h2 className="text-center font-poppins font-bold text-[clamp(34px,5vw,48px)] leading-[1.15] tracking-[-2px] text-[#faf7ff]">
-            {t({ en: "Ready to get organised?", nl: "Klaar om overzicht te krijgen?" })}
+          <h2 className="text-center font-poppins font-bold text-[clamp(32px,5vw,48px)] leading-[1.15] tracking-[-2px] text-[#faf7ff]">
+            {t({
+              en: "Ready to get organised?",
+              nl: "Klaar om overzicht te krijgen?",
+            })}
           </h2>
         </Reveal>
         <Reveal delay={0.05}>
@@ -73,7 +76,10 @@ export default function CTA({ onStartClick }: { onStartClick?: () => void }) {
             {[
               { en: "Live in 7 days", nl: "Binnen 7 dagen live" },
               { en: "One fixed yearly price", nl: "Eén vaste prijs per jaar" },
-              { en: "No technical setup", nl: "Geen technische installatie nodig" },
+              {
+                en: "No technical setup",
+                nl: "Geen technische installatie nodig",
+              },
             ].map((entry) => (
               <li key={entry.en} className="flex items-center gap-[6px]">
                 <span className="font-jakarta font-bold text-[16px] leading-[18px] text-[var(--color-green-600)]">

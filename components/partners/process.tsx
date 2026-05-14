@@ -4,9 +4,9 @@ import { processSteps } from "@/app/partner-network/data";
 
 export default function Process() {
   return (
-    <section className="relative bg-[#F6F3FF] py-[60px] lg:py-[100px]">
+    <section className="relative bg-[#F6F3FF] pb-[60px] lg:pb-[100px]">
       <div className="fix">
-        <div className="flex flex-col items-center text-center max-w-[720px] mx-auto mb-[56px] gap-[18px]">
+        <div className="flex flex-col items-center text-center max-w-[720px] mx-auto mb-[30px] lg:mb-[56px] gap-[18px]">
           <Reveal>
             <span className="font-poppins text-[13px] font-semibold uppercase leading-[19.5px] tracking-[2px] text-[var(--color-violet-42)]">
               The Process
@@ -24,7 +24,7 @@ export default function Process() {
           </Reveal>
         </div>
 
-        <div className="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="relative grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-6 lg:gap-6">
           {/* Connector line — desktop only, centered on step numbers */}
           <div
             aria-hidden

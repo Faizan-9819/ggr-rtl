@@ -172,7 +172,7 @@ export default function PartnersHero() {
   };
 
   return (
-    <section className="relative pt-20 pb-[100px] overflow-hidden bg-white">
+    <section className="relative pt-[30px] pb-[60px] lg:pt-[50px] lg:pb-[100px] overflow-hidden bg-white">
       <div
         aria-hidden
         className="pointer-events-none absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full opacity-40"
@@ -193,7 +193,7 @@ export default function PartnersHero() {
       />
 
       <div className="fix relative z-10">
-        <div className="grid lg:grid-cols-[1.05fr_1fr] gap-12 items-center">
+        <div className="grid lg:grid-cols-[1.05fr_1fr] gap-6 items-center ">
           <Reveal>
             <div>
               <div className="inline-flex flex-row-reverse items-center gap-2.5 bg-white border border-slate-200 rounded-full p-2 text-[13px] font-medium text-[var(--color-dolphin)] shadow-sm mb-7">
@@ -202,7 +202,7 @@ export default function PartnersHero() {
                   NEW
                 </span>
               </div>
-              <h1 className="font-poppins font-bold text-[clamp(32px,4.5vw,52px)] leading-[1.1] tracking-tight text-[var(--color-haiti)]">
+              <h1 className="font-poppins font-bold text-[clamp(32px,5vw,56px)] leading-[1.1] tracking-tight text-[var(--color-haiti)]">
                 Help small businesses grow online{" "}
                 <span className="relative text-grad-brand">
                   — and build recurring income
@@ -255,11 +255,11 @@ export default function PartnersHero() {
                     {item}
                   </span>
                 ))}
-                <p className="text-sm sm:text-[15px]    ">
-                  Built for consultants, freelancers, students, agencies,
-                  community builders and business connectors.
-                </p>
               </div>
+              <p className="mt-4 font-poppins text-[14px] leading-[1.5] text-[var(--color-dolphin)]">
+                Built for consultants, freelancers, students, agencies,
+                community builders and business connectors.
+              </p>
             </div>
           </Reveal>
           <Reveal className="lg:block hidden" delay={0.1}>

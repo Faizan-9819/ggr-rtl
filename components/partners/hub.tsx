@@ -147,7 +147,7 @@ function HubMockup() {
 
 export default function Hub() {
   return (
-    <section id="hub" className="py-24 bg-[#F6F3FF]">
+    <section id="hub" className="py-[60px] lg:py-[100px] bg-[#F6F3FF]">
       <div className="fix">
         <div className="grid lg:grid-cols-[1fr_1.4fr] gap-14 items-center">
           <Reveal>
@@ -155,10 +155,10 @@ export default function Hub() {
               <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--color-violet-42)] ">
                 The Hub
               </span>
-              <h2 className="font-poppins font-bold text-[clamp(28px,4vw,42px)] leading-tight tracking-tight text-[var(--color-haiti)] mt-4">
+              <h2 className="font-poppins font-bold text-[clamp(32px,5vw,44px)] leading-[1.2] tracking-[-1px] text-[var(--color-haiti)] mt-4">
                 More than just a website.
               </h2>
-              <p className="mt-4 text-[18px] text-[var(--color-dolphin)] leading-relaxed">
+              <p className="mt-4 font-poppins text-[16px] leading-[1.4] tracking-[0.16px] text-[var(--color-dolphin)]">
                 The Growth Rocket Hub is a simple business dashboard — a cleaner
                 workflow instead of managing everything manually.
               </p>

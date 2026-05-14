@@ -58,7 +58,8 @@ export default function Footer() {
   return (
     <footer className="bg-[var(--color-haiti)]">
       <div className="fix pt-[56px] pb-[100px] lg:pb-[28px] flex flex-col gap-[28px]">
-        <div className="grid grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr] gap-x-[32px] gap-y-[32px] border-b border-white/10 pb-[33px]">
+        {/* <div className="grid grid-cols-[3fr_1fr_2fr_3fr] lg:grid-cols-[2fr_1fr_1fr_1fr] gap-x-[32px] gap-y-[32px] border-b border-white/10 pb-[33px]"> */}
+        <div className="flex flex-wrap lg:grid lg:grid-cols-[2fr_1fr_1fr_1fr] gap-x-[32px] gap-y-[32px] border-b border-white/10 pb-[33px]">
           <Reveal className="col-span-2 lg:col-span-1 flex flex-col gap-[13px]">
             <Link
               href={localizedHref("/", locale)}
