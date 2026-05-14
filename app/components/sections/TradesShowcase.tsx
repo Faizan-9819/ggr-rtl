@@ -1,14 +1,17 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import Reveal from "../Reveal";
 import ProofBand from "./ProofBand";
 import { useLanguage } from "../../i18n/LanguageProvider";
+import { localizedHref } from "../../i18n/locale-href";
 
 type Trade = {
   label: string;
   icon?: string;
   image?: string;
   bg: string;
+  href?: string;
 };
 
 const getTrades = (t: any): Trade[] => [
@@ -16,6 +19,7 @@ const getTrades = (t: any): Trade[] => [
     label: t({ en: "Electricians", nl: "Elektriciens" }),
     image: "/figma/icons/one.svg",
     bg: "linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%)",
+    href: "/website-for-electricians",
   },
   {
     label: t({ en: "Plumbers", nl: "Loodgieters" }),
@@ -74,32 +78,47 @@ const getTrades = (t: any): Trade[] => [
   },
 ];
 
-function TradeBadge({ t, delay }: { t: Trade; delay: number }) {
+function TradeBadge({ t, delay, locale }: { t: Trade; delay: number; locale: string }) {
+  const icon = (
+    <span
+      className="flex items-center justify-center size-[84px] rounded-[42px] transition-transform duration-300 hover:scale-[1.06] hover:-translate-y-[2px] shadow-[0_12px_32px_-16px_rgba(0,0,0,.15)]"
+      style={{ background: t.bg }}
+    >
+      {t.image && (
+        <Image
+          src={t.image}
+          alt=""
+          width={48}
+          height={48}
+          className="object-contain"
+        />
+      )}
+    </span>
+  );
+
   return (
     <Reveal delay={delay} className="flex flex-col items-center">
-      <span
-        className="flex items-center justify-center size-[84px] rounded-[42px] transition-transform duration-300 hover:scale-[1.06] hover:-translate-y-[2px] shadow-[0_12px_32px_-16px_rgba(0,0,0,.15)]"
-        style={{ background: t.bg }}
-      >
-        {t.image && (
-          <Image
-            src={t.image}
-            alt=""
-            width={48}
-            height={48}
-            className="object-contain"
-          />
-        )}
-      </span>
-      <span className="pt-[12px] font-sans font-semibold text-[13px] leading-[19.5px] text-[var(--color-haiti)]">
-        {t.label}
-      </span>
+      {t.href ? (
+        <Link href={localizedHref(t.href, locale as "en" | "nl")} className="flex flex-col items-center group">
+          {icon}
+          <span className="pt-[12px] font-sans font-semibold text-[13px] leading-[19.5px] text-[var(--color-haiti)] group-hover:text-[var(--color-violet-42)] transition-colors">
+            {t.label}
+          </span>
+        </Link>
+      ) : (
+        <>
+          {icon}
+          <span className="pt-[12px] font-sans font-semibold text-[13px] leading-[19.5px] text-[var(--color-haiti)]">
+            {t.label}
+          </span>
+        </>
+      )}
     </Reveal>
   );
 }
 
 export default function TradesShowcase() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   return (
     <section
       id="industries"
@@ -150,7 +169,7 @@ export default function TradesShowcase() {
 
         <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-x-[14px] gap-y-[24px] w-full max-w-[900px] pt-[24px] pb-6">
           {getTrades(t).map((t, i) => (
-            <TradeBadge key={t.label} t={t} delay={i * 0.03} />
+            <TradeBadge key={t.label} t={t} delay={i * 0.03} locale={locale} />
           ))}
         </div>
       </div>
