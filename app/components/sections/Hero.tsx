@@ -143,7 +143,7 @@ export default function Hero({
 
         <Reveal delay={0.05}>
           <Parallax offset={20}>
-            <h1 className="mx-auto mt-[18px] text-center font-poppins text-[24px] font-bold leading-[1.15] tracking-[-0.8px] text-[var(--color-haiti)] sm:text-[clamp(36px,7vw,56px)] sm:leading-[1.15] sm:tracking-[-2px]">
+            <h1 className="mx-auto mt-[18px] text-center font-poppins text-[24px] font-bold leading-[1.15] tracking-[-0.8px] text-[var(--color-haiti)] sm:text-[clamp(32px,7vw,56px)] sm:leading-[1.15] sm:tracking-[-2px]">
               <span className="block">
                 {t({
                   en: "Not just a website.",

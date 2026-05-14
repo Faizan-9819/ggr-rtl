@@ -20,7 +20,7 @@ const checks = [
 
 export default function PartnerInterest() {
   return (
-    <section className="py-[72px] lg:py-[96px] bg-white overflow-x-hidden">
+    <section className="py-[60px] lg:py-[100px] bg-white overflow-x-hidden">
       <div className="fix">
         <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:gap-[64px]">
           {/* Left column */}
@@ -31,7 +31,7 @@ export default function PartnerInterest() {
               </span>
             </div>
 
-            <h2 className="font-poppins font-bold text-[clamp(30px,4.5vw,46px)] leading-[1.1] tracking-[-1.5px] text-[var(--color-haiti)]">
+            <h2 className="font-poppins font-bold text-[clamp(32px,5vw,44px)] leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
               Partner with{" "}
               <span className="relative">
                 Growth Rocket.

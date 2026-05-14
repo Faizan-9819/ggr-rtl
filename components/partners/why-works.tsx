@@ -16,7 +16,7 @@ export default function WhyWorks() {
   return (
     <section className="relative bg-white py-[60px] lg:py-[100px] ">
       <div className="fix">
-        <div className="flex flex-col items-center text-center max-w-[720px] mx-auto mb-[56px] gap-[18px]">
+        <div className="flex flex-col items-center text-center max-w-[720px] mx-auto mb-[30px] lg:mb-[56px] gap-[18px]">
           <Reveal>
             <span className="font-poppins text-[13px] font-semibold uppercase leading-[19.5px] tracking-[2px] text-[var(--color-violet-42)]">
               Why It Works

@@ -11,7 +11,7 @@ export default function PartnersCTA() {
 
   return (
     <section
-      className="relative overflow-hidden py-[80px] pt-[79px]"
+      className="relative overflow-hidden py-[60px] lg:py-[100px]"
       style={{
         background:
           "linear-gradient(174deg, var(--color-violet-42) 0%, var(--color-violet-23) 100%)",
@@ -38,8 +38,8 @@ export default function PartnersCTA() {
 
       <div className="fix flex flex-col items-center gap-[18px] max-w-[1000px]">
         <Reveal>
-          <h2 className="text-center font-poppins font-bold text-[clamp(34px,5vw,48px)] leading-[1.15] tracking-[-2px] text-[#faf7ff]">
-            Help businesses grow online.
+          <h2 className="text-center font-poppins font-bold text-[clamp(32px,5vw,48px)] leading-[1.15] tracking-[-2px] text-[#faf7ff]">
+            Help businesses <br className="lg:hidden" /> grow online.
             <br />
             <span className="text-[var(--color-amber-300)]">
               Build recurring income.
@@ -58,7 +58,7 @@ export default function PartnersCTA() {
             {["Become part of the Growth Rocket Partner Network."].map(
               (item) => (
                 <li key={item} className="flex items-center gap-[6px]">
-                  <span className="font-jakarta text-[14px] leading-[18px] text-[#faf7ff]">
+                  <span className="font-jakarta w-full text-center text-[14px] leading-[18px] text-[#faf7ff]">
                     {item}
                   </span>
                 </li>

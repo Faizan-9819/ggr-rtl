@@ -30,7 +30,9 @@ export default function PartnerNetworkForm() {
   const [error, setError] = useState<string | null>(null);
 
   const validateEmail = (value: string) => {
-    const valid = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(value);
+    const valid = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(
+      value,
+    );
     setEmailError(valid || !value ? "" : "Please enter a valid email address");
     return valid;
   };
@@ -59,9 +61,9 @@ export default function PartnerNetworkForm() {
           body: JSON.stringify({
             name: formData.fullName,
             email: formData.email,
-            country: formData.country,
+            serviceArea: formData.country,
             businessName: formData.business || undefined,
-            partnerType: formData.partnerType,
+            industry: formData.partnerType,
             message: formData.about,
             source: "PARTNER_NETWORK",
             tags: ["Partner", "Network"],
@@ -85,8 +87,9 @@ export default function PartnerNetworkForm() {
         <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-4">
           <Check className="w-10 h-10 text-green-500" />
         </div>
-        <p className="text-2xl font-semibold text-slate-800 mb-2">Interest submitted!</p>
-        <p className="text-slate-600">We&apos;ll get back to you within 2 business days.</p>
+        <p className="text-2xl font-semibold text-slate-800 mb-2">
+          Interest submitted!
+        </p>
       </div>
     );
   }
@@ -96,7 +99,10 @@ export default function PartnerNetworkForm() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
         {/* Full name */}
         <div className="space-y-1.5">
-          <label htmlFor="pn-fullName" className="text-[13px] font-medium text-slate-700 ml-1">
+          <label
+            htmlFor="pn-fullName"
+            className="text-[13px] font-medium text-slate-700 ml-1"
+          >
             Full name
           </label>
           <input
@@ -113,7 +119,10 @@ export default function PartnerNetworkForm() {
 
         {/* Email */}
         <div className="space-y-1.5">
-          <label htmlFor="pn-email" className="text-[13px] font-medium text-slate-700 ml-1">
+          <label
+            htmlFor="pn-email"
+            className="text-[13px] font-medium text-slate-700 ml-1"
+          >
             Email
           </label>
           <input
@@ -127,13 +136,18 @@ export default function PartnerNetworkForm() {
             className={`w-full h-fit p-2 rounded-xl border ${emailError ? "border-red-500" : "border-slate-300"} focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700 placeholder:text-slate-400`}
           />
           {emailError && (
-            <p className="text-red-500 text-[11px] font-medium ml-1">{emailError}</p>
+            <p className="text-red-500 text-[11px] font-medium ml-1">
+              {emailError}
+            </p>
           )}
         </div>
 
         {/* Country */}
         <div className="space-y-1.5">
-          <label htmlFor="pn-country" className="text-[13px] font-medium text-slate-700 ml-1">
+          <label
+            htmlFor="pn-country"
+            className="text-[13px] font-medium text-slate-700 ml-1"
+          >
             Country
           </label>
           <input
@@ -150,7 +164,10 @@ export default function PartnerNetworkForm() {
 
         {/* Business / Organisation */}
         <div className="space-y-1.5">
-          <label htmlFor="pn-business" className="text-[13px] font-medium text-slate-700 ml-1">
+          <label
+            htmlFor="pn-business"
+            className="text-[13px] font-medium text-slate-700 ml-1"
+          >
             Business / Organisation
           </label>
           <input
@@ -166,7 +183,10 @@ export default function PartnerNetworkForm() {
 
         {/* Type of partner */}
         <div className="space-y-1.5 lg:col-span-2">
-          <label htmlFor="pn-partnerType" className="text-[13px] font-medium text-slate-700 ml-1">
+          <label
+            htmlFor="pn-partnerType"
+            className="text-[13px] font-medium text-slate-700 ml-1"
+          >
             Type of partner
           </label>
           <div className="relative">
@@ -178,9 +198,13 @@ export default function PartnerNetworkForm() {
               onChange={handleChange}
               className="w-full h-[41.45px] py-1 pl-4 pr-10 rounded-xl border border-slate-300 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700 appearance-none cursor-pointer"
             >
-              <option value="" disabled>Select a category</option>
+              <option value="" disabled>
+                Select a category
+              </option>
               {PARTNER_TYPES.map((pt) => (
-                <option key={pt} value={pt}>{pt}</option>
+                <option key={pt} value={pt}>
+                  {pt}
+                </option>
               ))}
             </select>
             <ChevronDown
@@ -192,7 +216,10 @@ export default function PartnerNetworkForm() {
 
         {/* About network / audience */}
         <div className="space-y-1.5 lg:col-span-2">
-          <label htmlFor="pn-about" className="text-[13px] font-medium text-slate-700 ml-1">
+          <label
+            htmlFor="pn-about"
+            className="text-[13px] font-medium text-slate-700 ml-1"
+          >
             Tell us about your network or audience
           </label>
           <textarea

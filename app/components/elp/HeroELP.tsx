@@ -42,7 +42,7 @@ export default function HeroELP({
               Built for local service teams
             </span>
 
-            <h1 className="mt-[18px] font-poppins text-[24px] font-bold leading-[1.02] tracking-[-0.8px] text-[var(--color-haiti)] sm:text-[clamp(36px,7vw,56px)] sm:leading-[1.08] sm:tracking-[-2px]">
+            <h1 className="mt-[18px] font-poppins text-[24px] font-bold leading-[1.02] tracking-[-0.8px] text-[var(--color-haiti)] sm:text-[clamp(32px,7vw,56px)] sm:leading-[1.08] sm:tracking-[-2px]">
               <span className="block">Not just a website.</span>
               <span className="block">
                 A{" "}
@@ -58,7 +58,11 @@ export default function HeroELP({
             </p>
 
             <div className="mt-[18px] flex w-full max-w-[340px] flex-col gap-[12px] sm:max-w-none sm:flex-row sm:flex-wrap">
-              <Button onClick={onStartClick} arrow="up-right" className="w-full sm:w-auto">
+              <Button
+                onClick={onStartClick}
+                arrow="up-right"
+                className="w-full sm:w-auto"
+              >
                 Request a quote
               </Button>
               <Button

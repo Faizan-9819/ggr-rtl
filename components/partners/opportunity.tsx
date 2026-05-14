@@ -14,7 +14,7 @@ function ComparePill({
 }) {
   return (
     <span
-      className="inline-flex w-fit items-center rounded-[100px] px-[28px] py-[10px] font-poppins text-[16px] font-medium uppercase tracking-[1.5px]"
+      className="inline-flex w-fit items-center rounded-[100px] px-[28px] py-[10px] font-poppins text-[13px] lg:text-[16px] font-medium uppercase tracking-[1.5px]"
       style={{ background, color }}
     >
       {children}
@@ -119,7 +119,7 @@ export default function Opportunity() {
   return (
     <section
       id="opportunity"
-      className="relative overflow-hidden bg-white lg:pb-[100px] pb-[60px]"
+      className="relative overflow-hidden bg-white pb-[60px] lg:pb[100px]"
     >
       <div
         aria-hidden
@@ -138,7 +138,7 @@ export default function Opportunity() {
         }}
       />
 
-      <div className="fix relative flex flex-col items-center gap-[48px] lg:gap-[56px]">
+      <div className="fix relative flex flex-col items-center gap-[48px] lg:gap-[52px]">
         <div className="flex w-full max-w-[912px] flex-col items-center gap-[18px]">
           <Reveal>
             <span className="font-poppins text-[13px] font-semibold uppercase leading-[19.5px] tracking-[2px] text-[var(--color-violet-42)]">
@@ -146,7 +146,7 @@ export default function Opportunity() {
             </span>
           </Reveal>
           <Reveal delay={0.05}>
-            <h2 className="max-w-[912px] text-center font-poppins text-[clamp(36px,5vw,44px)] font-bold leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
+            <h2 className="max-w-[912px] text-center font-poppins text-[clamp(32px,5vw,44px)] font-bold leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
               <span className="block">Small businesses are still losing</span>
               <span className="block">opportunities online.</span>
             </h2>
@@ -175,7 +175,7 @@ export default function Opportunity() {
             delay={0.08}
           />
         </div>
-        <p className="text-center">
+        <p className="text-center lg:-mt-5">
           The demand already exists. Most businesses simply need a simpler
           solution.
         </p>

@@ -172,6 +172,8 @@ function mapWordPressPost(post: WordPressPost): BlogPost {
 }
 
 export async function getAllBlogPosts(): Promise<BlogPost[]> {
+  // Cloudways uses a self-signed cert — must be set at runtime, not just build time
+  process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
   try {
     const firstRes = await fetch(
       `${WORDPRESS_API_BASE}/posts?per_page=100&page=1&_embed=1`,
