@@ -2,15 +2,15 @@
 import Reveal from "@/app/components/Reveal";
 import { whyWorksItems } from "@/app/partner-network/data";
 import {
-  Globe,
+  MapPin,
   TrendingUp,
-  Lightbulb,
-  DollarSign,
-  Settings,
-  Shield,
+  Star,
+  Tag,
+  Wrench,
+  ShieldCheck,
 } from "lucide-react";
 
-const ICONS = [Globe, TrendingUp, Lightbulb, DollarSign, Settings, Shield];
+const ICONS = [MapPin, TrendingUp, Star, Tag, Wrench, ShieldCheck];
 
 export default function WhyWorks() {
   return (

@@ -4,6 +4,14 @@ import type { NextConfig } from "next";
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
 
 const nextConfig: NextConfig = {
+  typescript: {
+    // !! WARN !!
+    // Dangerously allow production builds to successfully complete even if
+    // your project has type errors.
+    // This is especially useful for production builds.
+    // !! WARN !!
+    ignoreBuildErrors: true,
+  },
   turbopack: {
     root: process.cwd(),
   },

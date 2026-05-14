@@ -46,12 +46,6 @@ export default function PartnersCTA() {
             </span>
           </h2>
         </Reveal>
-        <Reveal delay={0.05}>
-          <p className="text-center font-poppins text-[16px] leading-[1.4] tracking-[0.16px] text-[#faf7ff] max-w-[810px]">
-            Become part of the Growth Rocket Partner Network. Refer small
-            businesses, earn recurring commissions, and help them grow online.
-          </p>
-        </Reveal>
         <Reveal delay={0.1}>
           <div className="flex flex-wrap items-center justify-center gap-[12px] pt-[6px]">
             <Button onClick={openLeadForm} arrow="up-right">

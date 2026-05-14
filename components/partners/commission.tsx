@@ -53,8 +53,9 @@ function CommissionCard({
         boxShadow: "0 16px 48px -28px rgba(10,5,22,0.7)",
       }
     : {
-        background: "#f7f4fc",
+        background: "#ffffff",
         border: "1px solid var(--color-violet-92)",
+        boxShadow: "0 4px 24px -8px rgba(91,33,182,0.10)",
       };
 
   return (

@@ -232,7 +232,7 @@ export default function PartnersHero() {
                   size="lg"
                   onClick={openBookingForm}
                 >
-                  Book an Appointment
+                  View Partner Deck
                 </Button>
               </div>
               <div className="flex flex-wrap gap-6 mt-7 text-[13px] text-[var(--color-dolphin)]">
@@ -258,6 +258,10 @@ export default function PartnersHero() {
                     {item}
                   </span>
                 ))}
+                <p className="text-sm sm:text-[15px]    ">
+                  Built for consultants, freelancers, students, agencies,
+                  community builders and business connectors.
+                </p>
               </div>
             </div>
           </Reveal>
