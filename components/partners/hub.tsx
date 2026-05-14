@@ -1,5 +1,5 @@
 import Reveal from "@/app/components/Reveal";
-import { hubFeatures, hubMetrics, hubEnquiries } from "@/app/partners/data";
+import { hubFeatures, hubMetrics, hubEnquiries } from "@/app/partner-network/data";
 
 const metricColors = ["bg-[var(--color-violet-98)]", "bg-amber-50", "bg-slate-50", "bg-orange-50"];
 const sparkColors = ["var(--color-violet-75)", "var(--color-amber-300)", "var(--color-slate-300)", "var(--color-amber-500)"];
