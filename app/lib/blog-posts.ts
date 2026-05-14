@@ -204,18 +204,23 @@ async function fetchWordPressPostsPage(page: number) {
 }
 
 export const getAllBlogPosts = cache(async () => {
-  const all: WordPressPost[] = [];
-  const first = await fetchWordPressPostsPage(1);
-  all.push(...first.posts);
+  try {
+    const all: WordPressPost[] = [];
+    const first = await fetchWordPressPostsPage(1);
+    all.push(...first.posts);
 
-  const totalPages = Math.min(first.totalPages, MAX_PAGES);
+    const totalPages = Math.min(first.totalPages, MAX_PAGES);
 
-  for (let page = 2; page <= totalPages; page += 1) {
-    const nextPage = await fetchWordPressPostsPage(page);
-    all.push(...nextPage.posts);
+    for (let page = 2; page <= totalPages; page += 1) {
+      const nextPage = await fetchWordPressPostsPage(page);
+      all.push(...nextPage.posts);
+    }
+
+    return all.map(mapWordPressPost);
+  } catch (err) {
+    console.error("getAllBlogPosts: WordPress API unavailable:", err);
+    return [];
   }
-
-  return all.map(mapWordPressPost);
 });
 
 export async function getBlogPostBySlug(slug: string) {
