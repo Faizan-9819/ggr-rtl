@@ -4,15 +4,12 @@ import { Check, ChevronDown, Loader2 } from "lucide-react";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 
 const PARTNER_TYPES = [
-  "Accountant / Bookkeeper",
-  "Business Coach / Consultant",
-  "Chamber of Commerce / Trade Association",
-  "Digital Marketing Agency",
-  "Financial Advisor",
-  "Insurance Broker",
-  "IT / Software Reseller",
-  "Recruiter / Staffing Agency",
-  "Web Designer / Developer",
+  "Consultant / Advisor",
+  "Freelancer / Creator",
+  "Student",
+  "Community Builder",
+  "Agency / Service Provider",
+  "Business Owner",
   "Other",
 ];
 

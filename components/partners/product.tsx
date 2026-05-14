@@ -41,7 +41,7 @@ export default function Product() {
           </Reveal>
         </div>
 
-        <div className="grid grid-cols-2 gap-[14px] sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-[14px] sm:grid-cols-3 mt-5">
           {productCards.map((card, index) => {
             const Icon = ICONS[index % ICONS.length];
             return (
@@ -79,7 +79,7 @@ export default function Product() {
           })}
         </div>
         <Reveal>
-          <p className="text-center font-poppins text-[15px] leading-[1.45] md:text-[17px] tracking-[0.1px] text-[var(--color-dolphin)] mt-[-10px]">
+          <p className="text-center font-poppins text-[15px] leading-[1.45] md:text-[17px] tracking-[0.1px] text-[var(--color-dolphin)] mt-5 lg:mt-[-10px]">
             All managed in one simple system.
           </p>
         </Reveal>

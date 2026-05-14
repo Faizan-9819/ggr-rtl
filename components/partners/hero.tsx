@@ -262,7 +262,7 @@ export default function PartnersHero() {
               </div>
             </div>
           </Reveal>
-          <Reveal delay={0.1}>
+          <Reveal className="lg:block hidden" delay={0.1}>
             <HeroDashboard />
           </Reveal>
         </div>
