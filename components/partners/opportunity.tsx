@@ -175,6 +175,10 @@ export default function Opportunity() {
             delay={0.08}
           />
         </div>
+        <p>
+          The demand already exists. Most businesses simply need a simpler
+          solution.
+        </p>
       </div>
     </section>
   );

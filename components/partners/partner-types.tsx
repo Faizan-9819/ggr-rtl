@@ -33,7 +33,7 @@ export default function PartnerTypes() {
       id="partners"
       className="relative overflow-hidden bg-[#F6F3FF] py-[60px] lg:py-[92px]"
     >
-      <div className="fix grid items-center gap-[34px] lg:grid-cols-[0.9fr_1.1fr] lg:gap-[78px]">
+      <div className="fix grid items-start gap-[34px] lg:grid-cols-[0.9fr_1.1fr] lg:gap-[78px]">
         <div className="max-w-[520px]">
           <Reveal>
             <span className="font-poppins text-[12px] font-semibold uppercase leading-[18px] tracking-[2px] text-[#9A2BA4]">
@@ -88,4 +88,3 @@ export default function PartnerTypes() {
     </section>
   );
 }
-

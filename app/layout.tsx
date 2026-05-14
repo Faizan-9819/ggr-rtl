@@ -15,7 +15,11 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/sections/Footer";
 import { LanguageProvider } from "./i18n/LanguageProvider";
 import { detectInitialLocale } from "./i18n/detect";
-import { buildOrganizationSchema, buildWebsiteSchema, SITE_URL } from "./lib/seo";
+import {
+  buildOrganizationSchema,
+  buildWebsiteSchema,
+  SITE_URL,
+} from "./lib/seo";
 
 const GTM_ID = "GTM-NRP9SSXD";
 const GA_ID = "G-12W07KV2LM";

@@ -77,12 +77,12 @@ export default function Product() {
               </Reveal>
             );
           })}
-          <Reveal>
-            <p className="self-center text-[var(--color-violet-42)]">
-              All managed in one simple system.
-            </p>
-          </Reveal>
         </div>
+        <Reveal>
+          <p className="text-center font-poppins text-[15px] leading-[1.45] md:text-[17px] tracking-[0.1px] text-[var(--color-dolphin)] mt-[-10px]">
+            All managed in one simple system.
+          </p>
+        </Reveal>
       </div>
     </section>
   );

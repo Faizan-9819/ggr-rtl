@@ -31,12 +31,12 @@ export default function PartnersPage() {
     <main>
       <PartnersHero />
       <Opportunity />
-      <PartnerTypes />
       <Product />
       <Hub />
+      <WhyWorks />
+      <PartnerTypes />
       <Process />
       <Commission />
-      <WhyWorks />
       <WhyPartners />
       <BiggerVision />
       <PartnersFAQ />

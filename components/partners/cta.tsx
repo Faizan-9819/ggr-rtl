@@ -51,35 +51,19 @@ export default function PartnersCTA() {
             <Button onClick={openLeadForm} arrow="up-right">
               Become a Partner
             </Button>
-            <Button
-              variant="secondary"
-              arrow="right"
-              onClick={() => {
-                if (typeof window !== "undefined") {
-                  window.dispatchEvent(new CustomEvent("open-booking-form"));
-                }
-              }}
-            >
-              Book an Appointment
-            </Button>
           </div>
         </Reveal>
         <Reveal delay={0.15}>
           <ul className="flex flex-wrap items-center justify-center gap-x-[20px] gap-y-[10px] pt-[4px]">
-            {[
-              "No upfront cost",
-              "Recurring commissions",
-              "No technical work",
-            ].map((item) => (
-              <li key={item} className="flex items-center gap-[6px]">
-                <span className="font-jakarta font-bold text-[16px] leading-[18px] text-[var(--color-green-600)]">
-                  ✓
-                </span>
-                <span className="font-jakarta text-[14px] leading-[18px] text-[#faf7ff]">
-                  {item}
-                </span>
-              </li>
-            ))}
+            {["Become part of the Growth Rocket Partner Network."].map(
+              (item) => (
+                <li key={item} className="flex items-center gap-[6px]">
+                  <span className="font-jakarta text-[14px] leading-[18px] text-[#faf7ff]">
+                    {item}
+                  </span>
+                </li>
+              ),
+            )}
           </ul>
         </Reveal>
       </div>

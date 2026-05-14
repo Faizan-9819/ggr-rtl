@@ -189,6 +189,10 @@ export default function Commission() {
             delay={0.1}
           />
         </div>
+        <p>
+          Excludes domain bookings, standalone hosting, and pass-through
+          infrastructure services.
+        </p>
       </div>
     </section>
   );
