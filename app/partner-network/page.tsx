@@ -11,6 +11,7 @@ import BiggerVision from "@/components/partners/bigger-vision";
 import PartnersFAQ from "@/components/partners/faq";
 import PartnersCTA from "@/components/partners/cta";
 import PartnerInterest from "@/components/partners/partner-interest";
+import Hub from "@/components/partners/hub";
 
 export const metadata: Metadata = {
   title: "Partner Network | Growth Rocket",
@@ -30,11 +31,12 @@ export default function PartnersPage() {
     <main>
       <PartnersHero />
       <Opportunity />
-      <PartnerTypes />
       <Product />
+      <Hub />
+      <WhyWorks />
+      <PartnerTypes />
       <Process />
       <Commission />
-      <WhyWorks />
       <WhyPartners />
       <BiggerVision />
       <PartnersFAQ />

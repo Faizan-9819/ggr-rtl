@@ -204,10 +204,7 @@ export default function PartnersHero() {
               </div>
               <h1 className="font-poppins font-bold text-[clamp(32px,4.5vw,52px)] leading-[1.1] tracking-tight text-[var(--color-haiti)]">
                 Help small businesses grow online{" "}
-                <span
-                  className="relative"
-                  style={{ color: "var(--color-violet-42)" }}
-                >
+                <span className="relative text-grad-brand">
                   — and build recurring income
                   <span
                     aria-hidden
@@ -232,7 +229,7 @@ export default function PartnersHero() {
                   size="lg"
                   onClick={openBookingForm}
                 >
-                  Book an Appointment
+                  View Partner Deck
                 </Button>
               </div>
               <div className="flex flex-wrap gap-6 mt-7 text-[13px] text-[var(--color-dolphin)]">
@@ -258,6 +255,10 @@ export default function PartnersHero() {
                     {item}
                   </span>
                 ))}
+                <p className="text-sm sm:text-[15px]    ">
+                  Built for consultants, freelancers, students, agencies,
+                  community builders and business connectors.
+                </p>
               </div>
             </div>
           </Reveal>

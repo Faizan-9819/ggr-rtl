@@ -65,7 +65,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getBlogPostBySlug(slug);
   if (!post) notFound();
-  return buildBlogPostingMetadata(post);
+  return buildBlogPostingMetadata(post, "nl");
 }
 
 export default async function NlBlogPostPage({ params }: BlogPostPageProps) {
@@ -82,7 +82,7 @@ export default async function NlBlogPostPage({ params }: BlogPostPageProps) {
     <main className="min-h-screen overflow-x-clip bg-[#f8f9fa] text-[var(--color-haiti)]">
       <ElementorButtonInterceptor />
       <JsonLd data={buildPageSchema(`/nl/blog/${post.slug}`, post.title, post.description)} />
-      <JsonLd data={buildBlogPostingJsonLd(post, "https://www.getgrowthrocket.com")} />
+      <JsonLd data={buildBlogPostingJsonLd(post, "https://www.getgrowthrocket.com", "nl")} />
       {faqSchema ? <JsonLd data={faqSchema} /> : null}
       <section className="relative overflow-hidden bg-[radial-gradient(at_center_center,_#922698_0%,_#5B219F_89%)] lg:pb-16 pb-10 pt-24">
         <div className="fix">
@@ -165,3 +165,4 @@ export default async function NlBlogPostPage({ params }: BlogPostPageProps) {
     </main>
   );
 }
+

@@ -4,7 +4,7 @@ import { SITE_URL } from "../lib/seo";
 const STATIC_EN_PAGES = [
   { url: `${SITE_URL}/`, priority: "1.0", changefreq: "weekly" },
   { url: `${SITE_URL}/website-for-electricians`, priority: "0.9", changefreq: "weekly" },
-  { url: `${SITE_URL}/partners`, priority: "0.8", changefreq: "monthly" },
+  { url: `${SITE_URL}/partner-network`, priority: "0.8", changefreq: "monthly" },
   { url: `${SITE_URL}/blog`, priority: "0.8", changefreq: "daily" },
   { url: `${SITE_URL}/contact`, priority: "0.7", changefreq: "monthly" },
   { url: `${SITE_URL}/privacy-policy`, priority: "0.3", changefreq: "yearly" },
@@ -14,10 +14,8 @@ const STATIC_EN_PAGES = [
 ];
 
 export async function GET() {
-  const posts = await getAllBlogPosts().catch(() => []);
-  const blogUrls = posts
-    .filter((p) => !p.slug.startsWith("nl-") && !p.slug.includes("/nl/"))
-    .map((p) => ({
+  const posts = await getAllBlogPosts();
+  const blogUrls = posts.map((p) => ({
       url: `${SITE_URL}/blog/${p.slug}`,
       lastmod: p.publishedAt ? p.publishedAt.slice(0, 10) : undefined,
       priority: "0.7",

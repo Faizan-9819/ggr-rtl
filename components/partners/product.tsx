@@ -3,14 +3,14 @@ import Reveal from "@/app/components/Reveal";
 import { productCards } from "@/app/partner-network/data";
 import {
   Globe,
-  FileText,
+  Inbox,
   Server,
-  HeadphonesIcon,
+  Headphones,
   LayoutDashboard,
-  Zap,
+  RefreshCw,
 } from "lucide-react";
 
-const ICONS = [Globe, FileText, Server, HeadphonesIcon, LayoutDashboard, Zap];
+const ICONS = [Globe, Inbox, Server, Headphones, LayoutDashboard, RefreshCw];
 
 export default function Product() {
   return (
@@ -27,23 +27,17 @@ export default function Product() {
           </Reveal>
           <Reveal delay={0.05}>
             <h2 className="mt-[18px] text-center font-poppins text-[clamp(34px,5vw,47px)] font-bold leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
-              A product small businesses
+              A simple website & enquiry
               <br />
-              <span className="text-grad-brand">already need.</span>
+              system for small businesses.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="mt-[22px] max-w-[440px] text-center  font-poppins text-[15px] leading-[1.45] tracking-[0.1px] text-[var(--color-dolphin)]">
-              You aren&apos;t selling complexity. You&apos;re helping businesses
-              solve a very visible problem — a professional online presence
-              managed end-to-end.
+            <p className="mt-[22px] max-w-[640px] text-center  font-poppins text-[15px] leading-[1.45] md:text-[19px] tracking-[0.1px] text-[var(--color-dolphin)]">
+              Growth Rocket helps small businesses establish a professional
+              online presence — while making it easier to capture, organise, and
+              respond to enquiries from one place.
             </p>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <div className="mt-[24px] flex flex-wrap gap-[10px]">
-              <Badge>All managed for them</Badge>
-              <Badge>One yearly price</Badge>
-            </div>
           </Reveal>
         </div>
 
@@ -84,6 +78,11 @@ export default function Product() {
             );
           })}
         </div>
+        <Reveal>
+          <p className="text-center font-poppins text-[15px] leading-[1.45] md:text-[17px] tracking-[0.1px] text-[var(--color-dolphin)] mt-[-10px]">
+            All managed in one simple system.
+          </p>
+        </Reveal>
       </div>
     </section>
   );

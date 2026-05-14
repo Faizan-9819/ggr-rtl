@@ -31,7 +31,7 @@ export default function Process() {
             className="hidden lg:block absolute left-[calc(12.5%+32px)] right-[calc(12.5%+32px)] h-px top-[32px]"
             style={{
               background:
-                "repeating-linear-gradient(to right, var(--color-violet-92) 0 6px, transparent 6px 12px)",
+                "repeating-linear-gradient(to right, #00000060 0 6px, transparent 6px 12px)",
             }}
           />
 

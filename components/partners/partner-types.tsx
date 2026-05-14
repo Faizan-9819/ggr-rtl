@@ -2,15 +2,15 @@
 import Reveal from "@/app/components/Reveal";
 import { partnerTypes } from "@/app/partner-network/data";
 import {
-  Users,
+  Briefcase,
   PenTool,
   GraduationCap,
-  Globe,
-  Briefcase,
+  Users,
   Building2,
+  Store,
 } from "lucide-react";
 
-const ICONS = [Users, PenTool, GraduationCap, Globe, Briefcase, Building2];
+const ICONS = [Briefcase, PenTool, GraduationCap, Users, Building2, Store];
 
 const CARD_TONES = [
   {
@@ -33,7 +33,7 @@ export default function PartnerTypes() {
       id="partners"
       className="relative overflow-hidden bg-[#F6F3FF] py-[60px] lg:py-[92px]"
     >
-      <div className="fix grid items-center gap-[34px] lg:grid-cols-[0.9fr_1.1fr] lg:gap-[78px]">
+      <div className="fix grid items-start gap-[34px] lg:grid-cols-[0.9fr_1.1fr] lg:gap-[78px]">
         <div className="max-w-[520px]">
           <Reveal>
             <span className="font-poppins text-[12px] font-semibold uppercase leading-[18px] tracking-[2px] text-[#9A2BA4]">
@@ -51,15 +51,8 @@ export default function PartnerTypes() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-[22px] max-w-[440px] font-poppins text-[15px] leading-[1.45] tracking-[0.1px] text-[var(--color-dolphin)]">
-              No quotas. No exclusivity. Refer at your own pace and build a
-              recurring stream of income alongside your existing work.
+              No quotas. No exclusivity. Refer at your own pace.
             </p>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <div className="mt-[24px] flex flex-wrap gap-[10px]">
-              <Badge>No upfront cost</Badge>
-              <Badge>Recurring commissions</Badge>
-            </div>
           </Reveal>
         </div>
 
@@ -93,14 +86,5 @@ export default function PartnerTypes() {
         </div>
       </div>
     </section>
-  );
-}
-
-function Badge({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="inline-flex min-h-[30px] items-center gap-[7px] rounded-full border border-[var(--color-violet-92)] bg-white px-[14px] font-poppins text-[12px] font-medium leading-[16px] text-[var(--color-haiti)]">
-      <span className="size-[5px] rounded-full bg-[#B629B5]" aria-hidden />
-      {children}
-    </span>
   );
 }

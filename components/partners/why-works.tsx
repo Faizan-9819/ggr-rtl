@@ -2,19 +2,19 @@
 import Reveal from "@/app/components/Reveal";
 import { whyWorksItems } from "@/app/partner-network/data";
 import {
-  Globe,
+  MapPin,
   TrendingUp,
-  Lightbulb,
-  DollarSign,
-  Settings,
-  Shield,
+  Star,
+  Tag,
+  Wrench,
+  ShieldCheck,
 } from "lucide-react";
 
-const ICONS = [Globe, TrendingUp, Lightbulb, DollarSign, Settings, Shield];
+const ICONS = [MapPin, TrendingUp, Star, Tag, Wrench, ShieldCheck];
 
 export default function WhyWorks() {
   return (
-    <section className="relative bg-white pb-[60px] lg:pb-[100px]">
+    <section className="relative bg-white py-[60px] lg:py-[100px] ">
       <div className="fix">
         <div className="flex flex-col items-center text-center max-w-[720px] mx-auto mb-[56px] gap-[18px]">
           <Reveal>
