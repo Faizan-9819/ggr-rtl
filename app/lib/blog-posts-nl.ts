@@ -1,0 +1,137 @@
+import type { BlogPost } from "./blog-posts";
+
+const WORDPRESS_API_BASE =
+  "https://wordpress-919508-5996429.cloudwaysapps.com/wp-json/wp/v2";
+
+const FALLBACK_IMAGE = "/figma/hero-dashboard.png";
+
+type WordPressRendered = { rendered: string };
+type WordPressAuthor = { name?: string };
+type WordPressFeaturedMedia = { source_url?: string };
+type WordPressTerm = { name?: string; taxonomy?: string };
+type WordPressYoastHeadJson = {
+  description?: string;
+  og_image?: { url?: string }[];
+};
+type WordPressPost = {
+  id: number;
+  slug: string;
+  date: string;
+  link: string;
+  title: WordPressRendered;
+  excerpt: WordPressRendered;
+  content: WordPressRendered;
+  yoast_head_json?: WordPressYoastHeadJson;
+  acf?: { blogs_categories?: string[]; post_author?: string };
+  _embedded?: {
+    author?: WordPressAuthor[];
+    "wp:featuredmedia"?: WordPressFeaturedMedia[];
+    "wp:term"?: WordPressTerm[][];
+  };
+};
+
+function decodeHtml(value: string) {
+  const entities: Record<string, string> = {
+    "&amp;": "&", "&#038;": "&", "&quot;": '"', "&#039;": "'",
+    "&#8217;": "'", "&#8216;": "'", "&#8220;": '"', "&#8221;": '"',
+    "&#8211;": "-", "&#8212;": "-", "&mdash;": "-", "&ndash;": "-",
+    "&nbsp;": " ", "&hellip;": "...", "&#8230;": "...", "&lt;": "<", "&gt;": ">",
+  };
+  return value.replace(/&[a-zA-Z#0-9]+;/g, (e) => entities[e] ?? e);
+}
+
+function stripHtml(html: string) {
+  return decodeHtml(html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim());
+}
+
+function sanitizeHtml(html: string) {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/<style[\s\S]*?<\/style>/gi, "")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .trim();
+}
+
+function formatReadTime(html: string) {
+  const words = stripHtml(html).split(/\s+/).filter(Boolean).length;
+  const minutes = Math.max(1, Math.round(words / 200));
+  return `${minutes.toString().padStart(2, "0")} Mins`;
+}
+
+function mapPost(post: WordPressPost): BlogPost {
+  const category =
+    post._embedded?.["wp:term"]?.flat().find((t) => t.taxonomy === "category")?.name ?? "Blog";
+  const acfCategories: string[] = Array.isArray(post.acf?.blogs_categories)
+    ? post.acf.blogs_categories
+    : [];
+  const featuredImage =
+    post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ??
+    post.yoast_head_json?.og_image?.[0]?.url ??
+    FALLBACK_IMAGE;
+  const excerpt = stripHtml(post.excerpt.rendered);
+
+  return {
+    id: post.id,
+    slug: post.slug,
+    title: stripHtml(post.title.rendered),
+    excerpt,
+    excerptHtml: sanitizeHtml(post.excerpt.rendered),
+    contentHtml: sanitizeHtml(post.content.rendered),
+    publishedAt: post.date,
+    readTime: formatReadTime(post.content.rendered),
+    category,
+    acfCategories,
+    authorName: post.acf?.post_author || post._embedded?.author?.[0]?.name || "Growth Rocket",
+    description: decodeHtml(post.yoast_head_json?.description ?? excerpt),
+    coverImage: featuredImage,
+    sourceLink: post.link,
+  };
+}
+
+export async function getNlBlogPosts(): Promise<BlogPost[]> {
+  try {
+    const firstRes = await fetch(
+      `${WORDPRESS_API_BASE}/posts?per_page=100&page=1&_embed=1`,
+      {
+        headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
+        next: { revalidate: 3600 },
+      },
+    );
+
+    if (!firstRes.ok) return [];
+
+    const totalPages = Math.min(
+      Number(firstRes.headers.get("x-wp-totalpages") ?? "1"),
+      50,
+    );
+    const all: WordPressPost[] = await firstRes.json();
+
+    for (let page = 2; page <= totalPages; page++) {
+      const res = await fetch(
+        `${WORDPRESS_API_BASE}/posts?per_page=100&page=${page}&_embed=1`,
+        {
+          headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
+          next: { revalidate: 3600 },
+        },
+      );
+      if (!res.ok) break;
+      const data: WordPressPost[] = await res.json();
+      all.push(...data);
+    }
+
+    return all.map(mapPost);
+  } catch (err) {
+    console.error("getNlBlogPosts: WordPress API unavailable:", err);
+    return [];
+  }
+}
+
+export async function getNlBlogPostBySlug(slug: string): Promise<BlogPost | null> {
+  const posts = await getNlBlogPosts();
+  return posts.find((p) => p.slug === slug) ?? null;
+}
+
+export async function getNlRelatedBlogPosts(slug: string, limit = 6): Promise<BlogPost[]> {
+  const posts = await getNlBlogPosts();
+  return posts.filter((p) => p.slug !== slug).slice(0, limit);
+}

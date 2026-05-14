@@ -1,10 +1,6 @@
-import { cache } from "react";
-
 const WORDPRESS_API_BASE =
   "https://wordpress-919508-5996429.cloudwaysapps.com/wp-json/wp/v2";
 
-const POSTS_PER_PAGE = 100;
-const MAX_PAGES = 50;
 const FALLBACK_IMAGE = "/figma/hero-dashboard.png";
 export const SITE_URL = "https://www.getgrowthrocket.com";
 
@@ -120,7 +116,6 @@ export function formatBlogDate(date: string) {
 
 export function buildBlogPostingJsonLd(post: BlogPost, siteUrl: string, locale: "en" | "nl" = "en") {
   const blogPath = locale === "nl" ? `/nl/blog/${post.slug}` : `/blog/${post.slug}`;
-
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -176,44 +171,35 @@ function mapWordPressPost(post: WordPressPost): BlogPost {
   };
 }
 
-async function fetchWordPressPostsPage(page: number) {
-  const params = new URLSearchParams({
-    per_page: String(POSTS_PER_PAGE),
-    page: String(page),
-    _embed: "1",
-  });
-
-  const url = `${WORDPRESS_API_BASE}/posts?${params.toString()}`;
-
-  const res = await fetch(url, {
-    headers: {
-      "User-Agent": "Mozilla/5.0",
-      Accept: "application/json",
-    },
-    next: { revalidate: 3600 },
-  });
-
-  if (!res.ok) {
-    const body = await res.text();
-    throw new Error(`WordPress posts fetch failed (page ${page}, status ${res.status}): ${body}`);
-  }
-
-  const totalPages = Number(res.headers.get("x-wp-totalpages") ?? "1");
-  const data = (await res.json()) as WordPressPost[];
-  return { posts: data, totalPages };
-}
-
-export const getAllBlogPosts = cache(async () => {
+export async function getAllBlogPosts(): Promise<BlogPost[]> {
   try {
-    const all: WordPressPost[] = [];
-    const first = await fetchWordPressPostsPage(1);
-    all.push(...first.posts);
+    const firstRes = await fetch(
+      `${WORDPRESS_API_BASE}/posts?per_page=100&page=1&_embed=1`,
+      {
+        headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
+        next: { revalidate: 3600 },
+      },
+    );
 
-    const totalPages = Math.min(first.totalPages, MAX_PAGES);
+    if (!firstRes.ok) return [];
 
-    for (let page = 2; page <= totalPages; page += 1) {
-      const nextPage = await fetchWordPressPostsPage(page);
-      all.push(...nextPage.posts);
+    const totalPages = Math.min(
+      Number(firstRes.headers.get("x-wp-totalpages") ?? "1"),
+      50,
+    );
+    const all: WordPressPost[] = await firstRes.json();
+
+    for (let page = 2; page <= totalPages; page++) {
+      const res = await fetch(
+        `${WORDPRESS_API_BASE}/posts?per_page=100&page=${page}&_embed=1`,
+        {
+          headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
+          next: { revalidate: 3600 },
+        },
+      );
+      if (!res.ok) break;
+      const data: WordPressPost[] = await res.json();
+      all.push(...data);
     }
 
     return all.map(mapWordPressPost);
@@ -221,14 +207,14 @@ export const getAllBlogPosts = cache(async () => {
     console.error("getAllBlogPosts: WordPress API unavailable:", err);
     return [];
   }
-});
+}
 
-export async function getBlogPostBySlug(slug: string) {
+export async function getBlogPostBySlug(slug: string): Promise<BlogPost | null> {
   const posts = await getAllBlogPosts();
   return posts.find((p) => p.slug === slug) ?? null;
 }
 
-export async function getRelatedBlogPosts(slug: string, limit = 6) {
+export async function getRelatedBlogPosts(slug: string, limit = 6): Promise<BlogPost[]> {
   const posts = await getAllBlogPosts();
   return posts.filter((p) => p.slug !== slug).slice(0, limit);
 }

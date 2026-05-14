@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getAllBlogPosts } from "../lib/blog-posts";
+import { getEnBlogPosts } from "../lib/blog-posts-en";
 import BlogLandingClient from "../components/blog/BlogLandingClient";
 import JsonLd from "../components/JsonLd";
 import { buildPageSchema } from "../lib/seo";
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function BlogLandingPage() {
-  const posts = await getAllBlogPosts();
+  const posts = await getEnBlogPosts();
   return (
     <>
       <JsonLd
