@@ -1,7 +1,7 @@
 "use client";
 
 import Reveal from "@/app/components/Reveal";
-import LeadEnquiryForm from "@/app/components/LeadEnquiryForm";
+import PartnerNetworkForm from "@/app/components/PartnerNetworkForm";
 
 const checks = [
   {
@@ -78,10 +78,7 @@ export default function PartnerInterest() {
             delay={0.1}
             className="w-full flex-1 rounded-[24px] bg-white border-white/50 shadow-xl p-5 sm:p-6 lg:p-8"
           >
-            <LeadEnquiryForm
-              idPrefix="partner-interest"
-              submitLabel={{ en: "Submit interest", nl: "Interesse indienen" }}
-            />
+            <PartnerNetworkForm />
           </Reveal>
         </div>
       </div>

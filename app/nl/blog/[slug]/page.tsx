@@ -11,10 +11,12 @@ import Button from "../../../components/ui/Button";
 import {
   buildBlogPostingJsonLd,
   formatBlogDate,
-  getAllBlogPosts,
-  getBlogPostBySlug,
-  getRelatedBlogPosts,
 } from "../../../lib/blog-posts";
+import {
+  getNlBlogPosts,
+  getNlBlogPostBySlug,
+  getNlRelatedBlogPosts,
+} from "../../../lib/blog-posts-nl";
 import {
   buildBlogFaqJsonLdFromHtml,
   buildBlogPostingMetadata,
@@ -55,7 +57,7 @@ type BlogPostPageProps = {
 };
 
 export async function generateStaticParams() {
-  const posts = await getAllBlogPosts();
+  const posts = await getNlBlogPosts();
   return posts.map((post) => ({ slug: post.slug }));
 }
 
@@ -63,18 +65,18 @@ export async function generateMetadata({
   params,
 }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getBlogPostBySlug(slug);
+  const post = await getNlBlogPostBySlug(slug);
   if (!post) notFound();
   return buildBlogPostingMetadata(post, "nl");
 }
 
 export default async function NlBlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
-  const post = await getBlogPostBySlug(slug);
+  const post = await getNlBlogPostBySlug(slug);
 
   if (!post) notFound();
 
-  const relatedPosts = await getRelatedBlogPosts(post.slug);
+  const relatedPosts = await getNlRelatedBlogPosts(post.slug);
   const { headings, contentWithIds } = extractHeadings(post.contentHtml);
   const faqSchema = buildBlogFaqJsonLdFromHtml(post.contentHtml);
 

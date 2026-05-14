@@ -175,7 +175,7 @@ export default function Opportunity() {
             delay={0.08}
           />
         </div>
-        <p>
+        <p className="text-center">
           The demand already exists. Most businesses simply need a simpler
           solution.
         </p>

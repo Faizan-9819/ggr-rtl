@@ -193,7 +193,7 @@ export default function Hub() {
               </ul>
             </div>
           </Reveal>
-          <Reveal delay={0.1}>
+          <Reveal className="lg:block hidden" delay={0.1}>
             <HubMockup />
           </Reveal>
         </div>
