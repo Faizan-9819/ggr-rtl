@@ -108,14 +108,26 @@ export function buildBlogFaqJsonLdFromHtml(contentHtml: string) {
   };
 }
 
-export function buildBlogPostingMetadata(post: BlogPost): Metadata {
-  const canonical = `${SITE_URL}/blog/${post.slug}`;
+export function buildBlogPostingMetadata(
+  post: BlogPost,
+  locale: "en" | "nl" = "en",
+): Metadata {
+  const canonicalPath = locale === "nl" ? `/nl/blog/${post.slug}` : `/blog/${post.slug}`;
+  const canonical = `${SITE_URL}${canonicalPath}`;
+  const enUrl = `${SITE_URL}/blog/${post.slug}`;
+  const nlUrl = `${SITE_URL}/nl/blog/${post.slug}`;
   const image = toAbsoluteUrl(post.coverImage);
 
   return {
     title: post.title,
     description: post.description,
-    alternates: { canonical },
+    alternates: {
+      canonical,
+      languages: {
+        en: enUrl,
+        nl: nlUrl,
+      },
+    },
     openGraph: {
       title: post.title,
       description: post.description,

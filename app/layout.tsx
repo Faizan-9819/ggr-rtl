@@ -14,6 +14,7 @@ import StickyActions from "./components/StickyActions";
 import Navbar from "./components/Navbar";
 import Footer from "./components/sections/Footer";
 import { LanguageProvider } from "./i18n/LanguageProvider";
+import { detectInitialLocale } from "./i18n/detect";
 import { buildOrganizationSchema, buildWebsiteSchema, SITE_URL } from "./lib/seo";
 
 const GTM_ID = "GTM-NRP9SSXD";
@@ -73,11 +74,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const initialLocale = await detectInitialLocale();
+
   return (
     <html
       lang="en"
@@ -86,7 +89,7 @@ export default function RootLayout({
       <body className="antialiased">
         <JsonLd data={buildWebsiteSchema()} />
         <JsonLd data={buildOrganizationSchema()} />
-        <LanguageProvider initialLocale="en">
+        <LanguageProvider initialLocale={initialLocale}>
           <LenisProvider>
             <Navbar />
             {children}

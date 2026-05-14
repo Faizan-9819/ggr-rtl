@@ -62,8 +62,6 @@ function normalizeImageUrl(url: string) {
   return `${SITE_URL}${url.startsWith("/") ? url : `/${url}`}`;
 }
 
-// --- Helpers ---
-
 function decodeHtml(value: string) {
   const entities: Record<string, string> = {
     "&amp;": "&",
@@ -120,7 +118,9 @@ export function formatBlogDate(date: string) {
     .replace(/ /g, "-");
 }
 
-export function buildBlogPostingJsonLd(post: BlogPost, siteUrl: string) {
+export function buildBlogPostingJsonLd(post: BlogPost, siteUrl: string, locale: "en" | "nl" = "en") {
+  const blogPath = locale === "nl" ? `/nl/blog/${post.slug}` : `/blog/${post.slug}`;
+
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -139,7 +139,7 @@ export function buildBlogPostingJsonLd(post: BlogPost, siteUrl: string) {
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${siteUrl}/blog/${post.slug}`,
+      "@id": `${siteUrl}${blogPath}`,
     },
   };
 }
@@ -176,8 +176,6 @@ function mapWordPressPost(post: WordPressPost): BlogPost {
   };
 }
 
-// --- Data Fetching ---
-
 async function fetchWordPressPostsPage(page: number) {
   const params = new URLSearchParams({
     per_page: String(POSTS_PER_PAGE),
@@ -187,59 +185,37 @@ async function fetchWordPressPostsPage(page: number) {
 
   const url = `${WORDPRESS_API_BASE}/posts?${params.toString()}`;
 
-  try {
-    const res = await fetch(url, {
-      headers: {
-        "User-Agent": "Mozilla/5.0",
-        Accept: "application/json",
-      },
-      next: { revalidate: 3600 },
-    });
+  const res = await fetch(url, {
+    headers: {
+      "User-Agent": "Mozilla/5.0",
+      Accept: "application/json",
+    },
+    next: { revalidate: 3600 },
+  });
 
-    if (!res.ok) {
-      console.error(`WP Error [${res.status}] page ${page}:`, await res.text());
-      return { posts: [], totalPages: 0 };
-    }
-
-    const totalPages = Number(res.headers.get("x-wp-totalpages") ?? "1");
-    const data = (await res.json()) as WordPressPost[];
-    return { posts: data, totalPages };
-  } catch (err) {
-    console.error(
-      `❌ Fetch failed for page ${page}:`,
-      JSON.stringify(err, Object.getOwnPropertyNames(err)),
-    );
-    return { posts: [], totalPages: 0 };
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(`WordPress posts fetch failed (page ${page}, status ${res.status}): ${body}`);
   }
+
+  const totalPages = Number(res.headers.get("x-wp-totalpages") ?? "1");
+  const data = (await res.json()) as WordPressPost[];
+  return { posts: data, totalPages };
 }
 
 export const getAllBlogPosts = cache(async () => {
   const all: WordPressPost[] = [];
+  const first = await fetchWordPressPostsPage(1);
+  all.push(...first.posts);
 
-  try {
-    const first = await fetchWordPressPostsPage(1);
-    all.push(...first.posts);
+  const totalPages = Math.min(first.totalPages, MAX_PAGES);
 
-    const totalPages = Math.min(first.totalPages, MAX_PAGES);
-
-    if (totalPages > 1) {
-      const rest = await Promise.all(
-        Array.from({ length: totalPages - 1 }, (_, i) =>
-          fetchWordPressPostsPage(i + 2),
-        ),
-      );
-      for (const r of rest) all.push(...r.posts);
-    }
-
-    console.log(`✅ Loaded ${all.length} WordPress posts`);
-    return all.map(mapWordPressPost);
-  } catch (error) {
-    console.error(
-      "❌ getAllBlogPosts failed:",
-      JSON.stringify(error, Object.getOwnPropertyNames(error)),
-    );
-    return [];
+  for (let page = 2; page <= totalPages; page += 1) {
+    const nextPage = await fetchWordPressPostsPage(page);
+    all.push(...nextPage.posts);
   }
+
+  return all.map(mapWordPressPost);
 });
 
 export async function getBlogPostBySlug(slug: string) {
