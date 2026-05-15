@@ -474,7 +474,7 @@ export default function CookieConsent() {
               <TbCookie className="w-5 h-5 text-white" />
             </button>
             {/* Tooltip */}
-            <span className="pointer-events-none absolute bottom-full right-0 mb-2 whitespace-nowrap rounded-lg bg-[var(--color-haiti)] px-3 py-1.5 text-[12px] font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity duration-150 shadow-md">
+            <span className="pointer-events-none absolute right-full mr-2 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg bg-[var(--color-haiti)] px-3 py-1.5 text-[12px] font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity duration-150 shadow-md">
               {t({ en: "Manage cookies", nl: "Cookies beheren" })}
             </span>
           </motion.div>

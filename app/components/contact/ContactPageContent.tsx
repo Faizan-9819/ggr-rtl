@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import { MapPin, Phone } from "lucide-react";
+import { Globe, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { IconType } from "react-icons";
@@ -225,7 +225,7 @@ export default function ContactPageContent({
                 </ContactRow>
 
                 <ContactRow
-                  icon={<FaInstagram size={18} className="text-[var(--color-violet-42)] shrink-0" />}
+                  icon={<Globe size={18} className="text-[var(--color-violet-42)] shrink-0" />}
                   label={copy.followUsLabel}
                 >
                   <div className="flex items-center gap-[12px]">

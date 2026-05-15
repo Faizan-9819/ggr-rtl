@@ -438,7 +438,15 @@ html.lenis body {
 .blog-content {
   font-family: var(--font-poppins), system-ui, sans-serif;
   color: var(--color-dolphin);
-  overflow-x: hidden;
+}
+
+.blog-content p,
+.blog-content h2,
+.blog-content h3,
+.blog-content h4,
+.blog-content li,
+.blog-content blockquote {
+  overflow-wrap: break-word;
   word-break: break-word;
 }
 
@@ -509,11 +517,29 @@ html.lenis body {
 }
 
 .blog-content table {
+  display: block;
   width: 100%;
+  max-width: 100%;
   border-collapse: collapse;
-  overflow: hidden;
   border-radius: 8px;
-  /* no standalone margin — the wrapper provides it */
+  margin: 32px 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #7c2ba0 transparent;
+}
+.blog-content table::-webkit-scrollbar {
+  height: 5px;
+}
+.blog-content table::-webkit-scrollbar-track {
+  background: transparent;
+}
+.blog-content table::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #5b219f 0%, #922698 100%);
+  border-radius: 999px;
+}
+.blog-content table::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #7c3aed 0%, #a21caf 100%);
 }
 .blog-content th {
   border: 1px solid #e5e7eb;
@@ -532,30 +558,10 @@ html.lenis body {
   font-size: 14px;
   line-height: 1.6;
   color: var(--color-dolphin);
+  white-space: nowrap;
 }
-
-/* Scroll wrapper injected around every table for mobile horizontal scroll */
 .blog-content .table-scroll {
-  margin: 32px 0;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  border-radius: 8px;
-  /* Custom scrollbar for the table scroll area */
-  scrollbar-width: thin;
-  scrollbar-color: #7c2ba0 transparent;
-}
-.blog-content .table-scroll::-webkit-scrollbar {
-  height: 5px;
-}
-.blog-content .table-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-.blog-content .table-scroll::-webkit-scrollbar-thumb {
-  background: linear-gradient(90deg, #5b219f 0%, #922698 100%);
-  border-radius: 999px;
-}
-.blog-content .table-scroll::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(90deg, #7c3aed 0%, #a21caf 100%);
+  margin: 0;
 }
 
 .blog-content img {

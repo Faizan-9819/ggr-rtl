@@ -176,9 +176,9 @@ export default function PartnersFAQ() {
               </h2>
             </Parallax>
           </Reveal>
-          {/* <Parallax offset={15}>
+          <Parallax offset={15}>
             <HelpCard />
-          </Parallax> */}
+          </Parallax>
         </div>
 
         <Accordion />
