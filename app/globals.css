@@ -438,6 +438,8 @@ html.lenis body {
 .blog-content {
   font-family: var(--font-poppins), system-ui, sans-serif;
   color: var(--color-dolphin);
+  overflow-x: hidden;
+  word-break: break-word;
 }
 
 .blog-content h2 {
@@ -507,11 +509,11 @@ html.lenis body {
 }
 
 .blog-content table {
-  margin: 32px 0;
   width: 100%;
   border-collapse: collapse;
   overflow: hidden;
   border-radius: 8px;
+  /* no standalone margin — the wrapper provides it */
 }
 .blog-content th {
   border: 1px solid #e5e7eb;
@@ -521,6 +523,7 @@ html.lenis body {
   font-size: 14px;
   font-weight: 600;
   color: var(--color-haiti);
+  white-space: nowrap;
 }
 .blog-content td {
   border: 1px solid #e5e7eb;
@@ -531,10 +534,35 @@ html.lenis body {
   color: var(--color-dolphin);
 }
 
+/* Scroll wrapper injected around every table for mobile horizontal scroll */
+.blog-content .table-scroll {
+  margin: 32px 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 8px;
+  /* Custom scrollbar for the table scroll area */
+  scrollbar-width: thin;
+  scrollbar-color: #7c2ba0 transparent;
+}
+.blog-content .table-scroll::-webkit-scrollbar {
+  height: 5px;
+}
+.blog-content .table-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.blog-content .table-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #5b219f 0%, #922698 100%);
+  border-radius: 999px;
+}
+.blog-content .table-scroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #7c3aed 0%, #a21caf 100%);
+}
+
 .blog-content img {
   margin: 32px 0;
   border-radius: 8px;
   max-width: 100%;
+  width: 100%;
   height: auto;
 }
 

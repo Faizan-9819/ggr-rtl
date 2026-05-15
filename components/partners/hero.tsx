@@ -195,7 +195,7 @@ export default function PartnersHero() {
       <div className="fix relative z-10">
         <div className="grid lg:grid-cols-[1.05fr_1fr] gap-6 items-center ">
           <Reveal>
-            <div>
+            <div className="flex flex-col">
               <div className="inline-flex flex-row-reverse items-center gap-2.5 bg-white border border-slate-200 rounded-full p-2 text-[13px] font-medium text-[var(--color-dolphin)] shadow-sm mb-7">
                 <span>Partner Network now open</span>
                 <span className="bg-[var(--color-violet-42)] text-white text-[11px] font-semibold px-2 py-1 rounded-full tracking-wide">
