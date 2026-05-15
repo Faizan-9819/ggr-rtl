@@ -83,13 +83,25 @@ export default async function NlBlogPostPage({ params }: BlogPostPageProps) {
   return (
     <main className="min-h-screen overflow-x-clip bg-[#f8f9fa] text-[var(--color-haiti)]">
       <ElementorButtonInterceptor />
-      <JsonLd data={buildPageSchema(`/nl/blog/${post.slug}`, post.title, post.description)} />
-      <JsonLd data={buildBlogPostingJsonLd(post, "https://www.getgrowthrocket.com", "nl")} />
+      <JsonLd
+        data={buildPageSchema(
+          `/nl/blog/${post.slug}`,
+          post.title,
+          post.description,
+        )}
+      />
+      <JsonLd
+        data={buildBlogPostingJsonLd(
+          post,
+          "https://www.getgrowthrocket.com",
+          "nl",
+        )}
+      />
       {faqSchema ? <JsonLd data={faqSchema} /> : null}
-      <section className="relative overflow-hidden bg-[radial-gradient(at_center_center,_#922698_0%,_#5B219F_89%)] lg:pb-16 pb-10 pt-24">
+      <section className="relative overflow-hidden bg-[radial-gradient(at_center_center,_#922698_0%,_#5B219F_89%)] lg:pb-16 pb-10 lg:pt-24 pt-12">
         <div className="fix">
           <div className="mx-auto max-w-4xl text-center">
-            <h1 className="mb-4 font-poppins text-[32px] font-bold leading-[1.2] text-white sm:text-[40px]">
+            <h1 className="mb-4 font-poppins text-[28px] font-bold leading-[1.2] text-white sm:text-[40px]">
               {post.title}
             </h1>
             <div className="flex items-center justify-center gap-4 text-white/90">
@@ -104,7 +116,7 @@ export default async function NlBlogPostPage({ params }: BlogPostPageProps) {
         </div>
       </section>
 
-      <section className="fix -mt-8 lg:pb-16 pb-10">
+      <section className="fix lg:-mt-8 -mt-4 lg:pb-16 pb-10">
         <div className="mx-auto max-w-4xl">
           <div className="overflow-hidden rounded-2xl bg-black shadow-2xl">
             <div className="relative aspect-[16/9]">
@@ -139,32 +151,29 @@ export default async function NlBlogPostPage({ params }: BlogPostPageProps) {
       </section>
 
       <section className="fix lg:pb-16 pb-10">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="font-poppins text-sm font-semibold uppercase tracking-[2px] text-[var(--color-violet-42)]">
-                Meer artikelen
-              </p>
-              <h2 className="mt-3 font-poppins text-[28px] font-bold leading-[1.2] text-[var(--color-haiti)] sm:text-[36px]">
-                Blijf lezen met meer
-                <br />
-                <span className="text-grad-brand">Growth Rocket inzichten.</span>
-              </h2>
-            </div>
-            <Button
-              href="/nl/blog"
-              variant="primary"
-              arrow="up-right"
-              className="self-start sm:self-end"
-            >
-              Alle artikelen bekijken
-            </Button>
+        <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="font-poppins text-sm font-semibold uppercase tracking-[2px] text-[var(--color-violet-42)]">
+              Meer artikelen
+            </p>
+            <h2 className="mt-3 font-poppins text-[28px] font-bold leading-[1.2] text-[var(--color-haiti)] sm:text-[36px]">
+              Blijf lezen met meer
+              <br />
+              <span className="text-grad-brand">Growth Rocket inzichten.</span>
+            </h2>
           </div>
-
-          <RelatedPostsCarousel posts={relatedPosts} />
+          <Button
+            href="/nl/blog"
+            variant="primary"
+            arrow="up-right"
+            className="self-start sm:self-end"
+          >
+            Alle artikelen bekijken
+          </Button>
         </div>
+
+        <RelatedPostsCarousel posts={relatedPosts} />
       </section>
     </main>
   );
 }
-

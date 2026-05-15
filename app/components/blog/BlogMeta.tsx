@@ -2,15 +2,19 @@ type BlogMetaProps = {
   publishedAt: string;
   readTime: string;
   author?: string;
-  variant?: 'default' | 'light';
+  variant?: "default" | "light";
 };
 
-function CalendarIcon({ variant = 'default' }: { variant?: 'default' | 'light' }) {
+function CalendarIcon({
+  variant = "default",
+}: {
+  variant?: "default" | "light";
+}) {
   return (
     <svg
       aria-hidden
       viewBox="0 0 24 24"
-      className={`size-4 ${variant === 'light' ? 'text-white/90' : 'text-[var(--color-violet-42)]'}`}
+      className={`size-4 ${variant === "light" ? "text-white/90" : "text-[var(--color-violet-42)]"}`}
       fill="none"
       stroke="currentColor"
       strokeWidth="1.8"
@@ -23,12 +27,12 @@ function CalendarIcon({ variant = 'default' }: { variant?: 'default' | 'light' }
   );
 }
 
-function ClockIcon({ variant = 'default' }: { variant?: 'default' | 'light' }) {
+function ClockIcon({ variant = "default" }: { variant?: "default" | "light" }) {
   return (
     <svg
       aria-hidden
       viewBox="0 0 24 24"
-      className={`size-4 ${variant === 'light' ? 'text-white/90' : 'text-[var(--color-violet-42)]'}`}
+      className={`size-4 ${variant === "light" ? "text-white/90" : "text-[var(--color-violet-42)]"}`}
       fill="none"
       stroke="currentColor"
       strokeWidth="1.8"
@@ -41,12 +45,12 @@ function ClockIcon({ variant = 'default' }: { variant?: 'default' | 'light' }) {
   );
 }
 
-function UserIcon({ variant = 'default' }: { variant?: 'default' | 'light' }) {
+function UserIcon({ variant = "default" }: { variant?: "default" | "light" }) {
   return (
     <svg
       aria-hidden
       viewBox="0 0 24 24"
-      className={`size-4 ${variant === 'light' ? 'text-white/90' : 'text-[var(--color-violet-42)]'}`}
+      className={`size-4 ${variant === "light" ? "text-white/90" : "text-[var(--color-violet-42)]"}`}
       fill="none"
       stroke="currentColor"
       strokeWidth="1.8"
@@ -59,12 +63,21 @@ function UserIcon({ variant = 'default' }: { variant?: 'default' | 'light' }) {
   );
 }
 
-export default function BlogMeta({ publishedAt, readTime, author, variant = 'default' }: BlogMetaProps) {
-  const textColor = variant === 'light' ? 'text-white/90' : 'text-[var(--color-dolphin)]';
-  const dividerColor = variant === 'light' ? 'bg-white/30' : 'bg-[var(--color-slate-200)]';
+export default function BlogMeta({
+  publishedAt,
+  readTime,
+  author,
+  variant = "default",
+}: BlogMetaProps) {
+  const textColor =
+    variant === "light" ? "text-white/90" : "text-[var(--color-dolphin)]";
+  const dividerColor =
+    variant === "light" ? "bg-white/30" : "bg-[var(--color-slate-200)]";
 
   return (
-    <div className={`flex flex-wrap items-center gap-3 font-poppins text-[14px] font-medium ${textColor}`}>
+    <div
+      className={`flex flex-wrap items-center gap-1 lg:gap-3 font-poppins text-[12px] lg:text-[14px] font-medium ${textColor}`}
+    >
       {author && (
         <>
           <div className="flex items-center gap-2">

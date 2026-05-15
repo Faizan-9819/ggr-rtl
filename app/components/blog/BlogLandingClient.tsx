@@ -246,11 +246,14 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
   // Debounce search query by 300ms
   const debouncedSearch = useDebouncedValue(searchInput, 300);
 
-  // Build all unique ACF categories across every blog post, sorted alphabetically
+  // Build all unique categories across every blog post — ACF first, WP taxonomy as fallback
   const allAcfCategories = useMemo(() => {
     const map = new Map<string, number>();
     posts.forEach((p) => {
-      p.acfCategories.forEach((cat) => {
+      const cats = p.acfCategories.length > 0
+        ? p.acfCategories
+        : p.category && p.category !== "Blog" ? [p.category] : [];
+      cats.forEach((cat) => {
         map.set(cat, (map.get(cat) ?? 0) + 1);
       });
     });
@@ -261,9 +264,9 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
 
   const filteredPosts = useMemo(() => {
     return posts.filter((p) => {
-      // Match against ACF categories — a post matches if ANY of its acfCategories equals selectedCategory
-      const matchCat =
-        !selectedCategory || p.acfCategories.includes(selectedCategory);
+      // Match ACF categories first; fall back to WP taxonomy category
+      const postCats = p.acfCategories.length > 0 ? p.acfCategories : [p.category];
+      const matchCat = !selectedCategory || postCats.includes(selectedCategory);
       const matchSearch =
         !debouncedSearch ||
         p.title.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
