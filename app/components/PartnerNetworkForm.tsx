@@ -2,14 +2,15 @@
 
 import { Check, ChevronDown, Loader2 } from "lucide-react";
 import { useState, type ChangeEvent, type FormEvent } from "react";
+import Button from "./ui/Button";
 
 const PARTNER_TYPES = [
+  "Agency / Service Provider",
+  "Business Owner",
+  "Community Builder",
   "Consultant / Advisor",
   "Freelancer / Creator",
   "Student",
-  "Community Builder",
-  "Agency / Service Provider",
-  "Business Owner",
   "Other",
 ];
 
@@ -22,7 +23,7 @@ const INITIAL = {
   about: "",
 };
 
-export default function PartnerNetworkForm() {
+export default function PartnerNetworkForm({ onClose }: { onClose?: () => void }) {
   const [formData, setFormData] = useState(INITIAL);
   const [emailError, setEmailError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -74,6 +75,7 @@ export default function PartnerNetworkForm() {
       if (!res.ok) throw new Error("Failed to submit. Please try again.");
 
       setIsSuccess(true);
+      onClose?.();
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
@@ -237,20 +239,22 @@ export default function PartnerNetworkForm() {
 
       {error && <p className="text-red-500 text-[13px] font-medium">{error}</p>}
 
-      <button
-        disabled={isSubmitting}
+      <Button
         type="submit"
-        className="btn btn--primary btn--md btn--full mt-4 flex items-center justify-center gap-2 shadow-lg shadow-[var(--color-violet-42)]/20 h-[52px] disabled:opacity-60 disabled:cursor-not-allowed"
+        disabled={isSubmitting}
+        arrow={isSubmitting ? false : "right"}
+        fullWidth
+        className="mt-4"
       >
         {isSubmitting ? (
-          <>
+          <span className="flex items-center gap-2">
             <Loader2 className="animate-spin h-5 w-5 shrink-0" />
-            <span>Submitting...</span>
-          </>
+            Submitting...
+          </span>
         ) : (
-          <span>Submit interest →</span>
+          "Submit interest"
         )}
-      </button>
+      </Button>
     </form>
   );
 }

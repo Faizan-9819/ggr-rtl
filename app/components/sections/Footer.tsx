@@ -44,12 +44,20 @@ const COLUMNS: Column[] = [
         href: "/#why-businesses-switch",
       },
       { label: { en: "Industries", nl: "Branches" }, href: "/#industries" },
+      {
+        label: { en: "Partner Network", nl: "Partnernetwerk" },
+        href: "/partner-network",
+      },
       { label: { en: "Contact", nl: "Contact" }, href: "/contact" },
     ],
   },
   {
     heading: { en: "Support", nl: "Steun" },
-    links: [{ label: { en: "Help centre", nl: "Helpcentrum" }, href: "/#faq" }],
+    links: [
+      { label: { en: "Help centre", nl: "Helpcentrum" }, href: "/#faq" },
+      { label: { en: "Blog", nl: "Blog" }, href: "/blog" },
+      { label: { en: "FAQ", nl: "FAQ" }, href: "/#faq" },
+    ],
   },
 ];
 

@@ -3,34 +3,47 @@
 import { useState, useEffect } from "react";
 import BookingForm from "./BookingForm";
 import LeadForm from "./LeadForm";
+import PartnerForm from "./PartnerForm";
 import { useLanguage } from "../i18n/LanguageProvider";
 
 export default function StickyActions() {
   const { t } = useLanguage();
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [isLeadOpen, setIsLeadOpen] = useState(false);
+  const [isPartnerOpen, setIsPartnerOpen] = useState(false);
 
   const openBooking = () => {
     setIsLeadOpen(false);
+    setIsPartnerOpen(false);
     setIsBookingOpen(true);
   };
 
   const openLead = () => {
     setIsBookingOpen(false);
+    setIsPartnerOpen(false);
     setIsLeadOpen(true);
+  };
+
+  const openPartner = () => {
+    setIsBookingOpen(false);
+    setIsLeadOpen(false);
+    setIsPartnerOpen(true);
   };
 
   // Listen for custom events to trigger modals from other components
   useEffect(() => {
     const handleOpenLead = () => openLead();
     const handleOpenBooking = () => openBooking();
+    const handleOpenPartner = () => openPartner();
 
     window.addEventListener("open-lead-form", handleOpenLead);
     window.addEventListener("open-booking-form", handleOpenBooking);
+    window.addEventListener("open-partner-form", handleOpenPartner);
 
     return () => {
       window.removeEventListener("open-lead-form", handleOpenLead);
       window.removeEventListener("open-booking-form", handleOpenBooking);
+      window.removeEventListener("open-partner-form", handleOpenPartner);
     };
   }, []);
 
@@ -75,6 +88,7 @@ export default function StickyActions() {
         onClose={() => setIsBookingOpen(false)}
       />
       <LeadForm isOpen={isLeadOpen} onClose={() => setIsLeadOpen(false)} />
+      <PartnerForm isOpen={isPartnerOpen} onClose={() => setIsPartnerOpen(false)} />
     </>
   );
 }

@@ -15,13 +15,34 @@ import { localizedHref } from "../i18n/locale-href";
 import type { Locale } from "../i18n/config";
 
 const getLinks = (t: any, locale: Locale) => [
-  { label: t({ en: "Product", nl: "Product" }), href: localizedHref("/#product", locale) },
-  { label: t({ en: "Pricing", nl: "Prijzen" }), href: localizedHref("/#pricing", locale) },
-  { label: t({ en: "Features", nl: "Functies" }), href: localizedHref("/#features", locale) },
-  { label: t({ en: "Industries", nl: "Branches" }), href: localizedHref("/#industries", locale) },
-  { label: t({ en: "Blog", nl: "Blog" }), href: localizedHref("/blog", locale) },
-  { label: t({ en: "FAQ", nl: "FAQ" }), href: localizedHref("/#faq", locale) },
-  { label: t({ en: "Contact", nl: "Contact" }), href: localizedHref("/contact", locale) },
+  {
+    label: t({ en: "Product", nl: "Product" }),
+    href: localizedHref("/#product", locale),
+  },
+  {
+    label: t({ en: "Pricing", nl: "Prijzen" }),
+    href: localizedHref("/#pricing", locale),
+  },
+  {
+    label: t({ en: "Features", nl: "Functies" }),
+    href: localizedHref("/#features", locale),
+  },
+  {
+    label: t({ en: "Industries", nl: "Branches" }),
+    href: localizedHref("/#industries", locale),
+  },
+  {
+    label: t({ en: "Partner Network", nl: "Partnernetwerk" }),
+    href: localizedHref("/partner-network", locale),
+  },
+  {
+    label: t({ en: "About", nl: "Over ons" }),
+    href: localizedHref("/#why-businesses-switch", locale),
+  },
+  {
+    label: t({ en: "Contact", nl: "Contact" }),
+    href: localizedHref("/contact", locale),
+  },
 ];
 
 function Logo({ locale }: { locale: Locale }) {
@@ -86,21 +107,23 @@ export default function Navbar() {
       className="w-full bg-white border-b border-black/5 sticky top-0 z-50"
     >
       <div className="fix flex items-center justify-between h-[74px]">
-        <Logo locale={locale} />
+        <div className="flex gap-7 items-center">
+          <Logo locale={locale} />
 
-        {/* Desktop links */}
-        <ul className="hidden lg:flex items-center gap-[28px]">
-          {LINKS.map((l) => (
-            <li key={l.label}>
-              <Link
-                href={l.href}
-                className="font-sans font-medium text-[14px] leading-[21px] text-[var(--color-slate-500)] hover:text-[var(--color-violet-42)] transition-colors"
-              >
-                {l.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+          {/* Desktop links */}
+          <ul className="hidden lg:flex items-center gap-[28px]">
+            {LINKS.map((l) => (
+              <li key={l.label}>
+                <Link
+                  href={l.href}
+                  className="font-sans font-medium text-[14px] leading-[21px] text-[var(--color-slate-500)] hover:text-[var(--color-violet-42)] transition-colors"
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         {/* Desktop CTAs */}
         <div className="hidden lg:flex items-center gap-[10px]">
@@ -111,7 +134,11 @@ export default function Navbar() {
           >
             {t({ en: "Sign in", nl: "Inloggen" })}
           </a> */}
-          <Button size="sm" arrow="right" href="https://hub.getgrowthrocket.com/">
+          <Button
+            size="sm"
+            arrow="right"
+            href="https://hub.getgrowthrocket.com/"
+          >
             {t({ en: "Vendor Login", nl: "Leverancier inloggen" })}
           </Button>
         </div>

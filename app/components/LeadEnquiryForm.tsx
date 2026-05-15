@@ -13,46 +13,46 @@ type LeadEnquiryFormProps = {
 };
 
 const INDUSTRIES: { value: string; label: Translation }[] = [
-  { value: "Electrician", label: { en: "Electrician", nl: "Elektricien" } },
-  { value: "Plumber", label: { en: "Plumber", nl: "Loodgieter" } },
   {
-    value: "HVAC / Heating Technician",
-    label: { en: "HVAC / Heating Technician", nl: "HVAC / Verwarmingsmonteur" },
+    value: "Beauty Salon / Spa",
+    label: { en: "Beauty Salon / Spa", nl: "Schoonheidssalon / Spa" },
   },
-  {
-    value: "Solar Panel Installer",
-    label: { en: "Solar Panel Installer", nl: "Zonnepaneel-installateur" },
-  },
-  {
-    value: "EV Charging Installer",
-    label: { en: "EV Charging Installer", nl: "Laadpaal-installateur" },
-  },
-  { value: "Handyman", label: { en: "Handyman", nl: "Klusjesman" } },
-  { value: "Painter", label: { en: "Painter", nl: "Schilder" } },
   { value: "Carpenter", label: { en: "Carpenter", nl: "Timmerman" } },
-  { value: "Tiler", label: { en: "Tiler", nl: "Tegelzetter" } },
-  { value: "Roofer", label: { en: "Roofer", nl: "Dakdekker" } },
   {
     value: "Construction Contractor",
     label: { en: "Construction Contractor", nl: "Aannemer" },
   },
   {
-    value: "Hair Salon / Barber",
-    label: { en: "Hair Salon / Barber", nl: "Kapsalon / Barbier" },
+    value: "EV Charging Installer",
+    label: { en: "EV Charging Installer", nl: "Laadpaal-installateur" },
   },
-  {
-    value: "Beauty Salon / Spa",
-    label: { en: "Beauty Salon / Spa", nl: "Schoonheidssalon / Spa" },
-  },
-  { value: "Nail Salon", label: { en: "Nail Salon", nl: "Nagelsalon" } },
-  {
-    value: "Massage Therapist",
-    label: { en: "Massage Therapist", nl: "Massagetherapeut" },
-  },
+  { value: "Electrician", label: { en: "Electrician", nl: "Elektricien" } },
   {
     value: "Fitness Trainer / Gym",
     label: { en: "Fitness Trainer / Gym", nl: "Fitnesstrainer / Sportschool" },
   },
+  {
+    value: "Hair Salon / Barber",
+    label: { en: "Hair Salon / Barber", nl: "Kapsalon / Barbier" },
+  },
+  { value: "Handyman", label: { en: "Handyman", nl: "Klusjesman" } },
+  {
+    value: "HVAC / Heating Technician",
+    label: { en: "HVAC / Heating Technician", nl: "HVAC / Verwarmingsmonteur" },
+  },
+  {
+    value: "Massage Therapist",
+    label: { en: "Massage Therapist", nl: "Massagetherapeut" },
+  },
+  { value: "Nail Salon", label: { en: "Nail Salon", nl: "Nagelsalon" } },
+  { value: "Painter", label: { en: "Painter", nl: "Schilder" } },
+  { value: "Plumber", label: { en: "Plumber", nl: "Loodgieter" } },
+  { value: "Roofer", label: { en: "Roofer", nl: "Dakdekker" } },
+  {
+    value: "Solar Panel Installer",
+    label: { en: "Solar Panel Installer", nl: "Zonnepaneel-installateur" },
+  },
+  { value: "Tiler", label: { en: "Tiler", nl: "Tegelzetter" } },
   { value: "Other", label: { en: "Other", nl: "Anders" } },
 ];
 
@@ -370,7 +370,7 @@ export default function LeadEnquiryForm({
         </div>
 
         {formData.industry === "Other" && (
-          <div className="space-y-1.5 lg:col-span-2">
+          <div className="space-y-1.5">
             <label
               htmlFor={fieldId("industryOther")}
               className="text-[13px] font-medium text-slate-700 ml-1"
@@ -434,7 +434,7 @@ export default function LeadEnquiryForm({
         </fieldset>
 
         {formData.hasWebsite === "Yes" && (
-          <div className="space-y-1.5 lg:col-span-2">
+          <div className="space-y-1.5">
             <label
               htmlFor={fieldId("websiteUrl")}
               className="text-[13px] font-medium text-slate-700 ml-1"

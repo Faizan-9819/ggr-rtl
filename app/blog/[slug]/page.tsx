@@ -139,7 +139,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <section className="fix lg:pb-16 pb-10">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[280px_1fr] lg:items-start">
           <TableOfContents headings={headings} />
-          <article className="min-w-0 overflow-x-hidden">
+          <article className="min-w-0">
             <div
               className="blog-content"
               dangerouslySetInnerHTML={{ __html: contentWithIds }}

@@ -3,9 +3,9 @@ import Reveal from "@/app/components/Reveal";
 import Button from "@/app/components/ui/Button";
 
 export default function PartnersCTA() {
-  const openLeadForm = () => {
+  const openPartnerForm = () => {
     if (typeof window !== "undefined") {
-      window.dispatchEvent(new CustomEvent("open-lead-form"));
+      window.dispatchEvent(new CustomEvent("open-partner-form"));
     }
   };
 
@@ -48,7 +48,7 @@ export default function PartnersCTA() {
         </Reveal>
         <Reveal delay={0.1}>
           <div className="flex flex-wrap items-center justify-center gap-[12px] pt-[6px]">
-            <Button onClick={openLeadForm} arrow="up-right">
+            <Button onClick={openPartnerForm} arrow="up-right">
               Become a Partner
             </Button>
           </div>

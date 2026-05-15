@@ -213,8 +213,23 @@ export async function getAllBlogPosts(): Promise<BlogPost[]> {
 }
 
 export async function getBlogPostBySlug(slug: string): Promise<BlogPost | null> {
-  const posts = await getAllBlogPosts();
-  return posts.find((p) => p.slug === slug) ?? null;
+  process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
+  try {
+    const res = await fetch(
+      `${WORDPRESS_API_BASE}/posts?slug=${slug}&_embed=1`,
+      {
+        headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
+        next: { revalidate: 3600 },
+      },
+    );
+    if (!res.ok) return null;
+    const data: WordPressPost[] = await res.json();
+    if (!data.length) return null;
+    return mapWordPressPost(data[0]);
+  } catch (err) {
+    console.error("getBlogPostBySlug: WordPress API unavailable:", err);
+    return null;
+  }
 }
 
 export async function getRelatedBlogPosts(slug: string, limit = 6): Promise<BlogPost[]> {
