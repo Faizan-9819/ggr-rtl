@@ -1,6 +1,8 @@
 "use client";
 import Reveal from "@/app/components/Reveal";
+import framer from "framer-motion";
 import { productCards } from "@/app/partner-network/data";
+import { motion } from "framer-motion";
 import {
   Globe,
   Inbox,
@@ -16,7 +18,7 @@ export default function Product() {
   return (
     <section
       id="product"
-      className="relative overflow-hidden bg-white pb-[60px] lg:pb-[92px] lg:pt-[50px]"
+      className="relative overflow-hidden bg-white pb-[60px] lg:pb-[92px] lg:pt-[50px] "
     >
       <div className="fix flex flex-col gap-[28px] lg:gap-[56px]">
         <div className="flex flex-col items-center">
@@ -25,14 +27,14 @@ export default function Product() {
               The Product
             </span>
           </Reveal>
-          <Reveal delay={0.05}>
+          <Reveal>
             <h2 className="mt-[18px] text-center font-poppins text-[clamp(32px,5vw,44px)] font-bold leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
               A simple website & enquiry
               <br />
               system for small businesses.
             </h2>
           </Reveal>
-          <Reveal delay={0.1}>
+          <Reveal>
             <p className="mt-[22px] max-w-[640px] text-center font-poppins text-[16px] leading-[1.4] tracking-[0.16px] text-[var(--color-dolphin)]">
               Growth Rocket helps small businesses establish a professional
               online presence — while making it easier to capture, organise, and
@@ -41,14 +43,13 @@ export default function Product() {
           </Reveal>
         </div>
 
-        <div className="grid grid-cols-1 gap-[18px] sm:grid-cols-3">
+        <Reveal className="grid grid-cols-1 gap-[18px] sm:grid-cols-3 duration-100">
           {productCards.map((card, index) => {
             const Icon = ICONS[index % ICONS.length];
             return (
-              <Reveal
+              <div
                 key={card.num}
-                delay={index * 0.04}
-                className="group relative flex flex-col gap-[7px] px-[24px] py-[28px] rounded-[16px] transition-all duration-300 hover:-translate-y-[2px] hover:shadow-[0_14px_40px_-12px_rgba(91,33,182,0.18)]"
+                className=" group relative flex flex-col gap-[7px] px-[24px] py-[28px] rounded-[16px] transition-all duration-300 hover:shadow-[0_14px_40px_-12px_rgba(91,33,182,0.18)]"
               >
                 <span
                   aria-hidden
@@ -74,10 +75,11 @@ export default function Product() {
                 <p className="relative font-poppins text-[13px] leading-[20.8px] text-[var(--color-slate-500)]">
                   {card.body}
                 </p>
-              </Reveal>
+              </div>
             );
           })}
-        </div>
+        </Reveal>
+
         <Reveal>
           <p className="text-center lg:-mt-5 font-poppins text-[16px] leading-[1.4] tracking-[0.16px] text-[var(--color-dolphin)]">
             All managed in one simple system.

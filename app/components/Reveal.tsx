@@ -30,7 +30,7 @@ export default function Reveal({
     show: {
       opacity: 1,
       y: 0,
-      transition: { duration, delay, ease: [0.22, 1, 0.36, 1] },
+      transition: { duration, ease: [0.22, 1, 0.36, 1] },
     },
   };
 
@@ -40,7 +40,7 @@ export default function Reveal({
       variants={variants}
       initial="hidden"
       whileInView="show"
-      viewport={{ once, amount: 0.25 }}
+      viewport={{ once, amount: 0 }}
     >
       {children}
     </MotionTag>
