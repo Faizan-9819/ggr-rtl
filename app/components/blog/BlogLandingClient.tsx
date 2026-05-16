@@ -10,6 +10,7 @@ import { formatBlogDate } from "../../lib/blog-posts";
 import type { BlogPost } from "../../lib/blog-posts";
 import { useLanguage } from "../../i18n/LanguageProvider";
 import { localizedHref } from "../../i18n/locale-href";
+import CTA from "../sections/CTA";
 
 const ITEMS_PER_PAGE = 9;
 
@@ -107,7 +108,12 @@ function FeaturedPost({ post }: { post: BlogPost }) {
               {primaryCat}
             </div>
             <div className="text-[11px] font-bold text-[#9a97ab] tracking-[1.54px] uppercase">
-              {ui.featuredLabel} · {post.readTime.replace(" read", "").replace(" lezen", "").replace(" min", "")} {ui.featuredLabel}
+              {ui.featuredLabel} ·{" "}
+              {post.readTime
+                .replace(" read", "")
+                .replace(" lezen", "")
+                .replace(" min", "")}{" "}
+              {ui.featuredLabel}
             </div>
           </div>
           <h2 className="text-[22px] sm:text-[28px] 2xl:text-[38px] font-extrabold tracking-[-0.5px] 2xl:tracking-[-0.76px] leading-[1.15] 2xl:leading-[41px] mb-[14px] 2xl:mb-[16px] text-[#0d0b1f]">
@@ -250,9 +256,12 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
   const allAcfCategories = useMemo(() => {
     const map = new Map<string, number>();
     posts.forEach((p) => {
-      const cats = p.acfCategories.length > 0
-        ? p.acfCategories
-        : p.category && p.category !== "Blog" ? [p.category] : [];
+      const cats =
+        p.acfCategories.length > 0
+          ? p.acfCategories
+          : p.category && p.category !== "Blog"
+            ? [p.category]
+            : [];
       cats.forEach((cat) => {
         map.set(cat, (map.get(cat) ?? 0) + 1);
       });
@@ -265,7 +274,8 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
   const filteredPosts = useMemo(() => {
     return posts.filter((p) => {
       // Match ACF categories first; fall back to WP taxonomy category
-      const postCats = p.acfCategories.length > 0 ? p.acfCategories : [p.category];
+      const postCats =
+        p.acfCategories.length > 0 ? p.acfCategories : [p.category];
       const matchCat = !selectedCategory || postCats.includes(selectedCategory);
       const matchSearch =
         !debouncedSearch ||
@@ -458,7 +468,11 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
               </h2>
             </div>
             <div className="text-[13px] text-[#6b6880]">
-              {ui.showing(startIndex + 1, Math.min(startIndex + ITEMS_PER_PAGE, regularPosts.length), regularPosts.length)}
+              {ui.showing(
+                startIndex + 1,
+                Math.min(startIndex + ITEMS_PER_PAGE, regularPosts.length),
+                regularPosts.length,
+              )}
             </div>
           </div>
 
@@ -518,7 +532,7 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
       </div>
 
       {/* Footer CTA */}
-      <div
+      {/* <div
         className="py-[48px] lg:py-[60px] px-4 sm:px-6 lg:px-[100px] text-center"
         style={{ background: "linear-gradient(to right, #5b219f, #922698)" }}
       >
@@ -546,7 +560,8 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
             <ArrowIcon direction="up-right" />
           </button>
         </motion.div>
-      </div>
+      </div> */}
+      <CTA />
     </div>
   );
 }

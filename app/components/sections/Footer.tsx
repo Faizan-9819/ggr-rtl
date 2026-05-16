@@ -215,7 +215,7 @@ export default function Footer() {
               className="underline"
               rel="noopener noreferrer"
             >
-              Parashift Technologies B.V.
+              Parashift Technologies
             </a>
           </span>
           <div className="flex items-center gap-[6px]">
