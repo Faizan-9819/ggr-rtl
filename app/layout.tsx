@@ -88,9 +88,9 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jakarta.variable} ${bricolage.variable} ${poppins.variable}`}
+      className={`${inter.variable} ${jakarta.variable} ${bricolage.variable} ${poppins.variable} suppressHydrationWarning`}
     >
-      <body className="antialiased">
+      <body className="antialiased" suppressHydrationWarning>
         <JsonLd data={buildWebsiteSchema()} />
         <JsonLd data={buildOrganizationSchema()} />
         <LanguageProvider initialLocale={initialLocale}>

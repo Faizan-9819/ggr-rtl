@@ -56,14 +56,13 @@ export default function PartnerTypes() {
           </Reveal>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Reveal className="grid grid-cols-1 gap-4 sm:grid-cols-2 duration-100">
           {partnerTypes.map((item, index) => {
             const Icon = ICONS[index % ICONS.length];
             const tone = CARD_TONES[index % CARD_TONES.length];
             return (
-              <Reveal
+              <div
                 key={item.title}
-                delay={index * 0.04}
                 className="group relative flex min-h-[138px] flex-col gap-[10px] rounded-[16px] border border-[#E8E1F5] bg-white px-[24px] py-[24px] shadow-[0_18px_38px_-28px_rgba(46,16,101,0.42)] transition-all duration-300 hover:-translate-y-[2px] hover:shadow-[0_22px_42px_-26px_rgba(91,33,182,0.34)]"
               >
                 <span
@@ -80,10 +79,10 @@ export default function PartnerTypes() {
                     {item.body}
                   </p>
                 </div>
-              </Reveal>
+              </div>
             );
           })}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

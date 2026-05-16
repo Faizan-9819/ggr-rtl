@@ -22,10 +22,7 @@ function PillarCard({
   delay?: number;
 }) {
   return (
-    <Reveal
-      delay={delay}
-      className="relative flex flex-col pt-[32px] px-[28px] min-h-[420px] rounded-[22px] overflow-hidden transition-transform duration-500 hover:-translate-y-1"
-    >
+    <div className="relative flex flex-col pt-[32px] px-[28px] min-h-[420px] rounded-[22px] overflow-hidden transition-transform duration-500 hover:-translate-y-1">
       <div
         className="absolute inset-0 rounded-[22px] pointer-events-none"
         aria-hidden
@@ -48,7 +45,7 @@ function PillarCard({
         </div>
         <div className="mt-auto pt-[40px]">{mock}</div>
       </div>
-    </Reveal>
+    </div>
   );
 }
 
@@ -71,11 +68,18 @@ function WebsiteMock() {
           }}
         >
           <p className="font-bricolage font-extrabold text-[13px] leading-[14.95px] tracking-[-0.3px]">
-            <span className="text-white">{t({ en: "Your Business. ", nl: "Jouw Bedrijf. " })}</span>
-            <span className="text-[var(--color-amber-200)]">{t({ en: "Online.", nl: "Online." })}</span>
+            <span className="text-white">
+              {t({ en: "Your Business. ", nl: "Jouw Bedrijf. " })}
+            </span>
+            <span className="text-[var(--color-amber-200)]">
+              {t({ en: "Online.", nl: "Online." })}
+            </span>
           </p>
           <p className="font-sans text-[8px] leading-[12px] text-white/60">
-            {t({ en: "Professional. Secure. Always live.", nl: "Professioneel. Veilig. Altijd online." })}
+            {t({
+              en: "Professional. Secure. Always live.",
+              nl: "Professioneel. Veilig. Altijd online.",
+            })}
           </p>
         </div>
         <div className="grid grid-cols-3 gap-[4px] h-[26px]">
@@ -101,7 +105,9 @@ function BookingMock() {
       <div className="absolute left-[16px] right-[16px] top-[16px] rounded-[6px] bg-white border border-[var(--color-slate-200)] p-[11px] flex flex-col gap-[5px]">
         <FormField tone="border">Emma Mitchell</FormField>
         <FormField tone="border">emma@email.com</FormField>
-        <FormField tone="filled">{t({ en: "Service needed?", nl: "Welke dienst nodig?" })}</FormField>
+        <FormField tone="filled">
+          {t({ en: "Service needed?", nl: "Welke dienst nodig?" })}
+        </FormField>
         <div className="rounded-[4px] bg-[var(--color-amber-500)] px-[10px] py-[7px] text-center">
           <span className="font-sans font-bold text-[9px] leading-[13.5px] text-white">
             {t({ en: "Send enquiry", nl: "Aanvraag sturen" })}
@@ -260,7 +266,7 @@ export default function ThreePillars() {
         </div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-[18px] w-full relative">
+        <Reveal className="grid grid-cols-1 lg:grid-cols-3 gap-[18px] w-full relative duration-100">
           <PillarCard
             eyebrow={t({ en: "01 · Website", nl: "01 · Website" })}
             eyebrowColor="var(--color-violet-42)"
@@ -281,7 +287,7 @@ export default function ThreePillars() {
             bg="linear-gradient(160deg, var(--color-violet-98) 0%, var(--color-violet-92) 100%)"
             borderColor="var(--color-violet-98)"
             mock={<WebsiteMock />}
-            delay={0}
+            // delay={0}
           />
           <PillarCard
             eyebrow={t({
@@ -300,7 +306,7 @@ export default function ThreePillars() {
             bg="linear-gradient(160deg, var(--color-amber-100) 0%, var(--color-amber-300) 100%)"
             borderColor="var(--color-amber-100)"
             mock={<BookingMock />}
-            delay={0.05}
+            // delay={0.05}
           />
           <PillarCard
             eyebrow={t({
@@ -322,9 +328,9 @@ export default function ThreePillars() {
             bg="linear-gradient(160deg, var(--color-blue-100) 0%, var(--color-blue-150) 100%)"
             borderColor="var(--color-blue-100)"
             mock={<HubMock />}
-            delay={0.1}
+            // delay={0.1}
           />
-        </div>
+        </Reveal>
       </div>
     </section>
   );

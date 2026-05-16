@@ -154,11 +154,10 @@ export default function FeatureGrid({
           </Reveal>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[14px] w-full">
+        <Reveal className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[14px] w-full duration-100">
           {resolvedFeatures.map((f, i) => (
-            <Reveal
+            <div
               key={f.title.en}
-              delay={i * 0.04}
               className="group relative flex flex-col gap-[7px] px-[24px] py-[28px] rounded-[16px] transition-all duration-300 hover:-translate-y-[2px] hover:shadow-[0_14px_40px_-12px_rgba(91,33,182,0.18)]"
             >
               <span
@@ -182,9 +181,9 @@ export default function FeatureGrid({
               <p className="relative font-poppins text-[13px] leading-[20.8px] text-[var(--color-slate-500)]">
                 {t(f.desc)}
               </p>
-            </Reveal>
+            </div>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

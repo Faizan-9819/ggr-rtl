@@ -29,12 +29,10 @@ export default function AboutRoadmap() {
           </Reveal>
         </div>
 
-        <div className="mt-[42px] grid gap-[14px] md:grid-cols-2 lg:grid-cols-5">
+        <Reveal className="mt-[42px] grid gap-[14px] md:grid-cols-2 lg:grid-cols-5 duration-100">
           {roadmap.map((step, index) => (
-            <Reveal
-              as="article"
+            <div
               key={step.marker}
-              delay={index * 0.04}
               className={`relative rounded-[16px] border p-[20px] border-[var(--color-slate-200)] bg-white transition-all duration-300 hover:-translate-y-[8px] group hover:border-[var(--color-violet-92)] hover:bg-[var(--color-violet-98)] hover:shadow-[0_14px_40px_-22px_rgba(91,33,182,0.2)] `}
             >
               <div className="flex flex-col justify-between gap-[12px]">
@@ -53,9 +51,9 @@ export default function AboutRoadmap() {
               <p className="mt-[9px] font-poppins text-[14px] leading-[1.6] text-[var(--color-slate-500)]">
                 {step.body}
               </p>
-            </Reveal>
+            </div>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

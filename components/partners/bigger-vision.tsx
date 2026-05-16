@@ -103,7 +103,7 @@ export default function BiggerVision() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <p className="max-w-[514px] font-poppins text-[16px] leading-[1.4] tracking-[0.16px] text-[var(--color-dolphin)]">
+            <p className="max-w-[514px] font-poppins text-[16px] leading-[1.4] tracking-[0.16px]  text-[var(--color-dolphin)]">
               Growth Rocket is long-term digital infrastructure for small
               businesses. The partner network is part of how this ecosystem
               scales.
@@ -122,19 +122,20 @@ export default function BiggerVision() {
             }}
           />
 
-          {/* Desktop horizontal timeline */}
           <div
             aria-hidden
-            className="hidden lg:block absolute top-[9px] left-[calc(12.5%+4px)] right-[calc(12.5%+4px)] h-px"
+            className="hidden lg:block absolute top-[9px] h-px"
             style={{
+              left: "0",
+              right: "calc(13.5% + 1px)", // dot ke pehle khatam
               background:
-                "linear-gradient(to right, transparent, var(--color-violet-92), transparent)",
+                "linear-gradient(to right, transparent -35%, var(--color-violet-500) 15%, var(--color-violet-92) 85%, transparent 100%)",
             }}
           />
 
           {visionSteps.map((step, i) => (
             <Reveal key={step.year} delay={i * 0.07}>
-              <div className="group relative flex gap-4 lg:block lg:pt-[28px] cursor-default">
+              <div className="group relative flex gap-4 lg:block lg:pt-[28px] cursor-default group">
                 {/* Mobile dot */}
                 <div className="relative flex-shrink-0 lg:hidden">
                   <span
@@ -150,16 +151,16 @@ export default function BiggerVision() {
 
                 {/* Desktop dots */}
                 <span
-                  className="hidden lg:block absolute top-0 left-0 rounded-full border-2 border-[var(--color-violet-42)] transition-colors duration-300"
+                  className="hidden lg:block absolute top-0 left-0 rounded-full border-2 border-[var(--color-violet-42)] transition-colors duration-300 z-40 bg-white group-hover:bg-violet-42"
                   style={{
                     width: 18,
                     height: 18,
-                    background: "transparent",
+                    // background: "white",
                     boxShadow: "0 0 0 4px var(--color-violet-98)",
                   }}
                 />
 
-                <span
+                {/* <span
                   className="hidden lg:block absolute top-0 left-0 rounded-full border-2 border-[var(--color-violet-42)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                   style={{
                     width: 18,
@@ -167,7 +168,7 @@ export default function BiggerVision() {
                     background: "var(--color-violet-42)",
                     boxShadow: "0 0 0 4px var(--color-violet-98)",
                   }}
-                />
+                /> */}
 
                 {/* Content */}
                 <div className="flex-1">

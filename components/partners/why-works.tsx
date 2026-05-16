@@ -37,13 +37,12 @@ export default function WhyWorks() {
           </Reveal>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-[14px]">
+        <Reveal className="grid sm:grid-cols-2 lg:grid-cols-3 gap-[14px] duration-100">
           {whyWorksItems.map((item, index) => {
             const Icon = ICONS[index % ICONS.length];
             return (
-              <Reveal
+              <div
                 key={item.title}
-                delay={index * 0.05}
                 className="group relative flex flex-col gap-[7px] px-[24px] py-[28px] rounded-[16px] transition-all duration-300 hover:-translate-y-[2px] hover:shadow-[0_14px_40px_-12px_rgba(91,33,182,0.18)]"
               >
                 <span
@@ -70,10 +69,10 @@ export default function WhyWorks() {
                 <p className="relative font-poppins text-[13px] leading-[20.8px] text-[var(--color-slate-500)]">
                   {item.body}
                 </p>
-              </Reveal>
+              </div>
             );
           })}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

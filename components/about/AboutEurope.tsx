@@ -195,12 +195,10 @@ export default function AboutEurope() {
           </Reveal>
         </div>
 
-        <div className="mt-[42px] grid gap-[14px] sm:grid-cols-2 lg:grid-cols-4">
+        <Reveal className="mt-[42px] grid gap-[14px] sm:grid-cols-2 lg:grid-cols-4 duration-100">
           {principles.map((principle, index) => (
-            <Reveal
-              as="article"
+            <div
               key={principle.title}
-              delay={index * 0.04}
               className="group rounded-[16px] border border-[var(--color-slate-200)] bg-white p-[22px] transition-all duration-300 hover:-translate-y-[2px] hover:border-[var(--color-violet-92)] hover:shadow-[0_14px_40px_-18px_rgba(91,33,182,0.18)]"
             >
               <span className="font-poppins text-[11px] font-semibold uppercase tracking-[2px] text-[var(--color-violet-42)]">
@@ -220,9 +218,9 @@ export default function AboutEurope() {
               <p className="mt-[9px] font-poppins text-[14px] leading-[1.6] text-[var(--color-slate-500)]">
                 {principle.body}
               </p>
-            </Reveal>
+            </div>
           ))}
-        </div>
+        </Reveal>
 
         <Reveal delay={0.1}>
           <div className="mt-[18px] grid overflow-hidden rounded-[16px] border border-[var(--color-slate-200)] bg-white shadow-[0_18px_60px_-44px_rgba(91,33,182,.35)] lg:grid-cols-[1.2fr_0.8fr]">
