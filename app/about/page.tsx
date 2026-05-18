@@ -2,15 +2,19 @@ import type { Metadata } from "next";
 import AboutPageClient from "@/components/about/AboutPageClient";
 
 export const metadata: Metadata = {
-  title: "About Growth Rocket | Built for Small Business Operations",
+  title: "About Growth Rocket | Managed Websites for Local Trades",
   description:
-    "Learn how Growth Rocket is built by Parashift Technologies to help small businesses run clearer, simpler and more organised digital systems.",
+    "Growth Rocket builds and manages professional websites for electricians, plumbers, and local service businesses across the Netherlands. One fixed price",
   alternates: {
     canonical: "https://www.getgrowthrocket.com/about",
     languages: {
       en: "https://www.getgrowthrocket.com/about",
       nl: "https://www.getgrowthrocket.com/nl/",
     },
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 

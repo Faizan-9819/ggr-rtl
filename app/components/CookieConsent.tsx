@@ -261,7 +261,7 @@ function PreferencesPanel({
           />
           <CategoryRow
             id="analytics"
-            label={t({ en: "Analytics", nl: "Analyse" })}
+            label={t({ en: "Analytics", nl: "Analytics" })}
             description=""
             checked={prefs.analytics}
             onChange={set("analytics")}
@@ -373,7 +373,7 @@ export default function CookieConsent() {
               <p className="mt-1.5 text-[13px] leading-[1.6] text-[var(--color-dolphin)]">
                 {t({
                   en: "We use cookies to make this website work properly and to understand how it's used. You can accept all, reject non-essential, or choose which ones to allow.",
-                  nl: "Wij gebruiken cookies om deze website goed te laten werken en te begrijpen hoe deze wordt gebruikt. Je kunt alles accepteren, niet-essentiële cookies weigeren of zelf kiezen welke je toestaat.",
+                  nl: "We gebruiken cookies om deze website goed te laten werken en om te begrijpen hoe deze wordt gebruikt. Je kunt alle cookies accepteren, niet-essentiële cookies weigeren of zelf kiezen welke cookies je toestaat.",
                 })}{" "}
                 <Link
                   href={t({ en: "/cookie-policy", nl: "/nl/cookie-policy" })}
@@ -403,7 +403,7 @@ export default function CookieConsent() {
                   >
                     {t({
                       en: "Reject non-essential",
-                      nl: "Niet-essentieel weigeren",
+                      nl: "Niet-essentiële cookies weigeren",
                     })}
                   </button>
                   <button

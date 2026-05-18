@@ -52,7 +52,7 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
             >
               <div className="flex w-full justify-between items-center px-6 lg:px-10 pt-6 lg:pt-6 pb-4 bg-white sticky top-0 z-10">
                 <h2 className="font-poppins font-semibold text-[28px] text-[var(--color-haiti)]">
-                  {t({ en: "Let's connect", nl: "Laten we contact opnemen" })}
+                  {t({ en: "Let's connect", nl: " Laten we kennismaken" })}
                 </h2>
                 <button
                   type="button"
@@ -68,7 +68,10 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
                 className="overflow-y-auto px-6 lg:px-10 pb-24 lg:pb-6 custom-scrollbar"
                 data-lenis-prevent
               >
-                <LeadEnquiryForm idPrefix="lead-modal" onSuccessComplete={onClose} />
+                <LeadEnquiryForm
+                  idPrefix="lead-modal"
+                  onSuccessComplete={onClose}
+                />
               </div>
             </motion.div>
           </div>

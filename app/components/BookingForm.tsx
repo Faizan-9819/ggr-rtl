@@ -461,7 +461,7 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
               aria-modal="true"
               aria-label={t({
                 en: "Book an appointment",
-                nl: "Afspraak maken",
+                nl: "Maak een afspraak",
               })}
             >
               {/* Header */}
@@ -492,7 +492,7 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
                         ? t({ en: "All done", nl: "Klaar" })
                         : t({
                             en: "Book an Appointment",
-                            nl: "Afspraak maken",
+                            nl: "Maak een afspraak",
                           })}
                     </p>
                     <h2 className="font-poppins font-semibold text-[clamp(20px,3.8vw,24px)] leading-[1.15] mt-1">
@@ -501,7 +501,7 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
                       {step === "slot" &&
                         t({
                           en: "Choose a date & time",
-                          nl: "Kies een datum & tijd",
+                          nl: "Kies een datum en tijd",
                         })}
                       {step === "details" &&
                         t({ en: "Your details", nl: "Jouw gegevens" })}
@@ -715,7 +715,7 @@ function ServiceStep({
           <p className="font-inter text-[13px] text-[var(--color-dolphin)] -mt-1">
             {t({
               en: "Choose what you'd like to book.",
-              nl: "Kies wat je wilt boeken.",
+              nl: "Kies welke dienst je wilt boeken.",
             })}
           </p>
 
@@ -816,7 +816,7 @@ function ServiceStep({
               arrow="right"
               className="cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0"
             >
-              {t({ en: "Continue", nl: "Doorgaan" })}
+              {t({ en: "Continue", nl: "Verder" })}
             </Button>
           </div>
         </>
@@ -881,7 +881,7 @@ function SlotStep({
           <p className="font-inter text-[13px] text-[var(--color-dolphin)]">
             {t({
               en: "Finding available times…",
-              nl: "Beschikbare tijden zoeken…",
+              nl: "Beschikbare tijden worden gezocht…",
             })}
           </p>
         </div>
@@ -995,7 +995,7 @@ function SlotStep({
               arrow="right"
               className="cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0"
             >
-              {t({ en: "Continue", nl: "Doorgaan" })}
+              {t({ en: "Continue", nl: "Verder" })}
             </Button>
           </div>
         </>
@@ -1324,7 +1324,7 @@ function DetailsStep({
             autoComplete="name"
           />
         </Field>
-        <Field label={t({ en: "Phone", nl: "Telefoon" })}>
+        <Field label={t({ en: "Phone", nl: "Telefoonnummer" })}>
           <div className="space-y-1">
             <Input
               type="tel"
@@ -1345,7 +1345,7 @@ function DetailsStep({
           </div>
         </Field>
         <div className="lg:col-span-2">
-          <Field label={t({ en: "Email", nl: "E-mail" })}>
+          <Field label={t({ en: "Email", nl: "E-mailadres" })}>
             <div className="space-y-1">
               <Input
                 type="email"
