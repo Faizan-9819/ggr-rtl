@@ -37,7 +37,7 @@ const getLinks = (t: any, locale: Locale) => [
   },
   {
     label: t({ en: "About", nl: "Over ons" }),
-    href: localizedHref("/#why-businesses-switch", locale),
+    href: localizedHref("/about", locale),
   },
   {
     label: t({ en: "Contact", nl: "Contact" }),
