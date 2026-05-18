@@ -139,7 +139,7 @@ export default function Navbar() {
             arrow="right"
             href="https://hub.getgrowthrocket.com/"
           >
-            {t({ en: "Vendor Login", nl: "Leverancier inloggen" })}
+            {t({ en: "Vendor Login", nl: "Leverancierslogin" })}
           </Button>
         </div>
 

@@ -198,7 +198,7 @@ function HelpCard({ onBookClick }: { onBookClick?: () => void }) {
           size="lg"
           className="self-start"
         >
-          {t({ en: "Book an Appointment", nl: "Afspraak maken" })}
+          {t({ en: "Book an Appointment", nl: "Maak een afspraak" })}
         </Button>
       </div>
     </Reveal>

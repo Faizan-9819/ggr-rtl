@@ -320,7 +320,7 @@ export default function LeadEnquiryForm({
           >
             {t({
               en: "Type of Work / Industry",
-              nl: "Soort werk / Branche",
+              nl: " Type werk / branche",
             })}
           </label>
           <div className="relative">
@@ -492,7 +492,11 @@ export default function LeadEnquiryForm({
             <span>{t({ en: "Submitting...", nl: "Versturen..." })}</span>
           </>
         ) : (
-          <span>{t(submitLabel ?? { en: "Submit Enquiry", nl: "Aanvraag versturen" })}</span>
+          <span>
+            {t(
+              submitLabel ?? { en: "Submit Enquiry", nl: "Aanvraag versturen" },
+            )}
+          </span>
         )}
       </button>
     </form>

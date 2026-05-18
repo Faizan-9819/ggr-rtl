@@ -67,7 +67,7 @@ export default function CTA({ onStartClick }: { onStartClick?: () => void }) {
                 }
               }}
             >
-              {t({ en: "Book an Appointment", nl: "Afspraak maken" })}
+              {t({ en: "Book an Appointment", nl: "Maak een afspraak" })}
             </Button>
           </div>
         </Reveal>

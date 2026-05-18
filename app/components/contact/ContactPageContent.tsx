@@ -34,14 +34,14 @@ const COPY = {
   },
   nl: {
     eyebrow: "Contact",
-    title: "Neem contact op",
-    intro: "Kom met ons in contact",
+    title: "Neem contact met ons op",
+    intro: "Neem contact met ons op",
     addressLabel: "Adres",
     emailLabel: "E-mail",
     phoneLabel: "Telefoon",
     followUsLabel: "Volg ons",
-    bookAppointmentLabel: "Afspraak maken",
-    formLabel: "Laten we contact leggen.",
+    bookAppointmentLabel: "Maak een afspraak",
+    formLabel: " Laten we kennismaken.",
   },
 } as const;
 
@@ -157,7 +157,12 @@ export default function ContactPageContent({
               </h2>
               <div className="flex flex-col gap-3">
                 <ContactRow
-                  icon={<MapPin size={18} className="text-[var(--color-violet-42)] shrink-0" />}
+                  icon={
+                    <MapPin
+                      size={18}
+                      className="text-[var(--color-violet-42)] shrink-0"
+                    />
+                  }
                   label={copy.addressLabel}
                 >
                   <address className="not-italic">
@@ -171,7 +176,16 @@ export default function ContactPageContent({
 
                 <ContactRow
                   icon={
-                    <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] text-[var(--color-violet-42)] shrink-0" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="w-[18px] h-[18px] text-[var(--color-violet-42)] shrink-0"
+                      aria-hidden
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <rect x="2" y="4" width="20" height="16" rx="2" />
                       <path d="m2 7 10 7 10-7" />
                     </svg>
@@ -180,7 +194,9 @@ export default function ContactPageContent({
                 >
                   <span className="flex flex-col gap-1">
                     <span className="flex flex-wrap items-baseline gap-1">
-                      <span className="font-semibold text-[var(--color-haiti)]">Sales:</span>
+                      <span className="font-semibold text-[var(--color-haiti)]">
+                        Sales:
+                      </span>
                       <a
                         href={`mailto:${CONTACT_INFO.emails[0]}`}
                         className="break-words underline transition-colors hover:text-[var(--color-violet-58)]"
@@ -189,7 +205,9 @@ export default function ContactPageContent({
                       </a>
                     </span>
                     <span className="flex flex-wrap items-baseline gap-1">
-                      <span className="font-semibold text-[var(--color-haiti)]">Support:</span>
+                      <span className="font-semibold text-[var(--color-haiti)]">
+                        Support:
+                      </span>
                       <a
                         href={`mailto:${CONTACT_INFO.emails[1]}`}
                         className="break-words underline transition-colors hover:text-[var(--color-violet-58)]"
@@ -201,7 +219,12 @@ export default function ContactPageContent({
                 </ContactRow>
 
                 <ContactRow
-                  icon={<Phone size={18} className="text-[var(--color-violet-42)] shrink-0" />}
+                  icon={
+                    <Phone
+                      size={18}
+                      className="text-[var(--color-violet-42)] shrink-0"
+                    />
+                  }
                   label={copy.phoneLabel}
                 >
                   <div className="flex flex-col gap-1">
@@ -225,7 +248,12 @@ export default function ContactPageContent({
                 </ContactRow>
 
                 <ContactRow
-                  icon={<Globe size={18} className="text-[var(--color-violet-42)] shrink-0" />}
+                  icon={
+                    <Globe
+                      size={18}
+                      className="text-[var(--color-violet-42)] shrink-0"
+                    />
+                  }
                   label={copy.followUsLabel}
                 >
                   <div className="flex items-center gap-[12px]">

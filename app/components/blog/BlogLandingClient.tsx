@@ -221,10 +221,10 @@ const BLOG_UI = {
   },
   nl: {
     eyebrow: "INZICHTEN & GIDSEN",
-    heroFrom: "Van de",
-    heroBlog: "blog.",
+    heroFrom: "Vanuit de",
+    heroBlog: "blog",
     heroDesc:
-      "Praktische gidsen voor het laten groeien van een servicebedrijf online — websites, boekingen en aanvragen voor de vakman. Zonder omhaal, zonder opvulling.",
+      "Praktische gidsen over het online laten groeien van een servicebedrijf — van boekingen en websites tot aanvragen, speciaal geschreven voor vakbedrijven. Geen onnodige praatjes, gewoon duidelijke informatie.",
     industries: "Sectoren",
     searchPlaceholder: "Artikelen zoeken…",
     featuredLabel: "UITGELICHT",

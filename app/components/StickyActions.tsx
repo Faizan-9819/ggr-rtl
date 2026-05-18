@@ -56,7 +56,7 @@ export default function StickyActions() {
           className="text-[#fff] cursor-pointer rounded-r-[10px] px-[12px] py-[10px] shadow-lg -rotate-180 [writing-mode:vertical-rl] font-poppins font-medium text-[15px] tracking-wide transition-all hover:scale-105 "
           style={{ background: "var(--grad-brand)" }}
         >
-          {t({ en: "Book an Appointment", nl: "Afspraak maken" })}
+          {t({ en: "Book an Appointment", nl: "Maak een afspraak" })}
         </button>
         <button
           onClick={openLead}
@@ -73,7 +73,7 @@ export default function StickyActions() {
           className="flex-1 h-[52px] flex items-center justify-center text-white font-poppins font-semibold text-[15px] shadow-lg shadow-[var(--color-violet-42)]/20"
           style={{ background: "var(--grad-brand)" }}
         >
-          {t({ en: "Book an Appointment", nl: "Afspraak maken" })}
+          {t({ en: "Book an Appointment", nl: "Maak een afspraak" })}
         </button>
         <button
           onClick={openLead}
@@ -88,7 +88,10 @@ export default function StickyActions() {
         onClose={() => setIsBookingOpen(false)}
       />
       <LeadForm isOpen={isLeadOpen} onClose={() => setIsLeadOpen(false)} />
-      <PartnerForm isOpen={isPartnerOpen} onClose={() => setIsPartnerOpen(false)} />
+      <PartnerForm
+        isOpen={isPartnerOpen}
+        onClose={() => setIsPartnerOpen(false)}
+      />
     </>
   );
 }
