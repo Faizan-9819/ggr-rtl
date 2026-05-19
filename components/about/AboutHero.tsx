@@ -229,7 +229,7 @@ function EcosystemVisual() {
     <Reveal
       delay={0.12}
       y={32}
-      className="w-full flex items-start justify-end "
+      className="hidden md:block w-full flex items-start justify-end "
     >
       <video
         src="/about/video/herogif.mp4"

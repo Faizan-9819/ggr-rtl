@@ -55,6 +55,7 @@ const COLUMNS: Column[] = [
   },
   {
     heading: { en: "Contact", nl: "Contact" },
+    links: [],
   },
 ];
 
