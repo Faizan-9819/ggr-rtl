@@ -128,16 +128,20 @@ body {
 }
 
 /* Lenis — prevent native scroll-behavior from fighting JS-driven scroll */
+html,
+body {
+  scroll-behavior: auto !important;
+}
+
 html.lenis,
 html.lenis body {
   height: auto;
 }
+
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
+
 .lenis.lenis-stopped {
   overflow: hidden;
 }
@@ -715,7 +719,10 @@ html.lenis body {
   transform: translate(var(--tx-in), var(--ty-in));
   opacity: 0;
 }
-.blog-content .elementor .elementor-button:hover .elementor-button-icon::before {
+.blog-content
+  .elementor
+  .elementor-button:hover
+  .elementor-button-icon::before {
   transform: translate(var(--tx-out), var(--ty-out));
   opacity: 0;
 }

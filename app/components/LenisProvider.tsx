@@ -3,12 +3,12 @@
 import { ReactNode, useCallback } from "react";
 import { ReactLenis, type LenisRef } from "lenis/react";
 
-// Global pointer so modals can stop/start scroll without a context
 let _lenis: LenisRef["lenis"] | null = null;
 
 export function lenisStop() {
   _lenis?.stop();
 }
+
 export function lenisStart() {
   _lenis?.start();
 }
@@ -19,7 +19,17 @@ export default function LenisProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <ReactLenis ref={setRef} root>
+    <ReactLenis
+      ref={setRef}
+      root
+      options={{
+        duration: 1.2,
+        smoothWheel: true,
+        wheelMultiplier: 1,
+        touchMultiplier: 1.5,
+        lerp: 0.1,
+      }}
+    >
       {children}
     </ReactLenis>
   );

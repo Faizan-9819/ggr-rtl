@@ -55,7 +55,7 @@ function Logo({ locale }: { locale: Locale }) {
       <img
         src="/figma/icons/logos/logoblack.svg"
         alt="Growth Rocket"
-        className="h-auto w-auto"
+        className="h-auto w-[140px]"
       />
     </Link>
   );
