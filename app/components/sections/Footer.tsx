@@ -117,7 +117,7 @@ export default function Footer() {
               </Link>
 
               <Link
-                href="https://x.com/getgrowthr56841"
+                href="https://x.com/getgrowthrocket"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="X / Twitter"
@@ -173,15 +173,15 @@ export default function Footer() {
               {col.heading.en === "Contact" && (
                 <ul className="flex flex-col gap-[7px] pt-[2px]">
                   <li>
-                    {/* <a
-                      href={phoneHref(CONTACT_INFO.phone)}
-                      className="flex items-start gap-2 font-sans text-[13px] leading-[19.5px] text-white/50 hover:text-white transition-colors"
-                    >
-                      <MapPin size={45} aria-hidden="true" />
-                      <span>{CONTACT_INFO.address}</span>
-                    </a> */}
                     <a
-                      href={phoneHref(CONTACT_INFO.phone)}
+                      href={`https://maps.google.com/?q=${encodeURIComponent(
+                        [
+                          CONTACT_INFO.company,
+                          ...CONTACT_INFO.addressLines,
+                        ].join(", "),
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="flex items-start gap-2 font-sans text-[13px] leading-[19.5px] text-white/50 hover:text-white transition-colors"
                     >
                       <MapPin
@@ -189,8 +189,15 @@ export default function Footer() {
                         className="shrink-0 mt-1"
                         aria-hidden="true"
                       />
-
-                      <span>{CONTACT_INFO.address}</span>
+                      <div>
+                        <span>{CONTACT_INFO.company}</span>
+                        {CONTACT_INFO.addressLines.map((add, i) => (
+                          <span key={i}>
+                            <br />
+                            {add}
+                          </span>
+                        ))}
+                      </div>
                     </a>
                   </li>
                   {CONTACT_INFO.emails.map((email) => (
