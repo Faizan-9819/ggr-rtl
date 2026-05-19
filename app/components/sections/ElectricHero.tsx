@@ -95,7 +95,7 @@ export default function ElectricHero({
           "linear-gradient(115deg, #f4edff 0%, #ffffff 42%, #f8f3ff 100%)",
       }}
     >
-      <div className="fix relative flex min-h-[720px] flex-col items-center gap-[34px] px-5 pt-[58px] lg:min-h-[590px] lg:flex-row lg:items-end lg:justify-between lg:gap-[42px] lg:px-0 lg:pt-[56px] ">
+      <div className="md:max-w-[1400px] md:mx-auto fix relative flex min-h-[720px] flex-col items-center gap-[34px] px-5 pt-[58px] lg:min-h-[590px] lg:flex-row lg:items-end lg:justify-between lg:gap-[42px] lg:px-0 lg:pt-[56px] ">
         <div className="relative z-10 w-full max-w-[550px] pt-0 text-center lg:max-w-[540px] lg:pt-[2px] pb-5 lg:pb-[50px] lg:text-left">
           <Reveal>
             <div className="flex justify-center lg:justify-start">

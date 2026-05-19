@@ -4,7 +4,7 @@ import Reveal from "../Reveal";
 import { useLanguage } from "../../i18n/LanguageProvider";
 import { localizedHref } from "../../i18n/locale-href";
 import type { Translation } from "../../i18n/config";
-import { Mail, Phone } from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
 // import { Instagram, Linkedin, Youtube, Twitter } from "lucide-react";
 import {
   FaInstagram,
@@ -34,6 +34,7 @@ const COLUMNS: Column[] = [
         href: "https://hub.getgrowthrocket.com/",
       },
       { label: { en: "Pricing", nl: "Prijzen" }, href: "/#pricing" },
+      { label: { en: "FAQ", nl: "FAQ" }, href: "/#faq" },
     ],
   },
   {
@@ -49,15 +50,11 @@ const COLUMNS: Column[] = [
         href: "/partner-network",
       },
       { label: { en: "Contact", nl: "Contact" }, href: "/contact" },
+      { label: { en: "Blog", nl: "Blog" }, href: "/blog" },
     ],
   },
   {
-    heading: { en: "Support", nl: "Steun" },
-    links: [
-      { label: { en: "Help centre", nl: "Helpcentrum" }, href: "/#faq" },
-      { label: { en: "Blog", nl: "Blog" }, href: "/blog" },
-      { label: { en: "FAQ", nl: "FAQ" }, href: "/#faq" },
-    ],
+    heading: { en: "Contact", nl: "Contact" },
   },
 ];
 
@@ -65,7 +62,7 @@ export default function Footer() {
   const { t, locale } = useLanguage();
   return (
     <footer className="bg-[var(--color-haiti)]">
-      <div className="fix pt-[56px] pb-[100px] lg:pb-[28px] flex flex-col gap-[28px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix pt-[56px] pb-[100px] lg:pb-[28px] flex flex-col gap-[28px]">
         {/* <div className="grid grid-cols-[3fr_1fr_2fr_3fr] lg:grid-cols-[2fr_1fr_1fr_1fr] gap-x-[32px] gap-y-[32px] border-b border-white/10 pb-[33px]"> */}
         <div className="flex flex-wrap flex-col lg:grid  lg:grid-cols-[1fr_1fr_1fr_1fr] gap-x-[32px] gap-y-[32px] border-b border-white/10 pb-[33px]">
           <Reveal className="col-span-2 lg:col-span-1 flex flex-col gap-[13px]">
@@ -86,6 +83,58 @@ export default function Footer() {
                 nl: "Een compleet systeem voor kleine bedrijven — website laten maken, afspraken plannen en alles beheren vanuit één overzicht.",
               })}
             </p>
+
+            <div className="flex items-center gap-[12px] pt-[14px]">
+              <Link
+                href="https://www.instagram.com/getgrowthrocket/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
+              >
+                <FaInstagram size={18} />
+              </Link>
+
+              <Link
+                href="https://www.linkedin.com/company/getgrowthrocket/about/?viewAsMember=true"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
+              >
+                <FaLinkedin size={18} />
+              </Link>
+
+              <Link
+                href="https://youtube.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
+              >
+                <FaYoutube size={18} />
+              </Link>
+
+              <Link
+                href="https://x.com/getgrowthr56841"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X / Twitter"
+                className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
+              >
+                <RiTwitterXFill size={18} />
+              </Link>
+
+              <Link
+                href="https://wa.me/31857444176"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
+              >
+                <FaWhatsapp size={18} />
+              </Link>
+            </div>
           </Reveal>
 
           {COLUMNS.map((col, i) => (
@@ -98,7 +147,7 @@ export default function Footer() {
                 {t(col.heading)}
               </h5>
               <ul className="flex flex-col gap-[7px] pt-[6px]">
-                {col.links.map((l) => {
+                {col.links?.map((l) => {
                   const linkClasses =
                     "font-sans text-[13px] leading-[19.5px] text-white/50 hover:text-white transition-colors text-left cursor-pointer";
                   const rawHref = l.href ?? "#";
@@ -120,84 +169,59 @@ export default function Footer() {
                   );
                 })}
               </ul>
+              {col.heading.en === "Contact" && (
+                <ul className="flex flex-col gap-[7px] pt-[2px]">
+                  <li>
+                    {/* <a
+                      href={phoneHref(CONTACT_INFO.phone)}
+                      className="flex items-start gap-2 font-sans text-[13px] leading-[19.5px] text-white/50 hover:text-white transition-colors"
+                    >
+                      <MapPin size={45} aria-hidden="true" />
+                      <span>{CONTACT_INFO.address}</span>
+                    </a> */}
+                    <a
+                      href={phoneHref(CONTACT_INFO.phone)}
+                      className="flex items-start gap-2 font-sans text-[13px] leading-[19.5px] text-white/50 hover:text-white transition-colors"
+                    >
+                      <MapPin
+                        size={14}
+                        className="shrink-0 mt-1"
+                        aria-hidden="true"
+                      />
 
-              {col.heading.en === "Support" && (
-                <>
-                  <ul className="flex flex-col gap-[7px] pt-[2px]">
-                    {CONTACT_INFO.emails.map((email) => (
-                      <li key={email}>
-                        <a
-                          href={`mailto:${email}`}
-                          className="flex items-center gap-2 font-sans text-[13px] leading-[19.5px] text-white/50 hover:text-white transition-colors"
-                        >
-                          <Mail size={14} aria-hidden="true" />
-                          <span className="break-all">{email}</span>
-                        </a>
-                      </li>
-                    ))}
-                    <li>
+                      <span>{CONTACT_INFO.address}</span>
+                    </a>
+                  </li>
+                  {CONTACT_INFO.emails.map((email) => (
+                    <li key={email}>
                       <a
-                        href={phoneHref(CONTACT_INFO.phone)}
+                        href={`mailto:${email}`}
                         className="flex items-center gap-2 font-sans text-[13px] leading-[19.5px] text-white/50 hover:text-white transition-colors"
                       >
-                        <Phone size={14} aria-hidden="true" />
-                        <span>{CONTACT_INFO.phone}</span>
+                        <Mail size={14} aria-hidden="true" />
+                        <span className="break-all">{email}</span>
                       </a>
                     </li>
-                  </ul>
-
-                  <div className="flex items-center gap-[12px] pt-[14px]">
-                    <Link
-                      href="https://www.instagram.com/getgrowthrocket/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Instagram"
-                      className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
+                  ))}
+                  <li>
+                    <a
+                      href={phoneHref(CONTACT_INFO.phone)}
+                      className="flex items-center gap-2 font-sans text-[13px] leading-[19.5px] text-white/50 hover:text-white transition-colors"
                     >
-                      <FaInstagram size={18} />
-                    </Link>
-
-                    <Link
-                      href="https://www.linkedin.com/company/getgrowthrocket/about/?viewAsMember=true"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="LinkedIn"
-                      className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
+                      <Phone size={14} aria-hidden="true" />
+                      <span>{CONTACT_INFO.phone}</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={phoneHref(CONTACT_INFO.phone)}
+                      className="flex items-center gap-2 font-sans text-[13px] leading-[19.5px] text-white/50 hover:text-white transition-colors"
                     >
-                      <FaLinkedin size={18} />
-                    </Link>
-
-                    <Link
-                      href="https://youtube.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="YouTube"
-                      className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
-                    >
-                      <FaYoutube size={18} />
-                    </Link>
-
-                    <Link
-                      href="https://x.com/getgrowthr56841"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="X / Twitter"
-                      className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
-                    >
-                      <RiTwitterXFill size={18} />
-                    </Link>
-
-                    <Link
-                      href="https://wa.me/31857444176"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="WhatsApp"
-                      className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
-                    >
-                      <FaWhatsapp size={18} />
-                    </Link>
-                  </div>
-                </>
+                      {/* <Phone size={14} aria-hidden="true" /> */}
+                      <span>{CONTACT_INFO.kvkno}</span>
+                    </a>
+                  </li>
+                </ul>
               )}
             </Reveal>
           ))}

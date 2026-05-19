@@ -148,7 +148,7 @@ function HubMockup() {
 export default function Hub() {
   return (
     <section id="hub" className="py-[60px] lg:py-[100px] bg-[#F6F3FF]">
-      <div className="fix">
+      <div className="md:max-w-[1400px] md:mx-auto fix">
         <div className="grid lg:grid-cols-[1fr_1.4fr] gap-14 items-center">
           <Reveal>
             <div>

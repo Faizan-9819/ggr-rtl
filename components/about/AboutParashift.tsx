@@ -14,7 +14,7 @@ export default function AboutParashift() {
             "radial-gradient(50% 50% at 50% 50%, rgba(124,58,237,0.22) 0%, rgba(124,58,237,0) 70%)",
         }}
       />
-      <div className="fix relative grid gap-[42px] lg:grid-cols-[0.9fr_1.1fr] lg:gap-[80px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix relative grid gap-[42px] lg:grid-cols-[0.9fr_1.1fr] lg:gap-[80px]">
         <div>
           <Reveal>
             <span className="font-poppins text-[14px] font-semibold uppercase leading-[19.5px] tracking-[2px] text-[var(--color-violet-42)]">

@@ -5,7 +5,7 @@ const LOGOS = ["BLOOM&CO", "Nordvolt", "CLINICA", "Kraft.", "HELIOS", "Maison"];
 export default function TrustStrip() {
   return (
     <section className="bg-white border-b border-[var(--color-slate-200)]">
-      <div className="fix flex flex-col gap-[20px] pt-[28px] pb-[29px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix flex flex-col gap-[20px] pt-[28px] pb-[29px]">
         <Reveal>
           <p className="text-center font-sans font-semibold uppercase text-[11px] leading-[16.5px] tracking-[2px] text-[var(--color-slate-500)]">
             Trusted by 600+ small businesses across Europe

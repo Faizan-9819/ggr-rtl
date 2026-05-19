@@ -99,7 +99,7 @@
 // export default function ProofBand() {
 //   return (
 //     <section>
-//       <div className="fix">
+//       <div className="md:max-w-[1400px] md:mx-auto fix">
 //         <Reveal className="relative mx-auto box-border w-full max-w-[1080px] rounded-tl-[20px] rounded-tr-[20px] mt-10 border border-[#ebebeb] px-[24px] py-[36px] sm:px-[40px] sm:py-[42px] bg-white shadow-[0_8px_32px_rgba(0,0,0,0.04)]">
 //           {/* <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-[48px] items-center"> */}
 //           <div className="grid grid-cols-1 items-center">
@@ -229,7 +229,7 @@ function StatItem({ stat }: { stat: Stat }) {
 export default function ProofBand() {
   return (
     <section>
-      <div className="fix">
+      <div className="md:max-w-[1400px] md:mx-auto fix">
         <Reveal className="relative mx-auto box-border w-full max-w-[1080px] rounded-tl-[20px] rounded-tr-[20px] mt-10 border border-[#ebebeb] px-[16px] py-[36px] sm:px-[40px] sm:py-[42px] bg-white shadow-[0_8px_32px_rgba(0,0,0,0.04)]">
           <div className="grid grid-cols-1 items-center">
             <div className="flex w-full flex-wrap justify-center">

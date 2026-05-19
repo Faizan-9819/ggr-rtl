@@ -21,7 +21,7 @@ const ITEMS = [
 export default function BuiltForElectricians() {
   return (
     <section className="relative bg-white py-[60px] lg:py-[100px]">
-      <div className="fix flex flex-col gap-[28px] lg:gap-[48px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix flex flex-col gap-[28px] lg:gap-[48px]">
         <div className="mx-auto flex w-full max-w-[912px] flex-col items-center gap-[18px] text-center">
           <Reveal>
             <span className="font-poppins font-semibold uppercase text-[13px] leading-[19.5px] tracking-[2px] text-[var(--color-violet-42)]">
@@ -54,7 +54,10 @@ export default function BuiltForElectricians() {
           ))}
         </div>
 
-        <Reveal delay={0.12} className="relative overflow-hidden rounded-[24px]">
+        <Reveal
+          delay={0.12}
+          className="relative overflow-hidden rounded-[24px]"
+        >
           <Image
             src="/elp/sec1imgsbg.png"
             alt=""

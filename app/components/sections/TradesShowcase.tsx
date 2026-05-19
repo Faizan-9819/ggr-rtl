@@ -78,7 +78,15 @@ const getTrades = (t: any): Trade[] => [
   },
 ];
 
-function TradeBadge({ t, delay, locale }: { t: Trade; delay: number; locale: string }) {
+function TradeBadge({
+  t,
+  delay,
+  locale,
+}: {
+  t: Trade;
+  delay: number;
+  locale: string;
+}) {
   const icon = (
     <span
       className="flex items-center justify-center size-[84px] rounded-[42px] transition-transform duration-300 hover:scale-[1.06] hover:-translate-y-[2px] shadow-[0_12px_32px_-16px_rgba(0,0,0,.15)]"
@@ -99,7 +107,10 @@ function TradeBadge({ t, delay, locale }: { t: Trade; delay: number; locale: str
   return (
     <Reveal delay={delay} className="flex flex-col items-center">
       {t.href ? (
-        <Link href={localizedHref(t.href, locale as "en" | "nl")} className="flex flex-col items-center group">
+        <Link
+          href={localizedHref(t.href, locale as "en" | "nl")}
+          className="flex flex-col items-center group"
+        >
           {icon}
           <span className="pt-[12px] font-sans font-semibold text-[13px] leading-[19.5px] text-[var(--color-haiti)] group-hover:text-[var(--color-violet-42)] transition-colors">
             {t.label}
@@ -128,7 +139,7 @@ export default function TradesShowcase() {
           "linear-gradient(to bottom, #faf7ff 0%, #ffffff 56.25%, #deffef 72.81%, #deffef 100%)",
       }}
     >
-      <div className="fix flex flex-col items-center gap-[18px] lg:gap-[36px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix flex flex-col items-center gap-[18px] lg:gap-[36px]">
         <div className="flex flex-col gap-[18px] items-center max-w-[900px] w-full">
           <Reveal>
             <span className="font-poppins font-semibold uppercase text-[13px] leading-[19.5px] tracking-[2px] text-[var(--color-violet-42)]">

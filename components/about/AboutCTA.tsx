@@ -34,7 +34,7 @@ export default function AboutCTA() {
         }}
       />
 
-      <div className="fix relative">
+      <div className="md:max-w-[1400px] md:mx-auto fix relative">
         <div className="mx-auto max-w-[850px] text-center">
           <Reveal>
             <span className="font-poppins text-[14px] font-semibold uppercase leading-[19.5px] tracking-[2px] text-[var(--color-violet-42)]">

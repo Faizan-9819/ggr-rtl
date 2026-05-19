@@ -6,7 +6,7 @@ import { comparison } from "./data";
 export default function AboutIntro() {
   return (
     <section className="relative bg-white py-[60px] lg:py-[100px]">
-      <div className="fix grid gap-[36px] lg:grid-cols-[0.95fr_1.05fr] lg:gap-[72px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix grid gap-[36px] lg:grid-cols-[0.95fr_1.05fr] lg:gap-[72px]">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <Reveal>
             <span className="font-poppins text-[14px] font-semibold uppercase leading-[19.5px] tracking-[2px] text-[var(--color-violet-42)]">

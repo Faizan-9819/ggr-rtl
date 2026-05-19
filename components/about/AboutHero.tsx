@@ -226,7 +226,11 @@ import { heroStats } from "./data";
 
 function EcosystemVisual() {
   return (
-    <Reveal delay={0.12} y={32} className="w-full flex justify-end ">
+    <Reveal
+      delay={0.12}
+      y={32}
+      className="w-full flex items-start justify-end "
+    >
       <video
         src="/about/video/herogif.mp4"
         autoPlay
@@ -267,8 +271,8 @@ export default function AboutHero() {
         }}
       />
 
-      <div className="fix relative grid gap-[44px] py-[60px] lg:grid-cols-[0.92fr_1.08fr] lg:items-center lg:py-[86px]">
-        <div>
+      <div className="md:max-w-[1400px] md:mx-auto fix relative grid gap-[24px] py-[60px] lg:grid-cols-[1.5fr_1.08fr] lg:items-center lg:py-[86px]">
+        <div className="">
           <Reveal>
             <span className="btn-chip inline-flex items-center gap-2 rounded-[40px] border-2 border-gray-100 bg-white p-2">
               <span className="chip-badge inline-flex items-center justify-center rounded-[10px] px-5 pb-1 pt-1.5">
@@ -279,14 +283,14 @@ export default function AboutHero() {
           </Reveal>
 
           <Reveal delay={0.05}>
-            <h1 className="mt-[18px] max-w-[610px] font-poppins text-[40px] font-bold leading-[1.08] tracking-[-1.2px] text-[var(--color-haiti)] sm:text-[clamp(46px,6vw,56px)] sm:tracking-[-2px]">
+            <h1 className="mt-[18px] max-w-[800px] font-poppins text-[40px] font-bold leading-[1.08] tracking-[-1.2px] text-[var(--color-haiti)] sm:text-[clamp(46px,6vw,56px)] sm:tracking-[-2px]">
               Built by a digital and technology company that{" "}
               <span className="text-grad-brand">understands business.</span>
             </h1>
           </Reveal>
 
           <Reveal delay={0.1}>
-            <p className="mt-[18px] max-w-[560px] font-poppins text-[16px] leading-[1.6] tracking-[0.16px] text-[var(--color-dolphin)]">
+            <p className="mt-[18px] max-w-[760px] font-poppins text-[16px] leading-[1.6] tracking-[0.16px] text-[var(--color-dolphin)]">
               Growth Rocket is a product initiative by{" "}
               <strong className="font-semibold text-[var(--color-haiti)]">
                 Parashift Technologies
@@ -298,10 +302,10 @@ export default function AboutHero() {
           </Reveal>
 
           <Reveal delay={0.15}>
-            <dl className="mt-[28px] grid max-w-[440px] grid-cols-3 gap-[25px]">
+            <dl className="mt-[28px] grid max-w-[540px] grid-cols-3 gap-[60px]">
               {heroStats.map((stat) => (
                 <div key={stat.label}>
-                  <dt className="font-poppins text-[22px] font-bold leading-none text-[var(--color-haiti)]">
+                  <dt className="font-poppins text-[26px] font-bold leading-none text-[var(--color-haiti)]">
                     {stat.value}
                   </dt>
 
