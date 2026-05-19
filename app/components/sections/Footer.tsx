@@ -117,7 +117,7 @@ export default function Footer() {
               </Link>
 
               <Link
-                href="https://x.com/getgrowthr56841"
+                href="https://x.com/getgrowthrocket"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="X / Twitter"
