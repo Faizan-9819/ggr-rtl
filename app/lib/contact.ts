@@ -1,9 +1,6 @@
 export const CONTACT_INFO = {
   brand: "Growth Rocket",
   company: "Parashift Technologies B.V.",
-  address: [
-    "Parashift Technologies B.V.World Trade Center Prinses Margrietplantsoen 33 2595 AM 's-Gravenhage Netherlands",
-  ],
   kvkno: "KVK Number: 42002389",
   addressLines: [
     "World Trade Center",
@@ -32,7 +29,7 @@ export const CONTACT_INFO = {
     },
     {
       label: "X / Twitter",
-      href: "https://x.com/getgrowthr56841",
+      href: "https://x.com/getgrowthrocket",
     },
     {
       label: "WhatsApp",
