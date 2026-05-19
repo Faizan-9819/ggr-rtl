@@ -66,7 +66,7 @@ function ElectricHeroVisual({
         width={108}
         height={108}
         priority
-        className="absolute right-[3%] top-[39%] z-30 w-[15%] min-w-[58px] max-w-[108px] drop-shadow-[0_18px_22px_rgba(46,16,101,0.16)]"
+        className="absolute right-[3%] top-[39%] z-30 w-[15%] min-w-[58px] max-w-[108px]"
       />
     </Reveal>
   );
