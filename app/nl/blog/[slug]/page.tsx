@@ -99,7 +99,7 @@ export default async function NlBlogPostPage({ params }: BlogPostPageProps) {
       />
       {faqSchema ? <JsonLd data={faqSchema} /> : null}
       <section className="relative overflow-hidden bg-[radial-gradient(at_center_center,_#922698_0%,_#5B219F_89%)] lg:pb-16 pb-10 lg:pt-24 pt-12">
-        <div className="fix">
+        <div className="md:max-w-[1400px] md:mx-auto fix">
           <div className="mx-auto max-w-4xl text-center">
             <h1 className="mb-4 font-poppins text-[28px] font-bold leading-[1.2] text-white sm:text-[40px]">
               {post.title}
@@ -116,7 +116,7 @@ export default async function NlBlogPostPage({ params }: BlogPostPageProps) {
         </div>
       </section>
 
-      <section className="fix lg:-mt-8 -mt-4 lg:pb-16 pb-10">
+      <section className="md:max-w-[1400px] md:mx-auto fix lg:-mt-8 -mt-4 lg:pb-16 pb-10">
         <div className="mx-auto max-w-4xl">
           <div className="overflow-hidden rounded-2xl bg-black shadow-2xl">
             <div className="relative aspect-[16/9]">
@@ -132,7 +132,7 @@ export default async function NlBlogPostPage({ params }: BlogPostPageProps) {
         </div>
       </section>
 
-      <section className="fix lg:pb-16 pb-10">
+      <section className="md:max-w-[1400px] md:mx-auto fix lg:pb-16 pb-10">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[280px_1fr] lg:items-start">
           <TableOfContents headings={headings} />
           <article>
@@ -150,7 +150,7 @@ export default async function NlBlogPostPage({ params }: BlogPostPageProps) {
         </div>
       </section>
 
-      <section className="fix lg:pb-16 pb-10">
+      <section className="md:max-w-[1400px] md:mx-auto fix lg:pb-16 pb-10">
         <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-poppins text-sm font-semibold uppercase tracking-[2px] text-[var(--color-violet-42)]">

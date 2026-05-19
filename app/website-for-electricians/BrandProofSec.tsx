@@ -109,7 +109,7 @@ export default function TradesShowcase() {
           "linear-gradient(to bottom, #faf7ff 0%, #ffffff 56.25%, #deffef 72.81%, #deffef 100%)",
       }}
     >
-      <div className="fix flex flex-col items-center gap-[18px] lg:gap-[36px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix flex flex-col items-center gap-[18px] lg:gap-[36px]">
         {/* <div className="flex flex-col gap-[18px] items-center max-w-[900px] w-full">
           <Reveal>
             <span className="font-poppins font-semibold uppercase text-[13px] leading-[19.5px] tracking-[2px] text-[var(--color-violet-42)]">

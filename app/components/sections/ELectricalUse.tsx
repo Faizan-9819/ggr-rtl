@@ -243,7 +243,7 @@ export default function ElectricalUse() {
       id="product"
       className="relative bg-[#F5F3FF] lg:pb-[100px] pb-[60px]"
     >
-      <div className="fix flex flex-col items-center lg:gap-[56px] gap-[28px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix flex flex-col items-center lg:gap-[56px] gap-[28px]">
         {/* Heading block */}
         <div className="flex flex-col gap-[18px] items-center max-w-[912px] w-full">
           <Reveal>

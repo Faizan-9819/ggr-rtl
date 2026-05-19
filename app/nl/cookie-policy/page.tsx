@@ -65,7 +65,11 @@ export default function NlCookiePolicyPage() {
   return (
     <main className="min-h-screen bg-white">
       <JsonLd
-        data={buildPageSchema("/nl/cookie-policy", "Cookiebeleid - Growth Rocket", "Ontdek hoe Growth Rocket cookies en vergelijkbare trackingtechnologieën gebruikt op onze website.")}
+        data={buildPageSchema(
+          "/nl/cookie-policy",
+          "Cookiebeleid - Growth Rocket",
+          "Ontdek hoe Growth Rocket cookies en vergelijkbare trackingtechnologieën gebruikt op onze website.",
+        )}
       />
       <section
         className="relative overflow-hidden pt-[72px] pb-[56px]"
@@ -92,14 +96,14 @@ export default function NlCookiePolicyPage() {
             filter: "blur(12px)",
           }}
         />
-        <div className="fix relative flex flex-col items-center gap-3 text-center">
+        <div className="md:max-w-[1400px] md:mx-auto fix relative flex flex-col items-center gap-3 text-center">
           <h1 className="font-poppins font-bold text-[clamp(32px,6vw,52px)] leading-[1.1] tracking-[-1.5px] text-white">
             Cookiebeleid — Growth Rocket
           </h1>
         </div>
       </section>
 
-      <div className="fix py-[72px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix py-[72px]">
         <div className="mx-auto max-w-[780px] flex flex-col gap-10">
           <Section title="1. Inleiding">
             <p>
@@ -108,13 +112,17 @@ export default function NlCookiePolicyPage() {
               trackingtechnologieën gebruikt wanneer u onze website bezoekt.
             </p>
             <p>
-              Door onze website te blijven gebruiken, gaat u akkoord met het gebruik van cookies zoals beschreven in dit beleid, tenzij u deze uitschakelt in uw browser of via onze cookie-instellingen.
+              Door onze website te blijven gebruiken, gaat u akkoord met het
+              gebruik van cookies zoals beschreven in dit beleid, tenzij u deze
+              uitschakelt in uw browser of via onze cookie-instellingen.
             </p>
           </Section>
 
           <Section title="2. Wat Zijn Cookies">
             <p>
-              Cookies zijn kleine tekstbestanden die op uw apparaat worden opgeslagen wanneer u een website bezoekt. Ze helpen websites correct te functioneren en verbeteren de gebruikerservaring.
+              Cookies zijn kleine tekstbestanden die op uw apparaat worden
+              opgeslagen wanneer u een website bezoekt. Ze helpen websites
+              correct te functioneren en verbeteren de gebruikerservaring.
             </p>
             <p>Cookies kunnen zijn:</p>
             <Ul
@@ -142,7 +150,8 @@ export default function NlCookiePolicyPage() {
             <div className="flex flex-col gap-3">
               <CookieType title="Strikt Noodzakelijke Cookies">
                 <p>
-                  Deze cookies zijn essentieel voor de werking van de website. Ze maken mogelijk:
+                  Deze cookies zijn essentieel voor de werking van de website.
+                  Ze maken mogelijk:
                 </p>
                 <Ul
                   items={[
@@ -158,9 +167,12 @@ export default function NlCookiePolicyPage() {
 
               <CookieType title="Prestatie- en Analysecookies">
                 <p>
-                  Deze cookies helpen ons te begrijpen hoe bezoekers onze website gebruiken. Wij kunnen gebruik maken van tools zoals:
+                  Deze cookies helpen ons te begrijpen hoe bezoekers onze
+                  website gebruiken. Wij kunnen gebruik maken van tools zoals:
                 </p>
-                <Ul items={["Google Analytics (of vergelijkbare analysetools)"]} />
+                <Ul
+                  items={["Google Analytics (of vergelijkbare analysetools)"]}
+                />
                 <p>Ze helpen ons bij te houden:</p>
                 <Ul
                   items={[
@@ -170,7 +182,8 @@ export default function NlCookiePolicyPage() {
                   ]}
                 />
                 <p>
-                  Alle gegevens worden waar mogelijk in geaggregeerde en geanonimiseerde vorm gebruikt.
+                  Alle gegevens worden waar mogelijk in geaggregeerde en
+                  geanonimiseerde vorm gebruikt.
                 </p>
               </CookieType>
 
@@ -201,7 +214,8 @@ export default function NlCookiePolicyPage() {
                   ]}
                 />
                 <p className="font-medium text-[var(--color-haiti)]">
-                  Deze worden alleen geactiveerd met toestemming van de gebruiker.
+                  Deze worden alleen geactiveerd met toestemming van de
+                  gebruiker.
                 </p>
               </CookieType>
             </div>
@@ -209,7 +223,8 @@ export default function NlCookiePolicyPage() {
 
           <Section title="5. Cookies van Derden">
             <p>
-              Sommige cookies kunnen worden geplaatst door externe diensten die wij gebruiken, waaronder:
+              Sommige cookies kunnen worden geplaatst door externe diensten die
+              wij gebruiken, waaronder:
             </p>
             <Ul
               items={[
@@ -220,13 +235,15 @@ export default function NlCookiePolicyPage() {
               ]}
             />
             <p>
-              Wij beheren deze cookies niet rechtstreeks. Raadpleeg hun respectievelijke privacybeleid.
+              Wij beheren deze cookies niet rechtstreeks. Raadpleeg hun
+              respectievelijke privacybeleid.
             </p>
           </Section>
 
           <Section title="6. Cookietoestemming">
             <p>
-              Wanneer u onze website voor het eerst bezoekt, ziet u een cookiebanner waarmee u:
+              Wanneer u onze website voor het eerst bezoekt, ziet u een
+              cookiebanner waarmee u:
             </p>
             <Ul
               items={[
@@ -248,14 +265,17 @@ export default function NlCookiePolicyPage() {
               ]}
             />
             <p>
-              Let op: het uitschakelen van cookies kan de websitewerking beïnvloeden.
+              Let op: het uitschakelen van cookies kan de websitewerking
+              beïnvloeden.
             </p>
           </Section>
 
           <Section title="8. Gegevensbescherming (AVG / GDPR)">
             <p>
-              Persoonsgegevens verzameld via cookies worden verwerkt in overeenstemming met ons{" "}
-              <Link href="/nl/privacy-policy"
+              Persoonsgegevens verzameld via cookies worden verwerkt in
+              overeenstemming met ons{" "}
+              <Link
+                href="/nl/privacy-policy"
                 className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
               >
                 Privacybeleid
@@ -295,7 +315,9 @@ export default function NlCookiePolicyPage() {
               </li>
               {CONTACT_INFO.emails.map((email) => (
                 <li key={email} className="flex gap-2">
-                  <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">E-mail:</span>
+                  <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                    E-mail:
+                  </span>
                   <a
                     href={`mailto:${email}`}
                     className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
@@ -305,7 +327,9 @@ export default function NlCookiePolicyPage() {
                 </li>
               ))}
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Telefoon:</span>
+                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                  Telefoon:
+                </span>
                 <a
                   href={phoneHref(CONTACT_INFO.phone)}
                   className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"

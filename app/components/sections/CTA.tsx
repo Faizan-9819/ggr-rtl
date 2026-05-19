@@ -33,7 +33,7 @@ export default function CTA({ onStartClick }: { onStartClick?: () => void }) {
         }}
       />
 
-      <div className="fix flex flex-col items-center gap-[18px] max-w-[1000px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix flex flex-col items-center gap-[18px] max-w-[1000px]">
         <Reveal>
           <h2 className="text-center font-poppins font-bold text-[clamp(32px,5vw,48px)] leading-[1.15] tracking-[-2px] text-[#faf7ff]">
             {t({

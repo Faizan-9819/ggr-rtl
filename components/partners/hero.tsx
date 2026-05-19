@@ -192,7 +192,7 @@ export default function PartnersHero() {
         }}
       />
 
-      <div className="fix relative z-10">
+      <div className="md:max-w-[1400px] md:mx-auto fix relative z-10">
         <div className="grid lg:grid-cols-[1.05fr_1fr] gap-6 items-center ">
           <Reveal>
             <div className="flex flex-col">

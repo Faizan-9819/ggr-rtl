@@ -49,7 +49,7 @@ export default function PrivacyPolicyPage() {
         data={buildPageSchema(
           "/privacy-policy",
           "Privacy Policy - Growth Rocket",
-          "Read the Growth Rocket privacy policy to understand how we collect, use, and protect your personal data."
+          "Read the Growth Rocket privacy policy to understand how we collect, use, and protect your personal data.",
         )}
       />
       {/* Hero */}
@@ -78,7 +78,7 @@ export default function PrivacyPolicyPage() {
             filter: "blur(12px)",
           }}
         />
-        <div className="fix relative flex flex-col items-center gap-3 text-center">
+        <div className="md:max-w-[1400px] md:mx-auto fix relative flex flex-col items-center gap-3 text-center">
           {/* <p className="font-poppins font-semibold uppercase text-[11px] tracking-[2.5px] text-white/60">
             Growth Rocket
           </p> */}
@@ -92,7 +92,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       {/* Content */}
-      <div className="fix py-[72px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix py-[72px]">
         <div className="mx-auto max-w-[780px] flex flex-col gap-10">
           <Section title="1. Introduction">
             <p>
@@ -125,7 +125,9 @@ export default function PrivacyPolicyPage() {
               <li>{VAT_NUMBER}</li>
               {CONTACT_INFO.emails.map((email) => (
                 <li key={email} className="flex gap-2">
-                  <span className="font-semibold text-[var(--color-haiti)]">Email:</span>
+                  <span className="font-semibold text-[var(--color-haiti)]">
+                    Email:
+                  </span>
                   <a
                     href={`mailto:${email}`}
                     className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
@@ -135,7 +137,9 @@ export default function PrivacyPolicyPage() {
                 </li>
               ))}
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)]">Phone:</span>
+                <span className="font-semibold text-[var(--color-haiti)]">
+                  Phone:
+                </span>
                 <a
                   href={phoneHref(CONTACT_INFO.phone)}
                   className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
@@ -320,12 +324,16 @@ export default function PrivacyPolicyPage() {
             </p>
             <ul className="list-none flex flex-col gap-1.5 pl-0">
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Company:</span>
+                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                  Company:
+                </span>
                 <span>Parashift Technologies B.V.</span>
               </li>
               {CONTACT_INFO.emails.map((email) => (
                 <li key={email} className="flex gap-2">
-                  <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Email:</span>
+                  <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                    Email:
+                  </span>
                   <a
                     href={`mailto:${email}`}
                     className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
@@ -335,7 +343,9 @@ export default function PrivacyPolicyPage() {
                 </li>
               ))}
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Phone:</span>
+                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                  Phone:
+                </span>
                 <a
                   href={phoneHref(CONTACT_INFO.phone)}
                   className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"

@@ -136,7 +136,7 @@ export default function ContactPageContent({
             filter: "blur(12px)",
           }}
         />
-        <div className="fix relative flex flex-col items-center gap-3 text-center">
+        <div className="md:max-w-[1400px] md:mx-auto fix relative flex flex-col items-center gap-3 text-center">
           <h1 className="font-poppins font-bold text-[clamp(32px,6vw,52px)] leading-[1.1] tracking-[-1.5px] text-white">
             {copy.title}
           </h1>
@@ -144,7 +144,7 @@ export default function ContactPageContent({
       </section>
 
       <section className="py-[56px] lg:py-[72px]">
-        <div className="fix relative">
+        <div className="md:max-w-[1400px] md:mx-auto fix relative">
           <div className="flex flex-col gap-12 lg:gap-8 lg:flex-row lg:items-start lg:gap-[48px]">
             <motion.div
               variants={parentVariants}

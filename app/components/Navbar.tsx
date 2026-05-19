@@ -106,7 +106,7 @@ export default function Navbar() {
       transition={{ duration: 0.35, ease: "easeInOut" }}
       className="w-full bg-white border-b border-black/5 sticky top-0 z-50"
     >
-      <div className="fix flex items-center justify-between h-[74px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix flex items-center justify-between h-[74px]">
         <div className="flex gap-7 items-center">
           <Logo locale={locale} />
 
@@ -198,7 +198,7 @@ export default function Navbar() {
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               className="absolute inset-0 flex flex-col"
             >
-              <div className="fix flex items-center justify-between h-[74px]">
+              <div className="md:max-w-[1400px] md:mx-auto fix flex items-center justify-between h-[74px]">
                 <Logo locale={locale} />
                 <button
                   aria-label="Close menu"
@@ -222,7 +222,7 @@ export default function Navbar() {
                 </button>
               </div>
 
-              <div className="fix flex-1 flex flex-col justify-between pb-10 pt-6">
+              <div className="md:max-w-[1400px] md:mx-auto fix flex-1 flex flex-col justify-between pb-10 pt-6">
                 <ul className="flex flex-col gap-2">
                   {LINKS.map((l, i) => (
                     <motion.li

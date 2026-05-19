@@ -112,14 +112,14 @@ export default function NlImprintPage() {
             filter: "blur(12px)",
           }}
         />
-        <div className="fix relative flex flex-col items-center gap-3 text-center">
+        <div className="md:max-w-[1400px] md:mx-auto fix relative flex flex-col items-center gap-3 text-center">
           <h1 className="font-poppins font-bold text-[clamp(32px,6vw,52px)] leading-[1.1] tracking-[-1.5px] text-white">
             Impressum / Bedrijfsinformatie — Growth Rocket
           </h1>
         </div>
       </section>
 
-      <div className="fix py-[72px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix py-[72px]">
         <div className="mx-auto max-w-[780px] flex flex-col gap-10">
           <Section title="1. Bedrijfsgegevens">
             <p>Growth Rocket is een product beheerd door:</p>

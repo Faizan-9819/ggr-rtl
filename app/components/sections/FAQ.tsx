@@ -215,7 +215,7 @@ export default function FAQ({
   const { t } = useLanguage();
   return (
     <section id="faq" className="relative bg-white lg:pt-[100px] pt-[60px]">
-      <div className="fix grid grid-cols-1 lg:grid-cols-[472px_1fr] gap-x-[60px] gap-y-[40px] items-start">
+      <div className="md:max-w-[1400px] md:mx-auto fix grid grid-cols-1 lg:grid-cols-[472px_1fr] gap-x-[60px] gap-y-[40px] items-start">
         <div className="flex flex-col gap-[24px]">
           <Reveal>
             <Parallax offset={20}>

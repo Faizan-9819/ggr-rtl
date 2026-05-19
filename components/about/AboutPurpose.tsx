@@ -13,7 +13,7 @@ export default function AboutPurpose() {
             "radial-gradient(50% 50% at 50% 50%, rgba(124,58,237,0.38) 0%, rgba(124,58,237,0) 70%)",
         }}
       />
-      <div className="fix relative">
+      <div className="md:max-w-[1400px] md:mx-auto fix relative">
         <div className="mx-auto max-w-[840px] text-center">
           <Reveal>
             <span className="font-poppins text-[14px] font-semibold uppercase leading-[19.5px] tracking-[2px] text-[var(--color-violet-76)]">
@@ -21,7 +21,8 @@ export default function AboutPurpose() {
             </span>
           </Reveal>
           <Reveal delay={0.05}>
-            <h2 className="mt-[18px] font-poppins text-[clamp(34px,5vw,54px)] font-bold leading-[1.08] tracking-[-1.5px] text-[#faf7ff]">
+            {/* text-[clamp(34px,5vw,54px)] */}
+            <h2 className="mt-[20px] w-full font-poppins font-bold text-[clamp(34px,5vw,54px)]  leading-[1.08] tracking-[-1.5px] text-[#faf7ff]">
               To help small businesses operate with clearer, simpler,{" "}
               <span className="text-[var(--color-kournikova)]">
                 more organised
@@ -30,7 +31,7 @@ export default function AboutPurpose() {
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="mx-auto mt-[22px] max-w-[700px] font-poppins text-[16px] leading-[1.75] text-white/70">
+            <p className="mx-auto mt-[24px] max-w-[760px] text-center font-poppins text-[16px] leading-[1.75] text-white/70">
               We believe small businesses deserve access to professional digital
               infrastructure - without enterprise budgets, and without technical
               expertise. Growth Rocket starts with a website, but is designed as

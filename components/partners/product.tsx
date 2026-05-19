@@ -20,7 +20,7 @@ export default function Product() {
       id="product"
       className="relative overflow-hidden bg-white pb-[60px] lg:pb-[92px] lg:pt-[50px] "
     >
-      <div className="fix flex flex-col gap-[28px] lg:gap-[56px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix flex flex-col gap-[28px] lg:gap-[56px]">
         <div className="flex flex-col items-center">
           <Reveal>
             <span className="font-poppins text-[12px] font-semibold uppercase leading-[18px] tracking-[2px] text-[#9A2BA4]">

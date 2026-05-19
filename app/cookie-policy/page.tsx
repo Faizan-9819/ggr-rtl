@@ -60,7 +60,11 @@ export default function CookiePolicyPage() {
   return (
     <main className="min-h-screen bg-white">
       <JsonLd
-        data={buildPageSchema("/cookie-policy", "Cookie Policy - Growth Rocket", "Learn how Growth Rocket uses cookies and similar tracking technologies on our website.")}
+        data={buildPageSchema(
+          "/cookie-policy",
+          "Cookie Policy - Growth Rocket",
+          "Learn how Growth Rocket uses cookies and similar tracking technologies on our website.",
+        )}
       />
       {/* Hero */}
       <section
@@ -88,7 +92,7 @@ export default function CookiePolicyPage() {
             filter: "blur(12px)",
           }}
         />
-        <div className="fix relative flex flex-col items-center gap-3 text-center">
+        <div className="md:max-w-[1400px] md:mx-auto fix relative flex flex-col items-center gap-3 text-center">
           {/* <p className="font-poppins font-semibold uppercase text-[11px] tracking-[2.5px] text-white/60">
             Growth Rocket
           </p> */}
@@ -102,7 +106,7 @@ export default function CookiePolicyPage() {
       </section>
 
       {/* Content */}
-      <div className="fix py-[72px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix py-[72px]">
         <div className="mx-auto max-w-[780px] flex flex-col gap-10">
           <Section title="1. Introduction">
             <p>
@@ -268,7 +272,8 @@ export default function CookiePolicyPage() {
             <p>
               Any personal data collected via cookies is handled in accordance
               with our{" "}
-              <Link href="/privacy-policy"
+              <Link
+                href="/privacy-policy"
                 className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
               >
                 Privacy Policy
@@ -308,7 +313,9 @@ export default function CookiePolicyPage() {
               </li>
               {CONTACT_INFO.emails.map((email) => (
                 <li key={email} className="flex gap-2">
-                  <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Email:</span>
+                  <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                    Email:
+                  </span>
                   <a
                     href={`mailto:${email}`}
                     className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
@@ -318,7 +325,9 @@ export default function CookiePolicyPage() {
                 </li>
               ))}
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Phone:</span>
+                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                  Phone:
+                </span>
                 <a
                   href={phoneHref(CONTACT_INFO.phone)}
                   className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
@@ -340,6 +349,3 @@ export default function CookiePolicyPage() {
     </main>
   );
 }
-
-
-

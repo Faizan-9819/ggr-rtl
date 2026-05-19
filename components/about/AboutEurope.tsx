@@ -46,7 +46,7 @@
 // export default function AboutEurope() {
 //   return (
 //     <section className="relative bg-[#F5F3FF] py-[60px] lg:py-[100px]">
-//       <div className="fix">
+//       <div className="md:max-w-[1400px] md:mx-auto fix">
 //         <div className="grid gap-[28px] lg:grid-cols-[0.95fr_1.05fr] mt-[18px] lg:items-end lg:gap-[72px]">
 //           <div>
 //             <Reveal>
@@ -168,7 +168,7 @@ function PrincipleIcon({
 export default function AboutEurope() {
   return (
     <section className="relative bg-[#F5F3FF] py-[60px] lg:py-[100px]">
-      <div className="fix">
+      <div className="md:max-w-[1400px] md:mx-auto fix">
         <div className="mt-[18px] grid gap-[28px] lg:grid-cols-[0.95fr_1.05fr] lg:items-end lg:gap-[72px]">
           <div>
             <Reveal>
@@ -178,7 +178,7 @@ export default function AboutEurope() {
             </Reveal>
 
             <Reveal delay={0.05}>
-              <h2 className="max-w-[320px] pt-1 font-poppins text-[clamp(32px,4vw,44px)] font-bold leading-[1.12] tracking-[-1px] text-[var(--color-haiti)]">
+              <h2 className="max-w-[450px] pt-1 font-poppins text-[clamp(32px,4vw,44px)] font-bold leading-[1.12] tracking-[-1px] text-[var(--color-haiti)]">
                 A European-first approach, starting in the Netherlands.
               </h2>
             </Reveal>

@@ -76,7 +76,7 @@ function FeaturedPost({ post }: { post: BlogPost }) {
     .join("")
     .slice(0, 2);
   return (
-    <div className="fix">
+    <div className="md:max-w-[1400px] md:mx-auto fix">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
@@ -321,7 +321,7 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
           borderBottom: "1px solid #ece8f5",
         }}
       >
-        <div className="fix">
+        <div className="md:max-w-[1400px] md:mx-auto fix">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -359,7 +359,7 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
           borderBottom: "1px solid #ece8f5",
         }}
       >
-        <div className="w-full fix flex flex-wrap items-center justify-between gap-3 lg:gap-4">
+        <div className="w-full md:max-w-[1400px] md:mx-auto fix flex flex-wrap items-center justify-between gap-3 lg:gap-4">
           <div className="flex flex-wrap items-center gap-[8px] lg:gap-[10px]">
             {/* Dropdown */}
             <div className="relative">
@@ -457,7 +457,7 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
 
       {/* Latest Posts */}
       <div className="plcont perspective-origin-center mb-[48px] lg:mb-[80px] mt-[28px] lg:mt-[40px]">
-        <div className="fix">
+        <div className="md:max-w-[1400px] md:mx-auto fix">
           <div className="flex flex-wrap items-end justify-between gap-3 mb-[10px] lg:mb-[28px]">
             <div>
               <div className="text-[11px] font-bold text-[#6b2cc9] tracking-[1.98px] uppercase mb-[6.75px]">

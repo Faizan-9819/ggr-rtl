@@ -21,7 +21,7 @@ const checks = [
 export default function PartnerInterest() {
   return (
     <section className="py-[60px] lg:py-[100px] bg-white overflow-x-hidden">
-      <div className="fix">
+      <div className="md:max-w-[1400px] md:mx-auto fix">
         <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:gap-[64px]">
           {/* Left column */}
           <Reveal className="flex flex-col gap-6 lg:max-w-[480px] lg:pt-6">

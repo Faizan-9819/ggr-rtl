@@ -445,7 +445,7 @@ export default function Pricing({
       id="pricing"
       className="relative bg-[#faf7ff] lg:py-[100px] py-[60px]"
     >
-      <div className="fix px-5 flex flex-col items-center gap-[48px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix px-5 flex flex-col items-center gap-[48px]">
         {/* Header */}
         <div className="flex flex-col gap-[18px] items-center max-w-[912px] w-full">
           <Reveal>

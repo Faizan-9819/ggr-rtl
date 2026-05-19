@@ -54,7 +54,7 @@ export default function NlTermsAndConditionsPage() {
         data={buildPageSchema(
           "/nl/terms-and-conditions",
           "Algemene Voorwaarden - Growth Rocket",
-          "Lees de algemene voorwaarden van Growth Rocket die het gebruik van ons Website-as-a-Service platform regelen."
+          "Lees de algemene voorwaarden van Growth Rocket die het gebruik van ons Website-as-a-Service platform regelen.",
         )}
       />
       <section
@@ -82,14 +82,14 @@ export default function NlTermsAndConditionsPage() {
             filter: "blur(12px)",
           }}
         />
-        <div className="fix relative flex flex-col items-center gap-3 text-center">
+        <div className="md:max-w-[1400px] md:mx-auto fix relative flex flex-col items-center gap-3 text-center">
           <h1 className="font-poppins font-bold text-[clamp(32px,6vw,52px)] leading-[1.1] tracking-[-1.5px] text-white">
             Algemene Voorwaarden
           </h1>
         </div>
       </section>
 
-      <div className="fix py-[72px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix py-[72px]">
         <div className="mx-auto max-w-[780px] flex flex-col gap-10">
           <section className="flex flex-col gap-3 font-poppins text-[15px] leading-[1.75] text-[var(--color-dolphin)]">
             <p>
@@ -98,21 +98,25 @@ export default function NlTermsAndConditionsPage() {
               </span>
             </p>
             <p>
-              Deze Algemene Voorwaarden (&quot;Voorwaarden&quot;) regelen het gebruik
-              van de diensten van Growth Rocket, beheerd door Parashift
+              Deze Algemene Voorwaarden (&quot;Voorwaarden&quot;) regelen het
+              gebruik van de diensten van Growth Rocket, beheerd door Parashift
               (&quot;wij&quot;, &quot;ons&quot;, &quot;onze&quot;).
             </p>
             <p>
-              Door u aan te melden, gaat u akkoord met deze Voorwaarden. Lees ze zorgvuldig door.
+              Door u aan te melden, gaat u akkoord met deze Voorwaarden. Lees ze
+              zorgvuldig door.
             </p>
             <p>
-              Deze Voorwaarden zijn uitsluitend van toepassing op zakelijke klanten. Growth Rocket is een B2B-dienst en is niet bedoeld voor consumenten.
+              Deze Voorwaarden zijn uitsluitend van toepassing op zakelijke
+              klanten. Growth Rocket is een B2B-dienst en is niet bedoeld voor
+              consumenten.
             </p>
           </section>
 
           <Section title="1. Over Growth Rocket">
             <p>
-              Growth Rocket is een Website-as-a-Service (WaaS) platform. Wij bieden:
+              Growth Rocket is een Website-as-a-Service (WaaS) platform. Wij
+              bieden:
             </p>
             <Ul
               items={[
@@ -123,7 +127,8 @@ export default function NlTermsAndConditionsPage() {
               ]}
             />
             <p>
-              De exacte omvang van uw abonnement is afhankelijk van het gekozen pakket.
+              De exacte omvang van uw abonnement is afhankelijk van het gekozen
+              pakket.
             </p>
           </Section>
 
@@ -136,41 +141,54 @@ export default function NlTermsAndConditionsPage() {
                 "Nauwkeurige en actuele informatie verstrekken",
               ]}
             />
-            <p>Wij behouden ons het recht voor om diensten naar eigen inzicht te weigeren.</p>
+            <p>
+              Wij behouden ons het recht voor om diensten naar eigen inzicht te
+              weigeren.
+            </p>
           </Section>
 
           <Section title="3. Abonnement en Prijzen">
             <p className="font-semibold text-[var(--color-haiti)]">Pakketten</p>
             <p>
-              Wij bieden vaste jaarlijkse abonnementspakketten. Pakketgegevens en prijzen worden gepubliceerd op onze website.
+              Wij bieden vaste jaarlijkse abonnementspakketten. Pakketgegevens
+              en prijzen worden gepubliceerd op onze website.
             </p>
             <p className="font-semibold text-[var(--color-haiti)]">
               Jaarlijkse facturering
             </p>
             <p>
-              Alle abonnementen worden jaarlijks gefactureerd. Wij bieden geen maandelijkse facturering.
+              Alle abonnementen worden jaarlijks gefactureerd. Wij bieden geen
+              maandelijkse facturering.
             </p>
-            <p className="font-semibold text-[var(--color-haiti)]">Verlenging</p>
+            <p className="font-semibold text-[var(--color-haiti)]">
+              Verlenging
+            </p>
             <p>
-              Abonnementen worden jaarlijks automatisch verlengd tegen dezelfde prijs, tenzij voor de verlengingsdatum opgezegd.
+              Abonnementen worden jaarlijks automatisch verlengd tegen dezelfde
+              prijs, tenzij voor de verlengingsdatum opgezegd.
             </p>
             <p className="font-semibold text-[var(--color-haiti)]">
               Geen restitutie
             </p>
             <p>
-              Omdat wij ons voor het volledige jaar vastleggen op infrastructuur en middelen, bieden wij geen restitutie voor ongebruikte tijd.
+              Omdat wij ons voor het volledige jaar vastleggen op infrastructuur
+              en middelen, bieden wij geen restitutie voor ongebruikte tijd.
             </p>
             <p className="font-semibold text-[var(--color-haiti)]">
               Prijswijzigingen
             </p>
             <p>
-              Wij kunnen de prijzen voor nieuwe klanten of toekomstige verlengingen aanpassen. Bestaande klanten worden minimaal 30 dagen van tevoren op de hoogte gesteld van wijzigingen.
+              Wij kunnen de prijzen voor nieuwe klanten of toekomstige
+              verlengingen aanpassen. Bestaande klanten worden minimaal 30 dagen
+              van tevoren op de hoogte gesteld van wijzigingen.
             </p>
           </Section>
 
           <Section title="4. Opzet en Levering">
             <p>
-              Wij streven ernaar uw website binnen ongeveer 7 werkdagen te leveren na ontvangst van alle benodigde informatie. De levertijd is afhankelijk van:
+              Wij streven ernaar uw website binnen ongeveer 7 werkdagen te
+              leveren na ontvangst van alle benodigde informatie. De levertijd
+              is afhankelijk van:
             </p>
             <Ul
               items={[
@@ -180,7 +198,8 @@ export default function NlTermsAndConditionsPage() {
               ]}
             />
             <p>
-              Wij zijn niet aansprakelijk voor vertragingen veroorzaakt door ontbrekende informatie of problemen bij derden.
+              Wij zijn niet aansprakelijk voor vertragingen veroorzaakt door
+              ontbrekende informatie of problemen bij derden.
             </p>
           </Section>
 
@@ -195,7 +214,8 @@ export default function NlTermsAndConditionsPage() {
               ]}
             />
             <p>
-              U bent verantwoordelijk voor de rechtmatigheid van de content die u aan ons verstrekt.
+              U bent verantwoordelijk voor de rechtmatigheid van de content die
+              u aan ons verstrekt.
             </p>
           </Section>
 
@@ -212,7 +232,8 @@ export default function NlTermsAndConditionsPage() {
               ]}
             />
             <p>
-              Wij kunnen de dienst opschorten of beëindigen als deze regels worden overtreden.
+              Wij kunnen de dienst opschorten of beëindigen als deze regels
+              worden overtreden.
             </p>
           </Section>
 
@@ -221,25 +242,32 @@ export default function NlTermsAndConditionsPage() {
               Uw content
             </p>
             <p>
-              U behoudt het eigendom van alle content die u aan ons verstrekt. U verleent ons een licentie om deze te gebruiken uitsluitend voor het leveren van de dienst.
+              U behoudt het eigendom van alle content die u aan ons verstrekt. U
+              verleent ons een licentie om deze te gebruiken uitsluitend voor
+              het leveren van de dienst.
             </p>
             <p className="font-semibold text-[var(--color-haiti)]">
               Ons platform
             </p>
             <p>
-              Wij behouden alle rechten op ons platform, code, ontwerpsjablonen en tools. U ontvangt een licentie om de website die wij voor u bouwen te gebruiken gedurende de looptijd van uw abonnement.
+              Wij behouden alle rechten op ons platform, code, ontwerpsjablonen
+              en tools. U ontvangt een licentie om de website die wij voor u
+              bouwen te gebruiken gedurende de looptijd van uw abonnement.
             </p>
             <p className="font-semibold text-[var(--color-haiti)]">
               Na opzegging
             </p>
             <p>
-              Als u opzegt, kunt u uw content exporteren. Wij dragen geen eigendom over van platformcode, sjablonen of backendsystemen.
+              Als u opzegt, kunt u uw content exporteren. Wij dragen geen
+              eigendom over van platformcode, sjablonen of backendsystemen.
             </p>
           </Section>
 
           <Section title="8. Hosting en Beschikbaarheid">
             <p>
-              Wij streven ernaar uw website altijd online te houden. Wij garanderen geen ononderbroken dienstverlening. Uitval kan optreden door:
+              Wij streven ernaar uw website altijd online te houden. Wij
+              garanderen geen ononderbroken dienstverlening. Uitval kan optreden
+              door:
             </p>
             <Ul
               items={[
@@ -248,7 +276,10 @@ export default function NlTermsAndConditionsPage() {
                 "Overmacht",
               ]}
             />
-            <p>Wij werken eraan problemen snel op te lossen wanneer ze zich voordoen.</p>
+            <p>
+              Wij werken eraan problemen snel op te lossen wanneer ze zich
+              voordoen.
+            </p>
           </Section>
 
           <Section title="9. Gegevensbescherming">
@@ -260,13 +291,19 @@ export default function NlTermsAndConditionsPage() {
               >
                 Privacybeleid
               </Link>{" "}
-              en de toepasselijke gegevensbeschermingswetgeving. Als u persoonsgegevens verzamelt via uw website, bent u de verwerkingsverantwoordelijke. Wij treden op als verwerker namens u. Een afzonderlijke Verwerkersovereenkomst is op verzoek beschikbaar.
+              en de toepasselijke gegevensbeschermingswetgeving. Als u
+              persoonsgegevens verzamelt via uw website, bent u de
+              verwerkingsverantwoordelijke. Wij treden op als verwerker namens
+              u. Een afzonderlijke Verwerkersovereenkomst is op verzoek
+              beschikbaar.
             </p>
           </Section>
 
           <Section title="10. Vertrouwelijkheid">
             <p>
-              Beide partijen komen overeen niet-openbare bedrijfsinformatie vertrouwelijk te behandelen. Dit geldt tijdens en na de contractperiode.
+              Beide partijen komen overeen niet-openbare bedrijfsinformatie
+              vertrouwelijk te behandelen. Dit geldt tijdens en na de
+              contractperiode.
             </p>
           </Section>
 
@@ -280,13 +317,16 @@ export default function NlTermsAndConditionsPage() {
               ]}
             />
             <p>
-              Niets in deze Voorwaarden beperkt de aansprakelijkheid voor fraude of zaken die niet kunnen worden uitgesloten op grond van toepasselijk recht.
+              Niets in deze Voorwaarden beperkt de aansprakelijkheid voor fraude
+              of zaken die niet kunnen worden uitgesloten op grond van
+              toepasselijk recht.
             </p>
           </Section>
 
           <Section title="12. Opzegging">
             <p>
-              U kunt uw abonnement op elk moment opzeggen voor de volgende verlengingsdatum. Om op te zeggen:
+              U kunt uw abonnement op elk moment opzeggen voor de volgende
+              verlengingsdatum. Om op te zeggen:
             </p>
             <Ul
               items={[
@@ -296,7 +336,8 @@ export default function NlTermsAndConditionsPage() {
               ]}
             />
             <p>
-              Na opzegging loopt uw dienst door tot het einde van de betaalde periode. De website wordt daarna offline gehaald.
+              Na opzegging loopt uw dienst door tot het einde van de betaalde
+              periode. De website wordt daarna offline gehaald.
             </p>
           </Section>
 
@@ -315,25 +356,37 @@ export default function NlTermsAndConditionsPage() {
 
           <Section title="14. Wijzigingen in Deze Voorwaarden">
             <p>
-              Wij kunnen deze Voorwaarden van tijd tot tijd bijwerken. Wanneer we dat doen, passen we de datum &quot;Laatst bijgewerkt&quot; aan en stellen we u op de hoogte van belangrijke wijzigingen. Voortgezet gebruik van de dienst betekent dat u de bijgewerkte Voorwaarden accepteert.
+              Wij kunnen deze Voorwaarden van tijd tot tijd bijwerken. Wanneer
+              we dat doen, passen we de datum &quot;Laatst bijgewerkt&quot; aan
+              en stellen we u op de hoogte van belangrijke wijzigingen.
+              Voortgezet gebruik van de dienst betekent dat u de bijgewerkte
+              Voorwaarden accepteert.
             </p>
           </Section>
 
           <Section title="15. Toepasselijk Recht en Jurisdictie">
             <p>
-              Deze Voorwaarden worden beheerst door het recht van Nederland. Geschillen worden behandeld door de rechtbanken van &apos;s-Gravenhage (Den Haag), Nederland.
+              Deze Voorwaarden worden beheerst door het recht van Nederland.
+              Geschillen worden behandeld door de rechtbanken van
+              &apos;s-Gravenhage (Den Haag), Nederland.
             </p>
           </Section>
 
           <Section title="16. Contact">
-            <p>Voor vragen over deze Voorwaarden kunt u contact met ons opnemen:</p>
+            <p>
+              Voor vragen over deze Voorwaarden kunt u contact met ons opnemen:
+            </p>
             <ul className="list-none flex flex-col gap-1.5 pl-0">
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Bedrijf:</span>
+                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                  Bedrijf:
+                </span>
                 <span>Parashift Technologies B.V.</span>
               </li>
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Adres:</span>
+                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                  Adres:
+                </span>
                 <span>
                   World Trade Center, Prinses Margrietplantsoen 33, 2595
                   AM&nbsp;&apos;s-Gravenhage, Nederland
@@ -341,7 +394,9 @@ export default function NlTermsAndConditionsPage() {
               </li>
               {CONTACT_INFO.emails.map((email) => (
                 <li key={email} className="flex gap-2">
-                  <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">E-mail:</span>
+                  <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                    E-mail:
+                  </span>
                   <a
                     href={`mailto:${email}`}
                     className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
@@ -351,7 +406,9 @@ export default function NlTermsAndConditionsPage() {
                 </li>
               ))}
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Telefoon:</span>
+                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                  Telefoon:
+                </span>
                 <a
                   href={phoneHref(CONTACT_INFO.phone)}
                   className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"

@@ -138,7 +138,7 @@ export default function Opportunity() {
         }}
       />
 
-      <div className="fix relative flex flex-col items-center gap-[48px] lg:gap-[52px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix relative flex flex-col items-center gap-[48px] lg:gap-[52px]">
         <div className="flex w-full max-w-[912px] flex-col items-center gap-[18px]">
           <Reveal>
             <span className="font-poppins text-[13px] font-semibold uppercase leading-[19.5px] tracking-[2px] text-[var(--color-violet-42)]">

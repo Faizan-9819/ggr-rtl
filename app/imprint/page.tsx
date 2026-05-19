@@ -107,7 +107,7 @@ export default function ImprintPage() {
             filter: "blur(12px)",
           }}
         />
-        <div className="fix relative flex flex-col items-center gap-3 text-center">
+        <div className="md:max-w-[1400px] md:mx-auto fix relative flex flex-col items-center gap-3 text-center">
           {/* <p className="font-poppins font-semibold uppercase text-[11px] tracking-[2.5px] text-white/60">
             Growth Rocket
           </p> */}
@@ -124,7 +124,7 @@ export default function ImprintPage() {
       </section>
 
       {/* Content */}
-      <div className="fix py-[72px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix py-[72px]">
         <div className="mx-auto max-w-[780px] flex flex-col gap-10">
           {/* <p className="font-poppins text-[15px] leading-[1.75] text-[var(--color-dolphin)]">
             In accordance with applicable legal requirements, the following

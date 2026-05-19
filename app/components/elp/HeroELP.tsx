@@ -32,7 +32,7 @@ export default function HeroELP({
           "linear-gradient(to bottom, #ffffff 0%, var(--color-violet-98) 100%)",
       }}
     >
-      <div className="fix border-x-2 border-[rgba(148,163,184,.2)] relative pt-[60px] lg:pt-[76px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix border-x-2 border-[rgba(148,163,184,.2)] relative pt-[60px] lg:pt-[76px]">
         <div className="grid items-center gap-[28px] lg:grid-cols-[1fr_1.08fr]">
           <div className="flex flex-col">
             <span className="btn-chip p-2 inline-flex w-fit items-center gap-2 bg-white border-2 border-gray-100 rounded-[40px]">

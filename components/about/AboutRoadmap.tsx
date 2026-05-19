@@ -6,7 +6,7 @@ import { roadmap } from "./data";
 export default function AboutRoadmap() {
   return (
     <section className="relative bg-white py-[60px] lg:py-[100px]">
-      <div className="fix">
+      <div className="md:max-w-[1400px] md:mx-auto fix">
         <div className="grid gap-[28px] lg:grid-cols-[0.95fr_1.05fr] lg:items-end lg:gap-[72px]">
           <div>
             <Reveal>

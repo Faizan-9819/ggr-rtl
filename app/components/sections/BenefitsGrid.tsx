@@ -149,7 +149,7 @@ function FlagshipCard() {
 export default function BenefitsGrid() {
   return (
     <section id="benefits" className="relative bg-white py-[104px]">
-      <div className="fix flex flex-col items-center lg:gap-[56px] gap-[28px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix flex flex-col items-center lg:gap-[56px] gap-[28px]">
         <div className="flex flex-col items-center max-w-[640px] w-full">
           <Reveal>
             <span className="font-sans font-bold uppercase text-[11px] leading-[16.5px] tracking-[2.5px] text-[var(--color-violet-42)]">

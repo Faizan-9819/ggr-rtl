@@ -47,7 +47,7 @@ export default function TermsAndConditionsPage() {
         data={buildPageSchema(
           "/terms-and-conditions",
           "Terms and Conditions - Growth Rocket",
-          "Read the Growth Rocket Terms and Conditions that govern the use of our Website-as-a-Service platform."
+          "Read the Growth Rocket Terms and Conditions that govern the use of our Website-as-a-Service platform.",
         )}
       />
       {/* Hero */}
@@ -76,7 +76,7 @@ export default function TermsAndConditionsPage() {
             filter: "blur(12px)",
           }}
         />
-        <div className="fix relative flex flex-col items-center gap-3 text-center">
+        <div className="md:max-w-[1400px] md:mx-auto fix relative flex flex-col items-center gap-3 text-center">
           <h1 className="font-poppins font-bold text-[clamp(32px,6vw,52px)] leading-[1.1] tracking-[-1.5px] text-white">
             Terms and Conditions
           </h1>
@@ -84,7 +84,7 @@ export default function TermsAndConditionsPage() {
       </section>
 
       {/* Content */}
-      <div className="fix py-[72px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix py-[72px]">
         <div className="mx-auto max-w-[780px] flex flex-col gap-10">
           {/* Preamble */}
           <section className="flex flex-col gap-3 font-poppins text-[15px] leading-[1.75] text-[var(--color-dolphin)]">
@@ -95,8 +95,8 @@ export default function TermsAndConditionsPage() {
             </p>
             <p>
               These Terms and Conditions (&quot;Terms&quot;) govern the use of
-              Growth Rocket services, operated by Parashift
-              (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;).
+              Growth Rocket services, operated by Parashift (&quot;we&quot;,
+              &quot;us&quot;, &quot;our&quot;).
             </p>
             <p>
               By signing up, you agree to these Terms. Please read them
@@ -356,11 +356,15 @@ export default function TermsAndConditionsPage() {
             <p>For questions about these Terms, contact us:</p>
             <ul className="list-none flex flex-col gap-1.5 pl-0">
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Company:</span>
+                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                  Company:
+                </span>
                 <span>Parashift Technologies B.V.</span>
               </li>
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Address:</span>
+                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                  Address:
+                </span>
                 <span>
                   World Trade Center, Prinses Margrietplantsoen 33, 2595
                   AM&nbsp;&apos;s-Gravenhage, Netherlands
@@ -368,7 +372,9 @@ export default function TermsAndConditionsPage() {
               </li>
               {CONTACT_INFO.emails.map((email) => (
                 <li key={email} className="flex gap-2">
-                  <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Email:</span>
+                  <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                    Email:
+                  </span>
                   <a
                     href={`mailto:${email}`}
                     className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
@@ -378,7 +384,9 @@ export default function TermsAndConditionsPage() {
                 </li>
               ))}
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Phone:</span>
+                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                  Phone:
+                </span>
                 <a
                   href={phoneHref(CONTACT_INFO.phone)}
                   className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"

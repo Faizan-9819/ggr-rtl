@@ -55,7 +55,7 @@ export default function NlPrivacyPolicyPage() {
         data={buildPageSchema(
           "/nl/privacy-policy",
           "Privacybeleid - Growth Rocket",
-          "Lees het privacybeleid van Growth Rocket om te begrijpen hoe wij uw persoonsgegevens verzamelen, gebruiken en beschermen."
+          "Lees het privacybeleid van Growth Rocket om te begrijpen hoe wij uw persoonsgegevens verzamelen, gebruiken en beschermen.",
         )}
       />
       <section
@@ -83,20 +83,20 @@ export default function NlPrivacyPolicyPage() {
             filter: "blur(12px)",
           }}
         />
-        <div className="fix relative flex flex-col items-center gap-3 text-center">
+        <div className="md:max-w-[1400px] md:mx-auto fix relative flex flex-col items-center gap-3 text-center">
           <h1 className="font-poppins font-bold text-[clamp(32px,6vw,52px)] leading-[1.1] tracking-[-1.5px] text-white">
             Privacybeleid — Growth Rocket
           </h1>
         </div>
       </section>
 
-      <div className="fix py-[72px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix py-[72px]">
         <div className="mx-auto max-w-[780px] flex flex-col gap-10">
           <Section title="1. Inleiding">
             <p>
               Growth Rocket (&quot;wij&quot;, &quot;ons&quot;, &quot;onze&quot;)
-              biedt beheerde website- en aanvraag-/boekingsoplossingen voor kleine
-              bedrijven.
+              biedt beheerde website- en aanvraag-/boekingsoplossingen voor
+              kleine bedrijven.
             </p>
             <p>Dit privacybeleid legt uit:</p>
             <Ul
@@ -107,7 +107,10 @@ export default function NlPrivacyPolicyPage() {
                 "Uw rechten onder de toepasselijke gegevensbeschermingswetgeving (inclusief AVG/GDPR)",
               ]}
             />
-            <p>Door gebruik te maken van onze website of diensten, gaat u akkoord met dit beleid.</p>
+            <p>
+              Door gebruik te maken van onze website of diensten, gaat u akkoord
+              met dit beleid.
+            </p>
           </Section>
 
           <Section title="2. Wie Wij Zijn">
@@ -123,7 +126,9 @@ export default function NlPrivacyPolicyPage() {
               <li>{VAT_NUMBER}</li>
               {CONTACT_INFO.emails.map((email) => (
                 <li key={email} className="flex gap-2">
-                  <span className="font-semibold text-[var(--color-haiti)]">E-mail:</span>
+                  <span className="font-semibold text-[var(--color-haiti)]">
+                    E-mail:
+                  </span>
                   <a
                     href={`mailto:${email}`}
                     className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
@@ -133,7 +138,9 @@ export default function NlPrivacyPolicyPage() {
                 </li>
               ))}
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)]">Telefoon:</span>
+                <span className="font-semibold text-[var(--color-haiti)]">
+                  Telefoon:
+                </span>
                 <a
                   href={phoneHref(CONTACT_INFO.phone)}
                   className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
@@ -145,7 +152,10 @@ export default function NlPrivacyPolicyPage() {
           </Section>
 
           <Section title="3. Welke Gegevens Wij Verzamelen">
-            <p>Wij verzamelen alleen de gegevens die noodzakelijk zijn voor het leveren van onze diensten.</p>
+            <p>
+              Wij verzamelen alleen de gegevens die noodzakelijk zijn voor het
+              leveren van onze diensten.
+            </p>
             <p className="font-semibold text-[var(--color-haiti)]">
               🔹 Informatie die u rechtstreeks verstrekt:
             </p>
@@ -212,7 +222,8 @@ export default function NlPrivacyPolicyPage() {
 
           <Section title="6. Hoe Wij Gegevens Opslaan en Beschermen">
             <p>
-              Wij nemen passende technische en organisatorische maatregelen om uw gegevens te beschermen.
+              Wij nemen passende technische en organisatorische maatregelen om
+              uw gegevens te beschermen.
             </p>
             <Ul
               items={[
@@ -224,7 +235,10 @@ export default function NlPrivacyPolicyPage() {
           </Section>
 
           <Section title="7. Delen van Gegevens">
-            <p>Wij delen gegevens alleen wanneer dat noodzakelijk is voor het leveren van onze diensten.</p>
+            <p>
+              Wij delen gegevens alleen wanneer dat noodzakelijk is voor het
+              leveren van onze diensten.
+            </p>
             <p>Dit kan omvatten:</p>
             <Ul
               items={[
@@ -234,7 +248,8 @@ export default function NlPrivacyPolicyPage() {
               ]}
             />
             <p>
-              Alle externe aanbieders worden geselecteerd om te voldoen aan de AVG/GDPR-nalevingsnormen.
+              Alle externe aanbieders worden geselecteerd om te voldoen aan de
+              AVG/GDPR-nalevingsnormen.
             </p>
           </Section>
 
@@ -297,28 +312,35 @@ export default function NlPrivacyPolicyPage() {
 
           <Section title="11. Links naar Derden">
             <p>
-              Onze website kan links bevatten naar externe websites. Wij zijn niet verantwoordelijk voor het privacybeleid van die websites.
+              Onze website kan links bevatten naar externe websites. Wij zijn
+              niet verantwoordelijk voor het privacybeleid van die websites.
             </p>
           </Section>
 
           <Section title="12. Wijzigingen in Dit Beleid">
             <p>
-              Wij kunnen dit privacybeleid van tijd tot tijd bijwerken. Eventuele updates worden op deze pagina gepubliceerd.
+              Wij kunnen dit privacybeleid van tijd tot tijd bijwerken.
+              Eventuele updates worden op deze pagina gepubliceerd.
             </p>
           </Section>
 
           <Section title="13. Contact">
             <p>
-              Heeft u vragen over dit privacybeleid of uw gegevens? Neem dan contact met ons op:
+              Heeft u vragen over dit privacybeleid of uw gegevens? Neem dan
+              contact met ons op:
             </p>
             <ul className="list-none flex flex-col gap-1.5 pl-0">
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Bedrijf:</span>
+                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                  Bedrijf:
+                </span>
                 <span>Parashift Technologies B.V.</span>
               </li>
               {CONTACT_INFO.emails.map((email) => (
                 <li key={email} className="flex gap-2">
-                  <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">E-mail:</span>
+                  <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                    E-mail:
+                  </span>
                   <a
                     href={`mailto:${email}`}
                     className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
@@ -328,7 +350,9 @@ export default function NlPrivacyPolicyPage() {
                 </li>
               ))}
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">Telefoon:</span>
+                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                  Telefoon:
+                </span>
                 <a
                   href={phoneHref(CONTACT_INFO.phone)}
                   className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"

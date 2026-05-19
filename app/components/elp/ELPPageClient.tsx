@@ -40,7 +40,7 @@ export default function ELPPageClient({
         data={buildPageSchema(
           "/elp",
           "Electrician Landing Page Services | Growth Rocket",
-          "Electrician-focused website funnels, enquiry capture, and booking workflows by Growth Rocket."
+          "Electrician-focused website funnels, enquiry capture, and booking workflows by Growth Rocket.",
         )}
       />
       <JsonLd data={buildFaqJsonLd()} />
@@ -56,7 +56,7 @@ export default function ELPPageClient({
       <FAQ onBookClick={openBookingForm} />
 
       {relatedPosts.length > 0 && (
-        <section className="fix lg:pb-16 pb-10">
+        <section className="md:max-w-[1400px] md:mx-auto fix lg:pb-16 pb-10">
           <div className="mx-auto max-w-7xl">
             <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
               <div>

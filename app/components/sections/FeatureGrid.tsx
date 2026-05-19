@@ -132,7 +132,7 @@ export default function FeatureGrid({
       id="features"
       className="relative bg-white lg:pb-[100px] pb-[60px]"
     >
-      <div className="fix flex flex-col items-center lg:gap-[56px] gap-[28px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix flex flex-col items-center lg:gap-[56px] gap-[28px]">
         <div className="flex flex-col gap-[18px] items-center max-w-[912px] w-full">
           <Reveal>
             <span className="font-poppins font-semibold uppercase text-[13px] leading-[19.5px] tracking-[2px] text-[var(--color-violet-42)]">
