@@ -83,6 +83,16 @@ const nextConfig: NextConfig = {
         destination: "/website-for-electricians",
         permanent: true,
       },
+      {
+        source: "/nl/about",
+        destination: "/nl/over-ons",
+        permanent: true,
+      },
+      {
+        source: "/nl/about/",
+        destination: "/nl/over-ons",
+        permanent: true,
+      },
     ];
   },
 };

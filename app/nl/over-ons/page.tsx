@@ -2,14 +2,14 @@ import AboutPageClient from "@/components/about/AboutPageClient";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About Growth Rocket | Managed Websites for Local Trades",
+  title: "Over Growth Rocket | Beheerde websites voor lokale vakmensen",
   description:
-    "Growth Rocket builds and manages professional websites for electricians, plumbers, and local service businesses across the Netherlands. One fixed price",
+    "Growth Rocket bouwt en beheert professionele websites voor elektriciens, loodgieters en lokale dienstverleners in Nederland. Eén vaste prijs.",
   alternates: {
-    canonical: "https://www.getgrowthrocket.com/about",
+    canonical: "https://www.getgrowthrocket.com/nl/over-ons",
     languages: {
       en: "https://www.getgrowthrocket.com/about",
-      nl: "https://www.getgrowthrocket.com/nl/",
+      nl: "https://www.getgrowthrocket.com/nl/over-ons",
     },
   },
   robots: {
