@@ -76,14 +76,14 @@ export default function AboutIntro() {
                         className="flex gap-[8px] font-poppins text-[14px] leading-[1.5] text-[var(--color-dolphin)]"
                       >
                         <span
-                          className={`mt-[2px] inline-flex size-[17px] shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
+                          className={`mt-[5px] inline-flex size-[20px] shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
                             index === 0
-                              ? "bg-[var(--color-slate-200)] text-[var(--color-dolphin)]"
+                              ? "bg-[var(--color-red-200)] text-[var(--color-red-600)]"
                               : "bg-[var(--color-violet-42)] text-white"
                           }`}
                         >
                           {index === 0 ? (
-                            "x"
+                            "✕"
                           ) : (
                             <svg
                               width="10"

@@ -6,6 +6,7 @@ const NL_PREFIX = "/nl";
 const NL_SLUG_MAP: Record<string, string> = {
   "/website-for-electricians": "/website-voor-elektriciens",
   "/partner-network": "/partnernetwerk",
+  "/about": "/over-ons",
 };
 
 const EN_SLUG_MAP: Record<string, string> = Object.fromEntries(

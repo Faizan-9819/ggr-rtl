@@ -25,7 +25,7 @@ export const CONTACT_INFO = {
     },
     {
       label: "YouTube",
-      href: "https://youtube.com",
+      href: "https://www.youtube.com/@getgrowthrocket",
     },
     {
       label: "X / Twitter",
