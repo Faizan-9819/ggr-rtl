@@ -107,7 +107,7 @@ export default function Footer() {
               </Link>
 
               <Link
-                href="https://youtube.com"
+                href="https://www.youtube.com/@getgrowthrocket"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube"
