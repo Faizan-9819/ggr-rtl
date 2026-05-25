@@ -8,10 +8,12 @@ const NL_PREFIX = "/nl";
 const EN_TO_NL: Record<string, string> = {
   "/website-for-electricians": "/website-voor-elektriciens",
   "/partner-network": "/partnernetwerk",
+  "/about": "/over-ons",
 };
 const NL_TO_EN: Record<string, string> = {
   "/website-voor-elektriciens": "/website-for-electricians",
   "/partnernetwerk": "/partner-network",
+  "/over-ons": "/about",
 };
 
 function toNlPath(enPath: string): string {
