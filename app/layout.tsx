@@ -5,6 +5,7 @@ import {
   Bricolage_Grotesque,
   Poppins,
 } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Analytics from "./components/Analytics";
 import CookieConsent from "./components/CookieConsent";
@@ -23,6 +24,7 @@ import {
 
 const GTM_ID = "GTM-NRP9SSXD";
 const GA_ID = "G-12W07KV2LM";
+const GADS_ID = "AW-18192680995";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -91,6 +93,17 @@ export default async function RootLayout({
       className={`${inter.variable} ${jakarta.variable} ${bricolage.variable} ${poppins.variable} suppressHydrationWarning`}
     >
       <body className="antialiased" suppressHydrationWarning>
+        {/* Google Ads global site tag — unconditional so Google can verify the tag */}
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GADS_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="gads-base" strategy="afterInteractive">{`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', '${GADS_ID}');
+        `}</Script>
         <JsonLd data={buildWebsiteSchema()} />
         <JsonLd data={buildOrganizationSchema()} />
         <LanguageProvider initialLocale={initialLocale}>
