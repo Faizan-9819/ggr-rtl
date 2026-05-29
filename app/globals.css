@@ -748,3 +748,41 @@ html.lenis body {
     max-width: 100%;
   }
 }
+
+/* ── BookingForm: time slots row ── */
+.slots-row {
+  scrollbar-width: thin;
+  scrollbar-color: #7c2ba0 transparent;
+}
+.slots-row::-webkit-scrollbar {
+  height: 3px;
+}
+.slots-row::-webkit-scrollbar-track {
+  background: transparent;
+}
+.slots-row::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #5b219f 0%, #922698 100%);
+  border-radius: 999px;
+}
+.slots-row::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #7c3aed 0%, #a21caf 100%);
+}
+
+/* ── BookingForm: services list ── */
+.services-list {
+  scrollbar-width: thin;
+  scrollbar-color: #7c2ba0 transparent;
+}
+.services-list::-webkit-scrollbar {
+  width: 3px;
+}
+.services-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.services-list::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #5b219f 0%, #922698 100%);
+  border-radius: 999px;
+}
+.services-list::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #7c3aed 0%, #a21caf 100%);
+}
