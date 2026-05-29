@@ -1,6 +1,7 @@
 "use client";
 
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
+import Script from "next/script";
 import { useEffect, useState } from "react";
 import {
   COOKIE_CONSENT_EVENT,
@@ -12,6 +13,9 @@ import {
 type StoredConsent = { consent: ConsentValue; prefs: ConsentPrefs };
 
 const DEFAULT_PREFS: ConsentPrefs = { analytics: false, marketing: false, functional: false };
+
+const GADS_ID = "AW-18192680995";
+const GADS_CONVERSION = "AW-18192680995/lhYiCM_hqLQcEKOQ-eJD";
 
 function readStoredConsent(): StoredConsent {
   if (typeof document === "undefined") return { consent: "pending", prefs: DEFAULT_PREFS };
@@ -70,6 +74,44 @@ export default function Analytics({
     <>
       {prefs.analytics && <GoogleAnalytics gaId={gaId} />}
       {prefs.marketing && <GoogleTagManager gtmId={gtmId} />}
+      {prefs.marketing && (
+        <>
+          {/* Google Ads global site tag */}
+          <Script
+            src={`https://www.googletagmanager.com/gtag/js?id=${GADS_ID}`}
+            strategy="afterInteractive"
+          />
+          <Script id="gads-init" strategy="afterInteractive">{`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${GADS_ID}');
+          `}</Script>
+          {/* Lead form submission conversion event */}
+          <Script id="gads-conversion" strategy="afterInteractive">{`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('event', 'conversion', {
+              'send_to': '${GADS_CONVERSION}',
+              'value': 1.0,
+              'currency': 'INR'
+            });
+          `}</Script>
+        </>
+      )}
     </>
   );
+}
+
+/** Call this after a successful lead form submission to fire the Google Ads conversion event. */
+export function fireLeadConversion() {
+  if (typeof window === "undefined") return;
+  const w = window as typeof window & { gtag?: (...args: unknown[]) => void };
+  if (typeof w.gtag === "function") {
+    w.gtag("event", "conversion", {
+      send_to: GADS_CONVERSION,
+      value: 1.0,
+      currency: "INR",
+    });
+  }
 }

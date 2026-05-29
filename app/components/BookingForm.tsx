@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Button from "./ui/Button";
 import { lenisStop, lenisStart } from "./LenisProvider";
+import { fireLeadConversion } from "./Analytics";
 
 interface BookingFormProps {
   isOpen: boolean;
@@ -78,15 +79,14 @@ function dateFromKey(key: string): Date {
 
 function formatPrice(priceMinor?: number | null, currency?: string | null) {
   if (priceMinor == null) return null;
-  const value = priceMinor / 100;
   try {
     return new Intl.NumberFormat(undefined, {
       style: "currency",
       currency: currency ?? "EUR",
-      maximumFractionDigits: 2,
-    }).format(value);
+      maximumFractionDigits: 0,
+    }).format(priceMinor);
   } catch {
-    return `${value.toFixed(2)} ${currency ?? ""}`.trim();
+    return `${priceMinor} ${currency ?? ""}`.trim();
   }
 }
 
@@ -418,6 +418,7 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
         throw new Error(msg);
       }
 
+      fireLeadConversion();
       goTo("success");
     } catch (err: unknown) {
       const msg =
@@ -631,25 +632,6 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
             </motion.div>
           </div>
 
-          <style jsx global>{`
-            .slots-row::-webkit-scrollbar {
-              height: 3px;
-            }
-            .slots-row::-webkit-scrollbar-track {
-              background: transparent;
-            }
-            .slots-row::-webkit-scrollbar-thumb {
-              background: linear-gradient(90deg, #5b219f 0%, #922698 100%);
-              border-radius: 999px;
-            }
-            .slots-row::-webkit-scrollbar-thumb:hover {
-              background: linear-gradient(90deg, #7c3aed 0%, #a21caf 100%);
-            }
-            .slots-row {
-              scrollbar-width: thin;
-              scrollbar-color: #7c2ba0 transparent;
-            }
-          `}</style>
         </>
       )}
     </AnimatePresence>
@@ -719,7 +701,7 @@ function ServiceStep({
             })}
           </p>
 
-          <div className="grid grid-cols-1 gap-2.5">
+          <div className="services-list grid grid-cols-1 gap-2.5 overflow-y-auto max-h-[340px] -mx-1 px-1 pb-1" data-lenis-prevent>
             {services.length === 0 && (
               <div className="rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-[13px] text-slate-600">
                 {t({
