@@ -49,7 +49,7 @@ export default function Analytics({
   useEffect(() => {
     const { prefs: stored } = readStoredConsent();
     setPrefs(stored);
-    setResolved(true);
+    setResolved(true); // gate GA4 until client-side consent is read
 
     const handler = (event: Event) => {
       const detail = (event as CustomEvent<{ consent?: ConsentValue; prefs?: ConsentPrefs }>).detail;
@@ -66,12 +66,12 @@ export default function Analytics({
     return () => window.removeEventListener(COOKIE_CONSENT_EVENT, handler);
   }, []);
 
-  if (!resolved) return null;
-
   return (
     <>
-      {prefs.analytics && <GoogleAnalytics gaId={gaId} />}
-      {prefs.marketing && <GoogleTagManager gtmId={gtmId} />}
+      {/* GTM loads unconditionally — required for Google verification */}
+      <GoogleTagManager gtmId={gtmId} />
+      {/* GA4 only loads after analytics consent */}
+      {resolved && prefs.analytics && <GoogleAnalytics gaId={gaId} />}
     </>
   );
 }
