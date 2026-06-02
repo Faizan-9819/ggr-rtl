@@ -93,7 +93,16 @@ export default async function RootLayout({
       className={`${inter.variable} ${jakarta.variable} ${bricolage.variable} ${poppins.variable} suppressHydrationWarning`}
     >
       <body className="antialiased" suppressHydrationWarning>
-        {/* Google Ads global site tag — unconditional so Google can verify the tag */}
+        {/* GTM noscript fallback — must be first in body for Google verification */}
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
+        {/* Google Ads base tag — unconditional so Google can verify it */}
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GADS_ID}`}
           strategy="afterInteractive"
