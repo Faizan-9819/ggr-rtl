@@ -62,9 +62,8 @@ export default function TableOfContents({ headings }: { headings: Heading[] }) {
                         ? "font-semibold text-[var(--color-violet-42)]"
                         : "text-[var(--color-dolphin)] hover:text-[var(--color-violet-42)]",
                     ].join(" ")}
-                  >
-                    {text}
-                  </a>
+                    dangerouslySetInnerHTML={{ __html: text }}
+                  />
                 </li>
               ))}
             </ul>
