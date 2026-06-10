@@ -184,12 +184,12 @@ function HelpCard({ onBookClick }: { onBookClick?: () => void }) {
       />
       <div className="relative flex flex-col gap-[20px]">
         <p className="font-poppins text-[24px] leading-[42px] text-[#8a2591]">
-          {t({ en: "Still have questions?", nl: "Nog vragen?" })}
+          {t({ en: "Still have questions?", nl: "Heeft u nog vragen?" })}
         </p>
         <p className="font-poppins text-[16px] leading-[1.4] tracking-[0.16px] text-[var(--color-dolphin)]">
           {t({
             en: "Can’t find what you’re looking for? Reach out to our team.",
-            nl: "Kun je niet vinden wat je zoekt? Neem contact op met ons team.",
+            nl: "Staat uw vraag er niet tussen? Neem gerust contact met ons op.",
           })}
         </p>
         <Button
@@ -198,7 +198,7 @@ function HelpCard({ onBookClick }: { onBookClick?: () => void }) {
           size="lg"
           className="self-start"
         >
-          {t({ en: "Book an Appointment", nl: "Maak een afspraak" })}
+          {t({ en: "Book an Appointment", nl: "Plan een afspraak" })}
         </Button>
       </div>
     </Reveal>

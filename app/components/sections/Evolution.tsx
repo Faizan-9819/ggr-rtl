@@ -228,43 +228,46 @@ type EvolutionProps = {
 const getBeforeItems = (t: Translate) => [
   t({
     en: "Enquiries scattered across WhatsApp, email and calls",
-    nl: "Aanvragen verspreid over WhatsApp, e-mail en telefoontjes",
+    nl: "Aanvragen verspreid over WhatsApp, e-mail en telefoon",
   }),
   t({
     en: "Missed messages and forgotten follow-ups",
-    nl: "Gemiste berichten en vergeten opvolgingen",
+    nl: "Gemiste berichten en vergeten opvolging",
   }),
-  t({ en: "No structure — just noise", nl: "Geen structuur — alleen chaos" }),
+  t({
+    en: "No structure — just noise",
+    nl: "Geen centraal systeem voor klantcontacten",
+  }),
   t({
     en: "Manual back-and-forth just to set a time",
-    nl: "Heen en weer berichten sturen om een afspraak te maken",
+    nl: "Te veel tijd kwijt aan het plannen van afspraken",
   }),
   t({
     en: "Outdated website nobody maintains",
-    nl: "Verouderde website die niemand bijhoudt",
+    nl: "Een verouderde website die niemand bijhoudt",
   }),
 ];
 
 const getAfterItems = (t: Translate) => [
   t({
     en: "Every enquiry captured with the right details",
-    nl: "Elke aanvraag wordt vastgelegd met de juiste gegevens",
+    nl: "Elke aanvraag wordt vastgelegd met alle relevante gegevens",
   }),
   t({
     en: "One dashboard — see exactly what needs action",
-    nl: "Eén dashboard — zie precies wat aandacht nodig heeft",
+    nl: "Eén dashboard met direct inzicht in wat aandacht nodig heeft",
   }),
   t({
     en: "Customers book their own appointments",
-    nl: "Klanten plannen zelf hun afspraken",
+    nl: "Klanten kunnen zelf eenvoudig hun afspraken inplannen",
   }),
   t({
     en: "Professional website, always maintained",
-    nl: "Professionele website, altijd onderhouden",
+    nl: "Een professionele website. Volledig ontzorgd.",
   }),
   t({
     en: "No technical setup — we handle everything",
-    nl: "Geen technische installatie nodig — wij regelen alles",
+    nl: "Geen technische zorgen – wij regelen alles voor u",
   }),
 ];
 
@@ -402,13 +405,13 @@ export default function Evolution({
   const defaultTitleLines: [string, string] = [
     t({
       en: "Stop running your business",
-      nl: "Stop met je bedrijf runnen",
+      nl: "Beheer uw bedrijf niet langer",
     }),
-    t({ en: "from your inbox.", nl: "vanuit losse berichten." }),
+    t({ en: "from your inbox.", nl: "vanuit uw inbox" }),
   ];
   const defaultDescription = t({
     en: "Enquiries scattered across WhatsApp, email, and missed calls - brought into one clear place.",
-    nl: "Aanvragen verspreid over WhatsApp, e-mail en gemiste oproepen worden samengebracht in één duidelijk systeem.",
+    nl: "Aanvragen verspreid over WhatsApp, e-mail en gemiste oproepen worden overzichtelijk samengebracht op één centrale plek.",
   });
   const resolvedTitleLines = mainTitle
     ? mainTitle.map((line) => resolveCopy(line, t))
@@ -423,7 +426,7 @@ export default function Evolution({
       ? resolveCopy(beforeCard.title, t)
       : t({
           en: "Most small businesses live with chaos",
-          nl: "Veel kleine bedrijven werken zonder overzicht",
+          nl: "Veel MKB-bedrijven lopen omzet mis door gebrek aan overzicht.",
         }),
     items: beforeCard?.items
       ? resolveItems(beforeCard.items, t)
@@ -437,7 +440,7 @@ export default function Evolution({
       ? resolveCopy(afterCard.title, t)
       : t({
           en: "One organised place for everything",
-          nl: "Eén centrale plek voor alle aanvragen en afspraken",
+          nl: "Eén centrale plek voor alles ",
         }),
     items: afterCard?.items
       ? resolveItems(afterCard.items, t)

@@ -81,7 +81,7 @@ export default function Footer() {
             <p className="max-w-[280px] font-sans text-[13px] leading-[21.45px] text-white/55">
               {t({
                 en: "A complete business system for small businesses — website, booking, and a simple Hub to manage it all.",
-                nl: "Een compleet systeem voor kleine bedrijven — website laten maken, afspraken plannen en alles beheren vanuit één overzicht.",
+                nl: "Eén compleet systeem voor MKB-bedrijven — je website, je afspraken en alles overzichtelijk bij elkaar.",
               })}
             </p>
 
@@ -276,7 +276,7 @@ export default function Footer() {
               href={localizedHref("/terms-and-conditions", locale)}
               className="hover:text-white transition-colors"
             >
-              {t({ en: "Terms", nl: "Voorwaarden" })}
+              {t({ en: "Terms", nl: "Algemene Voorwaarden" })}
             </Link>
           </div>
         </div>

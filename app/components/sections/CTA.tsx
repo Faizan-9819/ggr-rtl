@@ -38,7 +38,7 @@ export default function CTA({ onStartClick }: { onStartClick?: () => void }) {
           <h2 className="text-center font-poppins font-bold text-[clamp(32px,5vw,48px)] leading-[1.15] tracking-[-2px] text-[#faf7ff]">
             {t({
               en: "Ready to get organised?",
-              nl: "Klaar om overzicht te krijgen?",
+              nl: "Klaar voor meer overzicht?",
             })}
           </h2>
         </Reveal>
@@ -46,7 +46,7 @@ export default function CTA({ onStartClick }: { onStartClick?: () => void }) {
           <p className="text-center font-poppins text-[16px] leading-[1.4] tracking-[0.16px] text-[#faf7ff] max-w-[810px]">
             {t({
               en: "Your website, your enquiries, and your bookings — all in one managed system. Live in 7 days. Simple as that.",
-              nl: "Je website laten maken, aanvragen ontvangen en afspraken beheren — alles in één systeem. Binnen 7 dagen online. Zo simpel is het.",
+              nl: "Uw website, aanvragen en afspraken overzichtelijk samengebracht in één systeem. Binnen 7 dagen online. Zo eenvoudig is het.",
             })}
           </p>
         </Reveal>
@@ -55,7 +55,7 @@ export default function CTA({ onStartClick }: { onStartClick?: () => void }) {
             <Button onClick={onStartClick} arrow="up-right">
               {t({
                 en: "Start now — it’s simple",
-                nl: "Start nu — zo eenvoudig is het",
+                nl: "Begin vandaag nog",
               })}
             </Button>
             <Button
@@ -67,18 +67,18 @@ export default function CTA({ onStartClick }: { onStartClick?: () => void }) {
                 }
               }}
             >
-              {t({ en: "Book an Appointment", nl: "Maak een afspraak" })}
+              {t({ en: "Book an Appointment", nl: "Plan een afspraak" })}
             </Button>
           </div>
         </Reveal>
         <Reveal delay={0.15}>
           <ul className="flex flex-wrap items-center justify-center gap-x-[20px] gap-y-[10px] pt-[4px]">
             {[
-              { en: "Live in 7 days", nl: "Binnen 7 dagen live" },
+              { en: "Live in 7 days", nl: "Binnen 7 dagen online" },
               { en: "One fixed yearly price", nl: "Eén vaste prijs per jaar" },
               {
                 en: "No technical setup",
-                nl: "Geen technische installatie nodig",
+                nl: "Geen technisch gedoe",
               },
             ].map((entry) => (
               <li key={entry.en} className="flex items-center gap-[6px]">

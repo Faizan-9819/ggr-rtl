@@ -16,27 +16,27 @@ const DEFAULT_FEATURES: Feature[] = [
     icon: "/figma/feat-1.svg",
     title: {
       en: "Professional website",
-      nl: "Professionele website voor je bedrijf",
+      nl: "Professionele website",
     },
     desc: {
       en: "Designed, built, and deployed — a site that feels made for your business.",
-      nl: "Ontworpen, gebouwd en live gezet — een website die echt bij jouw bedrijf past.",
+      nl: "Ontworpen, gebouwd en online gebracht – een professionele website die perfect aansluit bij uw bedrijf.",
     },
   },
   {
     icon: "/figma/feat-2.svg",
-    title: { en: "Enquiry capture", nl: "Aanvragen automatisch verzamelen" },
+    title: { en: "Enquiry capture", nl: "Slim aanvraagbeheer" },
     desc: {
       en: "Structured forms with the fields that matter for your service.",
-      nl: "Duidelijke formulieren met de velden die belangrijk zijn voor jouw werk.",
+      nl: "Duidelijke formulieren die precies de informatie verzamelen die u nodig heeft om klanten snel en professioneel te helpen.",
     },
   },
   {
     icon: "/figma/feat-3.svg",
-    title: { en: "Booking system", nl: "Online afspraken laten inplannen" },
+    title: { en: "Booking system", nl: "Online afsprakensysteem" },
     desc: {
       en: "Let customers pick a time — confirmed automatically, zero back-and-forth.",
-      nl: "Laat klanten zelf een tijd kiezen — automatisch bevestigd, zonder heen en weer berichten.",
+      nl: "Laat klanten zelf een geschikt moment kiezen. Afspraken worden automatisch bevestigd, zonder eindeloos heen en weer communiceren.",
     },
   },
   {
@@ -44,7 +44,7 @@ const DEFAULT_FEATURES: Feature[] = [
     title: { en: "WhatsApp connect", nl: "Direct contact via WhatsApp" },
     desc: {
       en: "A one-tap chat button for customers already using WhatsApp.",
-      nl: "Een chatknop met één tik voor klanten die al WhatsApp gebruiken.",
+      nl: "Met één klik kunnen klanten direct contact met u opnemen via WhatsApp.",
     },
   },
   {
@@ -52,45 +52,45 @@ const DEFAULT_FEATURES: Feature[] = [
     title: { en: "Growth Rocket Hub", nl: "Growth Rocket Hub" },
     desc: {
       en: "One dashboard to see every enquiry and booking at a glance.",
-      nl: "Eén dashboard om alle aanvragen en boekingen in één oogopslag te zien.",
+      nl: "Eén centraal dashboard waarin u alle aanvragen en afspraken in één oogopslag ziet.",
     },
   },
   {
     icon: "/figma/feat-6.svg",
     title: {
       en: "EU hosting + SSL",
-      nl: "Veilige hosting in Europa (AVG-proof)",
+      nl: "Veilige hosting inclusief SSL",
     },
     desc: {
       en: "Secure European hosting, GDPR-ready, encrypted out of the box.",
-      nl: "Veilige Europese hosting, AVG-proof en standaard versleuteld.",
+      nl: "Uw website wordt veilig gehost in Europa, voldoet aan de AVG en is standaard beschermd met SSL-beveiliging.",
     },
   },
   {
     icon: "/figma/feat-7.svg",
-    title: { en: "Content updates", nl: "Wij passen je website voor je aan" },
+    title: { en: "Content updates", nl: "" },
     desc: {
       en: "Send us changes, we make them. No dashboard to learn, no wait.",
-      nl: "Stuur je wijzigingen naar ons, wij regelen het. Geen dashboard om te leren, geen wachttijd.",
+      nl: "Stuur uw wijzigingen naar ons en wij voeren ze door. Geen ingewikkelde systemen en geen technische kennis nodig.",
     },
   },
   {
     icon: "/figma/feat-8.svg",
     title: {
       en: "Monthly maintenance",
-      nl: "Maandelijks onderhoud en updates",
+      nl: "Onderhoud en beveiliging",
     },
     desc: {
       en: "Updates, backups, security — handled for you every single month.",
-      nl: "Updates, back-ups en beveiliging — elke maand voor je geregeld.",
+      nl: "Updates, back-ups, beveiliging en technisch onderhoud worden maandelijks volledig voor u verzorgd.",
     },
   },
   {
     icon: "/figma/feat-9.svg",
-    title: { en: "Ticket support", nl: "Snelle ondersteuning wanneer nodig" },
+    title: { en: "Ticket support", nl: "Persoonlijke ondersteuning" },
     desc: {
       en: "Email and ticket support from people who actually know your site.",
-      nl: "Ondersteuning via e-mail en tickets door mensen die je website kennen.",
+      nl: "Ondersteuning via e-mail en tickets door specialisten die uw website kennen en snel kunnen helpen.",
     },
   },
 ];
@@ -112,18 +112,18 @@ export default function FeatureGrid({
 
   const resolvedEyebrow = eyebrow ?? {
     en: "What you get",
-    nl: "Wat je krijgt",
+    nl: "Wat u krijgt",
   };
   const resolvedHeading = heading ?? {
     line1: {
       en: "Everything your business needs.",
-      nl: "Alles wat je nodig hebt om online klanten te krijgen.",
+      nl: "Alles wat uw bedrijf nodig heeft, overzichtelijk.",
     },
     line2: { en: "In one place.", nl: "Op één plek." },
   };
   const resolvedSubheading = subheading ?? {
     en: "Nine core capabilities that come standard with every Growth Rocket plan.",
-    nl: "Negen kernfuncties die standaard bij elk Growth Rocket-pakket horen.",
+    nl: "Negen krachtige functies die standaard zijn inbegrepen bij ieder Growth Rocket-pakket.",
   };
   const resolvedFeatures = features ?? DEFAULT_FEATURES;
 
