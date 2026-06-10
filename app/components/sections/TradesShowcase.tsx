@@ -27,17 +27,17 @@ const getTrades = (t: any): Trade[] => [
     bg: "linear-gradient(135deg, #faf7ff 0%, #a78bfa 100%)",
   },
   {
-    label: t({ en: "HVAC", nl: "HVAC" }),
+    label: t({ en: "HVAC", nl: "Klimaat- en installatietechniek" }),
     image: "/figma/icons/3.svg",
     bg: "linear-gradient(135deg, #fef0dc 0%, #bae6fd 100%)",
   },
   {
-    label: t({ en: "Salons", nl: "Salons" }),
+    label: t({ en: "Salons", nl: "Schoonheidssalons" }),
     image: "/figma/icons/4.png",
     bg: "linear-gradient(135deg, #efe7fb 0%, #fbcfe8 100%)",
   },
   {
-    label: t({ en: "Consultants", nl: "Consultants" }),
+    label: t({ en: "Consultants", nl: "Adviseurs en consultants" }),
     image: "/figma/icons/5.png",
     bg: "linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)",
   },
@@ -62,17 +62,17 @@ const getTrades = (t: any): Trade[] => [
     bg: "linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)",
   },
   {
-    label: t({ en: "Solar", nl: "Zonnepanelen" }),
+    label: t({ en: "Solar", nl: "Zonnepanelenbedrijven" }),
     image: "/figma/icons/10.svg",
     bg: "linear-gradient(135deg, #faf7ff 0%, #a78bfa 100%)",
   },
   {
-    label: t({ en: "Clinics", nl: "Klinieken" }),
+    label: t({ en: "Clinics", nl: "Praktijken en klinieken" }),
     image: "/figma/icons/11.svg",
     bg: "linear-gradient(135deg, #efe7fb 0%, #fbcfe8 100%)",
   },
   {
-    label: t({ en: "And more", nl: "En meer" }),
+    label: t({ en: "And more", nl: "En nog veel meer" }),
     image: "/figma/icons/12.svg",
     bg: "linear-gradient(135deg, #f4eefe 0%, #fed7aa 100%)",
   },
@@ -112,14 +112,14 @@ function TradeBadge({
           className="flex flex-col items-center group"
         >
           {icon}
-          <span className="pt-[12px] font-sans font-semibold text-[13px] leading-[19.5px] text-[var(--color-haiti)] group-hover:text-[var(--color-violet-42)] transition-colors">
+          <span className="pt-[12px] font-sans font-semibold text-[13px] text-center leading-[19.5px] text-[var(--color-haiti)] group-hover:text-[var(--color-violet-42)] transition-colors">
             {t.label}
           </span>
         </Link>
       ) : (
         <>
           {icon}
-          <span className="pt-[12px] font-sans font-semibold text-[13px] leading-[19.5px] text-[var(--color-haiti)]">
+          <span className="pt-[12px] font-sans font-semibold text-[13px] text-center leading-[19.5px] text-[var(--color-haiti)]">
             {t.label}
           </span>
         </>
@@ -145,7 +145,7 @@ export default function TradesShowcase() {
             <span className="font-poppins font-semibold uppercase text-[13px] leading-[19.5px] tracking-[2px] text-[var(--color-violet-42)]">
               {t({
                 en: "Built for real businesses",
-                nl: "Gemaakt voor echte bedrijven",
+                nl: "Ontwikkeld voor echte ondernemers",
               })}
             </span>
           </Reveal>
@@ -155,9 +155,12 @@ export default function TradesShowcase() {
                 {t({ en: "One system.", nl: "Eén systeem." })}
               </span>
               <span className="block">
-                {t({ en: "Many kinds of ", nl: "Voor verschillende soorten " })}
+                {t({
+                  en: "Many kinds of ",
+                  nl: "voor uiteenlopende ",
+                })}
                 <span className="text-grad-brand">
-                  {t({ en: "Real Business.", nl: "bedrijven." })}
+                  {t({ en: "Real Business.", nl: "MKB-bedrijven." })}
                 </span>
               </span>
             </h2>
@@ -168,12 +171,12 @@ export default function TradesShowcase() {
           <p className="text-center font-poppins italic font-semibold text-[clamp(20px,2.4vw,28px)] leading-[36.4px] tracking-[-0.5px] text-[var(--color-haiti)] max-w-[846px]">
             {t({
               en: "From the trades floor to the treatment room —",
-              nl: "Van de werkplaats tot de behandelruimte —",
+              nl: "Van vakmensen tot dienstverleners. —",
             })}
             <br className="hidden sm:block" aria-hidden />
             {t({
               en: "Growth Rocket works the way your business actually runs.",
-              nl: "Growth Rocket werkt zoals jouw bedrijf echt werkt.",
+              nl: "Growth Rocket sluit aan op de manier waarop uw bedrijf dagelijks werkt.",
             })}
           </p>
         </Reveal>

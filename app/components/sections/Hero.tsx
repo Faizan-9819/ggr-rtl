@@ -135,7 +135,7 @@ export default function Hero({
               </span>
               {t({
                 en: "Now with booking & Hub dashboard",
-                nl: "Nu met boekingssysteem en Hub-dashboard",
+                nl: "Alles-in-één: boekingen en Hub-dashboard",
               })}
             </span>
           </div>
@@ -177,12 +177,12 @@ export default function Hero({
             <p className="mx-auto mt-[18px] max-w-[340px] text-center font-poppins text-[16px] leading-[1.4] tracking-[0.16px] text-[var(--color-dolphin)] sm:max-w-[810px]">
               {t({
                 en: "Your website, your enquiries, and your bookings — all in one managed system.",
-                nl: "Je website, je aanvragen en je boekingen — alles in één beheerd systeem voor jouw bedrijf.",
+                nl: "Je website, je aanvragen en je afspraken — overzichtelijk bij elkaar, alles in een systeem.",
               })}
               <br className="hidden sm:block" aria-hidden />
               {t({
                 en: "Built for small businesses who want simple, not complicated.",
-                nl: "Gemaakt voor kleine bedrijven die online zichtbaar willen zijn zonder ingewikkelde systemen.",
+                nl: "Speciaal ontwikkeld voor MKB-bedrijven, eenvoudig en overzichtelijk",
               })}
             </p>
           </Parallax>
@@ -198,7 +198,7 @@ export default function Hero({
               >
                 {t({
                   en: "Start now — it's simple",
-                  nl: "Start nu — zo eenvoudig is het",
+                  nl: "Begin nu — zo simpel is het",
                 })}
               </Button>
               <Button
@@ -216,11 +216,11 @@ export default function Hero({
         <Reveal delay={0.2}>
           <ul className="mt-[18px] flex flex-wrap items-center justify-center gap-x-[20px] gap-y-[10px]">
             {[
-              { en: "Live in 7 days", nl: "Binnen 7 dagen live" },
+              { en: "Live in 7 days", nl: "Binnen 7 dagen online" },
               { en: "One fixed yearly price", nl: "Eén vaste prijs per jaar" },
               {
                 en: "No technical setup",
-                nl: "Geen technische installatie nodig",
+                nl: "Geen technisch gedoe",
               },
             ].map((entry) => (
               <li key={entry.en} className="flex items-center gap-[6px]">
@@ -231,7 +231,7 @@ export default function Hero({
               </li>
             ))}
           </ul>
-        </Reveal>
+        </Reveal> 
 
         <div className="mt-[36px]">
           {/* <Parallax offset={30}> */}

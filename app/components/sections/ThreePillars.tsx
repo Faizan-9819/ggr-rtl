@@ -248,10 +248,13 @@ export default function ThreePillars() {
           <Reveal delay={0.05}>
             <h2 className="text-center font-poppins font-bold text-[clamp(32px,5vw,44px)] leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
               <span className="block">
-                {t({ en: "Three pillars.", nl: "Drie onderdelen." })}
+                {t({ en: "Three pillars.", nl: "Drie pijlers." })}
               </span>
               <span className="block text-grad-brand">
-                {t({ en: "One complete system.", nl: "Eén compleet systeem." })}
+                {t({
+                  en: "One complete system.",
+                  nl: "een geïntegreerd systeem.",
+                })}
               </span>
             </h2>
           </Reveal>
@@ -259,7 +262,7 @@ export default function ThreePillars() {
             <p className="text-center font-poppins text-[16px] leading-[1.4] tracking-[0.16px] text-[var(--color-dolphin)] max-w-[840px]">
               {t({
                 en: "A website that works for you, a way to capture every enquiry, and one place to manage it all.",
-                nl: "Een website die voor je werkt, een manier om aanvragen en boekingen vast te leggen, en één plek om alles te beheren.",
+                nl: "Een website die voor uw bedrijf werkt: elke aanvraag wordt vastgelegd en alles wordt centraal beheerd.",
               })}
             </p>
           </Reveal>
@@ -274,15 +277,18 @@ export default function ThreePillars() {
               <>
                 {t({
                   en: "Professional website,",
-                  nl: "Professionele website",
+                  nl: "Een Professionele website",
                 })}
                 <br />
-                {t({ en: "fully managed.", nl: "— volledig beheerd." })}
+                {t({
+                  en: "fully managed.",
+                  nl: "— Volledig ontzorgd.",
+                })}
               </>
             }
             body={t({
               en: "Mobile-friendly, secure, and always up to date. We build it, host it, maintain it — so you never have to worry.",
-              nl: "Mobielvriendelijk, veilig en altijd up-to-date. Wij bouwen je website, hosten deze en onderhouden alles — zonder dat jij technische kennis nodig hebt.",
+              nl: "Mobielvriendelijk, veilig en altijd actueel. Wij bouwen, hosten en onderhouden uw website, zodat u zich kunt richten op uw onderneming.",
             })}
             bg="linear-gradient(160deg, var(--color-violet-98) 0%, var(--color-violet-92) 100%)"
             borderColor="var(--color-violet-98)"
@@ -297,11 +303,11 @@ export default function ThreePillars() {
             eyebrowColor="var(--color-amber-700)"
             title={t({
               en: "Capture every request. Book every slot.",
-              nl: "Leg elke aanvraag vast. Vul elke beschikbare afspraak.",
+              nl: "Mis nooit meer een aanvraag of afspraak.",
             })}
             body={t({
               en: "Structured forms for enquiries. A simple calendar for bookings. Nothing gets lost in WhatsApp chaos.",
-              nl: "Duidelijke formulieren voor aanvragen en een eenvoudig boekingssysteem. Geen losse berichten meer via WhatsApp of e-mail.",
+              nl: "Duidelijke formulieren voor aanvragen en een overzichtelijke agenda voor afspraken. Alle aanvragen en boekingen centraal beheerd, zonder losse WhatsApp-berichten of gemiste kansen.",
             })}
             bg="linear-gradient(160deg, var(--color-amber-100) 0%, var(--color-amber-300) 100%)"
             borderColor="var(--color-amber-100)"
@@ -316,14 +322,17 @@ export default function ThreePillars() {
             eyebrowColor="var(--color-blue-700)"
             title={
               <>
-                {t({ en: "One dashboard for", nl: "Eén dashboard" })}
+                {t({
+                  en: "One dashboard for",
+                  nl: "Alles overzichtelijk in .",
+                })}
                 <br />
-                {t({ en: "everything.", nl: "voor alles." })}
+                {t({ en: "everything.", nl: "één dashboard." })}
               </>
             }
             body={t({
               en: "The Growth Rocket Hub brings every enquiry and booking into one organised view. Nothing falls through the cracks.",
-              nl: "De Growth Rocket Hub brengt alle aanvragen en boekingen samen in één overzicht. Zo houd je controle over je werk en je planning.",
+              nl: "De Growth Rocket Hub brengt al je aanvragen en afspraken samen in één overzicht. Zo houd je grip op je werk en je planning.",
             })}
             bg="linear-gradient(160deg, var(--color-blue-100) 0%, var(--color-blue-150) 100%)"
             borderColor="var(--color-blue-100)"

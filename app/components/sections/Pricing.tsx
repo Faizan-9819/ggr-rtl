@@ -35,7 +35,7 @@ const getPlans = (t: any): Plan[] => [
     eyebrowColor: "var(--color-violet-42)",
     desc: t({
       en: "Get online fast with a professional one-page website.",
-      nl: "Snel online met een professionele one-page website.",
+      nl: "Snel online met een professionele one-pager.",
     }),
     price: "€249",
     priceColor: "#263040",
@@ -50,14 +50,14 @@ const getPlans = (t: any): Plan[] => [
     features: [
       t({
         en: "1-page professional website",
-        nl: "Professionele one-page website",
+        nl: "Professionele one-pager",
       }),
       t({
         en: "WhatsApp enquiry connect",
         nl: "WhatsApp-koppeling voor aanvragen",
       }),
       t({ en: "Secure EU hosting + SSL", nl: "Veilige EU-hosting + SSL" }),
-      t({ en: "GDPR-compliant setup", nl: "AVG-proof installatie" }),
+      t({ en: "GDPR-compliant setup", nl: "Volledig AVG-conform ingericht" }),
       t({ en: "Monthly maintenance", nl: "Maandelijks onderhoud" }),
     ],
     button: t({ en: "Get started", nl: "Aan de slag" }),
@@ -70,7 +70,7 @@ const getPlans = (t: any): Plan[] => [
     eyebrowColor: "var(--color-kournikova)",
     desc: t({
       en: "Everything you need to capture and manage enquiries.",
-      nl: "Alles wat je nodig hebt om aanvragen te ontvangen en te beheren.",
+      nl: "Alles wat u nodig heeft om aanvragen te ontvangen en eenvoudig op te volgen.",
     }),
     price: "€490",
     priceColor: "#ffffff",
@@ -83,39 +83,45 @@ const getPlans = (t: any): Plan[] => [
     checkColor: "var(--color-amber-200)",
     textColor: "#d1d5db",
     features: [
-      t({ en: "Everything in Basic +", nl: "Alles uit Basis +" }),
-      t({ en: "Up to 8-page website", nl: "Tot 8 pagina’s website" }),
+      t({ en: "Everything in Basic +", nl: "Alles uit Basis, plus:" }),
+      t({ en: "Up to 8-page website", nl: "Website tot 8 pagina's" }),
       t({
         en: "Booking & appointment system",
-        nl: "Boekings- en afsprakensysteem",
+        nl: "Online boekings- en afsprakensysteem",
       }),
       t({
         en: "Growth Rocket Hub dashboard",
         nl: "Growth Rocket Hub-dashboard",
       }),
-      t({ en: "30-sec intro video", nl: "Introvideo van 30 seconden" }),
+      t({
+        en: "30-sec intro video",
+        nl: "Professionele introductievideo van 30 seconden",
+      }),
       t({
         en: "Free .com domain (1st year)",
-        nl: "Gratis .com domein (1e jaar)",
+        nl: "Gratis .com-domein in het eerste jaar",
       }),
     ],
-    button: t({ en: "Start with Pro", nl: "Start met Pro" }),
+    button: t({ en: "Start with Pro", nl: "Kies voor Pro" }),
     buttonVariant: "filled-white",
     cardBg: "#160e30",
     cardBorder: "#160e30",
     recommended: true,
-    recommendedLabel: t({ en: "Recommended", nl: "Aanbevolen" }),
+    recommendedLabel: t({ en: "Recommended", nl: "Meest gekozen" }),
   },
   {
-    eyebrow: t({ en: "Custom", nl: "Op maat" }),
+    eyebrow: t({ en: "Custom", nl: "MAATWERK" }),
     eyebrowColor: "var(--color-violet-42)",
     desc: t({
       en: "Bespoke design and advanced features, built around you.",
-      nl: "Maatwerk design en geavanceerde functies, afgestemd op jouw bedrijf.",
+      nl: "Volledig maatwerk, afgestemd op uw bedrijf en wensen.",
     }),
     price: t({ en: "Bespoke", nl: "Maatwerk" }),
     priceColor: "#263040",
-    period: t({ en: "based on scope", nl: "op basis van de scope" }),
+    period: t({
+      en: "based on scope",
+      nl: "op basis van uw wensen en projectomvang",
+    }),
     periodColor: "var(--color-dolphin)",
     divider: "var(--color-slate-200)",
     checkBg: "#efe7fb",
@@ -123,11 +129,17 @@ const getPlans = (t: any): Plan[] => [
     textColor: "var(--color-dolphin)",
     features: [
       t({ en: "Everything in Pro", nl: "Alles uit Pro" }),
-      t({ en: "Fully custom design", nl: "Volledig maatwerk design" }),
-      t({ en: "Flexible structure", nl: "Flexibele structuur" }),
-      t({ en: "Dedicated project lead", nl: "Vaste projectverantwoordelijke" }),
+      t({ en: "Fully custom design", nl: "Uniek ontwerp op maat" }),
+      t({
+        en: "Flexible structure",
+        nl: "Flexibele opbouw en functionaliteiten",
+      }),
+      t({
+        en: "Dedicated project lead",
+        nl: "Vast aanspreekpunt voor uw project",
+      }),
     ],
-    button: t({ en: "Get a quote", nl: "Offerte aanvragen" }),
+    button: t({ en: "Get a quote", nl: "Vraag een offerte aan" }),
     buttonVariant: "outline-violet",
     cardBg: "#ffffff",
     cardBorder: "var(--color-slate-200)",
@@ -473,7 +485,7 @@ export default function Pricing({
               <p className="text-center font-poppins text-[16px] leading-[1.4] tracking-[0.16px] text-[var(--color-dolphin)]">
                 {t({
                   en: "No setup fees. No monthly bills. No hidden charges. One fixed amount per year.",
-                  nl: "Geen opstartkosten, geen maandelijkse kosten en geen verborgen tarieven.",
+                  nl: "Geen opstartkosten, geen maandlasten en geen verborgen kosten.",
                 })}
               </p>
             </Parallax>
