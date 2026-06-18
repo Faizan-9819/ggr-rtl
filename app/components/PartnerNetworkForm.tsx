@@ -21,9 +21,14 @@ const INITIAL = {
   business: "",
   partnerType: "",
   about: "",
+  _hp: "",
 };
 
-export default function PartnerNetworkForm({ onClose }: { onClose?: () => void }) {
+export default function PartnerNetworkForm({
+  onClose,
+}: {
+  onClose?: () => void;
+}) {
   const [formData, setFormData] = useState(INITIAL);
   const [emailError, setEmailError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -48,6 +53,7 @@ export default function PartnerNetworkForm({ onClose }: { onClose?: () => void }
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (formData._hp) return;
     if (!validateEmail(formData.email)) return;
 
     setIsSubmitting(true);
@@ -98,6 +104,25 @@ export default function PartnerNetworkForm({ onClose }: { onClose?: () => void }
 
   return (
     <form className="space-y-2" onSubmit={handleSubmit}>
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          left: "-9999px",
+          width: 0,
+          height: 0,
+          overflow: "hidden",
+        }}
+      >
+        <input
+          type="text"
+          name="_hp"
+          tabIndex={-1}
+          autoComplete="off"
+          value={formData._hp}
+          onChange={handleChange}
+        />
+      </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
         {/* Full name */}
         <div className="space-y-1.5">
@@ -252,7 +277,7 @@ export default function PartnerNetworkForm({ onClose }: { onClose?: () => void }
             Submitting...
           </span>
         ) : (
-          "Submit interest"
+          "Submit Interest"
         )}
       </Button>
     </form>

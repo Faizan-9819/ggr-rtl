@@ -37,8 +37,8 @@ export default function CTA() {
         <Reveal>
           <h2 className="text-center font-poppins font-bold text-[clamp(32px,5vw,44px)] leading-[1.15] tracking-[-2px] text-[#faf7ff]">
             {t({
-              en: "From €490/year — Everything for Electricians in one simple system.",
-              nl: "Vanaf €490/jaar — Alles voor elektriciens in één eenvoudig systeem.",
+              en: "From €690/year — Everything for Electricians in one simple system.",
+              nl: "Vanaf €690/jaar — Alles voor elektriciens in één eenvoudig systeem.",
             })}
           </h2>
         </Reveal>

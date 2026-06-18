@@ -73,6 +73,7 @@ const INITIAL_FORM_DATA = {
   hasWebsite: "No",
   websiteUrl: "",
   message: "",
+  _hp: "",
 };
 
 const INITIAL_FIELD_ERRORS = {
@@ -140,6 +141,8 @@ export default function LeadEnquiryForm({
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+
+    if (formData._hp) return;
 
     const isPhoneValid = validateField("phone", formData.phone);
     const isEmailValid = validateField("email", formData.email);
@@ -229,6 +232,16 @@ export default function LeadEnquiryForm({
       className={["space-y-2", className].filter(Boolean).join(" ")}
       onSubmit={handleSubmit}
     >
+      <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 0, height: 0, overflow: "hidden" }}>
+        <input
+          type="text"
+          name="_hp"
+          tabIndex={-1}
+          autoComplete="off"
+          value={formData._hp}
+          onChange={handleInputChange}
+        />
+      </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
         <div className="space-y-1.5">
           <label
