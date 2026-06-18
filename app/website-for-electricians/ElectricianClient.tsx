@@ -119,7 +119,7 @@ export default function ElectricianClient({ posts }: Props) {
       <LocaleMeta
         title={{
           en: "Website for Electricians — Built & Managed for You | Growth Rocket",
-          nl: "Website voor Elektriciens — All-in vanaf €490/jaar | Growth Rocket",
+          nl: "Website voor Elektriciens — All-in vanaf €690/jaar | Growth Rocket",
         }}
         description={{
           en: "A professional website for your electrical business. Built, hosted and managed for you — fixed yearly price, live in 7 days.",

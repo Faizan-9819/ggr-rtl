@@ -171,6 +171,7 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState("");
+  const [honeypot, setHoneypot] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -248,6 +249,7 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
       setEmail("");
       setPhone("");
       setNotes("");
+      setHoneypot("");
       setSubmitError(null);
       setSubmitting(false);
       setSettingsError(null);
@@ -380,6 +382,7 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
 
   const handleSubmit = useCallback(async () => {
     if (!serviceId || !selectedSlot || !name.trim()) return;
+    if (honeypot) return;
     setSubmitting(true);
     setSubmitError(null);
 
@@ -429,7 +432,7 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
     } finally {
       setSubmitting(false);
     }
-  }, [serviceId, selectedSlot, name, email, phone, notes, goTo]);
+  }, [serviceId, selectedSlot, name, email, phone, notes, honeypot, goTo]);
 
   const stepNumber: Record<Step, number> = {
     service: 1,
@@ -609,6 +612,8 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
                         setPhone={setPhone}
                         notes={notes}
                         setNotes={setNotes}
+                        honeypot={honeypot}
+                        setHoneypot={setHoneypot}
                         onBack={() => goTo("slot")}
                         onSubmit={handleSubmit}
                         submitting={submitting}
@@ -1194,6 +1199,8 @@ function DetailsStep({
   setPhone,
   notes,
   setNotes,
+  honeypot,
+  setHoneypot,
   onBack,
   onSubmit,
   submitting,
@@ -1209,6 +1216,8 @@ function DetailsStep({
   setPhone: (v: string) => void;
   notes: string;
   setNotes: (v: string) => void;
+  honeypot: string;
+  setHoneypot: (v: string) => void;
   onBack: () => void;
   onSubmit: () => void;
   submitting: boolean;
@@ -1265,6 +1274,16 @@ function DetailsStep({
       }}
       className="flex flex-col gap-4 flex-1"
     >
+      <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 0, height: 0, overflow: "hidden" }}>
+        <input
+          type="text"
+          name="_hp"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
       {service && slot && (
         <div className="flex items-center gap-2.5 rounded-xl bg-[var(--color-violet-98)]/60 border border-[var(--color-violet-92)] px-3 py-2.5">
           <span

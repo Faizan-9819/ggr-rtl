@@ -5,7 +5,7 @@ import ElectricianClient from "@/app/website-for-electricians/ElectricianClient"
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Website voor Elektriciens — All-in vanaf €490/jaar | Growth Rocket",
+  title: "Website voor Elektriciens — All-in vanaf €690/jaar | Growth Rocket",
   description:
     "Een professionele website voor uw elektriciensbedrijf. Gebouwd, gehost en beheerd voor u — vaste jaarprijs, live in 7 dagen.",
   alternates: {

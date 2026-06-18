@@ -173,16 +173,16 @@ export default function Footer() {
               {col.heading.en === "Contact" && (
                 <ul className="flex flex-col gap-[7px] pt-[2px]">
                   <li>
-                    <a
-                      href={`https://maps.google.com/?q=${encodeURIComponent(
-                        [
-                          CONTACT_INFO.company,
-                          ...CONTACT_INFO.addressLines,
-                        ].join(", "),
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-start gap-2 font-sans text-[13px] leading-[19.5px] text-white/50 hover:text-white transition-colors"
+                    <p
+                      // href={`https://maps.google.com/?q=${encodeURIComponent(
+                      //   [
+                      //     CONTACT_INFO.company,
+                      //     ...CONTACT_INFO.addressLines,
+                      //   ].join(", "),
+                      // )}`}
+                      // target="_blank"
+                      // rel="noopener noreferrer"
+                      className="flex items-start gap-2 font-sans text-[13px] leading-[19.5px] text-white/50"
                     >
                       <MapPin
                         size={14}
@@ -198,7 +198,7 @@ export default function Footer() {
                           </span>
                         ))}
                       </div>
-                    </a>
+                    </p>
                   </li>
                   {CONTACT_INFO.emails.map((email) => (
                     <li key={email}>
@@ -221,13 +221,13 @@ export default function Footer() {
                     </a>
                   </li>
                   <li>
-                    <a
-                      href={phoneHref(CONTACT_INFO.phone)}
-                      className="flex items-center gap-2 font-sans text-[13px] leading-[19.5px] text-white/50 hover:text-white transition-colors"
+                    <p
+                      // href={phoneHref(CONTACT_INFO.phone)}
+                      className="flex items-center gap-2 font-sans text-[13px] leading-[19.5px] text-white/50"
                     >
                       {/* <Phone size={14} aria-hidden="true" /> */}
                       <span>{CONTACT_INFO.kvkno}</span>
-                    </a>
+                    </p>
                   </li>
                 </ul>
               )}
