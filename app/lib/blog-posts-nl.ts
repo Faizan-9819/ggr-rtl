@@ -89,60 +89,100 @@ function mapPost(post: WordPressPost): BlogPost {
   };
 }
 
-export async function getNlBlogPosts(maxPages = 50): Promise<BlogPost[]> {
-  process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
+async function fetchWithRetry(url: string, options: RequestInit, retries = 2, delay = 1000): Promise<Response> {
   try {
-    const firstRes = await fetch(
-      `${WORDPRESS_API_BASE}/posts?per_page=100&page=1&_embed=1`,
-      {
-        headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
-        next: { revalidate: 3600 },
-      },
-    );
-
-    if (!firstRes.ok) return [];
-
-    const totalPages = Math.min(
-      Number(firstRes.headers.get("x-wp-totalpages") ?? "1"),
-      maxPages,
-    );
-    const all: WordPressPost[] = await firstRes.json();
-
-    if (totalPages > 1) {
-      const promises = [];
-      for (let page = 2; page <= totalPages; page++) {
-        promises.push(
-          fetch(
-            `${WORDPRESS_API_BASE}/posts?per_page=100&page=${page}&_embed=1`,
-            {
-              headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
-              next: { revalidate: 3600 },
-            },
-          )
-            .then((res) => (res.ok ? (res.json() as Promise<WordPressPost[]>) : []))
-            .catch((err) => {
-              console.error(`getNlBlogPosts: Error fetching page ${page}:`, err);
-              return [] as WordPressPost[];
-            }),
-        );
-      }
-      const pagesData = await Promise.all(promises);
-      for (const data of pagesData) {
-        all.push(...data);
-      }
+    const res = await fetch(url, options);
+    if (!res.ok && retries > 0) {
+      await new Promise((resolve) => setTimeout(resolve, delay));
+      return fetchWithRetry(url, options, retries - 1, delay * 2);
     }
-
-    return all.map(mapPost);
+    return res;
   } catch (err) {
-    console.error("getNlBlogPosts: WordPress API unavailable:", err);
-    return [];
+    if (retries > 0) {
+      await new Promise((resolve) => setTimeout(resolve, delay));
+      return fetchWithRetry(url, options, retries - 1, delay * 2);
+    }
+    throw err;
   }
+}
+
+// Module-level caches to avoid hitting the WordPress API repeatedly during build/page compilation
+let cachedPosts: BlogPost[] | null = null;
+let postsFetchPromise: Promise<BlogPost[]> | null = null;
+
+export async function getNlBlogPosts(maxPages = 50): Promise<BlogPost[]> {
+  // If full cache exists, return it (sliced if requesting page 1)
+  if (cachedPosts) {
+    return maxPages === 1 ? cachedPosts.slice(0, 100) : cachedPosts;
+  }
+  // If fetching is already in progress, wait for it
+  if (postsFetchPromise) {
+    const posts = await postsFetchPromise;
+    return maxPages === 1 ? posts.slice(0, 100) : posts;
+  }
+
+  process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
+
+  postsFetchPromise = (async () => {
+    try {
+      const firstRes = await fetchWithRetry(
+        `${WORDPRESS_API_BASE}/posts?per_page=100&page=1&_embed=1`,
+        {
+          headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
+          next: { revalidate: 3600 },
+        },
+      );
+
+      if (!firstRes.ok) return [];
+
+      const totalPages = Math.min(
+        Number(firstRes.headers.get("x-wp-totalpages") ?? "1"),
+        50, // Always load all up to 50 internally to populate cache fully
+      );
+      const all: WordPressPost[] = await firstRes.json();
+
+      if (totalPages > 1) {
+        const promises = [];
+        for (let page = 2; page <= totalPages; page++) {
+          promises.push(
+            fetchWithRetry(
+              `${WORDPRESS_API_BASE}/posts?per_page=100&page=${page}&_embed=1`,
+              {
+                headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
+                next: { revalidate: 3600 },
+              },
+            )
+              .then((res) => (res.ok ? (res.json() as Promise<WordPressPost[]>) : []))
+              .catch((err) => {
+                console.error(`getNlBlogPosts: Error fetching page ${page}:`, err);
+                return [] as WordPressPost[];
+              }),
+          );
+        }
+        const pagesData = await Promise.all(promises);
+        for (const data of pagesData) {
+          all.push(...data);
+        }
+      }
+
+      const mapped = all.map(mapPost);
+      cachedPosts = mapped;
+      return mapped;
+    } catch (err) {
+      console.error("getNlBlogPosts: WordPress API unavailable:", err);
+      postsFetchPromise = null; // Reset promise so next caller can retry
+      return [];
+    }
+  })();
+
+  const posts = await postsFetchPromise;
+  return maxPages === 1 ? posts.slice(0, 100) : posts;
 }
 
 export async function getNlBlogPostBySlug(slug: string): Promise<BlogPost | null> {
   process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
   try {
-    const res = await fetch(
+    const res = await fetchWithRetry(
       `${WORDPRESS_API_BASE}/posts?slug=${slug}&_embed=1`,
       {
         headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
