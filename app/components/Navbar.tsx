@@ -1,12 +1,8 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import {
-  motion,
-  AnimatePresence,
-  useScroll,
-  useMotionValueEvent,
-} from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useLenis } from "lenis/react";
 import LanguageToggle from "../i18n/LanguageToggle";
 import Button from "./ui/Button";
 
@@ -72,10 +68,12 @@ export default function Navbar() {
   const LINKS = getLinks(t, locale);
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const { scrollY } = useScroll();
+  const previousScrollY = useRef(0);
 
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    const previous = scrollY.getPrevious() ?? 0;
+  useLenis((lenis) => {
+    const latest = lenis.scroll;
+    const previous = previousScrollY.current;
+    previousScrollY.current = latest;
     if (latest > previous && latest > 150) {
       setHidden(true);
     } else {

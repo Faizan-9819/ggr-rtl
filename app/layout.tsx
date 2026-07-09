@@ -7,6 +7,7 @@ import {
 } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import "lenis/dist/lenis.css";
 import Analytics from "./components/Analytics";
 import CookieConsent from "./components/CookieConsent";
 import JsonLd from "./components/JsonLd";
