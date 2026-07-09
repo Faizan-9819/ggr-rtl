@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { useInView, useReducedMotion, animate } from "framer-motion";
 
 type Props = {
   to: number;
@@ -10,8 +10,6 @@ type Props = {
   duration?: number;
   className?: string;
 };
-
-const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
 export default function CountUp({
   to,
@@ -23,26 +21,26 @@ export default function CountUp({
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
   const reduced = useReducedMotion();
-  const [value, setValue] = useState(reduced ? to : 0);
 
   useEffect(() => {
-    if (!inView || reduced) return;
-    const start = performance.now();
-    let raf = 0;
-    const tick = (now: number) => {
-      const progress = Math.min((now - start) / (duration * 1000), 1);
-      setValue(Math.round(easeOutCubic(progress) * to));
-      if (progress < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, reduced, to, duration]);
+    const el = ref.current;
+    if (!el) return;
 
-  return (
-    <span ref={ref} className={className}>
-      {prefix}
-      {value.toLocaleString("en-US")}
-      {suffix}
-    </span>
-  );
+    if (!inView || reduced) {
+      el.textContent = `${prefix}${to.toLocaleString("en-US")}${suffix}`;
+      return;
+    }
+
+    const controls = animate(0, to, {
+      duration,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate(value) {
+        el.textContent = `${prefix}${Math.round(value).toLocaleString("en-US")}${suffix}`;
+      },
+    });
+
+    return () => controls.stop();
+  }, [inView, reduced, to, duration, prefix, suffix]);
+
+  return <span ref={ref} className={className} />;
 }
