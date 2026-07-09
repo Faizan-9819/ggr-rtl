@@ -172,7 +172,7 @@ function mapWordPressPost(post: WordPressPost): BlogPost {
   };
 }
 
-export async function getAllBlogPosts(): Promise<BlogPost[]> {
+export async function getAllBlogPosts(maxPages = 50): Promise<BlogPost[]> {
   // Cloudways uses a self-signed cert — must be set at runtime, not just build time
   process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
   try {
@@ -188,21 +188,32 @@ export async function getAllBlogPosts(): Promise<BlogPost[]> {
 
     const totalPages = Math.min(
       Number(firstRes.headers.get("x-wp-totalpages") ?? "1"),
-      50,
+      maxPages,
     );
     const all: WordPressPost[] = await firstRes.json();
 
-    for (let page = 2; page <= totalPages; page++) {
-      const res = await fetch(
-        `${WORDPRESS_API_BASE}/posts?per_page=100&page=${page}&_embed=1`,
-        {
-          headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
-          next: { revalidate: 3600 },
-        },
-      );
-      if (!res.ok) break;
-      const data: WordPressPost[] = await res.json();
-      all.push(...data);
+    if (totalPages > 1) {
+      const promises = [];
+      for (let page = 2; page <= totalPages; page++) {
+        promises.push(
+          fetch(
+            `${WORDPRESS_API_BASE}/posts?per_page=100&page=${page}&_embed=1`,
+            {
+              headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
+              next: { revalidate: 3600 },
+            },
+          )
+            .then((res) => (res.ok ? (res.json() as Promise<WordPressPost[]>) : []))
+            .catch((err) => {
+              console.error(`getAllBlogPosts: Error fetching page ${page}:`, err);
+              return [] as WordPressPost[];
+            }),
+        );
+      }
+      const pagesData = await Promise.all(promises);
+      for (const data of pagesData) {
+        all.push(...data);
+      }
     }
 
     return all.map(mapWordPressPost);
@@ -233,6 +244,6 @@ export async function getBlogPostBySlug(slug: string): Promise<BlogPost | null> 
 }
 
 export async function getRelatedBlogPosts(slug: string, limit = 6): Promise<BlogPost[]> {
-  const posts = await getAllBlogPosts();
+  const posts = await getAllBlogPosts(1);
   return posts.filter((p) => p.slug !== slug).slice(0, limit);
 }
