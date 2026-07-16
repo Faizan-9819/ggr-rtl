@@ -10,7 +10,7 @@ import Pricing from "../components/sections/Pricing";
 import TradesShowcase from "../components/sections/TradesShowcase";
 import CTA from "../components/sections/CTA";
 import FAQ from "../components/sections/FAQ";
-import FloatingBlobs from "../components/FloatingBlobs";
+// import FloatingBlobs from "../components/FloatingBlobs"; // disabled: causes scroll lag
 import JsonLd from "../components/JsonLd";
 import { buildFaqJsonLd, HOME_FAQS } from "../lib/faqs";
 import { buildPageSchema } from "../lib/seo";
@@ -55,7 +55,7 @@ export default function NlHomeClient() {
           nl: "Een professionele website voor uw bedrijf — gebouwd, gehost en beheerd voor u. Vaste jaarprijs, live in 7 dagen. Bekijk hoe het werkt.",
         }}
       />
-      <FloatingBlobs />
+      {/* <FloatingBlobs /> */}
       <Hero onStartClick={openLeadForm} onBookClick={openBookingForm} />
       <ThreePillars />
       <Evolution />

@@ -16,7 +16,7 @@ import StickyActions from "./components/StickyActions";
 import Navbar from "./components/Navbar";
 import Footer from "./components/sections/Footer";
 import { LanguageProvider } from "./i18n/LanguageProvider";
-import { detectInitialLocale } from "./i18n/detect";
+import { DEFAULT_LOCALE } from "./i18n/config";
 import {
   buildOrganizationSchema,
   buildWebsiteSchema,
@@ -81,12 +81,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const initialLocale = await detectInitialLocale();
+  const initialLocale = DEFAULT_LOCALE;
 
   return (
     <html

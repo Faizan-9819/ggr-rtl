@@ -25,7 +25,7 @@ import {
 
 import { extractHeadings } from "../../../lib/extract-headings";
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;

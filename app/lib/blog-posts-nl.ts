@@ -129,7 +129,7 @@ export async function getNlBlogPosts(maxPages = 50): Promise<BlogPost[]> {
         `${WORDPRESS_API_BASE}/posts?per_page=100&page=1&_embed=1`,
         {
           headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
-          next: { revalidate: 3600 },
+          next: { revalidate: 60 },
         },
       );
 
@@ -149,7 +149,7 @@ export async function getNlBlogPosts(maxPages = 50): Promise<BlogPost[]> {
               `${WORDPRESS_API_BASE}/posts?per_page=100&page=${page}&_embed=1`,
               {
                 headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
-                next: { revalidate: 3600 },
+                next: { revalidate: 60 },
               },
             )
               .then((res) => (res.ok ? (res.json() as Promise<WordPressPost[]>) : []))
@@ -186,7 +186,7 @@ export async function getNlBlogPostBySlug(slug: string): Promise<BlogPost | null
       `${WORDPRESS_API_BASE}/posts?slug=${slug}&_embed=1`,
       {
         headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
-        next: { revalidate: 3600 },
+        next: { revalidate: 60 },
       },
     );
     if (!res.ok) return null;
