@@ -1,7 +1,7 @@
 "use client";
 
 import type { BlogPost } from "../../lib/blog-posts";
-import FloatingBlobs from "../FloatingBlobs";
+// import FloatingBlobs from "../FloatingBlobs"; // disabled: causes scroll lag
 import JsonLd from "../JsonLd";
 import CTA from "../sections/CTA";
 import Evolution from "../sections/Evolution";
@@ -44,7 +44,7 @@ export default function ELPPageClient({
         )}
       />
       <JsonLd data={buildFaqJsonLd()} />
-      <FloatingBlobs />
+      {/* <FloatingBlobs /> */}
       <HeroELP onStartClick={openLeadForm} onBookClick={openBookingForm} />
       <BuiltForElectricians />
       <ThreePillars />

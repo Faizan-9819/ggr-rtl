@@ -6,7 +6,7 @@ import Pricing from "../components/sections/Pricing";
 // import TradesShowcase from "../components/sections/TradesShowcase";
 import CTA from "../components/sections/CTA";
 import FAQ from "../components/sections/FAQ";
-import FloatingBlobs from "../components/FloatingBlobs";
+// import FloatingBlobs from "../components/FloatingBlobs"; // disabled: causes scroll lag
 import JsonLd from "../components/JsonLd";
 import { buildFaqJsonLd } from "../lib/faqs";
 import { buildPageSchema } from "../lib/seo";
@@ -127,7 +127,7 @@ export default function ElectricianClient({ posts }: Props) {
         }}
       />
       <JsonLd data={buildFaqJsonLd()} />
-      <FloatingBlobs />
+      {/* <FloatingBlobs /> */}
       {/* <Hero onStartClick={openLeadForm} onBookClick={openBookingForm} /> */}
       <ElectricHero onStartClick={openLeadForm} onBookClick={openBookingForm} />
       <PillarSec />

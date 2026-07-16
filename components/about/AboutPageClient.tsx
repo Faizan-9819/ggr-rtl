@@ -1,6 +1,6 @@
 "use client";
 
-import FloatingBlobs from "@/app/components/FloatingBlobs";
+// import FloatingBlobs from "@/app/components/FloatingBlobs"; // disabled: causes scroll lag
 import AboutCTA from "./AboutCTA";
 import AboutEurope from "./AboutEurope";
 import AboutHero from "./AboutHero";
@@ -12,7 +12,7 @@ import AboutRoadmap from "./AboutRoadmap";
 export default function AboutPageClient() {
   return (
     <main>
-      <FloatingBlobs />
+      {/* <FloatingBlobs /> */}
       <AboutHero />
       <AboutIntro />
       <AboutPurpose />
