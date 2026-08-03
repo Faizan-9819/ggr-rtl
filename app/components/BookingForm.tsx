@@ -20,6 +20,7 @@ type Service = {
   priceMinor?: number | null;
   currencyCode?: string | null;
   isActive: boolean;
+  isConsultation?: boolean;
 };
 
 type Settings = {
@@ -381,8 +382,20 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
   );
 
   const handleSubmit = useCallback(async () => {
-    if (!serviceId || !selectedSlot || !name.trim()) return;
-    if (honeypot) return;
+    if (!serviceId || !selectedSlot || !name.trim()) {
+      setSubmitError(
+        t({
+          en: "Please choose a service, a time, and enter your name before submitting.",
+          nl: "Kies een dienst, een tijd en vul je naam in voordat je verzendt.",
+        }),
+      );
+      return;
+    }
+    if (honeypot) {
+      // Spam bots fill hidden fields; pretend success so they don't learn to skip it.
+      goTo("success");
+      return;
+    }
     setSubmitting(true);
     setSubmitError(null);
 
@@ -717,7 +730,9 @@ function ServiceStep({
             )}
             {services.map((s) => {
               const active = s.id === serviceId;
-              const price = formatPrice(s.priceMinor, s.currencyCode);
+              const price = s.isConsultation
+                ? null
+                : formatPrice(s.priceMinor, s.currencyCode);
               return (
                 <button
                   type="button"
@@ -1274,10 +1289,10 @@ function DetailsStep({
       }}
       className="flex flex-col gap-4 flex-1"
     >
-      <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 0, height: 0, overflow: "hidden" }}>
+      <div aria-hidden="true" style={{ display: "none" }}>
         <input
           type="text"
-          name="_hp"
+          name="booking-note-field"
           tabIndex={-1}
           autoComplete="off"
           value={honeypot}

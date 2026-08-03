@@ -232,10 +232,10 @@ export default function LeadEnquiryForm({
       className={["space-y-2", className].filter(Boolean).join(" ")}
       onSubmit={handleSubmit}
     >
-      <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 0, height: 0, overflow: "hidden" }}>
+      <div aria-hidden="true" style={{ display: "none" }}>
         <input
           type="text"
-          name="_hp"
+          name="enquiry-note-field"
           tabIndex={-1}
           autoComplete="off"
           value={formData._hp}
