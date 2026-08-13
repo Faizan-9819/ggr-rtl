@@ -1,0 +1,187 @@
+/* Generated from Figma Variables. First mode = :root default.
+   FLOAT tokens are unitless — multiply by 1px in calc() where a length is needed. */
+
+:root {
+  --color-azure-20: rgb(38,48,64); /* @kind color */
+  --color-azure-27: rgb(51,65,85); /* @kind color */
+  --color-azure-33: rgb(30,58,138); /* @kind color */
+  --color-azure-35: rgb(71,85,105); /* @kind color */
+  --color-azure-47: rgb(100,116,139); /* @kind color */
+  --color-azure-84: rgb(209,213,219); /* @kind color */
+  --color-azure-86: rgb(186,230,253); /* @kind color */
+  --color-black-10: rgba(0,0,0,0.1); /* @kind color */
+  --color-blue-12: rgb(22,14,48); /* @kind color */
+  --color-blue-40: rgb(30,64,175); /* @kind color */
+  --color-blue-7: rgb(14,11,26); /* @kind color */
+  --color-grey-46: rgb(107,114,128); /* @kind color */
+  --color-grey-91-2: rgb(229,213,250); /* @kind color */
+  --color-grey-91: rgb(226,232,240); /* @kind color */
+  --color-grey-92: rgb(231,225,245); /* @kind color */
+  --color-grey-93: rgb(230,246,236); /* @kind color */
+  --color-grey-94: rgb(255,239,224); /* @kind color */
+  --color-grey-95: rgb(230,238,254); /* @kind color */
+  --color-grey-97: rgb(247,244,252); /* @kind color */
+  --color-orange-31: rgb(146,64,14); /* @kind color */
+  --color-orange-37: rgb(180,83,9); /* @kind color */
+  --color-orange-40: rgb(180,76,26); /* @kind color */
+  --color-orange-50: rgb(245,158,11); /* @kind color */
+  --color-orange-83: rgb(254,215,170); /* @kind color */
+  --color-red-20: rgb(75,28,28); /* @kind color */
+  --color-red-51: rgb(220,38,38); /* @kind color */
+  --color-red-89: rgb(254,202,202); /* @kind color */
+  --color-rose-90: rgb(251,207,232); /* @kind color */
+  --color-spring-green-20: rgb(6,95,70); /* @kind color */
+  --color-spring-green-24: rgb(4,120,87); /* @kind color */
+  --color-spring-green-29: rgb(21,128,61); /* @kind color */
+  --color-spring-green-38: rgb(34,160,107); /* @kind color */
+  --color-spring-green-45: rgb(34,197,94); /* @kind color */
+  --color-spring-green-80: rgb(167,243,208); /* @kind color */
+  --color-spring-green-90: rgb(209,250,229); /* @kind color */
+  --color-violet-12: rgb(23,11,51); /* @kind color */
+  --color-violet-21: rgb(59,7,100); /* @kind color */
+  --color-violet-23: rgb(46,16,101); /* @kind color */
+  --color-violet-42-8: rgba(91,33,182,0.08); /* @kind color */
+  --color-violet-42: rgb(91,33,182); /* @kind color */
+  --color-violet-58-0: rgba(124,58,237,0); /* @kind color */
+  --color-violet-58: rgb(124,58,237); /* @kind color */
+  --color-violet-5: rgb(10,5,22); /* @kind color */
+  --color-violet-75: rgb(192,132,252); /* @kind color */
+  --color-violet-76: rgb(167,139,250); /* @kind color */
+  --color-white-10: rgba(255,255,255,0.1); /* @kind color */
+  --color-white-15: rgba(255,255,255,0.15); /* @kind color */
+  --color-white-35: rgba(255,255,255,0.35); /* @kind color */
+  --color-white-55: rgba(255,255,255,0.55); /* @kind color */
+  --color-white-5: rgba(255,255,255,0.05); /* @kind color */
+  --color-white-60: rgba(255,255,255,0.6); /* @kind color */
+  --color-white-75: rgba(255,255,255,0.75); /* @kind color */
+  --color-white-80: rgba(255,255,255,0.8); /* @kind color */
+  --color-white-solid: rgb(255,255,255); /* @kind color */
+  --color-yellow-70-15: rgba(255,229,102,0.15); /* @kind color */
+  --color-yellow-70-20: rgba(255,229,102,0.2); /* @kind color */
+  --color-yellow-70: rgb(255,229,102); /* @kind color */
+  --color-yellow-77-0: rgba(253,230,138,0); /* @kind color */
+  --color-yellow-77-30: rgba(253,230,138,0.3); /* @kind color */
+  --color-yellow-77: rgb(253,230,138); /* @kind color */
+  --color-yellow-89: rgb(254,243,199); /* @kind color */
+  --colors-base-white: rgb(255,255,255); /* @kind color */
+  --colors-brand-600: rgb(127,86,217); /* @kind color */
+  --component-colors-components-buttons-primary-button-primary-border: var(--colors-brand-600); /* @kind color */
+  --component-colors-components-buttons-primary-button-primary-fg: var(--colors-base-white); /* @kind color */
+  --font-family-font-2: "Inter";
+  --font-family-font-3: "Bricolage Grotesque";
+  --font-size-10: 10;
+  --font-size-14: 14;
+  --font-size-15: 15;
+  --font-size-16: 16;
+  --font-size-18: 18;
+  --font-size-20: 20;
+  --font-size-28: 28;
+  --font-size-34: 34;
+  --font-size-40: 40;
+  --font-size-44: 44;
+  --font-size-46: 46;
+  --font-size-56: 56;
+  --font-size-7: 7;
+  --font-size-9: 9;
+  --font-weight-400: 400;
+  --font-weight-500: 500;
+  --font-weight-800: 800;
+  --height-102-39: 102.39; /* @kind spacing */
+  --height-180: 180; /* @kind spacing */
+  --height-38: 38; /* @kind spacing */
+  --height-420: 420; /* @kind spacing */
+  --height-56: 56; /* @kind spacing */
+  --item-spacing-0-25: -0.25;
+  --item-spacing-0: 0.002;
+  --item-spacing-1-1: -1.1;
+  --item-spacing-10: 10;
+  --item-spacing-11-4: 11.4;
+  --item-spacing-11: 11;
+  --item-spacing-12-94: 12.94;
+  --item-spacing-12: 12;
+  --item-spacing-14: 14;
+  --item-spacing-182-8: 182.8;
+  --item-spacing-184-72: 184.72;
+  --item-spacing-194-2: 194.2;
+  --item-spacing-1: 1;
+  --item-spacing-2-99: 2.99;
+  --item-spacing-20: 20;
+  --item-spacing-231-03: 231.03;
+  --item-spacing-259-29: 259.29;
+  --item-spacing-28: 28;
+  --item-spacing-3: 3;
+  --item-spacing-56-01: 56.01;
+  --item-spacing-56: 56;
+  --item-spacing-691-28: 691.28;
+  --item-spacing-7-4: 7.4;
+  --item-spacing-7-99: 7.99;
+  --item-spacing-7: 7;
+  --item-spacing-9: 9;
+  --item-spacing-l: 48;
+  --item-spacing-xxs: 4;
+  --item-spacing-xxxs: 2;
+  --letter-spacing-0-3-2: 0.3;
+  --letter-spacing-0-3: -0.3;
+  --letter-spacing-0-5: -0.5;
+  --letter-spacing-0-6: -0.6;
+  --letter-spacing-1-5-2: -1.5;
+  --letter-spacing-1-5: 1.5;
+  --letter-spacing-1: -1;
+  --letter-spacing-2-2: -2;
+  --letter-spacing-2-5: -2.5;
+  --letter-spacing-2: 2;
+  --line-height-10-5: 10.5;
+  --line-height-12-6: 12.6;
+  --line-height-13-5: 13.5;
+  --line-height-14-95: 14.95;
+  --line-height-16-5: 16.5;
+  --line-height-18: 18;
+  --line-height-19-5: 19.5;
+  --line-height-20-8: 20.8;
+  --line-height-21-45: 21.45;
+  --line-height-21: 21;
+  --line-height-24-3: 24.3;
+  --line-height-24: 24;
+  --line-height-25-3: 25.3;
+  --line-height-25-5: 25.5;
+  --line-height-26-4: 26.4;
+  --line-height-27: 27;
+  --line-height-30-8: 30.8;
+  --line-height-30: 30;
+  --line-height-34-5: 34.5;
+  --line-height-36-4: 36.4;
+  --line-height-46-2: 46.2;
+  --line-height-51: 51;
+  --line-height-60: 60;
+  --line-height-65-28: 65.28;
+  --opacity-100: 100; /* @kind other */
+  --opacity-25: 25; /* @kind other */
+  --opacity-30: 30; /* @kind other */
+  --opacity-35: 35; /* @kind other */
+  --opacity-40: 40; /* @kind other */
+  --opacity-60: 60; /* @kind other */
+  --opacity-65: 65; /* @kind other */
+  --radius-14: 14;
+  --radius-24: 24;
+  --radius-8: 8;
+  --radius-md: 8;
+  --spacing-0-0px: 0;
+  --spacing-0-5-2px: 2;
+  --spacing-4-16px: 16;
+  --spacing-none: var(--spacing-0-0px);
+  --spacing-xl: var(--spacing-4-16px);
+  --spacing-xxs: var(--spacing-0-5-2px);
+  --stroke-weight-1-83: 1.833; /* @kind other */
+  --stroke-weight-4: 4; /* @kind other */
+  --width-1100: 1100; /* @kind spacing */
+  --width-220: 220; /* @kind spacing */
+  --width-280: 280; /* @kind spacing */
+  --width-480: 480; /* @kind spacing */
+  --width-900: 900; /* @kind spacing */
+  --width-960: 960; /* @kind spacing */
+}
+
+:root[data-theme="dark"], .dark {
+  --component-colors-components-buttons-primary-button-primary-border: var(--colors-brand-600); /* @kind color */
+  --component-colors-components-buttons-primary-button-primary-fg: var(--colors-base-white); /* @kind color */
+}

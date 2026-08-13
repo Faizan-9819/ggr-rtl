@@ -1,0 +1,8 @@
+/* Growth Rocket — Fonts
+   Poppins  → display headings + UI (primary typeface)
+   Inter    → nav, small labels, dashboard UI text
+   Bricolage Grotesque → accents (struck-through prices, occasional numerals)
+   Nohemi   → logo wordmark only (commercial font; NOT loaded — the logo ships
+              as a rendered SVG so the wordmark needs no webfont). */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap');
