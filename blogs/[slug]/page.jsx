@@ -952,7 +952,7 @@
 //   const blog = await fetchBlogData(params.slug);
 //   if (!blog) {
 //     return {
-//       title: "Blog Not Found - KSH Infra",
+//       title: "Blog Not Found - KSH INFRA",
 //       description: "The requested blog could not be found.",
 //     };
 //   }
@@ -961,7 +961,7 @@
 //   const description =
 //     blog.yoast_head_json?.description ||
 //     blog.excerpt?.rendered.replace(/<[^>]+>/g, "") ||
-//     "Read the latest insights from KSH Infra.";
+//     "Read the latest insights from KSH INFRA.";
 
 //   const image = blog.featuredImage;
 
@@ -1012,7 +1012,7 @@ import BlogContent from "./Components/BlogContent";
 async function fetchBlogData(slug) {
   const res = await fetch(
     `https://wordpress-819107-5295407.cloudwaysapps.com/wp-json/wp/v2/posts?slug=${slug}&_embed`,
-    { next: { revalidate: 60 } }
+    { next: { revalidate: 60 } },
   );
 
   if (!res.ok) return null;
@@ -1027,7 +1027,7 @@ async function fetchBlogData(slug) {
     try {
       const mediaRes = await fetch(
         `https://wordpress-819107-5295407.cloudwaysapps.com/wp-json/wp/v2/media/${blog.featured_media}`,
-        { next: { revalidate: 60 } }
+        { next: { revalidate: 60 } },
       );
       if (mediaRes.ok) {
         const mediaData = await mediaRes.json();
@@ -1046,7 +1046,7 @@ export async function generateMetadata({ params }) {
   const blog = await fetchBlogData(params.slug);
   if (!blog) {
     return {
-      title: "Blog Not Found - KSH Infra",
+      title: "Blog Not Found - KSH INFRA",
       description: "The requested blog could not be found.",
     };
   }
@@ -1055,7 +1055,7 @@ export async function generateMetadata({ params }) {
   const description =
     blog.yoast_head_json?.description ||
     blog.excerpt?.rendered.replace(/<[^>]+>/g, "") ||
-    "Read the latest insights from KSH Infra.";
+    "Read the latest insights from KSH INFRA.";
 
   const image = blog.featuredImage;
   const url = `https://kshweb.vercel.app/blogs/${params.slug}`;
