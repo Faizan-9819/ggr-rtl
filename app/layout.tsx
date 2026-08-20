@@ -79,6 +79,9 @@ export const metadata: Metadata = {
     description:
       "A professional website for your small business — built, hosted and managed for you. Fixed yearly price, live in 7 days. See how it works.",
   },
+  other: {
+    "facebook-domain-verification": "eotab64mkpim9ucl1767hfex9hoypl",
+  },
 };
 
 export default function RootLayout({
