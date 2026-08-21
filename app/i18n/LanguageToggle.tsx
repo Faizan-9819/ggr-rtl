@@ -1,6 +1,7 @@
 "use client";
 import clsx from "clsx";
 import { usePathname, useRouter } from "next/navigation";
+import { blogEnToNlSlug, blogNlToEnSlug } from "./blog-locale-slugs";
 
 const NL_PREFIX = "/nl";
 
@@ -17,6 +18,9 @@ const NL_TO_EN: Record<string, string> = {
 };
 
 function toNlPath(enPath: string): string {
+  const blogMatch = enPath.match(/^\/blog\/(.+)$/);
+  if (blogMatch) return `${NL_PREFIX}/blog/${blogEnToNlSlug(blogMatch[1])}`;
+
   const mapped = EN_TO_NL[enPath];
   if (mapped) return NL_PREFIX + mapped;
   return NL_PREFIX + (enPath === "/" ? "" : enPath);
@@ -24,6 +28,10 @@ function toNlPath(enPath: string): string {
 
 function toEnPath(nlPath: string): string {
   const withoutPrefix = nlPath.slice(NL_PREFIX.length) || "/";
+
+  const blogMatch = withoutPrefix.match(/^\/blog\/(.+)$/);
+  if (blogMatch) return `/blog/${blogNlToEnSlug(blogMatch[1])}`;
+
   const mapped = NL_TO_EN[withoutPrefix];
   return mapped ?? withoutPrefix;
 }
