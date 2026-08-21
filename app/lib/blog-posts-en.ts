@@ -2,13 +2,13 @@ import type { BlogPost } from "./blog-posts";
 import { getAllBlogPosts, getBlogPostBySlug, getRelatedBlogPosts } from "./blog-posts";
 
 export async function getEnBlogPosts(): Promise<BlogPost[]> {
-  return getAllBlogPosts();
+  return getAllBlogPosts("en");
 }
 
 export async function getEnBlogPostBySlug(slug: string): Promise<BlogPost | null> {
-  return getBlogPostBySlug(slug);
+  return getBlogPostBySlug(slug, "en");
 }
 
 export async function getEnRelatedBlogPosts(slug: string, limit = 6): Promise<BlogPost[]> {
-  return getRelatedBlogPosts(slug, limit);
+  return getRelatedBlogPosts(slug, "en", limit);
 }

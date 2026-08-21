@@ -4,7 +4,7 @@ import BlogLandingClient from "../../components/blog/BlogLandingClient";
 import JsonLd from "../../components/JsonLd";
 import { buildPageSchema } from "../../lib/seo";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Blog - Growth Rocket",

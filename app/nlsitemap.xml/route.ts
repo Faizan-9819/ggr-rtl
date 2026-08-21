@@ -13,7 +13,7 @@ const STATIC_NL_PAGES = [
 ];
 
 export async function GET() {
-  const posts = await getAllBlogPosts();
+  const posts = await getAllBlogPosts("nl");
   const blogUrls = posts.map((p) => ({
       url: `${SITE_URL}/nl/blog/${p.slug}`,
       lastmod: p.publishedAt ? p.publishedAt.slice(0, 10) : undefined,
