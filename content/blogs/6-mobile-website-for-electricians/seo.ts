@@ -14,7 +14,7 @@ const seo: BlogSeo = {
   ],
   canonical: "/blog/6-mobile-website-for-electricians",
   robots: "index, follow",
-  ogImage: "/blogimages/en/6-mobile-website-for-electricians/mobile_website_for_electricians_why_it_matters_more_than_you_think_and_how_to_fix_yours_ (3).webp",
+  ogImage: "/blogimages/en/6-mobile-website-for-electricians/blog_6-1.webp",
   twitter: { card: "summary_large_image" },
 };
 

@@ -14,7 +14,7 @@ const seo: BlogSeo = {
   ],
   canonical: "/blog/10-how-to-write-an-about-us-page-for-an-electrician",
   robots: "index, follow",
-  ogImage: "/blogimages/en/10-how-to-write-an-about-us-page-for-an-electrician/spotlight img 2 blog.png",
+  ogImage: "/blogimages/en/10-how-to-write-an-about-us-page-for-an-electrician/blog_about10-1.png",
   twitter: { card: "summary_large_image" },
 };
 
