@@ -61,6 +61,12 @@
   --color-sand: #dad6c9;
   --color-mist: #e6eefe;
   --color-footer-bg: #f0ecff;
+
+  /* Neutral (non-purple) section-background tones used by long-form blog guides */
+  --color-blog-panel: #f8f9fc;
+  --color-blog-panel-light: #fbfbfd;
+  --color-blog-panel-wash: #faf8fe;
+  --color-blog-media: #f1f2f6;
 }
 
 :root {
