@@ -1,9 +1,23 @@
 "use client";
 
-import { Check, ChevronDown, Loader2 } from "lucide-react";
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { Check, Loader2 } from "lucide-react";
+import {
+  useEffect,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
 import { useLanguage } from "../i18n/LanguageProvider";
 import type { Translation } from "../i18n/config";
+import CustomSelect from "./ui/CustomSelect";
+
+type BookingService = {
+  id: number;
+  name: string;
+  slug: string;
+  isActive: boolean;
+  isConsultation?: boolean;
+};
 
 type LeadEnquiryFormProps = {
   idPrefix?: string;
@@ -70,6 +84,7 @@ const INITIAL_FORM_DATA = {
   industry: "",
   industryOther: "",
   serviceArea: "",
+  service: "",
   hasWebsite: "No",
   websiteUrl: "",
   message: "",
@@ -80,6 +95,7 @@ const INITIAL_FIELD_ERRORS = {
   phone: "",
   email: "",
   websiteUrl: "",
+  industry: "",
 };
 
 export default function LeadEnquiryForm({
@@ -94,8 +110,38 @@ export default function LeadEnquiryForm({
   const [error, setError] = useState<string | null>(null);
   const [formData, setFormData] = useState(INITIAL_FORM_DATA);
   const [fieldErrors, setFieldErrors] = useState(INITIAL_FIELD_ERRORS);
+  const [services, setServices] = useState<BookingService[]>([]);
 
   const fieldId = (name: string) => `${idPrefix}-${name}`;
+
+  useEffect(() => {
+    const tenantSlug = "growth-rocket";
+    const siteSlug = "growth-rocket";
+    let cancelled = false;
+
+    fetch(
+      `https://api.getgrowthrocket.com/api/v1/public/tenants/${tenantSlug}/sites/${siteSlug}/bookings/settings`,
+      { headers: { Accept: "application/json" } },
+    )
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return (await res.json()) as { services?: BookingService[] };
+      })
+      .then((data) => {
+        if (cancelled) return;
+        const list = (data.services ?? []).filter(
+          (s) => s.isActive && !s.isConsultation,
+        );
+        setServices(list);
+      })
+      .catch(() => {
+        /* silently ignore — services dropdown is optional */
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const validateField = (name: string, value: string) => {
     let nextError = "";
@@ -150,8 +196,19 @@ export default function LeadEnquiryForm({
       formData.hasWebsite === "Yes"
         ? validateField("websiteUrl", formData.websiteUrl)
         : true;
+    const isIndustryValid = formData.industry !== "";
+    setFieldErrors((prev) => ({
+      ...prev,
+      industry: isIndustryValid
+        ? ""
+        : t({
+            en: "Please select an industry",
+            nl: "Selecteer een branche",
+          }),
+    }));
 
-    if (!isPhoneValid || !isEmailValid || !isUrlValid) return;
+    if (!isPhoneValid || !isEmailValid || !isUrlValid || !isIndustryValid)
+      return;
 
     setIsSubmitting(true);
     setError(null);
@@ -176,6 +233,7 @@ export default function LeadEnquiryForm({
                 ? formData.industryOther
                 : undefined,
             serviceArea: formData.serviceArea,
+            serviceId: formData.service ? Number(formData.service) : undefined,
             hasWebsite: formData.hasWebsite === "Yes",
             websiteUrl:
               formData.hasWebsite === "Yes" ? formData.websiteUrl : undefined,
@@ -336,29 +394,25 @@ export default function LeadEnquiryForm({
               nl: " Type werk / branche",
             })}
           </label>
-          <div className="relative">
-            <select
-              id={fieldId("industry")}
-              required
-              name="industry"
-              value={formData.industry}
-              onChange={handleInputChange}
-              className="w-full h-[41.45px] py-1 pl-4 pr-10 rounded-xl border border-slate-300 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700 appearance-none cursor-pointer"
-            >
-              <option value="" disabled>
-                {t({ en: "Select Industry", nl: "Kies een branche" })}
-              </option>
-              {INDUSTRIES.map((ind) => (
-                <option key={ind.value} value={ind.value}>
-                  {t(ind.label)}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
-              size={18}
-            />
-          </div>
+          <CustomSelect
+            id={fieldId("industry")}
+            value={formData.industry}
+            onChange={(value) => {
+              setFormData((prev) => ({ ...prev, industry: value }));
+              setFieldErrors((prev) => ({ ...prev, industry: "" }));
+            }}
+            options={INDUSTRIES.map((ind) => ({
+              value: ind.value,
+              label: t(ind.label),
+            }))}
+            placeholder={t({ en: "Select Industry", nl: "Kies een branche" })}
+            error={!!fieldErrors.industry}
+          />
+          {fieldErrors.industry && (
+            <p className="text-red-500 text-[11px] font-medium ml-1">
+              {fieldErrors.industry}
+            </p>
+          )}
         </div>
 
         <div className="space-y-1.5">
@@ -402,49 +456,72 @@ export default function LeadEnquiryForm({
           </div>
         )}
 
-        <fieldset className="space-y-2 lg:space-y-0 lg:col-span-2 lg:flex lg:gap-5 lg:my-1 lg:items-center pt-1">
-          <legend className="text-[13px] font-medium text-slate-700 ml-1 mb-0">
-            {t({
-              en: "Do you currently have a website?",
-              nl: "Heb je op dit moment een website?",
-            })}
-          </legend>
-          <div className="flex gap-4 lg:mt-0 mt-2">
-            {[
-              { value: "Yes", label: { en: "Yes", nl: "Ja" } },
-              { value: "No", label: { en: "No", nl: "Nee" } },
-            ].map((opt) => (
-              <label
-                key={opt.value}
-                className="flex items-center gap-1 cursor-pointer group"
-              >
-                <div className="relative flex items-center justify-center">
-                  <input
-                    type="radio"
-                    name="hasWebsite"
-                    value={opt.value}
-                    checked={formData.hasWebsite === opt.value}
-                    onChange={handleInputChange}
-                    className="sr-only"
-                  />
-                  <div
-                    className={`w-5 h-5 rounded-full border-2 transition-all ${
-                      formData.hasWebsite === opt.value
-                        ? "border-[var(--color-violet-42)] bg-[var(--color-violet-42)]"
-                        : "border-slate-300 group-hover:border-slate-300"
-                    }`}
-                  />
-                  {formData.hasWebsite === opt.value && (
-                    <div className="absolute w-2 h-2 rounded-full bg-white" />
-                  )}
-                </div>
-                <span className="text-slate-600 font-inter text-sm">
-                  {t(opt.label)}
-                </span>
-              </label>
-            ))}
+        <div className="lg:col-span-2 grid grid-cols-1 lg:grid-cols-2 gap-3 lg:items-center">
+          <fieldset className="space-y-2 lg:space-y-0 lg:flex lg:gap-5 lg:items-center pt-1">
+            <legend className="text-[13px] font-medium text-slate-700 ml-1 mb-0">
+              {t({
+                en: "Do you currently have a website?",
+                nl: "Heb je op dit moment een website?",
+              })}
+            </legend>
+            <div className="flex gap-4 lg:mt-0 mt-2">
+              {[
+                { value: "Yes", label: { en: "Yes", nl: "Ja" } },
+                { value: "No", label: { en: "No", nl: "Nee" } },
+              ].map((opt) => (
+                <label
+                  key={opt.value}
+                  className="flex items-center gap-1 cursor-pointer group"
+                >
+                  <div className="relative flex items-center justify-center">
+                    <input
+                      type="radio"
+                      name="hasWebsite"
+                      value={opt.value}
+                      checked={formData.hasWebsite === opt.value}
+                      onChange={handleInputChange}
+                      className="sr-only"
+                    />
+                    <div
+                      className={`w-5 h-5 rounded-full border-2 transition-all ${
+                        formData.hasWebsite === opt.value
+                          ? "border-[var(--color-violet-42)] bg-[var(--color-violet-42)]"
+                          : "border-slate-300 group-hover:border-slate-300"
+                      }`}
+                    />
+                    {formData.hasWebsite === opt.value && (
+                      <div className="absolute w-2 h-2 rounded-full bg-white" />
+                    )}
+                  </div>
+                  <span className="text-slate-600 font-inter text-sm">
+                    {t(opt.label)}
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div className="space-y-1.5">
+            <label
+              htmlFor={fieldId("service")}
+              className="text-[13px] font-medium text-slate-700 ml-1"
+            >
+              {t({ en: "Services", nl: "Diensten" })}
+            </label>
+            <CustomSelect
+              id={fieldId("service")}
+              value={formData.service}
+              onChange={(value) =>
+                setFormData((prev) => ({ ...prev, service: value }))
+              }
+              options={services.map((s) => ({
+                value: String(s.id),
+                label: s.name,
+              }))}
+              placeholder={t({ en: "Select a Service", nl: "Kies een dienst" })}
+            />
           </div>
-        </fieldset>
+        </div>
 
         {formData.hasWebsite === "Yes" && (
           <div className="space-y-1.5">

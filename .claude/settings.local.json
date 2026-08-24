@@ -8,7 +8,8 @@
       "Bash(grep -E 'width=\\\\\\\\\"1180\\\\\\\\\"|width=\"1180\"' \"C:\\\\Users\\\\admin\\\\.claude\\\\projects\\\\c--Users-admin-Desktop-work-ggrclaude\\\\29e32ccd-018d-44e2-b402-1c2ee515b129\\\\tool-results\\\\mcp-figma-dev-get_metadata-1776935446631.txt\")",
       "Bash(npm install *)",
       "mcp__figma-dev__get_variable_defs",
-      "mcp__figma-dev__get_design_context"
+      "mcp__figma-dev__get_design_context",
+      "Bash(curl -sf http://localhost:3000 -o /dev/null -w \"%{http_code}\\\\n\")"
     ]
   }
 }
