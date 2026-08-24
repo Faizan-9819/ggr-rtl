@@ -102,7 +102,7 @@ function LangSwitcher({ compact }: { compact: boolean }) {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label="Language"
-        className="flex items-center gap-[6px] rounded-full border border-[var(--color-mist)] bg-white px-[10px] py-[7px] font-sans text-[14px] font-medium text-[var(--color-haiti)] transition-colors hover:bg-[var(--color-violet-98)]"
+        className="flex items-center gap-[6px] rounded-full border border-[rgb(229,213,250)] bg-white px-[10px] py-[7px] font-sans text-[14px] font-medium text-[var(--color-haiti)] transition-colors hover:bg-[var(--color-violet-98)]"
       >
         <svg
           width={compact ? 14 : 15}
@@ -140,7 +140,7 @@ function LangSwitcher({ compact }: { compact: boolean }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.15 }}
-            className="absolute top-[calc(100%+8px)] left-0 right-0 z-10 flex flex-col gap-[2px] rounded-[12px] border border-[var(--color-mist)] bg-white p-1 shadow-[0_12px_28px_rgba(16,24,40,0.12)]"
+            className="absolute top-[calc(100%+8px)] left-0 right-0 z-10 flex flex-col gap-[2px] rounded-[12px] border border-[rgb(229,213,250)] bg-white p-1 shadow-[0_12px_28px_rgba(16,24,40,0.12)]"
           >
             {(["en", "nl"] as Locale[]).map((code) => (
               <button
@@ -192,7 +192,7 @@ export default function Navbar() {
   return (
     <header className="fixed top-3 left-0 right-0 z-50 px-3.5 pointer-events-none">
       <div
-        className="pointer-events-auto mx-auto flex h-[64px] items-center justify-between gap-6 rounded-full border border-[var(--color-mist)] bg-white/65 shadow-[0_2px_10px_rgba(91,33,182,0.05)] backdrop-blur-2xl backdrop-saturate-150 transition-[max-width,height,padding,box-shadow] duration-500 ease-[cubic-bezier(.22,1,.36,1)] px-6"
+        className="pointer-events-auto mx-auto flex h-[64px] items-center justify-between gap-6 rounded-full border border-[rgb(230,238,254)] bg-white/65 shadow-[0_2px_10px_rgba(91,33,182,0.05)] backdrop-blur-2xl backdrop-saturate-150 transition-[max-width,height,padding,box-shadow] duration-500 ease-[cubic-bezier(.22,1,.36,1)] px-6"
         style={{
           maxWidth: compact ? 980 : 1892,
           boxShadow: compact

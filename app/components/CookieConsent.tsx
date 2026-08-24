@@ -438,7 +438,7 @@ export default function CookieConsent() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
-        className="fixed z-[1400] bottom-[120px] right-4 sm:bottom-[80px] top-auto sm:right-6 group w-12 h-12 rounded-full flex items-center justify-center shadow-lg border border-[var(--color-mist)] bg-white transition-transform hover:scale-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-violet-42)]"
+        className="fixed z-[1400] bottom-[120px] right-4 sm:bottom-[80px] top-auto sm:right-6 group w-12 h-12 rounded-full flex items-center justify-center shadow-lg bg-white transition-transform hover:scale-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-violet-42)]"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -467,7 +467,7 @@ export default function CookieConsent() {
             <button
               onClick={() => setPanelOpen(true)}
               aria-label={t({ en: "Manage cookies", nl: "Cookies beheren" })}
-              className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg shadow-[var(--color-violet-42)]/25 border border-[var(--color-mist)] bg-white transition-transform hover:scale-110 active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-violet-42)]"
+              className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg shadow-[var(--color-violet-42)]/25 bg-white transition-transform hover:scale-110 active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-violet-42)]"
             >
               <TbCookie className="w-5 h-5 text-[var(--color-violet-42)]" />
             </button>

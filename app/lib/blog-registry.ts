@@ -25,6 +25,11 @@ export const BLOG_MODULES: Array<() => Promise<BlogEntry>> = [
     related: (await import("@/content/blogs/electrician-website-cost-netherlands/related")).default,
   }),
   async () => ({
+    blog: (await import("@/content/blogs/staarkiller-pillar-article/blog")).default,
+    seo: (await import("@/content/blogs/staarkiller-pillar-article/seo")).default,
+    related: (await import("@/content/blogs/staarkiller-pillar-article/related")).default,
+  }),
+  async () => ({
     blog: (await import("@/content/blogs/electrician-website-checklist/blog")).default,
     seo: (await import("@/content/blogs/electrician-website-checklist/seo")).default,
     related: (await import("@/content/blogs/electrician-website-checklist/related")).default,
