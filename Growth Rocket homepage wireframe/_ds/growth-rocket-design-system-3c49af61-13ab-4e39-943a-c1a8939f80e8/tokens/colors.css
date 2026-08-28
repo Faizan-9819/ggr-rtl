@@ -1,0 +1,94 @@
+/* Growth Rocket — Color tokens
+   Values transcribed verbatim from the Figma design guide. */
+
+:root {
+  /* ---- Brand violet ---- */
+  --gr-violet-950: rgb(10, 5, 22);      /* near-black heading ink */
+  --gr-violet-900: rgb(23, 11, 51);
+  --gr-violet-800: rgb(46, 16, 101);
+  --gr-violet-700: rgb(59, 7, 100);
+  --gr-violet-600: rgb(91, 33, 182);    /* PRIMARY brand violet */
+  --gr-violet-550: rgb(124, 58, 237);
+  --gr-violet-500: rgb(127, 86, 217);   /* brand-600 (Untitled UI) — accents/borders */
+  --gr-violet-400: rgb(167, 139, 250);  /* soft blur / decorative */
+  --gr-violet-300: rgb(192, 132, 252);
+
+  /* Gradient stops for the signature button/pill gradient */
+  --gr-grad-start: rgb(91, 33, 159);
+  --gr-grad-end: rgb(146, 38, 152);
+  --gr-gradient-brand: linear-gradient(90deg, var(--gr-grad-start) 0%, var(--gr-grad-end) 100%);
+  --gr-gradient-brand-cta: linear-gradient(90deg, rgb(91, 33, 182) 0%, rgb(124, 58, 237) 100%); /* @kind color */
+
+  /* ---- Violet surfaces / tints ---- */
+  --gr-violet-50: rgb(245, 243, 255);   /* section wash / feature-card bg */
+  --gr-violet-tint: rgb(247, 244, 252); /* neutral card bg */
+  --gr-violet-100: rgb(231, 225, 245);  /* pillar gradient end */
+  --gr-lilac-100: rgb(229, 213, 250);   /* pricing card border */
+  --gr-lilac-150: rgb(231, 225, 245);
+
+  /* ---- Yellow / amber accent ---- */
+  --gr-yellow-300: rgb(255, 229, 102);  /* CTA highlight yellow */
+  --gr-yellow-200: rgb(253, 230, 138);  /* highlight underline */
+  --gr-yellow-100: rgb(254, 243, 199);
+  --gr-amber-500: rgb(245, 158, 11);    /* stars / amber icon */
+  --gr-amber-glow-15: rgba(255, 229, 102, 0.15);
+  --gr-amber-glow-20: rgba(255, 229, 102, 0.20);
+
+  /* ---- Decorative blur blobs ---- */
+  --gr-blob-peach: rgb(254, 215, 170);
+  --gr-blob-purple: rgb(167, 139, 250);
+
+  /* ---- Neutrals / ink ---- */
+  --gr-ink: rgb(10, 5, 22);
+  --gr-slate-800: rgb(38, 48, 64);      /* price figure */
+  --gr-slate-700: rgb(51, 65, 85);
+  --gr-slate-600: rgb(100, 116, 139);
+  --gr-slate-500: rgb(107, 114, 128);
+  --gr-mute: rgb(107, 101, 128);        /* muted body copy */
+  --gr-white: rgb(255, 255, 255);
+
+  /* ---- Borders ---- */
+  --gr-border-blue: rgb(230, 238, 254); /* icon-box / badge border */
+  --gr-border-slate: rgb(226, 232, 240);/* neutral outline button */
+  --gr-border-lilac: rgb(229, 213, 250);
+  --gr-border-grey: rgb(208, 213, 221);
+  --gr-border-red: rgb(254, 202, 202);  /* "before" card outline */
+
+  /* ---- Semantic ---- */
+  --gr-red-600: rgb(220, 38, 38);
+  --gr-red-bg: rgb(255, 239, 224);
+  --gr-red-ink: rgb(75, 28, 28);
+  --gr-green-600: rgb(34, 160, 107);
+  --gr-green-700: rgb(4, 120, 87);
+  --gr-green-bg: rgb(230, 246, 236);
+  --gr-blue-800: rgb(30, 58, 138);
+  --gr-blue-bg: rgb(230, 238, 254);
+
+  /* ---- Shadows / overlays ---- */
+  --gr-shadow-05: rgba(16, 24, 40, 0.05);
+  --gr-shadow-badge: rgba(91, 33, 182, 0.06);
+  --gr-shadow-card: rgba(0, 0, 0, 0.04);
+
+  /* ======== Semantic aliases ======== */
+  --text-heading: var(--gr-ink);
+  --text-body: var(--gr-mute);
+  --text-body-strong: var(--gr-slate-700);
+  --text-muted: var(--gr-slate-600);
+  --text-brand: var(--gr-violet-600);
+  --text-on-brand: var(--gr-white);
+
+  --surface-page: var(--gr-white);
+  --surface-wash: var(--gr-violet-50);
+  --surface-card: var(--gr-white);
+  --surface-card-tint: var(--gr-violet-tint);
+  --surface-feature: var(--gr-violet-50);
+  --surface-dark: var(--gr-ink);
+
+  --border-default: var(--gr-border-slate);
+  --border-soft: var(--gr-border-blue);
+  --border-brand: var(--gr-violet-500);
+
+  --accent-primary: var(--gr-violet-600);
+  --accent-gradient: var(--gr-gradient-brand);
+  --accent-highlight: var(--gr-yellow-300);
+}

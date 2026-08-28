@@ -1,11 +1,682 @@
+// "use client";
+// import Link from "next/link";
+// import { usePathname } from "next/navigation";
+// import Reveal from "../Reveal";
+// import { useLanguage } from "../../i18n/LanguageProvider";
+// import { localizedHref } from "../../i18n/locale-href";
+// import type { Translation } from "../../i18n/config";
+// import { Mail, Phone, MapPin } from "lucide-react";
+// import {
+//   FaInstagram,
+//   FaLinkedin,
+//   FaWhatsapp,
+//   FaYoutube,
+// } from "react-icons/fa6";
+// import { RiTwitterXFill } from "react-icons/ri";
+// import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
+
+// const TICKER_TEXT: Translation = {
+//   en: "Get started in 7 days",
+//   // nl: "Start binnen 7 dagen",
+//   nl: "Get started in 7 days",
+// };
+
+// const SOCIALS = [
+//   {
+//     label: "Instagram",
+//     href: CONTACT_INFO.socialLinks[0].href,
+//     Icon: FaInstagram,
+//   },
+//   {
+//     label: "LinkedIn",
+//     href: CONTACT_INFO.socialLinks[1].href,
+//     Icon: FaLinkedin,
+//   },
+//   { label: "YouTube", href: CONTACT_INFO.socialLinks[2].href, Icon: FaYoutube },
+//   { label: "X", href: CONTACT_INFO.socialLinks[3].href, Icon: RiTwitterXFill },
+//   {
+//     label: "WhatsApp",
+//     href: CONTACT_INFO.socialLinks[4].href,
+//     Icon: FaWhatsapp,
+//   },
+// ];
+
+// type Column = {
+//   heading?: Translation;
+//   links: { label: Translation; href: string }[];
+// };
+
+// const LINK_COLUMNS: Column[] = [
+//   {
+//     heading: { en: "Helpful links", nl: "Helpful links" },
+//     links: [
+//       { label: { en: "Home", nl: "Home" }, href: "/" },
+//       {
+//         label: { en: "Professional website", nl: "Professionele website" },
+//         href: "/#oplossing",
+//       },
+//       {
+//         label: { en: "Growth Rocket Hub", nl: "Growth Rocket Hub" },
+//         href: "/#oplossing",
+//       },
+//       { label: { en: "Pricing", nl: "Prijzen" }, href: "/#prijzen" },
+//       { label: { en: "FAQ", nl: "FAQ" }, href: "/#faq" },
+//     ],
+//   },
+//   {
+//     links: [
+//       { label: { en: "Who it's for", nl: "Voor wie" }, href: "/#voorwie" },
+//       { label: { en: "About", nl: "Over ons" }, href: "/about" },
+//       {
+//         label: { en: "Partner Network", nl: "Partner Network" },
+//         href: "/partner-network",
+//       },
+//       { label: { en: "Contact", nl: "Contact" }, href: "/contact" },
+//       { label: { en: "Blog", nl: "Blog" }, href: "/blog" },
+//     ],
+//   },
+// ];
+
+// function Ticker() {
+//   const { t } = useLanguage();
+//   const label = t(TICKER_TEXT);
+//   const items = Array.from({ length: 6 });
+//   return (
+//     <div className="overflow-hidden border-b border-[rgba(91,33,182,0.14)] py-[15px]">
+//       <div className="gr-ticker-track flex w-max items-center">
+//         {items.concat(items).map((_, i) => (
+//           <span
+//             key={i}
+//             className="flex items-center gap-[18px] pr-[64px] font-poppins font-semibold text-[24px] sm:text-[32px] tracking-[-0.8px] whitespace-nowrap text-[rgba(91,33,182,0.82)]"
+//           >
+//             {label}
+//             <span className="font-normal">↗</span>
+//           </span>
+//         ))}
+//       </div>
+//     </div>
+//   );
+// }
+
+// function Watermark() {
+//   return (
+//     <div
+//       aria-hidden
+//       className="relative z-0 mt-[16px] h-[clamp(96px,13vw,168px)] overflow-hidden"
+//     >
+//       <svg
+//         viewBox="0 0 1000 132"
+//         role="img"
+//         aria-label="Growth Rocket"
+//         className="absolute left-[-2%] top-0 block h-auto w-[104%] overflow-visible"
+//       >
+//         <text
+//           x="0"
+//           y="104"
+//           textLength="1000"
+//           lengthAdjust="spacingAndGlyphs"
+//           fontFamily="Poppins, sans-serif"
+//           fontWeight="900"
+//           fontSize="132"
+//           fill="rgba(91,33,182,0.10)"
+//         >
+//           GROWTH ROCKET
+//         </text>
+//       </svg>
+//     </div>
+//   );
+// }
+
+// export default function Footer() {
+//   const { t, locale } = useLanguage();
+//   const pathname = usePathname() || "/";
+//   const isHome = pathname === "/" || pathname === "/nl";
+//   const addressLines =
+//     locale === "nl" ? CONTACT_INFO.addressLinesNl : CONTACT_INFO.addressLines;
+
+//   return (
+//     <div
+//       className={`px-3.5 mb-3.5  ${isHome ? "bg-[var(--color-sand)]!" : ""}`}
+//     >
+//       <footer className="relative overflow-hidden rounded-[28px] bg-[var(--color-footer-bg)] mx-auto max-w-473">
+//         <Ticker />
+
+//         <div className="relative z-[1] fix-wide grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.45fr_0.8fr_0.8fr_0.8fr_1.35fr] gap-x-[24px] gap-y-[40px] pt-[56px] lg:pt-[72px] pb-[8px]">
+//           <Reveal className="col-span-2 lg:col-span-1 flex max-w-[340px] flex-col items-start gap-[16px]">
+//             <Link
+//               href={localizedHref("/", locale)}
+//               aria-label="Growth Rocket"
+//               className="flex items-center"
+//             >
+//               <img
+//                 src="/figma/icons/logos/logoblack.svg"
+//                 alt="Growth Rocket"
+//                 className="h-[34px] w-auto"
+//               />
+//             </Link>
+//             <p className="max-w-[330px] font-sans text-[13px] leading-[22px] text-[#352c4a]">
+//               {t({
+//                 en: "Growth Rocket brings your professional website and essential business tools together in one simple system — built for freelancers and small businesses.",
+//                 nl: "Growth Rocket brengt je professionele website en essentiële bedrijfstools samen in één eenvoudig systeem — gemaakt voor zzp'ers en kleine bedrijven.",
+//               })}
+//             </p>
+//             <div className="flex items-center gap-[12px]">
+//               {SOCIALS.map(({ label, href, Icon }) => (
+//                 <Link
+//                   key={label}
+//                   href={href}
+//                   target="_blank"
+//                   rel="noopener noreferrer"
+//                   aria-label={label}
+//                   className="text-[var(--color-violet-42)]/70 transition-all duration-200 hover:scale-110 hover:text-[var(--color-violet-42)]"
+//                 >
+//                   <Icon size={18} />
+//                 </Link>
+//               ))}
+//             </div>
+//           </Reveal>
+
+//           {LINK_COLUMNS.map((col, i) => (
+//             <Reveal key={i} delay={0.05 + i * 0.05}>
+//               <div
+//                 className="mb-[12px] font-poppins text-[15px] font-semibold leading-[22px] tracking-[-0.2px] text-[var(--color-haiti)]"
+//                 aria-hidden={!col.heading}
+//               >
+//                 {col.heading ? t(col.heading) : " "}
+//               </div>
+//               <ul className="flex flex-col gap-[2px]">
+//                 {col.links.map((l) => (
+//                   <li key={l.label.en}>
+//                     <Link
+//                       href={localizedHref(l.href, locale)}
+//                       className="block font-sans text-[14px] leading-[26px] text-[#463c5f] transition-colors hover:text-[var(--color-violet-42)]"
+//                     >
+//                       {t(l.label)}
+//                     </Link>
+//                   </li>
+//                 ))}
+//               </ul>
+//             </Reveal>
+//           ))}
+
+//           <Reveal delay={0.15} className="col-span-2 md:col-span-1">
+//             <div className="mb-[12px] font-poppins text-[15px] font-semibold leading-[22px] tracking-[-0.2px] text-[var(--color-haiti)]">
+//               {t({ en: "Follow us", nl: "Follow us" })}
+//             </div>
+//             <div className="flex flex-col gap-[10px]">
+//               {SOCIALS.map(({ label, href, Icon }) => (
+//                 <Link
+//                   key={label}
+//                   href={href}
+//                   target="_blank"
+//                   rel="noopener noreferrer"
+//                   className="flex items-center gap-[10px] font-sans text-[14px] text-[#463c5f] transition-colors hover:text-[var(--color-violet-42)]"
+//                 >
+//                   <Icon size={16} className="text-[var(--color-violet-42)]" />
+//                   {label}
+//                 </Link>
+//               ))}
+//             </div>
+//           </Reveal>
+
+//           <Reveal delay={0.2} className="col-span-2 lg:col-span-1">
+//             <div className="mb-[12px] font-poppins text-[15px] font-semibold leading-[22px] tracking-[-0.2px] text-[var(--color-haiti)]">
+//               {t({ en: "Contact", nl: "Contact" })}
+//             </div>
+//             <div className="flex flex-col gap-[12px] font-sans text-[13px] leading-[21px] text-[#463c5f]">
+//               <p className="flex items-start gap-[9px] font-semibold">
+//                 <MapPin
+//                   size={16}
+//                   className="mt-[3px] shrink-0 text-[var(--color-violet-42)]"
+//                   aria-hidden
+//                 />
+//                 <span>
+//                   {CONTACT_INFO.company}
+//                   {addressLines.map((line) => (
+//                     <span key={line}>
+//                       <br />
+//                       {line}
+//                     </span>
+//                   ))}
+//                 </span>
+//               </p>
+//               <div className="flex items-start gap-[9px]">
+//                 <Mail
+//                   size={16}
+//                   className="mt-[3px] shrink-0 text-[var(--color-violet-42)]"
+//                   aria-hidden
+//                 />
+//                 <span className="flex flex-col">
+//                   {CONTACT_INFO.emails.map((email) => (
+//                     <a
+//                       key={email}
+//                       href={`mailto:${email}`}
+//                       className="hover:text-[var(--color-violet-42)]"
+//                     >
+//                       {email}
+//                     </a>
+//                   ))}
+//                 </span>
+//               </div>
+//               <div className="flex items-center gap-[9px]">
+//                 <Phone
+//                   size={16}
+//                   className="shrink-0 text-[var(--color-violet-42)]"
+//                   aria-hidden
+//                 />
+//                 <a
+//                   href={phoneHref(CONTACT_INFO.phone)}
+//                   className="hover:text-[var(--color-violet-42)]"
+//                 >
+//                   {CONTACT_INFO.phone}
+//                 </a>
+//               </div>
+//               <span className="pl-[25px] text-[#352c4a]/55">
+//                 {CONTACT_INFO.kvkno}
+//               </span>
+//             </div>
+//           </Reveal>
+//         </div>
+
+//         <Watermark />
+
+//         <div className="relative z-[1] fix-wide flex flex-wrap items-center justify-between gap-[18px] border-t border-[rgba(91,33,182,0.10)] py-[18px] font-sans text-[13px] text-[#352c4a]/78">
+//           <span>
+//             {t({
+//               en: "© 2026 Growth Rocket by",
+//               nl: "© 2026 Growth Rocket by",
+//             })}{" "}
+//             <a
+//               href="https://parashifttech.com/"
+//               target="_blank"
+//               rel="noopener noreferrer"
+//               className="font-medium text-[var(--color-violet-42)]"
+//             >
+//               Parashift Technologies
+//             </a>
+//           </span>
+//           <span className="flex items-center gap-[14px]">
+//             <Link
+//               href={localizedHref("/privacy-policy", locale)}
+//               className="text-[#352c4a] hover:text-[var(--color-violet-42)]"
+//             >
+//               {t({ en: "Privacy", nl: "Privacy" })}
+//             </Link>
+//             <span className="opacity-45">·</span>
+//             <Link
+//               href={localizedHref("/imprint", locale)}
+//               className="text-[#352c4a] hover:text-[var(--color-violet-42)]"
+//             >
+//               {t({ en: "Imprint", nl: "Imprint" })}
+//             </Link>
+//             <span className="opacity-45">·</span>
+//             <Link
+//               href={localizedHref("/cookie-policy", locale)}
+//               className="text-[#352c4a] hover:text-[var(--color-violet-42)]"
+//             >
+//               {t({ en: "Cookies", nl: "Cookies" })}
+//             </Link>
+//             <span className="opacity-45">·</span>
+//             <Link
+//               href={localizedHref("/terms-and-conditions", locale)}
+//               className="text-[#352c4a] hover:text-[var(--color-violet-42)]"
+//             >
+//               {t({ en: "Terms", nl: "Terms" })}
+//             </Link>
+//           </span>
+//         </div>
+//       </footer>
+//     </div>
+//   );
+// }
+
+
+// 
+// 
+// 
+// "use client";
+// import Link from "next/link";
+// import { usePathname } from "next/navigation";
+// import Reveal from "../Reveal";
+// import { useLanguage } from "../../i18n/LanguageProvider";
+// import { localizedHref } from "../../i18n/locale-href";
+// import type { Translation } from "../../i18n/config";
+// import { Mail, Phone, MapPin } from "lucide-react";
+// import {
+//   FaInstagram,
+//   FaLinkedin,
+//   FaWhatsapp,
+//   FaYoutube,
+// } from "react-icons/fa6";
+// import { RiTwitterXFill } from "react-icons/ri";
+// import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
+
+// const TICKER_TEXT: Translation = {
+//   en: "Get started in 7 days",
+//   // nl: "Start binnen 7 dagen",
+//   nl: "Get started in 7 days",
+// };
+
+// const SOCIALS = [
+//   {
+//     label: "Instagram",
+//     href: CONTACT_INFO.socialLinks[0].href,
+//     Icon: FaInstagram,
+//   },
+//   {
+//     label: "LinkedIn",
+//     href: CONTACT_INFO.socialLinks[1].href,
+//     Icon: FaLinkedin,
+//   },
+//   { label: "YouTube", href: CONTACT_INFO.socialLinks[2].href, Icon: FaYoutube },
+//   { label: "X", href: CONTACT_INFO.socialLinks[3].href, Icon: RiTwitterXFill },
+//   {
+//     label: "WhatsApp",
+//     href: CONTACT_INFO.socialLinks[4].href,
+//     Icon: FaWhatsapp,
+//   },
+// ];
+
+// type Column = {
+//   heading?: Translation;
+//   links: { label: Translation; href: string }[];
+// };
+
+// const LINK_COLUMNS: Column[] = [
+//   {
+//     heading: { en: "Helpful links", nl: "Helpful links" },
+//     links: [
+//       { label: { en: "Home", nl: "Home" }, href: "/" },
+//       {
+//         label: { en: "Professional website", nl: "Professionele website" },
+//         href: "/#oplossing",
+//       },
+//       {
+//         label: { en: "Growth Rocket Hub", nl: "Growth Rocket Hub" },
+//         href: "/#oplossing",
+//       },
+//       { label: { en: "Pricing", nl: "Prijzen" }, href: "/#prijzen" },
+//       { label: { en: "FAQ", nl: "FAQ" }, href: "/#faq" },
+//     ],
+//   },
+//   {
+//     links: [
+//       { label: { en: "Who it's for", nl: "Voor wie" }, href: "/#voorwie" },
+//       { label: { en: "About", nl: "Over ons" }, href: "/about" },
+//       {
+//         label: { en: "Partner Network", nl: "Partner Network" },
+//         href: "/partner-network",
+//       },
+//       { label: { en: "Contact", nl: "Contact" }, href: "/contact" },
+//       { label: { en: "Blog", nl: "Blog" }, href: "/blog" },
+//     ],
+//   },
+// ];
+
+// function Ticker() {
+//   const { t } = useLanguage();
+//   const label = t(TICKER_TEXT);
+//   const items = Array.from({ length: 6 });
+//   return (
+//     <div className="overflow-hidden border-b border-[rgba(91,33,182,0.14)] py-[15px]">
+//       <div className="gr-ticker-track flex w-max items-center">
+//         {items.concat(items).map((_, i) => (
+//           <span
+//             key={i}
+//             className="flex items-center gap-[18px] pr-[64px] font-poppins font-semibold text-[24px] sm:text-[32px] tracking-[-0.8px] whitespace-nowrap text-[rgba(91,33,182,0.82)]"
+//           >
+//             {label}
+//             <span className="font-normal">↗</span>
+//           </span>
+//         ))}
+//       </div>
+//     </div>
+//   );
+// }
+
+// function Watermark() {
+//   return (
+//     <div
+//       aria-hidden
+//       className="relative z-0 mt-[16px] h-[clamp(96px,13vw,168px)] overflow-hidden"
+//     >
+//       <svg
+//         viewBox="0 0 1000 132"
+//         role="img"
+//         aria-label="Growth Rocket"
+//         className="absolute left-[-2%] top-0 block h-auto w-[104%] overflow-visible"
+//       >
+//         <text
+//           x="0"
+//           y="104"
+//           textLength="1000"
+//           lengthAdjust="spacingAndGlyphs"
+//           fontFamily="Poppins, sans-serif"
+//           fontWeight="900"
+//           fontSize="132"
+//           fill="rgba(91,33,182,0.10)"
+//         >
+//           GROWTH ROCKET
+//         </text>
+//       </svg>
+//     </div>
+//   );
+// }
+
+// export default function Footer() {
+//   const { t, locale } = useLanguage();
+//   const pathname = usePathname() || "/";
+//   const isHome = pathname === "/" || pathname === "/nl";
+//   const addressLines =
+//     locale === "nl" ? CONTACT_INFO.addressLinesNl : CONTACT_INFO.addressLines;
+
+//   return (
+//     <div
+//       className={`px-3.5 mb-3.5  ${isHome ? "bg-[var(--color-sand)]!" : ""}`}
+//     >
+//       <footer className="relative overflow-hidden rounded-[28px] bg-[var(--color-footer-bg)] mx-auto max-w-473">
+//         <Ticker />
+
+//         <div className="relative z-[1] fix-wide grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-x-[24px] gap-y-[40px] pt-[56px] lg:pt-[72px] pb-[8px]">
+//           <Reveal className="col-span-2 lg:col-span-1 flex max-w-[340px] flex-col items-start gap-[16px]">
+//             <Link
+//               href={localizedHref("/", locale)}
+//               aria-label="Growth Rocket"
+//               className="flex items-center"
+//             >
+//               <img
+//                 src="/figma/icons/logos/logoblack.svg"
+//                 alt="Growth Rocket"
+//                 className="h-[34px] w-auto"
+//               />
+//             </Link>
+//             <p className="max-w-[330px] font-sans text-[15px] leading-[22px] text-[#352c4a]">
+//               {t({
+//                 en: "Growth Rocket brings your professional website and essential business tools together in one simple system — built for freelancers and small businesses.",
+//                 nl: "Growth Rocket brengt je professionele website en essentiële bedrijfstools samen in één eenvoudig systeem — gemaakt voor zzp'ers en kleine bedrijven.",
+//               })}
+//             </p>
+//             <div className="flex items-center gap-[12px]">
+//               {SOCIALS.map(({ label, href, Icon }) => (
+//                 <Link
+//                   key={label}
+//                   href={href}
+//                   target="_blank"
+//                   rel="noopener noreferrer"
+//                   aria-label={label}
+//                   className="text-[var(--color-violet-42)]/70 transition-all duration-200 hover:scale-110 hover:text-[var(--color-violet-42)]"
+//                 >
+//                   <Icon size={18} />
+//                 </Link>
+//               ))}
+//             </div>
+//           </Reveal>
+
+//           {LINK_COLUMNS.map((col, i) => (
+//             <Reveal key={i} delay={0.05 + i * 0.05}>
+//               <div
+//                 className="mb-[12px] font-poppins text-[15px] font-semibold leading-[22px] tracking-[-0.2px] text-[var(--color-haiti)]"
+//                 aria-hidden={!col.heading}
+//               >
+//                 {col.heading ? t(col.heading) : " "}
+//               </div>
+//               <ul className="flex flex-col gap-[2px]">
+//                 {col.links.map((l) => (
+//                   <li key={l.label.en}>
+//                     <Link
+//                       href={localizedHref(l.href, locale)}
+//                       className="block font-sans text-[14px] leading-[26px] text-[#463c5f] transition-colors hover:text-[var(--color-violet-42)]"
+//                     >
+//                       {t(l.label)}
+//                     </Link>
+//                   </li>
+//                 ))}
+//               </ul>
+//             </Reveal>
+//           ))}
+
+//           {/* <Reveal delay={0.15} className="col-span-2 md:col-span-1">
+//             <div className="mb-[12px] font-poppins text-[15px] font-semibold leading-[22px] tracking-[-0.2px] text-[var(--color-haiti)]">
+//               {t({ en: "Follow us", nl: "Follow us" })}
+//             </div>
+//             <div className="flex flex-col gap-[10px]">
+//               {SOCIALS.map(({ label, href, Icon }) => (
+//                 <Link
+//                   key={label}
+//                   href={href}
+//                   target="_blank"
+//                   rel="noopener noreferrer"
+//                   className="flex items-center gap-[10px] font-sans text-[14px] text-[#463c5f] transition-colors hover:text-[var(--color-violet-42)]"
+//                 >
+//                   <Icon size={16} className="text-[var(--color-violet-42)]" />
+//                   {label}
+//                 </Link>
+//               ))}
+//             </div>
+//           </Reveal> */}
+
+//           <Reveal delay={0.2} className="col-span-2 lg:col-span-1">
+//             <div className="mb-[12px] font-poppins text-[15px] font-semibold leading-[22px] tracking-[-0.2px] text-[var(--color-haiti)]">
+//               {t({ en: "Contact", nl: "Contact" })}
+//             </div>
+//             <div className="flex flex-col gap-[12px] font-sans text-[13px] leading-[21px] text-[#463c5f]">
+//               <p className="flex items-start gap-[9px] font-semibold">
+//                 <MapPin
+//                   size={16}
+//                   className="mt-[3px] shrink-0 text-[var(--color-violet-42)]"
+//                   aria-hidden
+//                 />
+//                 <span>
+//                   {CONTACT_INFO.company}
+//                   {addressLines.map((line) => (
+//                     <span key={line}>
+//                       <br />
+//                       {line}
+//                     </span>
+//                   ))}
+//                 </span>
+//               </p>
+//               <div className="flex items-start gap-[9px]">
+//                 <Mail
+//                   size={16}
+//                   className="mt-[3px] shrink-0 text-[var(--color-violet-42)]"
+//                   aria-hidden
+//                 />
+//                 <span className="flex flex-col">
+//                   {CONTACT_INFO.emails.map((email) => (
+//                     <a
+//                       key={email}
+//                       href={`mailto:${email}`}
+//                       className="hover:text-[var(--color-violet-42)]"
+//                     >
+//                       {email}
+//                     </a>
+//                   ))}
+//                 </span>
+//               </div>
+//               <div className="flex items-center gap-[9px]">
+//                 <Phone
+//                   size={16}
+//                   className="shrink-0 text-[var(--color-violet-42)]"
+//                   aria-hidden
+//                 />
+//                 <a
+//                   href={phoneHref(CONTACT_INFO.phone)}
+//                   className="hover:text-[var(--color-violet-42)]"
+//                 >
+//                   {CONTACT_INFO.phone}
+//                 </a>
+//               </div>
+//               <span className="pl-[25px] text-[#352c4a]/55">
+//                 {CONTACT_INFO.kvkno}
+//               </span>
+//             </div>
+//           </Reveal>
+//         </div>
+
+//         <Watermark />
+
+//         <div className="relative z-[1] fix-wide flex flex-wrap items-center justify-between gap-[18px] border-t border-[rgba(91,33,182,0.10)] py-[18px] font-sans text-[13px] text-[#352c4a]/78">
+//           <span>
+//             {t({
+//               en: "© 2026 Growth Rocket by",
+//               nl: "© 2026 Growth Rocket by",
+//             })}{" "}
+//             <a
+//               href="https://parashifttech.com/"
+//               target="_blank"
+//               rel="noopener noreferrer"
+//               className="font-medium text-[var(--color-violet-42)]"
+//             >
+//               Parashift Technologies
+//             </a>
+//           </span>
+//           <span className="flex items-center gap-[14px]">
+//             <Link
+//               href={localizedHref("/privacy-policy", locale)}
+//               className="text-[#352c4a] hover:text-[var(--color-violet-42)]"
+//             >
+//               {t({ en: "Privacy", nl: "Privacy" })}
+//             </Link>
+//             <span className="opacity-45">·</span>
+//             <Link
+//               href={localizedHref("/imprint", locale)}
+//               className="text-[#352c4a] hover:text-[var(--color-violet-42)]"
+//             >
+//               {t({ en: "Imprint", nl: "Imprint" })}
+//             </Link>
+//             <span className="opacity-45">·</span>
+//             <Link
+//               href={localizedHref("/cookie-policy", locale)}
+//               className="text-[#352c4a] hover:text-[var(--color-violet-42)]"
+//             >
+//               {t({ en: "Cookies", nl: "Cookies" })}
+//             </Link>
+//             <span className="opacity-45">·</span>
+//             <Link
+//               href={localizedHref("/terms-and-conditions", locale)}
+//               className="text-[#352c4a] hover:text-[var(--color-violet-42)]"
+//             >
+//               {t({ en: "Terms", nl: "Terms" })}
+//             </Link>
+//           </span>
+//         </div>
+//       </footer>
+//     </div>
+//   );
+// }
+
+//
+//
+
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Reveal from "../Reveal";
 import { useLanguage } from "../../i18n/LanguageProvider";
 import { localizedHref } from "../../i18n/locale-href";
 import type { Translation } from "../../i18n/config";
 import { Mail, Phone, MapPin } from "lucide-react";
-// import { Instagram, Linkedin, Youtube, Twitter } from "lucide-react";
 import {
   FaInstagram,
   FaLinkedin,
@@ -15,272 +686,303 @@ import {
 import { RiTwitterXFill } from "react-icons/ri";
 import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
 
-type Column = {
-  heading: Translation;
-  links: {
-    label: Translation;
-    href?: string;
-  }[];
+const TICKER_TEXT: Translation = {
+  en: "Get started in 7 days",
+  nl: "Get started in 7 days",
 };
 
-const COLUMNS: Column[] = [
+const SOCIALS = [
   {
-    heading: { en: "Product", nl: "Product" },
+    label: "Instagram",
+    href: CONTACT_INFO.socialLinks[0].href,
+    Icon: FaInstagram,
+  },
+  {
+    label: "LinkedIn",
+    href: CONTACT_INFO.socialLinks[1].href,
+    Icon: FaLinkedin,
+  },
+  { label: "YouTube", href: CONTACT_INFO.socialLinks[2].href, Icon: FaYoutube },
+  { label: "X", href: CONTACT_INFO.socialLinks[3].href, Icon: RiTwitterXFill },
+  {
+    label: "WhatsApp",
+    href: CONTACT_INFO.socialLinks[4].href,
+    Icon: FaWhatsapp,
+  },
+];
+
+type Column = {
+  heading?: Translation;
+  links: { label: Translation; href: string }[];
+};
+
+const LINK_COLUMNS: Column[] = [
+  {
+    heading: { en: "Helpful links", nl: "Helpful links" },
     links: [
-      { label: { en: "Website", nl: "Website" }, href: "/#product" },
-      { label: { en: "Booking", nl: "Boekingen" }, href: "/#pricing" },
+      { label: { en: "Home", nl: "Home" }, href: "/" },
       {
-        label: { en: "The Hub", nl: "Hub" },
-        href: "https://hub.getgrowthrocket.com/",
+        label: { en: "Professional website", nl: "Professionele website" },
+        href: "/#oplossing",
       },
-      { label: { en: "Pricing", nl: "Prijzen" }, href: "/#pricing" },
+      {
+        label: { en: "Growth Rocket Hub", nl: "Growth Rocket Hub" },
+        href: "/#oplossing",
+      },
+      { label: { en: "Pricing", nl: "Prijzen" }, href: "/#prijzen" },
       { label: { en: "FAQ", nl: "FAQ" }, href: "/#faq" },
     ],
   },
   {
-    heading: { en: "Company", nl: "Bedrijf" },
     links: [
+      { label: { en: "Who it's for", nl: "Voor wie" }, href: "/#voorwie" },
+      { label: { en: "About", nl: "Over ons" }, href: "/about" },
       {
-        label: { en: "About", nl: "Over ons" },
-        href: "/about",
-      },
-      { label: { en: "Industries", nl: "Branches" }, href: "/#industries" },
-      {
-        label: { en: "Partner Network", nl: "Partnernetwerk" },
+        label: { en: "Partner Network", nl: "Partner Network" },
         href: "/partner-network",
       },
       { label: { en: "Contact", nl: "Contact" }, href: "/contact" },
       { label: { en: "Blog", nl: "Blog" }, href: "/blog" },
     ],
   },
-  {
-    heading: { en: "Contact", nl: "Contact" },
-    links: [],
-  },
 ];
+
+function Ticker() {
+  const { t } = useLanguage();
+  const label = t(TICKER_TEXT);
+  const items = Array.from({ length: 6 });
+  return (
+    <div className="overflow-hidden border-b border-[rgba(91,33,182,0.14)] py-[15px]">
+      <div className="gr-ticker-track flex w-max items-center">
+        {items.concat(items).map((_, i) => (
+          <span
+            key={i}
+            className="flex items-center gap-[18px] pr-[64px] font-poppins font-semibold text-[24px] sm:text-[32px] tracking-[-0.8px] whitespace-nowrap text-[rgba(91,33,182,0.82)]"
+          >
+            {label}
+            <span className="font-normal">↗</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Watermark() {
+  return (
+    <div
+      aria-hidden
+      className="relative z-0 mt-[16px] h-[clamp(96px,13vw,168px)] overflow-hidden"
+    >
+      <svg
+        viewBox="0 0 1000 132"
+        role="img"
+        aria-label="Growth Rocket"
+        className="absolute left-[-2%] top-0 block h-auto w-[104%] overflow-visible"
+      >
+        <text
+          x="0"
+          y="104"
+          textLength="1000"
+          lengthAdjust="spacingAndGlyphs"
+          fontFamily="Poppins, sans-serif"
+          fontWeight="900"
+          fontSize="132"
+          fill="rgba(91,33,182,0.10)"
+        >
+          GROWTH ROCKET
+        </text>
+      </svg>
+    </div>
+  );
+}
 
 export default function Footer() {
   const { t, locale } = useLanguage();
+  const pathname = usePathname() || "/";
+  const isHome = pathname === "/" || pathname === "/nl";
+  const addressLines =
+    locale === "nl" ? CONTACT_INFO.addressLinesNl : CONTACT_INFO.addressLines;
+
   return (
-    <footer className="bg-[var(--color-haiti)]">
-      <div className="md:max-w-[1400px] md:mx-auto fix pt-[56px] pb-[100px] lg:pb-[28px] flex flex-col gap-[28px]">
-        {/* <div className="grid grid-cols-[3fr_1fr_2fr_3fr] lg:grid-cols-[2fr_1fr_1fr_1fr] gap-x-[32px] gap-y-[32px] border-b border-white/10 pb-[33px]"> */}
-        <div className="flex flex-wrap flex-col lg:grid  lg:grid-cols-[1fr_1fr_1fr_1fr] gap-x-[32px] gap-y-[32px] border-b border-white/10 pb-[33px]">
-          <Reveal className="col-span-2 lg:col-span-1 flex flex-col gap-[13px]">
+    <div
+      className={`px-3.5 p  b-3.5  ${isHome ? "bg-[var(--color-sand)]!" : ""}`}
+    >
+      <footer className="relative overflow-hidden rounded-[28px] bg-[var(--color-footer-bg)] mx-auto max-w-473">
+        <Ticker />
+
+        <div className="relative z-[1] fix-wide flex flex-wrap justify-between items-start gap-x-[24px] gap-y-[40px] pt-[56px] lg:pt-[72px] pb-[8px]">
+          {/* Brand Info */}
+          <Reveal className="w-full sm:w-[48%] lg:w-[30%] flex max-w-[340px] flex-col items-start gap-[16px]">
             <Link
               href={localizedHref("/", locale)}
               aria-label="Growth Rocket"
               className="flex items-center"
             >
               <img
-                src="/figma/icons/logos/logowhite.svg"
+                src="/figma/icons/logos/logoblack.svg"
                 alt="Growth Rocket"
-                className="h-auto w-auto"
+                className="h-[45px] w-auto"
               />
             </Link>
-            <p className="max-w-[280px] font-sans text-[13px] leading-[21.45px] text-white/55">
+            <p className="max-w-[330px] font-sans text-[15px] leading-[22px] text-[#352c4a]">
               {t({
-                en: "A complete business system for small businesses — website, booking, and a simple Hub to manage it all.",
-                nl: "Eén compleet systeem voor MKB-bedrijven — je website, je afspraken en alles overzichtelijk bij elkaar.",
+                en: "Growth Rocket brings your professional website and essential business tools together in one simple system — built for freelancers and small businesses.",
+                nl: "Growth Rocket brengt je professionele website en essentiële bedrijfstools samen in één eenvoudig systeem — gemaakt voor zzp'ers en kleine bedrijven.",
               })}
             </p>
-
-            <div className="flex items-center gap-[12px] pt-[14px]">
-              <Link
-                href="https://www.instagram.com/getgrowthrocket/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
-              >
-                <FaInstagram size={18} />
-              </Link>
-
-              <Link
-                href="https://www.linkedin.com/company/getgrowthrocket/about/?viewAsMember=true"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
-              >
-                <FaLinkedin size={18} />
-              </Link>
-
-              <Link
-                href="https://www.youtube.com/@getgrowthrocket"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube"
-                className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
-              >
-                <FaYoutube size={18} />
-              </Link>
-
-              <Link
-                href="https://x.com/getgrowthrocket"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="X / Twitter"
-                className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
-              >
-                <RiTwitterXFill size={18} />
-              </Link>
-
-              <Link
-                href="https://wa.me/31857444176"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-                className="text-white/50 hover:text-white transition-all duration-200 hover:scale-110"
-              >
-                <FaWhatsapp size={18} />
-              </Link>
+            <div className="flex items-center gap-[12px]">
+              {SOCIALS.map(({ label, href, Icon }) => (
+                <Link
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="text-[var(--color-violet-42)]/70 transition-all duration-200 hover:scale-110 hover:text-[var(--color-violet-42)]"
+                >
+                  <Icon size={18} />
+                </Link>
+              ))}
             </div>
           </Reveal>
 
-          {COLUMNS.map((col, i) => (
+          {/* Link Columns */}
+          {LINK_COLUMNS.map((col, i) => (
             <Reveal
-              key={col.heading.en}
+              key={i}
               delay={0.05 + i * 0.05}
-              className="flex flex-col gap-[7px]"
+              className="w-[45%] sm:w-[22%] lg:w-[15%]"
             >
-              <h5 className="font-sans font-semibold text-[13px] leading-[19.5px] text-white">
-                {t(col.heading)}
-              </h5>
-              <ul className="flex flex-col gap-[7px] pt-[6px]">
-                {col.links?.map((l) => {
-                  const linkClasses =
-                    "font-sans text-[13px] leading-[19.5px] text-white/50 hover:text-white transition-colors text-left cursor-pointer";
-                  const rawHref = l.href ?? "#";
-                  const isExternal = rawHref.startsWith("http");
-                  const href = isExternal
-                    ? rawHref
-                    : localizedHref(rawHref, locale);
-                  return (
-                    <li key={l.label.en}>
-                      <Link
-                        href={href}
-                        target={isExternal ? "_blank" : undefined}
-                        rel={isExternal ? "noopener noreferrer" : undefined}
-                        className={linkClasses}
-                      >
-                        {t(l.label)}
-                      </Link>
-                    </li>
-                  );
-                })}
+              <div
+                className="mb-[12px] font-poppins text-[15px] font-semibold leading-[22px] tracking-[-0.2px] text-[var(--color-haiti)]"
+                aria-hidden={!col.heading}
+              >
+                {col.heading ? t(col.heading) : "\u00A0"}
+              </div>
+              <ul className="flex flex-col gap-[2px]">
+                {col.links.map((l) => (
+                  <li key={l.label.en}>
+                    <Link
+                      href={localizedHref(l.href, locale)}
+                      className="block font-sans text-[15px] leading-[26px] text-[#463c5f] transition-colors hover:text-[var(--color-violet-42)]"
+                    >
+                      {t(l.label)}
+                    </Link>
+                  </li>
+                ))}
               </ul>
-              {col.heading.en === "Contact" && (
-                <ul className="flex flex-col gap-[7px] pt-[2px]">
-                  <li>
-                    <p
-                      // href={`https://maps.google.com/?q=${encodeURIComponent(
-                      //   [
-                      //     CONTACT_INFO.company,
-                      //     ...CONTACT_INFO.addressLines,
-                      //   ].join(", "),
-                      // )}`}
-                      // target="_blank"
-                      // rel="noopener noreferrer"
-                      className="flex items-start gap-2 font-sans text-[13px] leading-[19.5px] text-white/50"
-                    >
-                      <MapPin
-                        size={14}
-                        className="shrink-0 mt-1"
-                        aria-hidden="true"
-                      />
-                      <div>
-                        <span>{CONTACT_INFO.company}</span>
-                        {CONTACT_INFO.addressLines.map((add, i) => (
-                          <span key={i}>
-                            <br />
-                            {add}
-                          </span>
-                        ))}
-                      </div>
-                    </p>
-                  </li>
-                  {CONTACT_INFO.emails.map((email) => (
-                    <li key={email}>
-                      <a
-                        href={`mailto:${email}`}
-                        className="flex items-center gap-2 font-sans text-[13px] leading-[19.5px] text-white/50 hover:text-white transition-colors"
-                      >
-                        <Mail size={14} aria-hidden="true" />
-                        <span className="break-all">{email}</span>
-                      </a>
-                    </li>
-                  ))}
-                  <li>
-                    <a
-                      href={phoneHref(CONTACT_INFO.phone)}
-                      className="flex items-center gap-2 font-sans text-[13px] leading-[19.5px] text-white/50 hover:text-white transition-colors"
-                    >
-                      <Phone size={14} aria-hidden="true" />
-                      <span>{CONTACT_INFO.phone}</span>
-                    </a>
-                  </li>
-                  <li>
-                    <p
-                      // href={phoneHref(CONTACT_INFO.phone)}
-                      className="flex items-center gap-2 font-sans text-[13px] leading-[19.5px] text-white/50"
-                    >
-                      {/* <Phone size={14} aria-hidden="true" /> */}
-                      <span>{CONTACT_INFO.kvkno}</span>
-                    </p>
-                  </li>
-                </ul>
-              )}
             </Reveal>
           ))}
+
+          {/* Contact Details */}
+          <Reveal delay={0.2} className="w-full sm:w-[48%] lg:w-[25%]">
+            <div className="mb-[12px] font-poppins text-[15px] font-semibold leading-[22px] tracking-[-0.2px] text-[var(--color-haiti)]">
+              {t({ en: "Contact", nl: "Contact" })}
+            </div>
+            <div className="flex flex-col gap-[12px] font-sans text-[15px] leading-[21px] text-[#463c5f]">
+              <p className="flex items-start gap-[9px] font-semibold">
+                <MapPin
+                  size={16}
+                  className="mt-[3px] shrink-0 text-[var(--color-violet-42)]"
+                  aria-hidden
+                />
+                <span>
+                  {CONTACT_INFO.company}
+                  {addressLines.map((line) => (
+                    <span key={line}>
+                      <br />
+                      {line}
+                    </span>
+                  ))}
+                </span>
+              </p>
+              <div className="flex items-start gap-[9px]">
+                <Mail
+                  size={16}
+                  className="mt-[3px] shrink-0 text-[var(--color-violet-42)]"
+                  aria-hidden
+                />
+                <span className="flex flex-col">
+                  {CONTACT_INFO.emails.map((email) => (
+                    <a
+                      key={email}
+                      href={`mailto:${email}`}
+                      className="hover:text-[var(--color-violet-42)]"
+                    >
+                      {email}
+                    </a>
+                  ))}
+                </span>
+              </div>
+              <div className="flex items-center gap-[9px]">
+                <Phone
+                  size={16}
+                  className="shrink-0 text-[var(--color-violet-42)]"
+                  aria-hidden
+                />
+                <a
+                  href={phoneHref(CONTACT_INFO.phone)}
+                  className="hover:text-[var(--color-violet-42)]"
+                >
+                  {CONTACT_INFO.phone}
+                </a>
+              </div>
+              <span className="pl-[25px] text-[#352c4a]/55">
+                {CONTACT_INFO.kvkno}
+              </span>
+            </div>
+          </Reveal>
         </div>
 
-        <div className="flex flex-wrap gap-y-[8px] items-center justify-between text-white/55 font-sans text-[12px] leading-[18px]">
+        <Watermark />
+
+        <div className="relative z-[1] fix-wide flex flex-wrap items-center justify-between gap-[18px] border-t border-[rgba(91,33,182,0.10)] py-[18px] font-sans text-[13px] text-[#352c4a]/78">
           <span>
             {t({
               en: "© 2026 Growth Rocket by",
-              nl: "© 2026 Growth Rocket deur",
+              nl: "© 2026 Growth Rocket by",
             })}{" "}
             <a
               href="https://parashifttech.com/"
               target="_blank"
-              className="underline"
               rel="noopener noreferrer"
+              className="font-medium text-[var(--color-violet-42)]"
             >
               Parashift Technologies
             </a>
           </span>
-          <div className="flex items-center gap-[6px]">
+          <span className="flex items-center gap-[14px]">
             <Link
               href={localizedHref("/privacy-policy", locale)}
-              className="hover:text-white transition-colors"
+              className="text-[#352c4a] hover:text-[var(--color-violet-42)]"
             >
               {t({ en: "Privacy", nl: "Privacy" })}
             </Link>
-            <span>·</span>
+            <span className="opacity-45">·</span>
             <Link
               href={localizedHref("/imprint", locale)}
-              className="hover:text-white transition-colors"
+              className="text-[#352c4a] hover:text-[var(--color-violet-42)]"
             >
-              {t({ en: "Imprint", nl: "Colofon" })}
+              {t({ en: "Imprint", nl: "Imprint" })}
             </Link>
-            <span>·</span>
+            <span className="opacity-45">·</span>
             <Link
               href={localizedHref("/cookie-policy", locale)}
-              className="hover:text-white transition-colors"
+              className="text-[#352c4a] hover:text-[var(--color-violet-42)]"
             >
               {t({ en: "Cookies", nl: "Cookies" })}
             </Link>
-            <span>·</span>
+            <span className="opacity-45">·</span>
             <Link
               href={localizedHref("/terms-and-conditions", locale)}
-              className="hover:text-white transition-colors"
+              className="text-[#352c4a] hover:text-[var(--color-violet-42)]"
             >
-              {t({ en: "Terms", nl: "Algemene Voorwaarden" })}
+              {t({ en: "Terms", nl: "Terms" })}
             </Link>
-          </div>
+          </span>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </div>
   );
 }

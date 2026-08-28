@@ -20,6 +20,7 @@ type Service = {
   priceMinor?: number | null;
   currencyCode?: string | null;
   isActive: boolean;
+  isBookable?: boolean;
   isConsultation?: boolean;
 };
 
@@ -207,7 +208,9 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
       .then((data) => {
         if (cancelled) return;
         setSettings(data.settings);
-        const active = (data.services ?? []).filter((s) => s.isActive);
+        const active = (data.services ?? []).filter(
+          (s) => s.isActive && s.isBookable === true,
+        );
         setServices(active);
         if (active.length > 0) setServiceId(active[0].id);
       })

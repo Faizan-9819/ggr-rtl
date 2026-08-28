@@ -61,7 +61,7 @@ export default function QuickAnswerSection({
         dangerouslySetInnerHTML={{ __html: heading }}
       />
       <p
-        className="mt-7 max-w-[720px] font-poppins text-[16.5px] leading-[26px] text-[var(--color-dolphin)]"
+        className="mt-7  font-poppins text-[16.5px] leading-[26px] text-[var(--color-dolphin)]"
         dangerouslySetInnerHTML={{ __html: leadIn }}
       />
 

@@ -56,6 +56,17 @@
   --color-red-900: #4b1c1c;
 
   --color-pink-200: #fbcfe8;
+
+  /* Home v2 (bento wireframe) */
+  --color-sand: #dad6c9;
+  --color-mist: #e6eefe;
+  --color-footer-bg: #f0ecff;
+
+  /* Neutral (non-purple) section-background tones used by long-form blog guides */
+  --color-blog-panel: #f8f9fc;
+  --color-blog-panel-light: #fbfbfd;
+  --color-blog-panel-wash: #faf8fe;
+  --color-blog-media: #f1f2f6;
 }
 
 :root {
@@ -81,6 +92,7 @@ html {
   scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: #c084fc transparent;
+  overflow-x: hidden;
 }
 
 /* Modal open: lenis.stop() + overflow:hidden on body */
@@ -160,6 +172,39 @@ html.lenis body {
   .fix {
     padding-inline: 0px;
   }
+}
+
+/* Home v2 (bento wireframe): wider 1320px content area, always-on responsive
+   side padding that also centers once the viewport clears content+gutters. */
+.fix-wide {
+  padding-inline: max(clamp(20px, 4vw, 56px), calc((100% - 1320px) / 2));
+}
+
+/* Same left inset as .fix's padding-left, but as a margin — so an
+   overflow-hidden marquee track actually clips there instead of sliding
+   through the padding box. Right side is left open to bleed full width
+   (used by the Audience trades marquee). */
+.fix-start {
+  margin-left: 20px;
+}
+
+@media (min-width: 768px) {
+  .fix-start {
+    margin-left: max(0px, calc((100% - var(--content-width)) / 2));
+  }
+}
+
+/* Footer background "ticker" marquee */
+@keyframes gr-ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.gr-ticker-track {
+  animation: gr-ticker 38s linear infinite;
 }
 
 /* ---------- Button system ---------- */
