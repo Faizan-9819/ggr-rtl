@@ -55,7 +55,7 @@ export default function HeroSection() {
           just the trade-offs.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-4">
-          <Button href="#routes" variant="primary" size="lg">
+          <Button href="#decision" variant="primary" size="lg" arrow="up-right">
             Compare the three routes
           </Button>
           <a
@@ -96,15 +96,20 @@ export default function HeroSection() {
                 </svg>
               </div>
               <div>
-                <div className="font-sans text-[15.5px] font-bold text-[#1F2937]">{item.title}</div>
-                <div className="mt-0.5 font-sans text-sm leading-[1.5] text-[#6B7280]">{item.detail}</div>
+                <div className="font-sans text-[15.5px] font-bold text-[#1F2937]">
+                  {item.title}
+                </div>
+                <div className="mt-0.5 font-sans text-sm leading-[1.5] text-[#6B7280]">
+                  {item.detail}
+                </div>
               </div>
             </div>
           ))}
         </div>
         <div className="mt-5 h-px bg-[#EEF0F4]" />
         <div className="mt-3.5 font-sans text-[13px] leading-[1.36] text-[#9AA1AC]">
-          The right choice depends on your time, your tech confidence, and your goal.
+          The right choice depends on your time, your tech confidence, and your
+          goal.
         </div>
       </div>
       <div className="col-span-full mt-8 h-px bg-[#EEF0F4]" />

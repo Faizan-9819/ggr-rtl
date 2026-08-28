@@ -39,10 +39,10 @@ export default function SystemSection({
   return (
     <section id="system" className="scroll-mt-24">
       <h2
-        className="mt-12 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]"
+        className="mt-12 w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]"
         dangerouslySetInnerHTML={{ __html: heading }}
       />
-      <div className="max-w-[720px]">
+      <div className="w-full">
         {paragraphs.map((p, i) => (
           <p
             key={i}
@@ -64,7 +64,7 @@ export default function SystemSection({
       />
 
       <p
-        className="mt-8 max-w-[720px] font-poppins text-[16.5px] leading-[26px] text-[var(--color-dolphin)]"
+        className="mt-8 w-full font-poppins text-[16.5px] leading-[26px] text-[var(--color-dolphin)]"
         dangerouslySetInnerHTML={{ __html: outro }}
       />
     </section>

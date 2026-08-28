@@ -50,7 +50,9 @@ const DAYS: DayCard[] = [
     label: "Days 3–4",
     title: "Build & Connect Everything",
     body: "Your website comes to life. Every page is built with your approved content and optimised across desktop, tablet and mobile. We also connect the tools that help you respond to enquiries — so requests don't disappear between emails, missed calls and messaging apps.",
-    youDo: ["Nothing. Keep working with your customers while we manage the build."],
+    youDo: [
+      "Nothing. Keep working with your customers while we manage the build.",
+    ],
     weDo: [
       "Website development & mobile optimisation",
       "Appointment system setup (if needed)",
@@ -79,7 +81,11 @@ const DAYS: DayCard[] = [
     title: "Revisions & Final Checks",
     body: "Your feedback is applied in one focused revision round. Rather than reopening the entire project, we refine the details that matter — alongside another complete technical review across desktop and mobile.",
     youDo: ["Review the final version and give us the go-ahead."],
-    weDo: ["Apply revisions & final content review", "Cross-device testing & performance checks", "Launch preparation"],
+    weDo: [
+      "Apply revisions & final content review",
+      "Cross-device testing & performance checks",
+      "Launch preparation",
+    ],
     end: "everything is exactly as it should be — ready for launch.",
   },
   {
@@ -88,7 +94,11 @@ const DAYS: DayCard[] = [
     title: "Launch",
     body: "Launch day is more than pressing publish. Your website goes live on your own domain, every contact form is tested with real submissions, and your integrations are verified. We also walk you through how enquiries are received.",
     youDo: ["Watch your site go live and learn how enquiries reach you."],
-    weDo: ["Go live on your domain", "Real submission testing", "Integration verification & enquiry walkthrough"],
+    weDo: [
+      "Go live on your domain",
+      "Real submission testing",
+      "Integration verification & enquiry walkthrough",
+    ],
     end: "a complete online presence, ready to attract enquiries and support your growth from day one.",
     highlight: true,
   },
@@ -96,7 +106,16 @@ const DAYS: DayCard[] = [
 
 function CheckIcon() {
   return (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <polyline points="4 12.5 9.5 18 20 6" />
     </svg>
   );
@@ -108,9 +127,14 @@ function DotList({ items, accent }: { items: string[]; accent?: boolean }) {
       {items.map((item) => (
         <div key={item} className="flex items-start gap-2.5">
           <span
-            className={"mt-[9px] size-[5px] flex-none rounded-full " + (accent ? "bg-[#6F4CF5]" : "bg-[#C3C8D2]")}
+            className={
+              "mt-[9px] size-[5px] flex-none rounded-full " +
+              (accent ? "bg-[#6F4CF5]" : "bg-[#C3C8D2]")
+            }
           />
-          <span className="font-sans text-[15px] leading-[23px] text-[#1F2937]">{item}</span>
+          <span className="font-sans text-[15px] leading-[23px] text-[#1F2937]">
+            {item}
+          </span>
         </div>
       ))}
     </div>
@@ -123,13 +147,13 @@ export default function TimelineSection() {
       <h2 className="mt-24 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         The 7-day timeline, day by day
       </h2>
-      <p className="mt-7 max-w-[720px] font-sans text-[19px] leading-[31px] text-[#1F2937]">
+      <p className="mt-7 w-full font-sans text-[19px] leading-[31px] text-[#1F2937]">
         Each day has a clear objective. Because every part of the process is
         already connected, our team works on multiple tasks simultaneously
         instead of waiting for one stage to finish before starting the next.
-        Your role stays simple: you provide the information upfront, review
-        the website when it&rsquo;s ready, and approve the final version
-        before launch. Growth Rocket takes care of everything in between.
+        Your role stays simple: you provide the information upfront, review the
+        website when it&rsquo;s ready, and approve the final version before
+        launch. Growth Rocket takes care of everything in between.
       </p>
 
       <div className="mt-9 flex flex-col gap-5">
@@ -180,7 +204,9 @@ export default function TimelineSection() {
             <div
               className={
                 "mt-6 flex items-start gap-2.5 rounded-[10px] px-4.5 py-3.5 sm:ml-[68px] lg:ml-[80px] " +
-                (day.highlight || day.shaded ? "border border-[#EEF0F4] bg-white" : "bg-[#F8F9FC]")
+                (day.highlight || day.shaded
+                  ? "border border-[#EEF0F4] bg-white"
+                  : "bg-[#F8F9FC]")
               }
             >
               <span className="mt-0.5 flex-none text-[#6F4CF5]">

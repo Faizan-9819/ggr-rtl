@@ -5,7 +5,7 @@ import InlineLink from "./InlineLink";
 
 export function IntroSection() {
   return (
-    <p className="m-0 max-w-180 font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
+    <p className="m-0 w-full font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
       A good about us page electrician owners can be proud of does three things:
       it shows the human behind the business, it answers the trust questions a
       customer is silently asking, and it makes booking the next step feel easy.
@@ -26,7 +26,7 @@ const SILENT_QUESTIONS = [
 export function CustomersSection() {
   return (
     <section id="customers" className="mt-24 scroll-mt-24">
-      <h2 className="max-w-180 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         What customers are really looking for on your About page
       </h2>
       <p className="mt-6 max-w-180 font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
@@ -38,7 +38,7 @@ export function CustomersSection() {
           you.
         </p>
       </blockquote>
-      <p className="mt-8.5 max-w-180 font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
+      <p className="mt-8.5 w-full font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
         In the Dutch market in particular, where complaints about unqualified or
         fraudulent installers have hit record levels, customers are looking for
         proof that you are legitimate before they pick up the phone. That means
@@ -72,7 +72,7 @@ const SIGNALS = [
     note: (
       <>
         (
-        <InlineLink href="/blog/techniek-nederland-website-benefits/">
+        <InlineLink href="https://www.technieknederland.nl/">
           Techniek Nederland
         </InlineLink>
         , KvK number, REI/VCA, etc.)
@@ -110,7 +110,7 @@ export function SignalsSection() {
       <h2 className=" mt-22 max-w-180 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         The six trust signals
       </h2>
-      <p className="mt-6 max-w-180 font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
+      <p className="mt-6 w-full font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
         A strong About page covers six things. Treat them as one coherent
         blueprint, not six separate sales blocks.
       </p>
@@ -330,10 +330,10 @@ function RewriteBlock({ rewrite }: { rewrite: Rewrite }) {
 export function BeforeAfterSection() {
   return (
     <section id="before-after" className="mt-26 scroll-mt-24">
-      <h2 className="max-w-180 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Three before-and-after rewrites
       </h2>
-      <p className="mt-6 max-w-180 font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
+      <p className="mt-6 w-full font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
         Here are three weak About pages, rewritten using the framework above.
         These are based on common patterns we see, not real businesses.
       </p>
@@ -406,25 +406,28 @@ const FLOW_STEPS = [
 export function WiderSiteSection() {
   return (
     <section id="wider-site" className="mt-26 scroll-mt-24">
-      <h2 className="max-w-180 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Where the About page fits into your wider site
       </h2>
-      <p className="mt-6 max-w-180 font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
+      <p className="mt-6 w-full font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
         The About page is one part of a working website. It builds trust, but
         the customer still needs an easy way to act on it. That usually means a
         contact form, a booking option, or a clear phone number &mdash; and a
         way to manage the enquiries that come through.
       </p>
-      <p className="mt-5.5 max-w-180 font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
+      <p className="mt-5.5 w-full font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
         If enquiries come in faster than you can keep up with, they get lost. If
         they get lost, the trust you built on the About page is wasted. Growth
         Rocket pairs a professional website with the{" "}
-        <InlineLink href="/hub/">Growth Rocket Hub</InlineLink>, where every
-        enquiry, booking, and follow-up is organised in one place. The website
-        brings the customer in. The Hub keeps you on top of what happens next.
+        <InlineLink href="https://hub.getgrowthrocket.com/">
+          Growth Rocket Hub
+        </InlineLink>
+        , where every enquiry, booking, and follow-up is organised in one place.
+        The website brings the customer in. The Hub keeps you on top of what
+        happens next.
       </p>
 
-      <div className="mt-7.5 flex max-w-210 flex-col items-stretch gap-2.5 lg:flex-row">
+      <div className="mt-7.5 flex w-full flex-col items-stretch gap-2.5 lg:flex-row">
         {FLOW_STEPS.map((step, i) => (
           <div
             key={step.label}
@@ -480,11 +483,11 @@ export function WiderSiteSection() {
         ))}
       </div>
 
-      <div className="mt-8.5 max-w-180 rounded-2xl border border-[#E4DCFB] bg-[#F4F1FE] p-6">
+      <div className="mt-8.5 w-full rounded-2xl border border-[#E4DCFB] bg-[#F4F1FE] p-6">
         <p className="m-0 text-pretty font-sans text-lg leading-7 text-[#1F2937]">
           The About page builds trust &mdash; the site around it turns that
           trust into booked work.{" "}
-          <InlineLink href="/hub/">
+          <InlineLink href="/contact">
             Get a managed website built around trust and lead capture &rarr;
           </InlineLink>
         </p>
@@ -503,16 +506,16 @@ const SILENT_SUMMARY = [
 export function SummarySection() {
   return (
     <section id="summary" className="mt-26 scroll-mt-24">
-      <h2 className="max-w-180 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Putting it all together
       </h2>
-      <p className="mt-6 max-w-180 font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
+      <p className="mt-6 w-full font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
         A good About Us page is not about clever writing. It is about answering
         the silent questions a customer is asking before they call: Who are you?
         Are you qualified? Will you treat my house with respect? What happens if
         something goes wrong?
       </p>
-      <blockquote className="mt-7.5 max-w-225 rounded-[18px] border border-[#E4DCFB] bg-[#F4F1FE] p-7">
+      <blockquote className="mt-7.5 w-full rounded-[18px] border border-[#E4DCFB] bg-[#F4F1FE] p-7">
         <div className="font-sans text-xs font-semibold uppercase tracking-[0.6px] text-[#6F4CF5]">
           The four silent questions
         </div>
@@ -527,15 +530,15 @@ export function SummarySection() {
           ))}
         </div>
       </blockquote>
-      <p className="mt-6.5 max-w-180 font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
+      <p className="mt-6.5 w-full font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
         Cover those clearly, with real names, real photos, real certifications,
         and a personal note from the founder, and your About page will do its
         job.
       </p>
-      <p className="mt-5.5 max-w-180 font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
+      <p className="mt-5.5 w-full font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
         Then make sure the website around it is fast, mobile-friendly, and easy
         to contact you through. That is where most{" "}
-        <InlineLink href="/blog/electrician-website-essentials/">
+        <InlineLink href="/website-for-electricians/">
           electrician websites
         </InlineLink>{" "}
         fall down &mdash; not in the writing, but in the structure.

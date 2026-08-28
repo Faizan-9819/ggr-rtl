@@ -47,15 +47,16 @@ export default function HeroSection() {
           </span>
         </div>
         <h1 className="mt-5.5 text-balance font-sans text-[34px] font-bold leading-[1.17] tracking-[-0.6px] text-[#1F2937] sm:text-[40px] sm:leading-[1.2] lg:text-[46px] lg:leading-[1.17]">
-          Website zelf maken of laten maken? De eerlijke vergelijking voor elektriciens
+          Website zelf maken of laten maken? De eerlijke vergelijking voor
+          elektriciens
         </h1>
         <p className="mt-6 max-w-[520px] text-pretty font-sans text-lg leading-8 text-[#6B7280] sm:text-xl">
-          Drie eerlijke routes: zelf bouwen met Wix of WordPress, een
-          freelancer inhuren, of een vast bedrag per jaar voor een volledig
-          ontzorgde dienst. Geen verkooppraatje — alleen de afwegingen.
+          Drie eerlijke routes: zelf bouwen met Wix of WordPress, een freelancer
+          inhuren, of een vast bedrag per jaar voor een volledig ontzorgde
+          dienst. Geen verkooppraatje — alleen de afwegingen.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-4">
-          <Button href="#routes" variant="primary" size="lg">
+          <Button href="#decision" variant="primary" size="lg" arrow="up-right">
             Vergelijk de drie routes
           </Button>
           <a
@@ -96,8 +97,12 @@ export default function HeroSection() {
                 </svg>
               </div>
               <div>
-                <div className="font-sans text-[15.5px] font-bold text-[#1F2937]">{item.title}</div>
-                <div className="mt-0.5 font-sans text-sm leading-[1.5] text-[#6B7280]">{item.detail}</div>
+                <div className="font-sans text-[15.5px] font-bold text-[#1F2937]">
+                  {item.title}
+                </div>
+                <div className="mt-0.5 font-sans text-sm leading-[1.5] text-[#6B7280]">
+                  {item.detail}
+                </div>
               </div>
             </div>
           ))}

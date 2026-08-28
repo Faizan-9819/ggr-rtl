@@ -84,12 +84,21 @@ export default function HeroSection() {
           with a complete, managed system that removes the delays.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-4">
-          <Button onClick={openLeadForm} variant="primary" size="lg">
-            Start your 7-day intake →
+          <Button
+            onClick={openLeadForm}
+            variant="primary"
+            size="lg"
+            arrow="up-right"
+          >
+            Start your 7-day intake
           </Button>
           <button
             type="button"
-            onClick={() => document.getElementById("timeline")?.scrollIntoView({ behavior: "smooth" })}
+            onClick={() =>
+              document
+                .getElementById("timeline")
+                ?.scrollIntoView({ behavior: "smooth" })
+            }
             className="cursor-pointer border-0 border-b-[1.5px] border-[#C5B7FB] bg-transparent pb-0.5 font-sans text-[15px] font-semibold text-[#1F2937]"
           >
             See how the process works
@@ -134,8 +143,12 @@ export default function HeroSection() {
                   </svg>
                 </div>
                 <div>
-                  <div className="font-sans text-[15px] font-semibold text-[#1F2937]">{step.label}</div>
-                  <div className="font-sans text-[13px] text-[#6B7280]">{step.sublabel}</div>
+                  <div className="font-sans text-[15px] font-semibold text-[#1F2937]">
+                    {step.label}
+                  </div>
+                  <div className="font-sans text-[13px] text-[#6B7280]">
+                    {step.sublabel}
+                  </div>
                 </div>
               </div>
               {i < STEPS.length - 1 && (

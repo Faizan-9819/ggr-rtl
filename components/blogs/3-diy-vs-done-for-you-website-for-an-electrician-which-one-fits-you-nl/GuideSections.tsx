@@ -32,7 +32,7 @@ const OVERZICHT_ITEMS = [
 export function OverzichtSection() {
   return (
     <section id="overzicht" className="scroll-mt-24">
-      <h2 className="mt-0 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-0 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         In één oogopslag: zelf maken of laten maken
       </h2>
       <div className="mt-7 flex max-w-[720px] flex-col gap-3.5 rounded-2xl border border-[#E6E8EF] bg-[#F8F9FC] p-7 sm:p-[28px_30px]">
@@ -59,7 +59,7 @@ export function VoorWieSection() {
           alt="Example electrician homepage"
         />
       </div>
-      <h2 className="mt-24 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-24 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Voor wie deze vergelijking is
       </h2>
       <p className="mt-7 max-w-[720px] text-pretty font-sans text-[16.5px] leading-[1.58] text-[#4B5563]">
@@ -171,7 +171,7 @@ export function RoutesSection() {
   };
   return (
     <section id="routes" className="scroll-mt-24">
-      <h2 className="mt-24 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-24 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         De drie routes voor een elektricienwebsite
       </h2>
 
@@ -348,7 +348,7 @@ const ADVIES_ITEMS = [
 export function AdviesSection() {
   return (
     <section id="advies" className="scroll-mt-24">
-      <h2 className="mt-24 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-24 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Advies per situatie
       </h2>
       <p className="mt-7 max-w-[720px] text-pretty font-sans text-[19px] leading-[1.63] text-[#1F2937]">
@@ -435,7 +435,7 @@ function FlowArrow() {
 export function SysteemSection() {
   return (
     <section id="systeem" className="scroll-mt-24">
-      <h2 className="mt-24 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-24 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Wat de meeste vergelijkingen overslaan
       </h2>
       <p className="mt-7 max-w-[720px] text-pretty font-sans text-[19px] leading-[1.63] text-[#1F2937]">
@@ -525,7 +525,12 @@ export function CtaSection() {
           ))}
         </div>
         <div className="mt-9">
-          <Button onClick={openLeadForm} variant="primary" arrow="up-right" size="lg">
+          <Button
+            onClick={openLeadForm}
+            variant="primary"
+            arrow="up-right"
+            size="lg"
+          >
             Bekijk hoe het werkt
           </Button>
         </div>
@@ -555,8 +560,8 @@ const MEER_GROUPS: MeerGroup[] = [
     heading: "Bouw & proces",
     links: [
       {
-        label: "Hoe lang duurt het om een elektricienwebsite te maken?",
-        href: "/nl/blog/hoe-lang-duurt-een-elektricienwebsite",
+        label: "Hoe lang duurt het om een elektricien website te maken?",
+        href: "/nl/blog/hoe-lang-duurt-een-elektricien-website",
       },
       {
         label: "Mobiele website voor elektriciens: waarom het zwaar telt",
@@ -564,7 +569,7 @@ const MEER_GROUPS: MeerGroup[] = [
       },
       {
         label: "Elektricienwebsite mobiel testen in 7 stappen",
-        href: "/nl/blog/mobielvriendelijke-elektricienwebsite-de-praktische-gids-om-het-goed-te-doen",
+        href: "/nl/blog/mobielvriendelijke-elektricien-website-de-praktische-gids-om-het-goed-te-doen",
       },
       {
         label: "Binnen 7 dagen online: zo werkt het",

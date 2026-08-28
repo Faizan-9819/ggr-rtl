@@ -1,5 +1,7 @@
 import BlogImageBlock from "@/components/blogs/shared/BlogImageBlock";
-import PageChecklistCard, { type PageChecklistCardProps } from "./PageChecklistCard";
+import PageChecklistCard, {
+  type PageChecklistCardProps,
+} from "./PageChecklistCard";
 
 export type PagesSectionProps = {
   heading: string;
@@ -25,11 +27,11 @@ export default function PagesSection({
       <BlogImageBlock src={image.src} alt={image.alt} spacing="embedded" />
 
       <h2
-        className="mt-8 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:mt-11 sm:text-[30px]"
+        className="mt-8 w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:mt-11 sm:text-[30px]"
         dangerouslySetInnerHTML={{ __html: heading }}
       />
       <p
-        className="mt-7 max-w-[720px] font-poppins text-[19px] leading-[31px] text-[var(--color-haiti)]"
+        className="mt-7 w-full font-poppins text-[19px] leading-[31px] text-[var(--color-haiti)]"
         dangerouslySetInnerHTML={{ __html: lead }}
       />
 
@@ -50,7 +52,7 @@ export default function PagesSection({
       </div>
 
       <p
-        className="mt-11 max-w-[720px] font-poppins text-[19px] leading-[31px] text-[var(--color-haiti)]"
+        className="mt-11 w-full font-poppins text-[19px] leading-[31px] text-[var(--color-haiti)]"
         dangerouslySetInnerHTML={{ __html: outro }}
       />
     </section>

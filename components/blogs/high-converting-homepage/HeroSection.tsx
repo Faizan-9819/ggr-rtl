@@ -23,7 +23,7 @@ export default function HeroSection() {
           enquiries.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-4">
-          <Button href="#elements" variant="primary" arrow="down">
+          <Button href="#decision" variant="primary" size="lg" arrow="up-right">
             See the 7 elements
           </Button>
           <a

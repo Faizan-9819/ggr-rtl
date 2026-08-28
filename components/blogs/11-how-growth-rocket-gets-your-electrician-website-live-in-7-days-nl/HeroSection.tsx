@@ -77,19 +77,30 @@ export default function HeroSection() {
           </span>
         </div>
         <h1 className="mt-5.5 text-balance font-sans text-[34px] font-bold leading-[1.17] tracking-[-0.6px] text-[#1F2937] sm:text-[40px] sm:leading-[1.2] lg:text-[46px] lg:leading-[1.17]">
-          Elektricienwebsite laten maken: zo staat hij met Growth Rocket binnen 7 dagen online
+          Elektricienwebsite laten maken: zo staat hij met Growth Rocket binnen
+          7 dagen online
         </h1>
         <p className="mt-6 max-w-[520px] text-pretty font-sans text-lg leading-8 text-[#6B7280] sm:text-xl">
-          Niet door te haasten &mdash; maar door een project van zes tot twaalf weken te vervangen door een compleet,
-          beheerd systeem dat de vertragingen wegneemt.
+          Niet door te haasten &mdash; maar door een project van zes tot twaalf
+          weken te vervangen door een compleet, beheerd systeem dat de
+          vertragingen wegneemt.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-4">
-          <Button onClick={openLeadForm} variant="primary" size="lg">
-            Begin je 7-daagse intake →
+          <Button
+            onClick={openLeadForm}
+            variant="primary"
+            arrow="up-right"
+            size="lg"
+          >
+            Begin je 7-daagse intake
           </Button>
           <button
             type="button"
-            onClick={() => document.getElementById("timeline")?.scrollIntoView({ behavior: "smooth" })}
+            onClick={() =>
+              document
+                .getElementById("timeline")
+                ?.scrollIntoView({ behavior: "smooth" })
+            }
             className="cursor-pointer border-0 border-b-[1.5px] border-[#C5B7FB] bg-transparent pb-0.5 font-sans text-[15px] font-semibold text-[#1F2937]"
           >
             Bekijk hoe het proces werkt
@@ -134,8 +145,12 @@ export default function HeroSection() {
                   </svg>
                 </div>
                 <div>
-                  <div className="font-sans text-[15px] font-semibold text-[#1F2937]">{step.label}</div>
-                  <div className="font-sans text-[13px] text-[#6B7280]">{step.sublabel}</div>
+                  <div className="font-sans text-[15px] font-semibold text-[#1F2937]">
+                    {step.label}
+                  </div>
+                  <div className="font-sans text-[13px] text-[#6B7280]">
+                    {step.sublabel}
+                  </div>
                 </div>
               </div>
               {i < STEPS.length - 1 && (

@@ -53,7 +53,7 @@ function PullQuote({ children }: { children: React.ReactNode }) {
 export function OpeningSection() {
   return (
     <section id="opening" className="scroll-mt-24">
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="font-sans text-[19px] leading-[31px] text-[#1F2937]">
           De meeste elektriciens die een website willen laten maken, rekenen op
           6 tot 12 weken.
@@ -110,10 +110,10 @@ export function SystemSection() {
         />
       </div>
 
-      <h2 className="mt-24 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-24 w-full  text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Waarom 7 dagen een systeem is, geen belofte
       </h2>
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-7 font-sans text-[19px] leading-[31px] text-[#1F2937]">
           Heb je ooit met een traditioneel webbureau gewerkt, dan heb je
           waarschijnlijk zelf ervaren waarom projecten zo lang duren.
@@ -227,7 +227,7 @@ export function SystemSection() {
         </div>
       </figure>
 
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-11 font-sans text-[19px] leading-[31px] text-[#1F2937]">
           Terwijl de teksten worden geschreven, staat het raamwerk van de
           website al klaar. Terwijl de foto&rsquo;s worden verkleind en
@@ -283,7 +283,7 @@ export function IntakeSection() {
       <h2 className="mt-24 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Wat Growth Rocket nodig heeft vóór dag 1
       </h2>
-      <p className="mt-7 max-w-[720px] font-sans text-[19px] leading-[31px] text-[#1F2937]">
+      <p className="mt-7 w-full font-sans text-[19px] leading-[31px] text-[#1F2937]">
         Het hele proces begint met één eenvoudige intake. Om je website op koers
         te houden voor een lancering binnen zeven dagen, vragen we vooraf een
         paar praktische dingen van je:
@@ -368,7 +368,7 @@ export function OwnershipSection() {
       <h2 className="mt-24 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Na de intake neemt Growth Rocket het over
       </h2>
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-7 font-sans text-[19px] leading-[31px] text-[#1F2937]">
           Hier verschilt het proces het meest van een traditioneel
           websiteproject.
@@ -423,7 +423,7 @@ export function OwnershipSection() {
         </div>
       </div>
 
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-11 font-sans text-[19px] leading-[31px] text-[#1F2937]">
           Growth Rocket is gebouwd om die last weg te nemen. Zodra je intake
           compleet is, neemt het team het eigenaarschap van het project over. De
@@ -488,14 +488,14 @@ const CMP_ROWS = [
 export function ComparisonSection() {
   return (
     <section id="comparison" className="scroll-mt-24">
-      <h2 className="mt-24 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-24 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Waarom een traditioneel bureau 6 tot 12 weken nodig heeft
       </h2>
-      <p className="mt-7 max-w-[720px] font-sans text-[19px] leading-[31px] text-[#1F2937]">
+      <p className="mt-7 w-full font-sans text-[19px] leading-[31px] text-[#1F2937]">
         Het verschil tussen een traditioneel bureau en Growth Rocket is niet
         simpelweg snelheid &mdash; het is hoe het werk georganiseerd is.
       </p>
-      <p className="mt-7 max-w-[720px] font-sans text-[19px] leading-[31px] text-[#1F2937]">
+      <p className="mt-7 w-full font-sans text-[19px] leading-[31px] text-[#1F2937]">
         {" "}
         Een klassiek websiteproject wordt behandeld als een creatief
         maatwerkproject, waarin elke fase pas kan beginnen als de vorige af is.
@@ -506,7 +506,7 @@ export function ComparisonSection() {
         zelf zo lang duurt, maar omdat elke fase nieuw wachten introduceert.
       </p>
 
-      <p className="mt-7 max-w-[720px] font-sans text-[19px] leading-[31px] text-[#1F2937]">
+      <p className="mt-7 w-full font-sans text-[19px] leading-[31px] text-[#1F2937]">
         Growth Rocket haalt die wachttijden weg. Het beproefde raamwerk voor
         dienstverlenende bedrijven staat er al, dus tekstschrijvers, ontwerpers
         en ontwikkelaars werken vanaf het begin naast elkaar in plaats van op
@@ -551,7 +551,7 @@ export function ComparisonSection() {
         draagt.
       </PullQuote>
 
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="font-sans text-[19px] leading-[31px] text-[#1F2937]">
           Bij een traditioneel bureau manage jij het project vaak naast je
           bedrijf. Bij Growth Rocket doorloop je één intake, en daarna draagt
@@ -624,10 +624,10 @@ const ECO_NODES = [
 export function WhatYouGetSection() {
   return (
     <section id="whatyouget" className="scroll-mt-24">
-      <h2 className="mt-24 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-24 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Wat je in die 7 dagen werkelijk krijgt
       </h2>
-      <p className="mt-7 max-w-[720px] font-sans text-[19px] leading-[31px] text-[#1F2937]">
+      <p className="mt-7 w-full font-sans text-[19px] leading-[31px] text-[#1F2937]">
         Een lancering in zeven dagen draait niet om de snelst mogelijke website.
         Het draait erom dat je bedrijf alles krijgt wat het nodig heeft voor een
         professionele online aanwezigheid &mdash; zonder maanden
@@ -690,7 +690,7 @@ export function WhatYouGetSection() {
         </div>
       </div>
 
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-10 font-sans text-[19px] leading-[31px] text-[#1F2937]">
           Dat is wat het 7-daagse systeem anders maakt. Het gaat niet simpelweg
           om sneller websites bouwen &mdash; het gaat erom elektriciens een
@@ -721,14 +721,14 @@ const NOT_FOR = [
 export function FitSection() {
   return (
     <section id="fit" className="scroll-mt-24">
-      <h2 className="mt-24 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-24 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Waar dit systeem wél en niet voor is gebouwd
       </h2>
-      <p className="mt-7 max-w-[720px] font-sans text-[19px] leading-[31px] text-[#1F2937]">
+      <p className="mt-7 w-full font-sans text-[19px] leading-[31px] text-[#1F2937]">
         Een websitelancering in 7 dagen is niet voor elk bedrijf de juiste
         oplossing &mdash; en dat is bewust.
       </p>
-      <p className="mt-6 max-w-[720px] font-sans text-[19px] leading-[31px] text-[#1F2937]">
+      <p className="mt-6 w-full font-sans text-[19px] leading-[31px] text-[#1F2937]">
         Growth Rocket is gebouwd voor dienstverlenende bedrijven die een
         professionele online aanwezigheid willen zonder maanden aan een
         websiteproject kwijt te zijn. Wil je aanvragen aantrekken, je diensten
@@ -769,7 +769,7 @@ export function FitSection() {
         </div>
       </div>
 
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-8 font-sans text-[19px] leading-[31px] text-[#1F2937]">
           Die projecten verdienen een ander proces en een andere doorlooptijd.
           In plaats van alles voor iedereen te beloven, is dit systeem gericht
@@ -790,10 +790,10 @@ export function WhySection() {
   };
   return (
     <section id="why" className="scroll-mt-24">
-      <h2 className="mt-24 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-24 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Waarom dit voor elektriciens telt
       </h2>
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-7 font-sans text-xl font-medium leading-[1.42] tracking-[-0.15px] text-[#1F2937] sm:text-2xl sm:leading-[34px] sm:tracking-[-0.2px]">
           Als elektricien is je website niet het werk. Je klanten zijn dat.
         </p>
@@ -820,7 +820,7 @@ export function WhySection() {
         </figcaption>
       </figure>
 
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-10 font-sans text-[19px] leading-[31px] text-[#1F2937]">
           Precies daarvoor is Growth Rocket gebouwd: in plaats van zelf
           ontwerpers, ontwikkelaars, hostingpartijen en supportbedrijven te
@@ -881,7 +881,7 @@ export function WhySection() {
 export function ClosingSection() {
   return (
     <section id="closing" className="scroll-mt-24">
-      <div className="max-w-[640px]">
+      <div className="w-full">
         <h2 className="mt-28 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
           Een betere manier om je bedrijf online te krijgen
         </h2>
@@ -919,7 +919,7 @@ export function ClosingSection() {
         </p>
       </div>
 
-      <div className="max-w-[640px]">
+      <div className="w-full">
         <p className="font-sans text-[19px] leading-[31px] text-[#1F2937]">
           Heb je een nieuwe website steeds uitgesteld omdat je dacht dat het
           maanden aan overleggen en projectmanagement zou kosten: dat hoeft
@@ -1023,8 +1023,8 @@ const MORE_GROUPS: MoreGroup[] = [
     heading: "Bouw & proces",
     links: [
       {
-        label: "Hoe lang duurt het om een elektricienwebsite te maken?",
-        href: "/nl/blog/hoe-lang-duurt-een-elektricienwebsite",
+        label: "Hoe lang duurt het om een elektricien website te maken?",
+        href: "/nl/blog/hoe-lang-duurt-een-elektricien-website",
       },
       {
         label: "Mobiele website voor elektriciens: waarom het zwaarder telt",
@@ -1032,7 +1032,7 @@ const MORE_GROUPS: MoreGroup[] = [
       },
       {
         label: "Test je elektricienwebsite in 7 stappen op mobiel",
-        href: "/nl/blog/mobielvriendelijke-elektricienwebsite-de-praktische-gids-om-het-goed-te-doen",
+        href: "/nl/blog/mobielvriendelijke-elektricien-website-de-praktische-gids-om-het-goed-te-doen",
       },
     ],
   },

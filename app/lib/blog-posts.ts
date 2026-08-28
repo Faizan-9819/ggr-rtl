@@ -1,4 +1,9 @@
-import { getAllBlogEntries, getBlogEntryBySlug, getRelatedBlogEntries, urlSlugFor } from "./blog-content";
+import {
+  getAllBlogEntries,
+  getBlogEntryBySlug,
+  getRelatedBlogEntries,
+  urlSlugFor,
+} from "./blog-content";
 import type { BlogEntry } from "./blog-registry";
 
 export const SITE_URL = "https://www.getgrowthrocket.com";
@@ -44,14 +49,21 @@ export function formatBlogDate(date: string) {
     .replace(/ /g, "-");
 }
 
-export function buildBlogPostingJsonLd(post: BlogPost, siteUrl: string, locale: "en" | "nl" = "en") {
-  const blogPath = locale === "nl" ? `/nl/blog/${post.slug}` : `/blog/${post.slug}`;
+export function buildBlogPostingJsonLd(
+  post: BlogPost,
+  siteUrl: string,
+  locale: "en" | "nl" = "en",
+) {
+  const blogPath =
+    locale === "nl" ? `/nl/blog/${post.slug}` : `/blog/${post.slug}`;
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
     description: post.description,
-    image: post.coverImage.startsWith("http") ? post.coverImage : `${siteUrl}${post.coverImage}`,
+    image: post.coverImage.startsWith("http")
+      ? post.coverImage
+      : `${siteUrl}${post.coverImage}`,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt ?? post.publishedAt,
     author: {
@@ -70,12 +82,17 @@ export function buildBlogPostingJsonLd(post: BlogPost, siteUrl: string, locale: 
   };
 }
 
-export async function getAllBlogPosts(locale: "en" | "nl" = "en"): Promise<BlogPost[]> {
+export async function getAllBlogPosts(
+  locale: "en" | "nl" = "en",
+): Promise<BlogPost[]> {
   const entries = await getAllBlogEntries(locale);
   return entries.map(toBlogPost);
 }
 
-export async function getBlogPostBySlug(slug: string, locale: "en" | "nl" = "en"): Promise<BlogPost | null> {
+export async function getBlogPostBySlug(
+  slug: string,
+  locale: "en" | "nl" = "en",
+): Promise<BlogPost | null> {
   const entry = await getBlogEntryBySlug(slug, locale);
   return entry ? toBlogPost(entry) : null;
 }
@@ -83,8 +100,8 @@ export async function getBlogPostBySlug(slug: string, locale: "en" | "nl" = "en"
 export async function getRelatedBlogPosts(
   slug: string,
   locale: "en" | "nl" = "en",
-  limit = 6,
 ): Promise<BlogPost[]> {
-  const entries = await getRelatedBlogEntries(slug, locale, limit);
-  return entries.map(toBlogPost);
+  const entries = await getAllBlogEntries(locale);
+
+  return entries.filter((entry) => urlSlugFor(entry) !== slug).map(toBlogPost);
 }

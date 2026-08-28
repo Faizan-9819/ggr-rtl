@@ -45,7 +45,7 @@ export default function ComparisonSection({
   return (
     <section id="comparison" className="scroll-mt-24">
       <h2
-        className="mt-12 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]"
+        className="mt-12 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]"
         dangerouslySetInnerHTML={{ __html: heading }}
       />
 
@@ -58,13 +58,13 @@ export default function ComparisonSection({
         rows={rows}
       />
 
-      <div className="mt-11 max-w-[720px]">
+      <div className="mt-11 w-full">
         <div
-          className="mb-2.5 font-poppins text-[11px] font-semibold uppercase tracking-[1.1px] text-[var(--color-dolphin)]"
+          className="mb-2.5  font-poppins text-[11px] font-semibold uppercase tracking-[1.1px] text-[var(--color-dolphin)]"
           dangerouslySetInnerHTML={{ __html: yearOneEyebrow }}
         />
         <p
-          className="font-poppins text-[16.5px] leading-[26px] text-[var(--color-dolphin)]"
+          className="w-full font-poppins text-[16.5px] leading-[26px] text-[var(--color-dolphin)]"
           dangerouslySetInnerHTML={{ __html: yearOneLead }}
         />
 
@@ -81,11 +81,11 @@ export default function ComparisonSection({
         </div>
 
         <p
-          className="mt-7 font-poppins text-[16.5px] font-semibold leading-[26px] text-[var(--color-haiti)]"
+          className="mt-7 w-full font-poppins text-[16.5px] font-semibold leading-[26px] text-[var(--color-haiti)]"
           dangerouslySetInnerHTML={{ __html: yearOneEmphasis }}
         />
         <p
-          className="mt-3.5 font-poppins text-[16.5px] leading-[26px] text-[var(--color-dolphin)]"
+          className="mt-3.5 w-full font-poppins text-[16.5px] leading-[26px] text-[var(--color-dolphin)]"
           dangerouslySetInnerHTML={{ __html: yearOneOutro }}
         />
       </div>

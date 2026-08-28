@@ -32,7 +32,7 @@ export function IntroSection() {
   return (
     <>
       <section id="opening" className="scroll-mt-24">
-        <div className="max-w-[720px]">
+        <div className="w-full">
           <p className="font-sans text-[19px] leading-[31px] text-[#1F2937]">
             An &ldquo;elektricien spoed&rdquo; search at 10pm doesn&rsquo;t come
             from someone sitting at a desk. It comes from a homeowner standing
@@ -65,10 +65,10 @@ export function IntroSection() {
             alt="Example electrician homepage"
           />
         </div>
-        <h2 className="mt-22 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+        <h2 className="mt-22 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
           Why mobile matters so much for electricians
         </h2>
-        <div className="max-w-[720px]">
+        <div className="w-full">
           <p className="mt-7 font-sans text-[19px] leading-[31px] text-[#1F2937]">
             <Flag>Over 70%</Flag> of visits to a typical Dutch electrician
             website come from a mobile device. For emergency queries like
@@ -79,7 +79,7 @@ export function IntroSection() {
           </p>
         </div>
 
-        <figure className="mt-10 max-w-[720px] rounded-2xl border border-[#E6E8EF] bg-[#FBFBFD] p-7 outline-2 outline-offset-4 outline-dashed outline-[#DC2626] sm:p-[30px]">
+        <figure className="mt-10 w-full rounded-2xl border border-[#E6E8EF] bg-[#FBFBFD] p-7 outline-2 outline-offset-4 outline-dashed outline-[#DC2626] sm:p-[30px]">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <figcaption className="font-sans text-[11px] font-semibold uppercase tracking-[1.1px] text-[#9AA1AC]">
               Where the traffic comes from
@@ -122,7 +122,7 @@ export function IntroSection() {
           </div>
         </figure>
 
-        <div className="max-w-[720px]">
+        <div className="w-full">
           <p className="mt-8 font-sans text-[19px] leading-[31px] text-[#1F2937]">
             This changes what a good site looks like. On a desktop, visitors
             compare and read. On a phone in an emergency, they want one thing: a
@@ -148,10 +148,10 @@ export function IntroSection() {
 export function CostSection() {
   return (
     <section id="kosten" className="scroll-mt-24">
-      <h2 className="mt-22 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-22 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         The business cost of a bad mobile site
       </h2>
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-7 font-sans text-[19px] leading-[31px] text-[#1F2937]">
           The math is more brutal than most electricians realise. A lead on{" "}
           <InlineLink href="https://www.werkspot.nl/" external>
@@ -263,13 +263,13 @@ export function CostSection() {
         </div>
       </div>
 
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-8 font-sans text-[19px] leading-[31px] text-[#1F2937]">
           The problem is that most electrician websites cannot capture those
           calls because they were built for desktop, not for someone standing in
           a dark hallway.
         </p>
-        <h3 className="mt-13 font-sans text-[21px] font-[650] leading-[29px] tracking-[-0.2px] text-[#1F2937]">
+        <h3 className="mt-13 w-full font-sans text-[21px] font-[650] leading-[29px] tracking-[-0.2px] text-[#1F2937]">
           What Growth Rocket sees across electrician websites
         </h3>
         <p className="mt-5 font-sans text-[19px] leading-[31px] text-[#1F2937]">
@@ -306,10 +306,10 @@ export function RequirementsSection() {
   ];
   return (
     <section id="eisen" className="scroll-mt-24">
-      <h2 className="mt-22 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-22 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         What a good mobile website for electricians needs
       </h2>
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-7 font-sans text-[19px] leading-[31px] text-[#1F2937]">
           Before the step-by-step, here are the non-negotiables. This is the
           minimum standard for any electrician operating in the Netherlands
@@ -579,10 +579,10 @@ function StepCard({ step, alt }: { step: Step; alt: boolean }) {
 export function StepsSection() {
   return (
     <section id="stappen" className="scroll-mt-24">
-      <h2 className="mt-22 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-22 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         How to fix your mobile website: 8 steps
       </h2>
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-7 font-sans text-[19px] leading-[31px] text-[#1F2937]">
           Follow these in order. Each step takes between five minutes and a few
           hours.
@@ -666,10 +666,10 @@ const comparisonRows: ComparisonRow[] = [
 export function ComparisonSection() {
   return (
     <section id="vergelijking" className="scroll-mt-24">
-      <h2 className="mt-22 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-22 w-full  font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Mobile-hostile vs. mobile-friendly: what the difference looks like
       </h2>
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-7 font-sans text-[19px] leading-[31px] text-[#1F2937]">
           Here is what separates the two in practice, from the perspective of a
           Dutch homeowner searching &ldquo;elektricien spoed&rdquo; at night.
@@ -687,7 +687,7 @@ export function ComparisonSection() {
         wrapCells
       />
 
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-8 font-sans text-[19px] leading-[31px] text-[#1F2937]">
           The mobile-hostile site isn&rsquo;t always an old site. Many new sites
           built on generic templates or cheap sitebuilders have the same
@@ -739,10 +739,10 @@ export function ComparisonSection() {
 export function AuditSection() {
   return (
     <section id="check" className="scroll-mt-24">
-      <h2 className="mt-22 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-22 w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Quick mobile audit checklist
       </h2>
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-7 font-sans text-[19px] leading-[31px] text-[#1F2937]">
           Run through this list on your own phone, on mobile data. Tick each
           item that&rsquo;s true — your score updates as you go. A score of 9–11
@@ -753,7 +753,7 @@ export function AuditSection() {
 
       <AuditChecklist />
 
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-8 font-sans text-[19px] leading-[31px] text-[#1F2937]">
           If you scored under 7, the fixes in this guide will get you there. If
           you scored under 4, it is usually faster to start with a new,{" "}
@@ -774,7 +774,7 @@ export function AuditSection() {
 export function ClosingSection() {
   return (
     <section id="closing" className="scroll-mt-24">
-      <div className="max-w-[640px]">
+      <div className="w-full">
         <h2 className="mt-24 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
           What to do next
         </h2>
@@ -795,7 +795,7 @@ export function ClosingSection() {
         </p>
       </div>
 
-      <div className="my-16 max-w-[820px]">
+      <div className="my-16 w-full">
         <div className="mb-7 h-0.5 w-12 bg-[#6F4CF5]" />
         <p className="text-balance font-sans text-[32px] font-semibold leading-[44px] tracking-[-0.4px] text-[#1F2937]">
           The homeowner beside a dead fuse box reaches you in one tap — or

@@ -25,7 +25,7 @@ export default function FinalThoughtSection({
         className="mt-12 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]"
         dangerouslySetInnerHTML={{ __html: heading }}
       />
-      <div className="max-w-[720px]">
+      <div className="w-full">
         {paragraphs.map((p, i) => (
           <p
             key={i}

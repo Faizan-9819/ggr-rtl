@@ -17,7 +17,8 @@ import FaqSection from "@/components/blogs/electrician-website-cost/FaqSection";
 import faq from "./faq";
 import { getFeaturedImage } from "./images";
 
-const NL_SLUG = "mobielvriendelijke-elektricienwebsite-de-praktische-gids-om-het-goed-te-doen";
+const NL_SLUG =
+  "mobielvriendelijke-elektricien-website-de-praktische-gids-om-het-goed-te-doen";
 
 const toc: BlogTocEntry[] = [
   { id: "waarom", label: "Waarom mobiel telt" },
@@ -36,7 +37,8 @@ const blog: BlogContent = {
   slug: "mobile-website-for-electricians-a-practical-guide-to-getting-it-right",
   localizedSlug: NL_SLUG,
   language: "nl",
-  title: "Mobielvriendelijke elektricienwebsite: de praktische gids om het goed te doen",
+  title:
+    "Mobielvriendelijke elektricien website: de praktische gids om het goed te doen",
   excerpt:
     "Het overgrote deel van het bezoek aan een elektricienwebsite komt via mobiel, vaak midden in een storing. Een praktische gids voor belknop, laadtijd en tikvlakken — met een mobiele check in 7 stappen.",
   heroImage: getFeaturedImage().src,

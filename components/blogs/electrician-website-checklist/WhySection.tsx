@@ -23,11 +23,11 @@ export default function WhySection({
       <h2
         className={
           (isFirst ? "mt-0" : "mt-12") +
-          " text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]"
+          " w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]"
         }
         dangerouslySetInnerHTML={{ __html: heading }}
       />
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p
           className="mt-7 font-poppins text-[19px] leading-[31px] text-[var(--color-haiti)]"
           dangerouslySetInnerHTML={{ __html: lead }}

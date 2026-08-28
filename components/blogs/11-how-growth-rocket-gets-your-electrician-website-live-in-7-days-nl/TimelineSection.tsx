@@ -54,7 +54,9 @@ const DAYS: DayCard[] = [
     endLabel: "dag 4",
     title: "Bouwen en alles aansluiten",
     body: "Hier komt je website tot leven. Het team bouwt elke pagina met je goedgekeurde inhoud, stemt de indeling af op computer, tablet en telefoon, en zorgt dat bezoekers moeiteloos vinden wat ze zoeken. Ook de onderdelen waarmee je bedrijf vanaf dag één op aanvragen kan reageren, worden aangesloten: je contactformulieren worden ingericht, Google Maps wordt gekoppeld aan je Google Bedrijfsprofiel, en elke aanvraag wordt klaargezet om binnen te komen in je Growth Rocket-omgeving — zodat klantverzoeken niet verdwijnen tussen e-mails, gemiste oproepen en losse berichtenapps.",
-    youDo: ["Niets. Terwijl jij bij je klanten bent, beheert Growth Rocket de volledige bouw achter de schermen."],
+    youDo: [
+      "Niets. Terwijl jij bij je klanten bent, beheert Growth Rocket de volledige bouw achter de schermen.",
+    ],
     weDo: [
       "Websitebouw en optimalisatie voor mobiel",
       "Boekingen ingericht (als je dat wilt)",
@@ -85,7 +87,11 @@ const DAYS: DayCard[] = [
     title: "Wijzigingen en eindcontrole",
     body: "Je feedback wordt verwerkt in één gerichte wijzigingsronde. In plaats van het hele project te heropenen, worden de details verfijnd die er het meest toe doen: diensteninformatie bijwerken, foto's vervangen, contactgegevens corrigeren en controleren dat alles precies klopt vóór de lancering. Tegelijk volgt nog een volledige technische controle op computer en telefoon.",
     youDo: ["De eindversie bekijken en je akkoord geven."],
-    weDo: ["Wijzigingen doorvoeren en laatste tekstcontrole", "Tests op alle apparaten en snelheidscontroles", "Lanceervoorbereiding"],
+    weDo: [
+      "Wijzigingen doorvoeren en laatste tekstcontrole",
+      "Tests op alle apparaten en snelheidscontroles",
+      "Lanceervoorbereiding",
+    ],
     end: "alles klopt precies zoals het moet — klaar voor de lancering.",
   },
   {
@@ -95,7 +101,11 @@ const DAYS: DayCard[] = [
     title: "Lancering",
     body: "De lanceerdag is meer dan op een publiceerknop drukken. Je website gaat live op je eigen domein, elk contactformulier wordt getest met echte inzendingen, en alle koppelingen worden gecontroleerd zodat klanten je zonder haperingen kunnen bereiken. We nemen ook met je door hoe aanvragen binnenkomen, zodat je precies weet wat er gebeurt zodra iemand via je website contact opneemt.",
     youDo: ["Zien hoe je site live gaat en hoe aanvragen bij je binnenkomen."],
-    weDo: ["Live op je eigen domein", "Testen met echte inzendingen", "Koppelingen controleren en uitleg over aanvragen"],
+    weDo: [
+      "Live op je eigen domein",
+      "Testen met echte inzendingen",
+      "Koppelingen controleren en uitleg over aanvragen",
+    ],
     end: "een complete online aanwezigheid die klaar is om aanvragen aan te trekken, je bedrijf professioneel te presenteren en je groei vanaf de eerste dag te ondersteunen.",
     highlight: true,
   },
@@ -103,7 +113,16 @@ const DAYS: DayCard[] = [
 
 function CheckIcon() {
   return (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <polyline points="4 12.5 9.5 18 20 6" />
     </svg>
   );
@@ -115,9 +134,14 @@ function DotList({ items, accent }: { items: string[]; accent?: boolean }) {
       {items.map((item) => (
         <div key={item} className="flex items-start gap-2.5">
           <span
-            className={"mt-[9px] size-[5px] flex-none rounded-full " + (accent ? "bg-[#6F4CF5]" : "bg-[#C3C8D2]")}
+            className={
+              "mt-[9px] size-[5px] flex-none rounded-full " +
+              (accent ? "bg-[#6F4CF5]" : "bg-[#C3C8D2]")
+            }
           />
-          <span className="font-sans text-[15px] leading-[23px] text-[#1F2937]">{item}</span>
+          <span className="font-sans text-[15px] leading-[23px] text-[#1F2937]">
+            {item}
+          </span>
         </div>
       ))}
     </div>
@@ -127,14 +151,16 @@ function DotList({ items, accent }: { items: string[]; accent?: boolean }) {
 export default function TimelineSection() {
   return (
     <section id="timeline" className="scroll-mt-24">
-      <h2 className="mt-24 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-24 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         De 7 dagen, dag voor dag
       </h2>
-      <p className="mt-7 max-w-[720px] font-sans text-[19px] leading-[31px] text-[#1F2937]">
-        Nu alles klaarstaat, ziet de route van intake naar lancering er zo uit. Elke dag heeft één duidelijk doel,
-        en omdat elk onderdeel van het proces al op elkaar aansluit, kan het team aan meerdere taken tegelijk werken
-        in plaats van fase na fase af te wachten. Jouw rol blijft het hele project eenvoudig: je levert vooraf de
-        informatie aan, bekijkt de website zodra hij klaar is, en geeft vóór de lancering je akkoord. Alles
+      <p className="mt-7 w-full font-sans text-[19px] leading-[31px] text-[#1F2937]">
+        Nu alles klaarstaat, ziet de route van intake naar lancering er zo uit.
+        Elke dag heeft één duidelijk doel, en omdat elk onderdeel van het proces
+        al op elkaar aansluit, kan het team aan meerdere taken tegelijk werken
+        in plaats van fase na fase af te wachten. Jouw rol blijft het hele
+        project eenvoudig: je levert vooraf de informatie aan, bekijkt de
+        website zodra hij klaar is, en geeft vóór de lancering je akkoord. Alles
         daartussen wordt geregeld.
       </p>
 
@@ -186,14 +212,18 @@ export default function TimelineSection() {
             <div
               className={
                 "mt-6 flex items-start gap-2.5 rounded-[10px] px-4.5 py-3.5 sm:ml-[68px] lg:ml-[80px] " +
-                (day.highlight || day.shaded ? "border border-[#EEF0F4] bg-white" : "bg-[#F8F9FC]")
+                (day.highlight || day.shaded
+                  ? "border border-[#EEF0F4] bg-white"
+                  : "bg-[#F8F9FC]")
               }
             >
               <span className="mt-0.5 flex-none text-[#6F4CF5]">
                 <CheckIcon />
               </span>
               <span className="font-sans text-[14.5px] leading-[22px] text-[#4B5563]">
-                <strong className="font-semibold text-[#1F2937]">Aan het einde van {day.endLabel}:</strong>{" "}
+                <strong className="font-semibold text-[#1F2937]">
+                  Aan het einde van {day.endLabel}:
+                </strong>{" "}
                 {day.end}
               </span>
             </div>

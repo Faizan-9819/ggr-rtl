@@ -563,20 +563,20 @@ export function IntroSection() {
 
   return (
     <section id="intro" className="scroll-mt-24">
-      <p className="mt-19 max-w-[720px] font-poppins text-[19px] leading-[31px] text-[#1F2937]">
+      <p className="mt-19 w-full font-poppins text-[19px] leading-[31px] text-[#1F2937]">
         A high-converting homepage does seven specific things, and each one maps
         to a decision a visitor makes in the first fifteen seconds. Miss one,
         and enquiries drop. Miss three, and the site becomes a digital business
         card that nobody acts on.
       </p>
-      <p className="mt-5 max-w-[720px] font-poppins text-[16.5px] leading-[26px] text-[#4B5563]">
+      <p className="mt-5 w-full font-poppins text-[16.5px] leading-[26px] text-[#4B5563]">
         This guide is built from patterns across working Dutch electrician sites
         — including the ones we build at Growth Rocket. Each element gets a good
         example, a bad example, and the Dutch-market context generic web-design
         advice misses. Examples are illustrative patterns, not reviews of
         specific companies.
       </p>
-      <div className="mt-[34px] max-w-[760px] rounded-2xl border border-[#EEF0F4] bg-[#FBFBFD] p-6 sm:p-8">
+      <div className="mt-[34px] w-full rounded-2xl border border-[#EEF0F4] bg-[#FBFBFD] p-6 sm:p-8">
         <p className="font-poppins text-[11px] font-semibold uppercase tracking-[1.1px] text-[#9AA1AC]">
           How we picked these seven
         </p>
@@ -759,10 +759,10 @@ export function FrameworkSection() {
       <p className="font-poppins text-[13px] font-semibold uppercase tracking-[1.1px] text-[var(--color-violet-42)]">
         The framework
       </p>
-      <h2 className="mt-3 font-poppins text-[26px] font-bold leading-[1.25] text-[var(--color-haiti)] sm:text-[30px]">
+      <h2 className="mt-3 w-full font-poppins text-[26px] font-bold leading-[1.25] text-[var(--color-haiti)] sm:text-[30px]">
         The three questions every visitor asks in fifteen seconds
       </h2>
-      <p className="mt-4 max-w-[720px] font-poppins text-[17px] leading-7 text-[#6B7280]">
+      <p className="mt-4 w-full font-poppins text-[17px] leading-7 text-[#6B7280]">
         A visitor runs three quick checks in their head. Each of the seven
         elements exists to answer one of them within seconds. Design choices
         that don&apos;t serve these three questions are decoration.
@@ -827,10 +827,10 @@ export function ElementsSection() {
         />
       </div>
 
-      <h2 className="mt-10 font-poppins text-[26px] font-bold leading-[1.25] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-10 w-full font-poppins text-[26px] font-bold leading-[1.25] text-[var(--color-violet-42)] sm:text-[30px]">
         The 7 elements
       </h2>
-      <p className="mt-5 max-w-[720px] font-poppins text-[16.5px] leading-[26px] text-[#4B5563]">
+      <p className="mt-5 w-full font-poppins text-[16.5px] leading-[26px] text-[#4B5563]">
         Each element gets a good and a bad example — as they appear on a real
         homepage — plus the tips that apply specifically to the Dutch market.
         Example UI stays in Dutch, because that&apos;s the language your
@@ -913,10 +913,10 @@ const comparisonRows: ComparisonRow[] = [
 export function ComparisonSection() {
   return (
     <section id="comparison" className="scroll-mt-24">
-      <h2 className="mt-20 font-poppins text-[26px] font-bold leading-[1.25] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-20 w-full font-poppins text-[26px] font-bold leading-[1.25] text-[var(--color-violet-42)] sm:text-[30px]">
         Side by side: high-converting vs low-converting
       </h2>
-      <p className="mt-4 font-poppins text-[16px] leading-[26px] text-[#4B5563]">
+      <p className="mt-4 w-full font-poppins text-[16px] leading-[26px] text-[#4B5563]">
         The same seven elements at a glance — the homepage that drives enquiries
         against the one that doesn&apos;t.
       </p>
@@ -981,10 +981,10 @@ export function RebuildPatternsSection() {
   ];
   return (
     <section id="patterns" className="scroll-mt-24">
-      <h2 className="mt-20 font-poppins text-[26px] font-bold leading-[1.25] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-20 w-full font-poppins text-[26px] font-bold leading-[1.25] text-[var(--color-violet-42)] sm:text-[30px]">
         Three patterns we see most often in rebuilds
       </h2>
-      <p className="mt-4 font-poppins text-[16px] leading-[26px] text-[#4B5563]">
+      <p className="mt-4 w-full font-poppins text-[16px] leading-[26px] text-[#4B5563]">
         When Dutch electricians rebuild their homepage and enquiries measurably
         rise, three changes almost always make the list. If you can only change
         three things this week, start here.
@@ -1079,13 +1079,13 @@ export function FaqAndCta({ faq }: { faq: BlogFaqItem[] }) {
   return (
     <>
       <section id="faq" className="scroll-mt-24">
-        <h2 className="mt-20 font-poppins text-[26px] font-bold leading-[1.25] text-[var(--color-violet-42)] sm:text-[30px]">
+        <h2 className="mt-20 w-full font-poppins text-[26px] font-bold leading-[1.25] text-[var(--color-violet-42)] sm:text-[30px]">
           Frequently asked questions
         </h2>
         <BlogFAQ items={faq} />
       </section>
-      <section id="final-word" className="scroll-mt-24">
-        <h2 className="mt-20 font-poppins text-[26px] font-bold leading-[1.25] text-[var(--color-violet-42)] sm:text-[30px]">
+      <section id="final-word" className=" scroll-mt-24">
+        <h2 className="mt-20 w-full font-poppins text-[26px] font-bold leading-[1.25] text-[var(--color-violet-42)] sm:text-[30px]">
           Final word
         </h2>
         <p className="mt-6 font-poppins text-[19px] leading-[31px] text-[#1F2937]">
