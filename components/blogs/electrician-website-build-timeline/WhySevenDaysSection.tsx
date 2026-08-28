@@ -119,11 +119,11 @@ export default function WhySevenDaysSection({
   return (
     <section id="why-7-days" className="scroll-mt-24">
       <h2
-        className="mt-12 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]"
+        className="mt-12 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]"
         dangerouslySetInnerHTML={{ __html: heading }}
       />
       <p
-        className="mt-7 max-w-[720px] text-pretty font-poppins text-[19px] leading-[31px] text-[var(--color-haiti)]"
+        className="mt-7 w-full text-pretty font-poppins text-[19px] leading-[31px] text-[var(--color-haiti)]"
         dangerouslySetInnerHTML={{ __html: intro }}
       />
 
@@ -132,11 +132,11 @@ export default function WhySevenDaysSection({
       <ChecklistBlock eyebrow={needsYouEyebrow} items={needsYouItems} dim />
 
       <p
-        className="mt-4.5 max-w-[760px] font-poppins text-sm leading-[23px] text-[var(--color-dolphin)]"
+        className="mt-4.5 w-full font-poppins text-sm leading-[23px] text-[var(--color-dolphin)]"
         dangerouslySetInnerHTML={{ __html: needsYouOutro }}
       />
 
-      <div className="mt-9 max-w-[760px] rounded-2xl border border-[var(--color-violet-92)] bg-[var(--color-blog-panel-light)] p-6 sm:p-7">
+      <div className="mt-9 w-full rounded-2xl border border-[var(--color-violet-92)] bg-[var(--color-blog-panel-light)] p-6 sm:p-7">
         <div className="flex items-center gap-2.5">
           <WarningIcon />
           <div

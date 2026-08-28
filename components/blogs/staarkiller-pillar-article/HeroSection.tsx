@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 type HeroSectionProps = {
   eyebrow: string;
   title: string;
@@ -42,6 +44,17 @@ export default function HeroSection({
           <span dangerouslySetInnerHTML={{ __html: metaDate }} />
           <span aria-hidden="true">·</span>
           <span dangerouslySetInnerHTML={{ __html: metaReadTime }} />
+        </div>
+
+        <div className="relative mt-9 aspect-video w-full overflow-hidden rounded-2xl border border-[#E2E8F0] shadow-[0_12px_32px_rgba(91,33,182,0.10)]">
+          <Image
+            src="/blogimages/en/staarkiller-pillar-article/33722-1280-1.webp"
+            alt="Recent graduate working on a laptop, laying the foundation for their first business"
+            fill
+            sizes="(max-width: 768px) 100vw, 840px"
+            className="object-cover"
+            priority
+          />
         </div>
       </div>
     </section>

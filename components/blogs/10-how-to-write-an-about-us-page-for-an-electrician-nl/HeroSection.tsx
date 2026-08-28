@@ -28,7 +28,7 @@ export default function HeroSection() {
           persoon dat ze in hun huis willen hebben.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-3.5">
-          <Button href="#stap-1" variant="primary" size="lg">
+          <Button href="#stap-1" variant="primary" arrow="up-right" size="lg">
             Bouw je over-ons-pagina
           </Button>
           <a

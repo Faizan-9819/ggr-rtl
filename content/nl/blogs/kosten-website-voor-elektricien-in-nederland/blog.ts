@@ -392,16 +392,18 @@ const blog: BlogContent = {
             heading: "Bouw & proces",
             links: [
               {
-                label: "Hoe lang duurt het om een elektricienwebsite te maken?",
-                href: "/nl/blog/hoe-lang-duurt-een-elektricienwebsite",
+                label:
+                  "Hoe lang duurt het om een elektricien website te maken?",
+                href: "/nl/blog/hoe-lang-duurt-een-elektricien-website",
               },
               {
-                label: "Mobiele website voor elektriciens: waarom het zwaarder telt",
+                label:
+                  "Mobiele website voor elektriciens: waarom het zwaarder telt",
                 href: "/nl/blog/mobiele-website-voor-elektriciens",
               },
               {
                 label: "Test je elektricienwebsite in 7 stappen op mobiel",
-                href: "/nl/blog/mobielvriendelijke-elektricienwebsite-de-praktische-gids-om-het-goed-te-doen",
+                href: "/nl/blog/mobielvriendelijke-elektricien-website-de-praktische-gids-om-het-goed-te-doen",
               },
               {
                 label: "Binnen 7 dagen online: zo werkt het",
@@ -413,7 +415,8 @@ const blog: BlogContent = {
             heading: "Pagina's & SEO",
             links: [
               {
-                label: "De website-checklist: 10 pagina's die niet mogen ontbreken",
+                label:
+                  "De website-checklist: 10 pagina's die niet mogen ontbreken",
                 href: "/nl/blog/website-checklist-elektriciens",
               },
               {
@@ -425,7 +428,8 @@ const blog: BlogContent = {
                 href: "/nl/blog/10-zo-schrijf-je-een-over-ons-pagina-voor-een-elektricien",
               },
               {
-                label: "8 voorbeelden van elektricienwebsites die klanten opleveren",
+                label:
+                  "8 voorbeelden van elektricienwebsites die klanten opleveren",
                 href: "/nl/blog/8-voorbeelden-van-elektricienwebsites-die-klanten-opleveren",
               },
             ],

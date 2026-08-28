@@ -1,69 +1,58 @@
 import type { BlogContent, BlogTocEntry } from "@/app/lib/blog-content-types";
 import HeroSection from "@/components/blogs/staarkiller-pillar-article/HeroSection";
 import IntroSection from "@/components/blogs/staarkiller-pillar-article/IntroSection";
-import GapSection from "@/components/blogs/staarkiller-pillar-article/GapSection";
-import FundamentalsSection from "@/components/blogs/staarkiller-pillar-article/FundamentalsSection";
 import WhySection from "@/components/blogs/staarkiller-pillar-article/WhySection";
+import FundamentalsSection from "@/components/blogs/staarkiller-pillar-article/FundamentalsSection";
+import GapSection from "@/components/blogs/staarkiller-pillar-article/GapSection";
 import FirstCustomerSection from "@/components/blogs/staarkiller-pillar-article/FirstCustomerSection";
 import StartklaarSection from "@/components/blogs/staarkiller-pillar-article/StartklaarSection";
 import LaunchpadSection from "@/components/blogs/staarkiller-pillar-article/LaunchpadSection";
 import FounderSection from "@/components/blogs/staarkiller-pillar-article/FounderSection";
-import FaqSection from "@/components/blogs/electrician-website-cost/FaqSection";
-import { getStartklaarArticleMeta, getStartklaarFaq } from "./source";
-
-const meta = getStartklaarArticleMeta();
 
 const toc: BlogTocEntry[] = [
-  { id: "gap", label: "The gap your degree missed" },
-  { id: "fundamentals", label: "More than going online" },
-  { id: "why", label: "Why they never start" },
-  { id: "firstcustomer", label: "First customer > first logo" },
+  { id: "why", label: "Why businesses do not launch" },
+  { id: "fundamentals", label: "The fundamentals" },
+  { id: "gap", label: "The implementation gap" },
+  { id: "firstcustomer", label: "Your first customer" },
   { id: "startklaar", label: "Five kinds of ready" },
-  { id: "launchpad", label: "One system, not a pile" },
-  { id: "founder", label: "You become a founder" },
-  { id: "faq", label: "FAQ" },
+  { id: "launchpad", label: "The launchpad" },
+  { id: "founder", label: "Become a founder" },
 ];
 
 const blog: BlogContent = {
   slug: "staarkiller-pillar-article",
   language: "en",
-  title: meta.title,
-  excerpt: meta.subtitle,
-  heroImage: "/home/blog-eerste-bedrijf.jpg",
-  author: { name: meta.author },
-  tags: ["StartKlaar", "Business Growth"],
+  title: "From graduate to founder: how to get your first business startklaar",
+  excerpt:
+    "A practical guide for graduates who want to turn an idea into a business that customers can find, trust, and buy from.",
+  heroImage: "/blogimages/en/staarkiller-pillar-article/33722-1280-1.webp",
+  author: { name: "Growth Rocket" },
+  tags: ["Starting a Business", "Business Growth"],
   category: "Business Growth",
-  readingTime: "09 Mins",
-  published: meta.published,
+  readingTime: "8 Mins",
+  published: "2026-08-25",
   toc,
-  faq: getStartklaarFaq(),
   hero: {
     component: HeroSection,
     props: {
-      eyebrow:
-        '<span class="text-[var(--color-violet-42)]">StartKlaar</span><span class="px-2 text-[var(--color-slate-300)]">&middot;</span><span>Series for starters</span><span class="px-2 text-[var(--color-slate-300)]">&mdash;</span><span>Article 1</span>',
-      title: meta.title,
-      subtitle: meta.subtitle,
-      metaDate: meta.publishedLabel,
-      metaReadTime: meta.readingTime,
+      eyebrow: "For graduates with an idea",
+      title:
+        "From graduate to founder: how to get your first business startklaar",
+      subtitle:
+        "You have the knowledge. Now build the practical foundation that helps your first business get found, earn trust, and win its first customers.",
+      metaDate: "25 August 2026",
+      metaReadTime: "8 min read",
     },
   },
   sections: [
     { component: IntroSection },
-    { component: GapSection },
-    { component: FundamentalsSection },
     { component: WhySection },
+    { component: FundamentalsSection },
+    { component: GapSection },
     { component: FirstCustomerSection },
     { component: StartklaarSection },
     { component: LaunchpadSection },
     { component: FounderSection },
-    {
-      component: FaqSection,
-      props: {
-        heading: "Frequently asked questions",
-        items: getStartklaarFaq(),
-      },
-    },
   ],
 };
 

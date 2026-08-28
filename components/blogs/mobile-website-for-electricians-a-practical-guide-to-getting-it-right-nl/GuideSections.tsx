@@ -65,10 +65,10 @@ export function WhySection() {
         />
       </div>
 
-      <h2 className="mt-22 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-22 w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Waarom mobiel zwaarder telt dan je denkt
       </h2>
-      <p className="mb-5 font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
+      <p className="mt-7 mb-5 font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
         Bij de meeste Nederlandse elektriciens komt veruit het grootste deel van
         de websitebezoekers binnen via een smartphone. De reden is simpel:
         mensen zoeken op het moment dat het probleem zich voordoet. De stroom
@@ -238,7 +238,7 @@ export function CostSection() {
   ];
   return (
     <section id="kosten" className="scroll-mt-[88px] pt-14 sm:pt-24">
-      <h2 className="mb-[22px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mb-[22px] w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Wat een slechte mobiele ervaring werkelijk kost
       </h2>
       <p className="mb-7 font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
@@ -326,7 +326,7 @@ export function SignalsSection() {
   ];
   return (
     <section id="signals" className="scroll-mt-[88px] pt-14 sm:pt-24">
-      <h2 className="mb-[22px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mb-[22px] w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Wat er bij doorlichtingen steeds terugkomt
       </h2>
       <p className="mb-6 font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
@@ -572,7 +572,7 @@ export function RequirementsSection() {
 
   return (
     <section id="eisen" className="scroll-mt-[88px] pt-14 sm:pt-24">
-      <h2 className="mb-5 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mb-5 w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         De mobiele eisen die het verschil echt maken
       </h2>
       <p className="font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
@@ -597,13 +597,18 @@ export function RequirementsSection() {
                     : "scroll-mt-24"
                 }
               >
-                <div className="flex gap-3.5">
+                <div className="flex gap-4">
                   <span
                     aria-hidden="true"
-                    className="flex size-[34px] flex-none items-center justify-center rounded-[9px] bg-[#6F4CF5] font-poppins font-bold text-white"
+                    className="flex size-[34px] flex-none items-center justify-center rounded-xl font-poppins text-lg font-bold text-white shadow-[0_12px_32px_rgba(91,33,182,0.10)]"
+                    style={{
+                      background:
+                        "linear-gradient(90deg, #5B219F 0%, #922698 100%)",
+                    }}
                   >
                     {i + 1}
                   </span>
+
                   <div>
                     <h3
                       className="mb-2 font-poppins text-lg font-bold leading-[1.3] text-[#111827] sm:text-xl"
@@ -683,7 +688,7 @@ const COMPARE_ROWS = [
 export function ComparisonSection() {
   return (
     <section id="vergelijking" className="scroll-mt-[88px] pt-14 sm:pt-24">
-      <h2 className="mb-5 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mb-5 w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Mobielonvriendelijk tegenover mobielvriendelijk: naast elkaar
       </h2>
       <p className="mb-7 font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
@@ -866,7 +871,7 @@ export function ComparisonSection() {
 export function AuditSection() {
   return (
     <section id="test" className="scroll-mt-[88px] pt-14 sm:pt-24">
-      <h2 className="mb-5 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mb-5 w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Zo test je je eigen elektricienwebsite op mobiel
       </h2>
       <p className="font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
@@ -930,7 +935,7 @@ export function LayersSection() {
   ];
   return (
     <section id="lagen" className="scroll-mt-[88px] pt-14 sm:pt-24">
-      <h2 className="mb-5 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mb-5 w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Hoe een mobielklare elektricienwebsite er in de praktijk uitziet
       </h2>
       <p className="mb-7 font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
@@ -1043,7 +1048,7 @@ export function LayersSection() {
 export function ClosingSection() {
   return (
     <section id="samenvatting" className="scroll-mt-[88px] pt-14 sm:pt-24">
-      <h2 className="mb-[22px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mb-[22px] w-full  font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Kort samengevat
       </h2>
       <p className="mb-5 font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
@@ -1130,8 +1135,8 @@ export function MoreForElectriciansSection() {
         Meer voor elektriciens
       </h2>
       <p className="mb-7 max-w-[720px] font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
-        Alles wat je helpt om online meer aanvragen binnen te halen — van
-        kosten en keuzes tot de bouw en de losse pagina&apos;s.
+        Alles wat je helpt om online meer aanvragen binnen te halen — van kosten
+        en keuzes tot de bouw en de losse pagina&apos;s.
       </p>
       <MoreLinksAccordion
         toggleLabel="Bekijk alle artikelen voor elektriciens"
@@ -1157,11 +1162,13 @@ export function MoreForElectriciansSection() {
             heading: "Bouw & proces",
             links: [
               {
-                label: "Hoe lang duurt het om een elektricienwebsite te maken?",
-                href: "/nl/blog/hoe-lang-duurt-een-elektricienwebsite",
+                label:
+                  "Hoe lang duurt het om een elektricien website te maken?",
+                href: "/nl/blog/hoe-lang-duurt-een-elektricien-website",
               },
               {
-                label: "Mobiele website voor elektriciens: waarom het zwaarder telt",
+                label:
+                  "Mobiele website voor elektriciens: waarom het zwaarder telt",
                 href: "/nl/blog/mobiele-website-voor-elektriciens",
               },
               {
@@ -1174,7 +1181,8 @@ export function MoreForElectriciansSection() {
             heading: "Pagina's & SEO",
             links: [
               {
-                label: "De website-checklist: 10 pagina's die niet mogen ontbreken",
+                label:
+                  "De website-checklist: 10 pagina's die niet mogen ontbreken",
                 href: "/nl/blog/website-checklist-elektriciens",
               },
               {
@@ -1186,7 +1194,8 @@ export function MoreForElectriciansSection() {
                 href: "/nl/blog/10-zo-schrijf-je-een-over-ons-pagina-voor-een-elektricien",
               },
               {
-                label: "8 voorbeelden van elektricienwebsites die klanten opleveren",
+                label:
+                  "8 voorbeelden van elektricienwebsites die klanten opleveren",
                 href: "/nl/blog/8-voorbeelden-van-elektricienwebsites-die-klanten-opleveren",
               },
             ],

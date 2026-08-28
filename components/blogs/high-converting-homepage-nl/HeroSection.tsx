@@ -23,7 +23,7 @@ export default function HeroSection() {
           toch weinig aanvragen opleveren.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-4">
-          <Button href="#elements" variant="primary" arrow="down">
+          <Button href="#decision" variant="primary" size="lg" arrow="up-right">
             Bekijk de 7 elementen
           </Button>
           <a

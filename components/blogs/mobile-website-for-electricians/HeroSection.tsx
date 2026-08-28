@@ -15,16 +15,16 @@ export default function HeroSection() {
             Made for electricians
           </span>
         </div>
-        <h1 className="mt-5 text-balance font-sans text-[32px] font-[650] leading-[1.15] tracking-[-0.6px] text-[var(--color-haiti)] sm:text-[40px] lg:text-[46px] lg:leading-[54px]">
+        <h1 className="mt-5 text-balance font-sans text-[32px] font-[700] leading-[1.15] tracking-[-0.6px] text-[var(--color-haiti)] sm:text-[40px] lg:text-[46px] lg:leading-[54px]">
           Mobile website for electricians: why it matters more than you think
         </h1>
         <p className="mt-6 max-w-[520px] text-pretty font-sans text-lg leading-8 text-[#6B7280] sm:text-xl">
           An emergency searcher with one thumb on the phone calls the first
-          electrician whose number works on the first tap. If your site is
-          slow or hides your number, they call the next result.
+          electrician whose number works on the first tap. If your site is slow
+          or hides your number, they call the next result.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-4">
-          <Button href="#check" variant="primary" arrow="down">
+          <Button href="#decision" variant="primary" size="lg" arrow="up-right">
             Run the mobile audit
           </Button>
           <a
@@ -110,7 +110,9 @@ export default function HeroSection() {
                         Van Dijk Elektro
                       </div>
                       <div className="flex items-center gap-1 font-sans text-[11px] text-[#6B7280]">
-                        <span className="tracking-[-1px] text-[#F59E0B]">★★★★★</span>
+                        <span className="tracking-[-1px] text-[#F59E0B]">
+                          ★★★★★
+                        </span>
                         <span>4.9 · 128 reviews</span>
                       </div>
                     </div>

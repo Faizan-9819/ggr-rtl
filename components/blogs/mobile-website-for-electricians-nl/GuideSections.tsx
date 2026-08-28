@@ -33,7 +33,7 @@ export function IntroSection() {
   return (
     <>
       <section id="opening" className="scroll-mt-24">
-        <div className="max-w-[720px]">
+        <div className="w-full">
           <p className="font-poppins text-[19px] leading-[31px] text-[#1F2937]">
             Een zoekopdracht naar &ldquo;elektricien spoed&rdquo; om tien uur
             &rsquo;s avonds komt niet van iemand achter een bureau. Hij komt van
@@ -68,10 +68,10 @@ export function IntroSection() {
           />
         </div>
 
-        <h2 className="mt-22 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+        <h2 className="mt-22 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
           Waarom mobiel voor elektriciens zo zwaar telt
         </h2>
-        <div className="max-w-[720px]">
+        <div className="w-full">
           <p className="mt-7 font-poppins text-[19px] leading-[31px] text-[#1F2937]">
             Veruit het meeste bezoek aan een Nederlandse elektricienwebsite komt
             via een telefoon. Bij spoedzoekopdrachten als &ldquo;stroomstoring
@@ -81,7 +81,7 @@ export function IntroSection() {
           </p>
         </div>
 
-        <figure className="mt-10 max-w-[720px] rounded-2xl border border-[#E6E8EF] bg-[#FBFBFD] p-7 outline-2 outline-offset-4 outline-dashed outline-[#DC2626] sm:p-[30px]">
+        <figure className="mt-10 w-full rounded-2xl border border-[#E6E8EF] bg-[#FBFBFD] p-7 outline-2 outline-offset-4 outline-dashed outline-[#DC2626] sm:p-[30px]">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <figcaption className="font-poppins text-[11px] font-semibold uppercase tracking-[1.1px] text-[#9AA1AC]">
               Waar het bezoek vandaan komt
@@ -124,7 +124,7 @@ export function IntroSection() {
           </div>
         </figure>
 
-        <div className="max-w-[720px]">
+        <div className="w-full">
           <p className="mt-8 font-poppins text-[19px] leading-[31px] text-[#1F2937]">
             Dat verandert wat een goede site is. Op een computer vergelijkt en
             leest een bezoeker. Op een telefoon in een noodgeval wil hij één
@@ -157,10 +157,10 @@ export function IntroSection() {
 export function CostSection() {
   return (
     <section id="kosten" className="scroll-mt-24">
-      <h2 className="mt-22 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-22 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Wat een slechte mobiele site je bedrijf kost
       </h2>
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-7 font-poppins text-[19px] leading-[31px] text-[#1F2937]">
           De rekensom is harder dan de meeste elektriciens beseffen. Een
           aanvraag op{" "}
@@ -275,7 +275,7 @@ export function CostSection() {
         </div>
       </div>
 
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-8 font-poppins text-[19px] leading-[31px] text-[#1F2937]">
           Het probleem: de meeste elektricienwebsites kúnnen die telefoontjes
           niet opvangen, omdat ze zijn gebouwd voor een computerscherm en niet
@@ -317,10 +317,10 @@ export function RequirementsSection() {
   ];
   return (
     <section id="eisen" className="scroll-mt-24">
-      <h2 className="mt-22 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-22 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Wat een goede mobiele elektricienwebsite nodig heeft
       </h2>
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-7 font-poppins text-[19px] leading-[31px] text-[#1F2937]">
           Voordat we het stappenplan induiken, eerst de ondergrens. Dit is het
           minimum voor elke elektricien die vandaag in Nederland werkt.
@@ -589,10 +589,10 @@ function MidCtaBar({
 export function StepsSection() {
   return (
     <section id="stappen" className="scroll-mt-24">
-      <h2 className="mt-22 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-22 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Zo maak je je mobiele website in orde: 8 stappen
       </h2>
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-7 font-poppins text-[19px] leading-[31px] text-[#1F2937]">
           Volg ze op volgorde. Elke stap kost tussen de vijf minuten en een paar
           uur.
@@ -682,11 +682,11 @@ const comparisonRows: ComparisonRow[] = [
 export function ComparisonSection() {
   return (
     <section id="vergelijking" className="scroll-mt-24">
-      <h2 className="mt-22 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-22 w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Mobielonvriendelijk tegenover mobielvriendelijk: zo ziet het verschil
         eruit
       </h2>
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-7 font-poppins text-[19px] leading-[31px] text-[#1F2937]">
           Dit onderscheidt de twee in de praktijk — door de ogen van een
           Nederlandse huiseigenaar die &rsquo;s avonds &ldquo;elektricien
@@ -704,7 +704,7 @@ export function ComparisonSection() {
         rows={comparisonRows}
       />
 
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-8 font-poppins text-[19px] leading-[31px] text-[#1F2937]">
           De mobielonvriendelijke site is lang niet altijd een oude site. Veel
           nieuwe sites op generieke sjablonen of goedkope sitebouwers hebben
@@ -757,10 +757,10 @@ export function ComparisonSection() {
 export function AuditSection() {
   return (
     <section id="check" className="scroll-mt-24">
-      <h2 className="mt-22 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-22 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Snelle mobiele check: 11 punten
       </h2>
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-7 font-poppins text-[19px] leading-[31px] text-[#1F2937]">
           Loop deze lijst na op je eigen telefoon, op mobiele data. Tik elk
           onderdeel aan dat klopt — je score telt mee terwijl je gaat. Een score
@@ -771,7 +771,7 @@ export function AuditSection() {
 
       <AuditChecklist />
 
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-8 font-poppins text-[19px] leading-[31px] text-[#1F2937]">
           Scoor je onder de 7, dan brengen de stappen in deze gids je erbovenop.
           Wil je grondiger testen, doorloop dan de{" "}
@@ -795,7 +795,7 @@ export function AuditSection() {
 export function ClosingSection() {
   return (
     <section id="closing" className="scroll-mt-24">
-      <div className="max-w-[640px]">
+      <div className="w-full">
         <h2 className="mt-24 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
           Wat je nu kunt doen
         </h2>
@@ -834,8 +834,8 @@ export function MoreForElectriciansSection() {
         Meer voor elektriciens
       </h2>
       <p className="mt-3.5 max-w-[720px] font-poppins text-[16.5px] leading-[1.58] text-[#6B7280]">
-        Alles wat je helpt om online meer aanvragen binnen te halen — van
-        kosten en keuzes tot de bouw en de losse pagina&apos;s.
+        Alles wat je helpt om online meer aanvragen binnen te halen — van kosten
+        en keuzes tot de bouw en de losse pagina&apos;s.
       </p>
       <MoreLinksAccordion
         toggleLabel="Bekijk alle artikelen voor elektriciens"
@@ -861,12 +861,13 @@ export function MoreForElectriciansSection() {
             heading: "Bouw & proces",
             links: [
               {
-                label: "Hoe lang duurt het om een elektricienwebsite te maken?",
-                href: "/nl/blog/hoe-lang-duurt-een-elektricienwebsite",
+                label:
+                  "Hoe lang duurt het om een elektricien website te maken?",
+                href: "/nl/blog/hoe-lang-duurt-een-elektricien-website",
               },
               {
                 label: "Test je elektricienwebsite in 7 stappen op mobiel",
-                href: "/nl/blog/mobielvriendelijke-elektricienwebsite-de-praktische-gids-om-het-goed-te-doen",
+                href: "/nl/blog/mobielvriendelijke-elektricien-website-de-praktische-gids-om-het-goed-te-doen",
               },
               {
                 label: "Binnen 7 dagen online: zo werkt het",
@@ -878,7 +879,8 @@ export function MoreForElectriciansSection() {
             heading: "Pagina's & SEO",
             links: [
               {
-                label: "De website-checklist: 10 pagina's die niet mogen ontbreken",
+                label:
+                  "De website-checklist: 10 pagina's die niet mogen ontbreken",
                 href: "/nl/blog/website-checklist-elektriciens",
               },
               {
@@ -890,7 +892,8 @@ export function MoreForElectriciansSection() {
                 href: "/nl/blog/10-zo-schrijf-je-een-over-ons-pagina-voor-een-elektricien",
               },
               {
-                label: "8 voorbeelden van elektricienwebsites die klanten opleveren",
+                label:
+                  "8 voorbeelden van elektricienwebsites die klanten opleveren",
                 href: "/nl/blog/8-voorbeelden-van-elektricienwebsites-die-klanten-opleveren",
               },
             ],

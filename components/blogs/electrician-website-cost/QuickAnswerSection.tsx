@@ -36,7 +36,7 @@ export default function QuickAnswerSection({
 }: QuickAnswerSectionProps) {
   return (
     <section id="quick-answer" className="scroll-mt-24">
-      <div className="">
+      <div className="w-full">
         {intro.map((p, i) => (
           <p
             key={i}
@@ -48,8 +48,8 @@ export default function QuickAnswerSection({
           />
         ))}
       </div>
-      {/*  */}
-      <div className="mt-6  rounded-xl border border-[var(--color-violet-92)] bg-[var(--color-violet-98)] px-5 py-4.5 sm:px-6">
+
+      <div className="mt-6 w-full rounded-xl border border-[var(--color-violet-92)] bg-[var(--color-violet-98)] px-5 py-4.5 sm:px-6">
         <p
           className="font-poppins text-[15.5px] leading-6 text-[var(--color-haiti)]"
           dangerouslySetInnerHTML={{ __html: calloutText }}
@@ -57,7 +57,7 @@ export default function QuickAnswerSection({
       </div>
 
       <h2
-        className="mt-20 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:mt-24 sm:text-[30px]"
+        className="mt-20 w-full  font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:mt-24 sm:text-[30px]"
         dangerouslySetInnerHTML={{ __html: heading }}
       />
       <p
@@ -65,7 +65,7 @@ export default function QuickAnswerSection({
         dangerouslySetInnerHTML={{ __html: leadIn }}
       />
 
-      <div className="mt-5 flex  flex-col gap-3.5 rounded-2xl border border-[var(--color-violet-92)] bg-[var(--color-blog-panel)] p-6 sm:p-7">
+      <div className="mt-5 flex w-full flex-col gap-3.5 rounded-2xl border border-[var(--color-violet-92)] bg-[var(--color-blog-panel)] p-6 sm:p-7">
         {models.map((model) => (
           <div key={model} className="flex items-start gap-3">
             <CheckIcon />
@@ -78,7 +78,7 @@ export default function QuickAnswerSection({
       </div>
 
       <p
-        className="mt-6  font-poppins text-[16.5px] leading-[26px] text-[var(--color-dolphin)]"
+        className="mt-6 w-full font-poppins text-[16.5px] leading-[26px] text-[var(--color-dolphin)]"
         dangerouslySetInnerHTML={{ __html: outro }}
       />
     </section>

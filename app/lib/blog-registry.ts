@@ -15,55 +15,82 @@ export type BlogEntry = {
  */
 export const BLOG_MODULES: Array<() => Promise<BlogEntry>> = [
   async () => ({
-    blog: (await import("@/content/blogs/electrician-7-day-launch/blog")).default,
+    blog: (await import("@/content/blogs/staarkiller-pillar-article/blog"))
+      .default,
+    seo: (await import("@/content/blogs/staarkiller-pillar-article/seo"))
+      .default,
+    related: (
+      await import("@/content/blogs/staarkiller-pillar-article/related")
+    ).default,
+  }),
+  async () => ({
+    blog: (await import("@/content/blogs/electrician-7-day-launch/blog"))
+      .default,
     seo: (await import("@/content/blogs/electrician-7-day-launch/seo")).default,
-    related: (await import("@/content/blogs/electrician-7-day-launch/related")).default,
-  }),
-  async () => ({
-    blog: (await import("@/content/blogs/electrician-website-cost-netherlands/blog")).default,
-    seo: (await import("@/content/blogs/electrician-website-cost-netherlands/seo")).default,
-    related: (await import("@/content/blogs/electrician-website-cost-netherlands/related")).default,
-  }),
-  async () => ({
-    blog: (await import("@/content/blogs/staarkiller-pillar-article/blog")).default,
-    seo: (await import("@/content/blogs/staarkiller-pillar-article/seo")).default,
-    related: (await import("@/content/blogs/staarkiller-pillar-article/related")).default,
-  }),
-  async () => ({
-    blog: (await import("@/content/blogs/electrician-website-checklist/blog")).default,
-    seo: (await import("@/content/blogs/electrician-website-checklist/seo")).default,
-    related: (await import("@/content/blogs/electrician-website-checklist/related")).default,
-  }),
-  async () => ({
-    blog: (await import("@/content/blogs/electrician-website-build-timeline/blog")).default,
-    seo: (await import("@/content/blogs/electrician-website-build-timeline/seo")).default,
-    related: (await import("@/content/blogs/electrician-website-build-timeline/related")).default,
-  }),
-  async () => ({
-    blog: (await import("@/content/blogs/7-elements-of-a-high-converting-electrician-homepage/blog")).default,
-    seo: (await import("@/content/blogs/7-elements-of-a-high-converting-electrician-homepage/seo")).default,
-    related: (await import("@/content/blogs/7-elements-of-a-high-converting-electrician-homepage/related")).default,
-  }),
-  async () => ({
-    blog: (await import("@/content/blogs/6-mobile-website-for-electricians/blog")).default,
-    seo: (await import("@/content/blogs/6-mobile-website-for-electricians/seo")).default,
-    related: (await import("@/content/blogs/6-mobile-website-for-electricians/related")).default,
+    related: (await import("@/content/blogs/electrician-7-day-launch/related"))
+      .default,
   }),
   async () => ({
     blog: (
-      await import(
-        "@/content/blogs/mobile-website-for-electricians-a-practical-guide-to-getting-it-right/blog"
-      )
+      await import("@/content/blogs/electrician-website-cost-netherlands/blog")
     ).default,
     seo: (
-      await import(
-        "@/content/blogs/mobile-website-for-electricians-a-practical-guide-to-getting-it-right/seo"
-      )
+      await import("@/content/blogs/electrician-website-cost-netherlands/seo")
     ).default,
     related: (
-      await import(
-        "@/content/blogs/mobile-website-for-electricians-a-practical-guide-to-getting-it-right/related"
-      )
+      await import("@/content/blogs/electrician-website-cost-netherlands/related")
+    ).default,
+  }),
+  async () => ({
+    blog: (await import("@/content/blogs/electrician-website-checklist/blog"))
+      .default,
+    seo: (await import("@/content/blogs/electrician-website-checklist/seo"))
+      .default,
+    related: (
+      await import("@/content/blogs/electrician-website-checklist/related")
+    ).default,
+  }),
+  async () => ({
+    blog: (
+      await import("@/content/blogs/electrician-website-build-timeline/blog")
+    ).default,
+    seo: (
+      await import("@/content/blogs/electrician-website-build-timeline/seo")
+    ).default,
+    related: (
+      await import("@/content/blogs/electrician-website-build-timeline/related")
+    ).default,
+  }),
+  async () => ({
+    blog: (
+      await import("@/content/blogs/7-elements-of-a-high-converting-electrician-homepage/blog")
+    ).default,
+    seo: (
+      await import("@/content/blogs/7-elements-of-a-high-converting-electrician-homepage/seo")
+    ).default,
+    related: (
+      await import("@/content/blogs/7-elements-of-a-high-converting-electrician-homepage/related")
+    ).default,
+  }),
+  async () => ({
+    blog: (
+      await import("@/content/blogs/6-mobile-website-for-electricians/blog")
+    ).default,
+    seo: (await import("@/content/blogs/6-mobile-website-for-electricians/seo"))
+      .default,
+    related: (
+      await import("@/content/blogs/6-mobile-website-for-electricians/related")
+    ).default,
+  }),
+  async () => ({
+    blog: (
+      await import("@/content/blogs/mobile-website-for-electricians-a-practical-guide-to-getting-it-right/blog")
+    ).default,
+    seo: (
+      await import("@/content/blogs/mobile-website-for-electricians-a-practical-guide-to-getting-it-right/seo")
+    ).default,
+    related: (
+      await import("@/content/blogs/mobile-website-for-electricians-a-practical-guide-to-getting-it-right/related")
     ).default,
   }),
   async () => ({
@@ -79,70 +106,46 @@ export const BLOG_MODULES: Array<() => Promise<BlogEntry>> = [
   }),
   async () => ({
     blog: (
-      await import(
-        "@/content/blogs/wordpress-vs-waas-website-for-electrician-businesses-an-honest-comparison/blog"
-      )
+      await import("@/content/blogs/wordpress-vs-waas-website-for-electrician-businesses-an-honest-comparison/blog")
     ).default,
     seo: (
-      await import(
-        "@/content/blogs/wordpress-vs-waas-website-for-electrician-businesses-an-honest-comparison/seo"
-      )
+      await import("@/content/blogs/wordpress-vs-waas-website-for-electrician-businesses-an-honest-comparison/seo")
     ).default,
     related: (
-      await import(
-        "@/content/blogs/wordpress-vs-waas-website-for-electrician-businesses-an-honest-comparison/related"
-      )
+      await import("@/content/blogs/wordpress-vs-waas-website-for-electrician-businesses-an-honest-comparison/related")
     ).default,
   }),
   async () => ({
     blog: (
-      await import(
-        "@/content/blogs/3-diy-vs-done-for-you-website-for-an-electrician-which-one-fits-you/blog"
-      )
+      await import("@/content/blogs/3-diy-vs-done-for-you-website-for-an-electrician-which-one-fits-you/blog")
     ).default,
     seo: (
-      await import(
-        "@/content/blogs/3-diy-vs-done-for-you-website-for-an-electrician-which-one-fits-you/seo"
-      )
+      await import("@/content/blogs/3-diy-vs-done-for-you-website-for-an-electrician-which-one-fits-you/seo")
     ).default,
     related: (
-      await import(
-        "@/content/blogs/3-diy-vs-done-for-you-website-for-an-electrician-which-one-fits-you/related"
-      )
+      await import("@/content/blogs/3-diy-vs-done-for-you-website-for-an-electrician-which-one-fits-you/related")
     ).default,
   }),
   async () => ({
     blog: (
-      await import(
-        "@/content/blogs/11-how-growth-rocket-gets-your-electrician-website-live-in-7-days/blog"
-      )
+      await import("@/content/blogs/11-how-growth-rocket-gets-your-electrician-website-live-in-7-days/blog")
     ).default,
     seo: (
-      await import(
-        "@/content/blogs/11-how-growth-rocket-gets-your-electrician-website-live-in-7-days/seo"
-      )
+      await import("@/content/blogs/11-how-growth-rocket-gets-your-electrician-website-live-in-7-days/seo")
     ).default,
     related: (
-      await import(
-        "@/content/blogs/11-how-growth-rocket-gets-your-electrician-website-live-in-7-days/related"
-      )
+      await import("@/content/blogs/11-how-growth-rocket-gets-your-electrician-website-live-in-7-days/related")
     ).default,
   }),
   async () => ({
     blog: (
-      await import(
-        "@/content/blogs/10-how-to-write-an-about-us-page-for-an-electrician/blog"
-      )
+      await import("@/content/blogs/10-how-to-write-an-about-us-page-for-an-electrician/blog")
     ).default,
     seo: (
-      await import(
-        "@/content/blogs/10-how-to-write-an-about-us-page-for-an-electrician/seo"
-      )
+      await import("@/content/blogs/10-how-to-write-an-about-us-page-for-an-electrician/seo")
     ).default,
     related: (
-      await import(
-        "@/content/blogs/10-how-to-write-an-about-us-page-for-an-electrician/related"
-      )
+      await import("@/content/blogs/10-how-to-write-an-about-us-page-for-an-electrician/related")
     ).default,
   }),
 ];
@@ -161,130 +164,123 @@ export const BLOG_MODULES: Array<() => Promise<BlogEntry>> = [
  */
 export const NL_BLOG_MODULES: Array<() => Promise<BlogEntry>> = [
   async () => ({
-    blog: (await import("@/content/nl/blogs/kosten-website-voor-elektricien-in-nederland/blog")).default,
-    seo: (await import("@/content/nl/blogs/kosten-website-voor-elektricien-in-nederland/seo")).default,
-    related: (await import("@/content/nl/blogs/kosten-website-voor-elektricien-in-nederland/related")).default,
-  }),
-  async () => ({
-    blog: (await import("@/content/nl/blogs/website-checklist-elektriciens/blog")).default,
-    seo: (await import("@/content/nl/blogs/website-checklist-elektriciens/seo")).default,
-    related: (await import("@/content/nl/blogs/website-checklist-elektriciens/related")).default,
-  }),
-  async () => ({
-    blog: (await import("@/content/nl/blogs/hoe-lang-duurt-een-elektricienwebsite/blog")).default,
-    seo: (await import("@/content/nl/blogs/hoe-lang-duurt-een-elektricienwebsite/seo")).default,
-    related: (await import("@/content/nl/blogs/hoe-lang-duurt-een-elektricienwebsite/related")).default,
-  }),
-  async () => ({
     blog: (
-      await import(
-        "@/content/nl/blogs/de-7-elementen-van-een-elektricien-homepage-die-aanvragen-oplevert/blog"
-      )
+      await import("@/content/nl/blogs/kosten-website-voor-elektricien-in-nederland/blog")
     ).default,
     seo: (
-      await import(
-        "@/content/nl/blogs/de-7-elementen-van-een-elektricien-homepage-die-aanvragen-oplevert/seo"
-      )
+      await import("@/content/nl/blogs/kosten-website-voor-elektricien-in-nederland/seo")
     ).default,
     related: (
-      await import(
-        "@/content/nl/blogs/de-7-elementen-van-een-elektricien-homepage-die-aanvragen-oplevert/related"
-      )
-    ).default,
-  }),
-  async () => ({
-    blog: (await import("@/content/nl/blogs/mobiele-website-voor-elektriciens/blog")).default,
-    seo: (await import("@/content/nl/blogs/mobiele-website-voor-elektriciens/seo")).default,
-    related: (await import("@/content/nl/blogs/mobiele-website-voor-elektriciens/related")).default,
-  }),
-  async () => ({
-    blog: (
-      await import(
-        "@/content/nl/blogs/mobielvriendelijke-elektricienwebsite-de-praktische-gids-om-het-goed-te-doen/blog"
-      )
-    ).default,
-    seo: (
-      await import(
-        "@/content/nl/blogs/mobielvriendelijke-elektricienwebsite-de-praktische-gids-om-het-goed-te-doen/seo"
-      )
-    ).default,
-    related: (
-      await import(
-        "@/content/nl/blogs/mobielvriendelijke-elektricienwebsite-de-praktische-gids-om-het-goed-te-doen/related"
-      )
+      await import("@/content/nl/blogs/kosten-website-voor-elektricien-in-nederland/related")
     ).default,
   }),
   async () => ({
     blog: (
-      await import(
-        "@/content/nl/blogs/8-voorbeelden-van-elektricienwebsites-die-klanten-opleveren/blog"
-      )
+      await import("@/content/nl/blogs/website-checklist-elektriciens/blog")
     ).default,
-    seo: (
-      await import(
-        "@/content/nl/blogs/8-voorbeelden-van-elektricienwebsites-die-klanten-opleveren/seo"
-      )
-    ).default,
+    seo: (await import("@/content/nl/blogs/website-checklist-elektriciens/seo"))
+      .default,
     related: (
-      await import(
-        "@/content/nl/blogs/8-voorbeelden-van-elektricienwebsites-die-klanten-opleveren/related"
-      )
+      await import("@/content/nl/blogs/website-checklist-elektriciens/related")
     ).default,
   }),
   async () => ({
     blog: (
-      await import(
-        "@/content/nl/blogs/wordpress-of-een-website-abonnement-de-eerlijke-vergelijking-voor-elektriciens/blog"
-      )
+      await import("@/content/nl/blogs/hoe-lang-duurt-een-elektricien-website/blog")
     ).default,
     seo: (
-      await import(
-        "@/content/nl/blogs/wordpress-of-een-website-abonnement-de-eerlijke-vergelijking-voor-elektriciens/seo"
-      )
+      await import("@/content/nl/blogs/hoe-lang-duurt-een-elektricien-website/seo")
     ).default,
     related: (
-      await import(
-        "@/content/nl/blogs/wordpress-of-een-website-abonnement-de-eerlijke-vergelijking-voor-elektriciens/related"
-      )
+      await import("@/content/nl/blogs/hoe-lang-duurt-een-elektricien-website/related")
     ).default,
   }),
   async () => ({
     blog: (
-      await import(
-        "@/content/nl/blogs/3-website-zelf-maken-of-laten-maken-de-eerlijke-vergelijking-voor-elektriciens/blog"
-      )
+      await import("@/content/nl/blogs/de-7-elementen-van-een-elektricien-homepage-die-aanvragen-oplevert/blog")
     ).default,
     seo: (
-      await import(
-        "@/content/nl/blogs/3-website-zelf-maken-of-laten-maken-de-eerlijke-vergelijking-voor-elektriciens/seo"
-      )
+      await import("@/content/nl/blogs/de-7-elementen-van-een-elektricien-homepage-die-aanvragen-oplevert/seo")
     ).default,
     related: (
-      await import(
-        "@/content/nl/blogs/3-website-zelf-maken-of-laten-maken-de-eerlijke-vergelijking-voor-elektriciens/related"
-      )
+      await import("@/content/nl/blogs/de-7-elementen-van-een-elektricien-homepage-die-aanvragen-oplevert/related")
     ).default,
   }),
   async () => ({
     blog: (
-      await import(
-        "@/content/nl/blogs/10-zo-schrijf-je-een-over-ons-pagina-voor-een-elektricien/blog"
-      )
+      await import("@/content/nl/blogs/mobiele-website-voor-elektriciens/blog")
     ).default,
     seo: (
-      await import(
-        "@/content/nl/blogs/10-zo-schrijf-je-een-over-ons-pagina-voor-een-elektricien/seo"
-      )
+      await import("@/content/nl/blogs/mobiele-website-voor-elektriciens/seo")
     ).default,
     related: (
-      await import(
-        "@/content/nl/blogs/10-zo-schrijf-je-een-over-ons-pagina-voor-een-elektricien/related"
-      )
+      await import("@/content/nl/blogs/mobiele-website-voor-elektriciens/related")
     ).default,
   }),
   async () => ({
-    blog: (await import("@/content/nl/blogs/11-elektricienwebsite-laten-maken/blog")).default,
-    seo: (await import("@/content/nl/blogs/11-elektricienwebsite-laten-maken/seo")).default,
-    related: (await import("@/content/nl/blogs/11-elektricienwebsite-laten-maken/related")).default,
+    blog: (
+      await import("@/content/nl/blogs/mobielvriendelijke-elektricien-website-de-praktische-gids-om-het-goed-te-doen/blog")
+    ).default,
+    seo: (
+      await import("@/content/nl/blogs/mobielvriendelijke-elektricien-website-de-praktische-gids-om-het-goed-te-doen/seo")
+    ).default,
+    related: (
+      await import("@/content/nl/blogs/mobielvriendelijke-elektricien-website-de-praktische-gids-om-het-goed-te-doen/related")
+    ).default,
+  }),
+  async () => ({
+    blog: (
+      await import("@/content/nl/blogs/8-voorbeelden-van-elektricienwebsites-die-klanten-opleveren/blog")
+    ).default,
+    seo: (
+      await import("@/content/nl/blogs/8-voorbeelden-van-elektricienwebsites-die-klanten-opleveren/seo")
+    ).default,
+    related: (
+      await import("@/content/nl/blogs/8-voorbeelden-van-elektricienwebsites-die-klanten-opleveren/related")
+    ).default,
+  }),
+  async () => ({
+    blog: (
+      await import("@/content/nl/blogs/wordpress-of-een-website-abonnement-de-eerlijke-vergelijking-voor-elektriciens/blog")
+    ).default,
+    seo: (
+      await import("@/content/nl/blogs/wordpress-of-een-website-abonnement-de-eerlijke-vergelijking-voor-elektriciens/seo")
+    ).default,
+    related: (
+      await import("@/content/nl/blogs/wordpress-of-een-website-abonnement-de-eerlijke-vergelijking-voor-elektriciens/related")
+    ).default,
+  }),
+  async () => ({
+    blog: (
+      await import("@/content/nl/blogs/3-website-zelf-maken-of-laten-maken-de-eerlijke-vergelijking-voor-elektriciens/blog")
+    ).default,
+    seo: (
+      await import("@/content/nl/blogs/3-website-zelf-maken-of-laten-maken-de-eerlijke-vergelijking-voor-elektriciens/seo")
+    ).default,
+    related: (
+      await import("@/content/nl/blogs/3-website-zelf-maken-of-laten-maken-de-eerlijke-vergelijking-voor-elektriciens/related")
+    ).default,
+  }),
+  async () => ({
+    blog: (
+      await import("@/content/nl/blogs/10-zo-schrijf-je-een-over-ons-pagina-voor-een-elektricien/blog")
+    ).default,
+    seo: (
+      await import("@/content/nl/blogs/10-zo-schrijf-je-een-over-ons-pagina-voor-een-elektricien/seo")
+    ).default,
+    related: (
+      await import("@/content/nl/blogs/10-zo-schrijf-je-een-over-ons-pagina-voor-een-elektricien/related")
+    ).default,
+  }),
+  async () => ({
+    blog: (
+      await import("@/content/nl/blogs/11-elektricienwebsite-laten-maken/blog")
+    ).default,
+    seo: (
+      await import("@/content/nl/blogs/11-elektricienwebsite-laten-maken/seo")
+    ).default,
+    related: (
+      await import("@/content/nl/blogs/11-elektricienwebsite-laten-maken/related")
+    ).default,
   }),
 ];

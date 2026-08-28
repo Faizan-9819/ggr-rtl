@@ -16,20 +16,23 @@ export default function SystemSection() {
         ]}
       />
       <SystemDiagram />
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-11 font-poppins text-[19px] leading-[31px] text-[var(--color-haiti)]">
-          While content is being written, the website framework is already being prepared. While images are being
-          optimised, technical configurations are already underway. Instead of handing work from one department to
+          While content is being written, the website framework is already being
+          prepared. While images are being optimised, technical configurations
+          are already underway. Instead of handing work from one department to
           another, multiple parts of the project move forward together.
         </p>
         <p className="mt-6 font-poppins text-[19px] leading-[31px] text-[var(--color-haiti)]">
-          The result is a faster process without compromising quality. More importantly, it creates a simpler
-          experience for you. You&apos;re not expected to coordinate designers, developers, writers, or technical
-          specialists. You&apos;re simply providing the information about your business.
+          The result is a faster process without compromising quality. More
+          importantly, it creates a simpler experience for you. You&apos;re not
+          expected to coordinate designers, developers, writers, or technical
+          specialists. You&apos;re simply providing the information about your
+          business.
         </p>
         <p className="mt-6 font-poppins text-[19px] leading-[31px] text-[var(--color-haiti)]">
-          That&apos;s why seven days isn&apos;t a marketing promise. It&apos;s the natural outcome of a system
-          designed to remove unnecessary delays.
+          That&apos;s why seven days isn&apos;t a marketing promise. It&apos;s
+          the natural outcome of a system designed to remove unnecessary delays.
         </p>
       </div>
     </>

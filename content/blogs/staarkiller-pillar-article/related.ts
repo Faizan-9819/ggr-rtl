@@ -4,7 +4,7 @@ const related: BlogRelated = {
   slugs: [
     "electrician-7-day-launch",
     "electrician-website-build-timeline",
-    "wordpress-vs-waas-website-for-electrician-businesses-an-honest-comparison",
+    "3-diy-vs-done-for-you-website-for-an-electrician-which-one-fits-you",
   ],
 };
 

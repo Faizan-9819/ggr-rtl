@@ -5,7 +5,7 @@ import InlineLink from "./InlineLink";
 
 export function IntroSection() {
   return (
-    <p className="m-0 max-w-180 font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
+    <p className="m-0 w-full font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
       Een goede over-ons-pagina voor een elektricien doet drie dingen: hij laat
       de mens achter het bedrijf zien, hij beantwoordt de vertrouwensvragen die
       een klant stilletjes stelt, en hij maakt de volgende stap vanzelfsprekend.
@@ -26,25 +26,25 @@ const SILENT_QUESTIONS = [
 export function CustomersSection() {
   return (
     <section id="wat-klanten" className="mt-24 scroll-mt-24">
-      <h2 className="max-w-180 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Wat klanten werkelijk zoeken op je over-ons-pagina
       </h2>
-      <p className="mt-6 max-w-180 font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
+      <p className="mt-6 w-full font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
         Begrijp, voordat je iets schrijft, wat de bezoeker aan het doen is.
       </p>
-      <blockquote className="mt-8.5 max-w-180 border-l-[3px] border-[#6F4CF5] pl-6">
+      <blockquote className="mt-8.5 w-full border-l-[3px] border-[#6F4CF5] pl-6">
         <p className="m-0 text-balance font-sans text-2xl font-semibold leading-[1.38] tracking-[-0.3px] text-[#1F2937] sm:text-[26px]">
           Hij leest niet uit nieuwsgierigheid over je. Hij keurt je.
         </p>
       </blockquote>
-      <p className="mt-8.5 max-w-180 font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
+      <p className="mt-8.5 w-full font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
         Zeker in de Nederlandse markt, waar klanten steeds vaker eerst
         controleren met wie ze te maken hebben voordat ze de telefoon pakken,
         zoeken ze bewijs dat je een echt en bevoegd bedrijf bent:
         certificeringen, echte foto&rsquo;s, teamleden met naam, en waarden die
         iets betekenen.
       </p>
-      <div className="mt-8 grid max-w-180 grid-cols-1 gap-3.5 lg:grid-cols-2">
+      <div className="mt-8 grid w-full grid-cols-1 gap-3.5 lg:grid-cols-2">
         {SILENT_QUESTIONS.map((q) => (
           <div
             key={q}
@@ -110,7 +110,7 @@ export function SignalsSection() {
       <h2 className="mt-22 max-w-180 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         De zes vertrouwenssignalen
       </h2>
-      <p className="mt-6 max-w-180 font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
+      <p className="mt-6 w-full font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
         Een sterke over-ons-pagina dekt zes dingen. Zie ze als één samenhangende
         blauwdruk, niet als zes losse verkoopblokken.
       </p>
@@ -331,10 +331,10 @@ function RewriteBlock({ rewrite }: { rewrite: Rewrite }) {
 export function BeforeAfterSection() {
   return (
     <section id="voor-na" className="mt-26 scroll-mt-24">
-      <h2 className="max-w-180 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Drie herschrijvingen: voor en na
       </h2>
-      <p className="mt-6 max-w-180 font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
+      <p className="mt-6 w-full font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
         Hier zijn drie zwakke over-ons-teksten, herschreven met het bovenstaande
         raamwerk. Ze zijn gebaseerd op patronen die we vaak tegenkomen &mdash;
         niet op echte bedrijven.
@@ -405,10 +405,10 @@ const FLOW_STEPS = [
 export function WiderSiteSection() {
   return (
     <section id="plaats" className="mt-26 scroll-mt-24">
-      <h2 className="max-w-180 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Waar de over-ons-pagina in je bredere website past
       </h2>
-      <p className="mt-6 max-w-180 font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
+      <p className="mt-6 w-full font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
         De over-ons-pagina is één onderdeel van een werkende website. Hij bouwt
         vertrouwen op &mdash; maar de klant heeft daarna nog een makkelijke
         manier nodig om er iets mee te doen. Dat betekent meestal een
@@ -416,18 +416,20 @@ export function WiderSiteSection() {
         telefoonnummer, plus een manier om de aanvragen die binnenkomen bij te
         houden.
       </p>
-      <p className="mt-5.5 max-w-180 font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
+      <p className="mt-5.5 w-full font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
         Komen aanvragen sneller binnen dan jij ze kunt bijbenen, dan raken ze
         zoek. En raken ze zoek, dan is het vertrouwen dat je op de
         over-ons-pagina hebt opgebouwd voor niets geweest. Growth Rocket koppelt
         daarom een professionele website aan de{" "}
-        <InlineLink href="/product/hub/">Growth Rocket Hub</InlineLink>, waar
-        elke aanvraag, boeking en opvolging overzichtelijk op één plek staat. De
-        website haalt de klant binnen; de Hub houdt je grip op wat er daarna
-        gebeurt.
+        <InlineLink href="https://hub.getgrowthrocket.com/">
+          Growth Rocket Hub
+        </InlineLink>
+        , waar elke aanvraag, boeking en opvolging overzichtelijk op één plek
+        staat. De website haalt de klant binnen; de Hub houdt je grip op wat er
+        daarna gebeurt.
       </p>
 
-      <div className="mt-7.5 flex max-w-210 flex-col items-stretch gap-2.5 lg:flex-row">
+      <div className="mt-7.5 flex w-full flex-col items-stretch gap-2.5 lg:flex-row">
         {FLOW_STEPS.map((step, i) => (
           <div
             key={step.label}
@@ -483,11 +485,11 @@ export function WiderSiteSection() {
         ))}
       </div>
 
-      <div className="mt-8.5 max-w-180 rounded-2xl border border-[#E4DCFB] bg-[#F4F1FE] p-6">
+      <div className="mt-8.5 w-full rounded-2xl border border-[#E4DCFB] bg-[#F4F1FE] p-6">
         <p className="m-0 text-pretty font-sans text-lg leading-7 text-[#1F2937]">
           Liever een website die vertrouwen én aanvragen in één keer goed
           regelt?{" "}
-          <InlineLink href="/blog/website-laten-maken-elektricien/">
+          <InlineLink href="/nl/contact">
             Bekijk hoe het werkt &rarr;
           </InlineLink>
         </p>
@@ -506,16 +508,16 @@ const SILENT_SUMMARY = [
 export function SummarySection() {
   return (
     <section id="samenvatting" className="mt-26 scroll-mt-24">
-      <h2 className="max-w-180 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Alles bij elkaar
       </h2>
-      <p className="mt-6 max-w-180 font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
+      <p className="mt-6 w-full font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
         Een goede over-ons-pagina draait niet om mooi schrijven. Hij draait om
         het beantwoorden van de stille vragen die een klant stelt vóór hij belt:
         wie ben je? Ben je bevoegd? Ga je netjes met mijn huis om? En wat
         gebeurt er als er iets misgaat?
       </p>
-      <blockquote className="mt-7.5 max-w-225 rounded-[18px] border border-[#E4DCFB] bg-[#F4F1FE] p-7">
+      <blockquote className="mt-7.5 w-full rounded-[18px] border border-[#E4DCFB] bg-[#F4F1FE] p-7">
         <div className="font-sans text-xs font-semibold uppercase tracking-[0.6px] text-[#6F4CF5]">
           De vier stille vragen
         </div>
@@ -530,12 +532,12 @@ export function SummarySection() {
           ))}
         </div>
       </blockquote>
-      <p className="mt-6.5 max-w-180 font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
+      <p className="mt-6.5 w-full font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
         Beantwoord die helder &mdash; met echte namen, echte foto&rsquo;s, echte
         certificeringen en een persoonlijke noot van de oprichter &mdash; en je
         over-ons-pagina doet zijn werk.
       </p>
-      <p className="mt-5.5 max-w-180 font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
+      <p className="mt-5.5 w-full font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
         Zorg daarna dat de{" "}
         <InlineLink href="/nl/blog/website-checklist-elektriciens/">
           website
@@ -573,8 +575,8 @@ const MORE_GROUPS: MoreGroup[] = [
     heading: "Bouw & proces",
     links: [
       {
-        label: "Hoe lang duurt het om een elektricienwebsite te maken?",
-        href: "/nl/blog/hoe-lang-duurt-een-elektricienwebsite",
+        label: "Hoe lang duurt het om een elektricien website te maken?",
+        href: "/nl/blog/hoe-lang-duurt-een-elektricien-website",
       },
       {
         label: "Mobiele website voor elektriciens: waarom het zwaarder telt",
@@ -582,7 +584,7 @@ const MORE_GROUPS: MoreGroup[] = [
       },
       {
         label: "Test je elektricienwebsite in 7 stappen op mobiel",
-        href: "/nl/blog/mobielvriendelijke-elektricienwebsite-de-praktische-gids-om-het-goed-te-doen",
+        href: "/nl/blog/mobielvriendelijke-elektricien-website-de-praktische-gids-om-het-goed-te-doen",
       },
       {
         label: "Binnen 7 dagen online: zo werkt het",

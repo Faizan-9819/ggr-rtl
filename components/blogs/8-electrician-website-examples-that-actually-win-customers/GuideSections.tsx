@@ -115,11 +115,11 @@ const CRITERIA = [
 export function CriteriaSection() {
   return (
     <section id="criteria" className="scroll-mt-24 pt-14 flex flex-col gap-6">
-      <div className=" mt-14 flex flex-col gap-2">
+      <div className=" mt-14 w-full flex flex-col gap-2">
         <span className="font-poppins text-xs font-semibold uppercase tracking-[2px] text-[#5B21B6]">
           How we picked them
         </span>
-        <h2 className="text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+        <h2 className="w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
           How we picked these examples
         </h2>
       </div>
@@ -468,10 +468,10 @@ export function SharedSection() {
   return (
     <section id="gemeen" className="scroll-mt-24 pt-14 flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <span className="font-poppins text-xs font-semibold uppercase tracking-[2px] text-[#5B21B6]">
+        <span className=" w-full font-poppins text-xs font-semibold uppercase tracking-[2px] text-[#5B21B6]">
           The pattern behind all eight
         </span>
-        <h2 className="text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+        <h2 className="w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
           What all eight have in common
         </h2>
       </div>
@@ -532,7 +532,7 @@ export function SharedSection() {
 export function OwnSiteSection() {
   return (
     <section id="eigen" className="scroll-mt-24 pt-14 flex flex-col gap-6">
-      <h2 className="text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         What this means for your own website
       </h2>
       <p className="font-poppins text-[17px] leading-[1.7] text-[#6B6580]">
@@ -635,34 +635,40 @@ export function FaqSection({
   heading: string;
   items: BlogFaqItem[];
 }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
   return (
-    <section id="faq" className="scroll-mt-24 pt-14 flex flex-col gap-4">
+    <section id="faq" className="scroll-mt-24">
       <h2
-        className="text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]"
+        className="mt-24 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]"
         dangerouslySetInnerHTML={{ __html: heading }}
       />
-      <div className="max-w-[760px]">
-        <BlogAccordion
-          openIndex={openIndex}
-          onOpenIndexChange={setOpenIndex}
-          className="overflow-hidden"
-          items={items.map((item) => ({
-            key: item.question,
-            header: (
-              <span dangerouslySetInnerHTML={{ __html: item.question }} />
-            ),
-            headerClassName:
-              "flex w-full cursor-pointer items-center justify-between gap-4 border-t border-[#EEF0F4] py-[18px] text-left font-poppins text-[17px] font-semibold text-[#0A0516] first:border-t-0",
-            content: (
-              <div className="max-w-[640px] pb-5 font-poppins text-base leading-[1.6] text-[#6B6580]">
-                {item.answerNode ?? (
-                  <span dangerouslySetInnerHTML={{ __html: item.answer }} />
-                )}
-              </div>
-            ),
-          }))}
-        />
+
+      <div className="mt-7 overflow-hidden rounded-[14px] border border-[#E6E8EF] bg-[#F8F9FC]">
+        {items.map((item, i) => (
+          <details
+            key={item.question}
+            className={`group ${i > 0 ? "border-t border-[#E6E8EF]" : ""}`}
+          >
+            <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 px-7 py-6">
+              <span
+                className="font-sans text-lg font-semibold text-[#1F2937]"
+                dangerouslySetInnerHTML={{ __html: item.question }}
+              />
+
+              <span
+                aria-hidden="true"
+                className="flex-none font-sans text-[22px] font-normal leading-none text-[#9AA1AC] transition-transform duration-200 group-open:rotate-45"
+              >
+                +
+              </span>
+            </summary>
+
+            <div className="max-w-[700px] px-7 pb-6 font-sans text-base leading-[1.63] text-[#6B7280]">
+              {item.answerNode ?? (
+                <span dangerouslySetInnerHTML={{ __html: item.answer }} />
+              )}
+            </div>
+          </details>
+        ))}
       </div>
     </section>
   );
