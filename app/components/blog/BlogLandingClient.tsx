@@ -2,7 +2,14 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState, useMemo, useEffect, useRef, useCallback } from "react";
+import {
+  useState,
+  useMemo,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useCallback,
+} from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import ArrowIcon from "../ui/ArrowIcon";
@@ -11,8 +18,12 @@ import type { BlogPost } from "../../lib/blog-posts";
 import { useLanguage } from "../../i18n/LanguageProvider";
 import { localizedHref } from "../../i18n/locale-href";
 import CTA from "../sections/CTA";
+import { lenisScrollTo } from "../LenisProvider";
 
 const ITEMS_PER_PAGE = 9;
+// Matches the sticky navbar's h-[74px] (see app/components/Navbar.tsx) so the
+// filter bar doesn't land underneath it when we scroll to it.
+const NAVBAR_HEIGHT = 74;
 
 const CATEGORY_STYLES: Record<string, { color: string; bg: string }> = {
   "Business Growth": { color: "#4f1ba8", bg: "#e8defa" },
@@ -208,7 +219,7 @@ const BLOG_UI = {
     industries: "Industries",
     searchPlaceholder: "Search articles…",
     featuredLabel: "FEATURED",
-    allArticles: "ALL ARTICLES",
+
     latestPosts: "Latest posts",
     showing: (a: number, b: number, total: number) =>
       `Showing ${a}–${b} of ${total} articles`,
@@ -248,6 +259,8 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [searchInput, setSearchInput] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const filterBarRef = useRef<HTMLDivElement>(null);
+  const filterBarTopRef = useRef<number | null>(null);
 
   // Debounce search query by 300ms
   const debouncedSearch = useDebouncedValue(searchInput, 300);
@@ -297,31 +310,72 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
   );
 
   function handleCategoryClick(category: string) {
+    // Remember where the filter bar sits on screen so we can cancel out any
+    // layout shift caused by the featured card showing/hiding above it.
+    if (filterBarRef.current) {
+      filterBarTopRef.current =
+        filterBarRef.current.getBoundingClientRect().top;
+    }
     setSelectedCategory(category === selectedCategory ? null : category);
     setCurrentPage(1);
     setIsDropdownOpen(false);
   }
 
+  useLayoutEffect(() => {
+    if (filterBarTopRef.current === null || !filterBarRef.current) return;
+    const newTop = filterBarRef.current.getBoundingClientRect().top;
+    const delta = newTop - filterBarTopRef.current;
+    if (delta !== 0) {
+      // Instant, through Lenis so its internal scroll state stays in sync —
+      // a raw window.scrollBy here gets overridden (snaps back) on Lenis's
+      // next animation frame.
+      lenisScrollTo(window.scrollY + delta, { immediate: true });
+    }
+    filterBarTopRef.current = null;
+  }, [selectedCategory]);
+
+  function handleTopPillClick(category: string) {
+    handleCategoryClick(category);
+    requestAnimationFrame(() => {
+      lenisScrollTo(filterBarRef.current, { offset: -NAVBAR_HEIGHT });
+    });
+  }
+
   function handlePageChange(page: number) {
     setCurrentPage(page);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    requestAnimationFrame(() => {
+      lenisScrollTo(filterBarRef.current, { offset: -NAVBAR_HEIGHT });
+    });
   }
 
   // Dynamic dropdown categories from ACF fields
   const dropdownCategories = allAcfCategories;
 
+  function openLeadForm() {
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("open-lead-form"));
+    }
+  }
+
   return (
-    <div className="min-h-screen bg-white">
+    <div
+      className="min-h-screen"
+      style={{
+        background:
+          "linear-gradient(90deg, rgb(242, 238, 252) 0%, rgb(242, 238, 252) 100%)",
+        // borderBottom: "1px solid #ece8f5",
+      }}
+    >
       {/* Hero */}
       <div
-        className="relative pt-[40px] lg:pt-[77px] pb-[32px] lg:pb-[45px] px-4 sm:px-6 plcont prcont"
+        className="relative pt-[40px] lg:pt-[77px] pb-[32px] lg:pb-[45px] fix"
         style={{
           background:
             "linear-gradient(90deg, rgb(242, 238, 252) 0%, rgb(242, 238, 252) 100%)",
-          borderBottom: "1px solid #ece8f5",
+          // borderBottom: "1px solid #ece8f5",
         }}
       >
-        <div className="md:max-w-[1400px] md:mx-auto fix">
+        <div className="">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -350,26 +404,50 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
         </div>
       </div>
 
+      {/* Featured */}
+      {featuredPost && !debouncedSearch && (
+        <div
+          className="plcont perspective-origin-center  pb-[28px] lg:pb-[40px]"
+          style={{
+            background:
+              "linear-gradient(90deg, rgb(242, 238, 252) 0%, rgb(242, 238, 252) 100%)",
+          }}
+        >
+          <FeaturedPost post={featuredPost} />
+        </div>
+      )}
+
       {/* Filter Bar */}
       <div
-        className="py-[18px] lg:py-5 lg:h-fit flex items-center justify-center px-4 sm:px-6 plcont prcont"
+        ref={filterBarRef}
+        className="py-[18px] lg:py-5 lg:h-fit flex items-center justify-center"
         style={{
           background:
             "linear-gradient(90deg, rgb(91, 33, 159) 0%, rgb(146, 38, 152) 100%)",
           borderBottom: "1px solid #ece8f5",
         }}
       >
-        <div className="w-full md:max-w-[1400px] md:mx-auto fix flex flex-wrap items-center justify-between gap-3 lg:gap-4">
-          <div className="flex flex-wrap items-center gap-[8px] lg:gap-[10px]">
+        <div className="w-full fix flex flex-wrap items-center justify-between gap-3 lg:gap-4">
+          <div className="w-full lg:w-auto flex flex-wrap items-center gap-[8px] lg:gap-[10px]">
             {/* Dropdown */}
-            <div className="relative">
+            <div className="relative w-full lg:w-auto">
               <button
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                className="bg-black text-white rounded-[999px] px-[19px] py-[11px] flex items-center gap-[8px]  font-semibold text-[13px] hover:bg-gray-900 transition-colors"
+                className="relative overflow-hidden w-full lg:w-[220px] bg-black text-white rounded-[999px] px-[19px] py-[11px] flex items-center gap-[8px] font-semibold text-[13px] hover:bg-gray-900 transition-colors"
               >
-                {ui.industries}
+                <span
+                  className="flex-1 min-w-0 overflow-hidden whitespace-nowrap text-left"
+                  style={{
+                    maskImage:
+                      "linear-gradient(to right, black 75%, transparent 100%)",
+                    WebkitMaskImage:
+                      "linear-gradient(to right, black 75%, transparent 100%)",
+                  }}
+                >
+                  {selectedCategory ?? ui.industries}
+                </span>
                 <svg
-                  className={`w-[11px] h-[6.5px] transition-transform ${isDropdownOpen ? "rotate-180" : ""}`}
+                  className={`w-[11px] h-[6.5px] flex-shrink-0 transition-transform ${isDropdownOpen ? "rotate-180" : ""}`}
                   fill="none"
                   viewBox="0 0 11.7071 6.85355"
                 >
@@ -392,9 +470,24 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
                       <button
                         key={name}
                         onClick={() => handleCategoryClick(name)}
-                        className={`w-full text-left px-4 py-2.5 hover:bg-gray-50 transition-colors text-[14px] border-b border-[#ece8f5] last:border-b-0 ${selectedCategory === name ? "bg-[#f2eefc] text-[#6b2cc9] font-semibold" : "text-[#6b6880]"}`}
+                        className={`w-full flex items-center justify-between text-left px-4 py-2.5 hover:bg-gray-50 transition-colors text-[14px] border-b border-[#ece8f5] last:border-b-0 ${selectedCategory === name ? "bg-[#f2eefc] text-[#6b2cc9] font-semibold" : "text-[#6b6880]"}`}
                       >
                         {name}
+                        {selectedCategory === name && (
+                          <svg
+                            width="10"
+                            height="10"
+                            viewBox="0 0 10 10"
+                            fill="none"
+                          >
+                            <path
+                              d="M1 1L9 9M9 1L1 9"
+                              stroke="currentColor"
+                              strokeWidth="1.4"
+                              strokeLinecap="round"
+                            />
+                          </svg>
+                        )}
                       </button>
                     ))}
                   </motion.div>
@@ -406,13 +499,23 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
             {allAcfCategories.slice(0, 4).map((cat) => (
               <motion.button
                 key={cat.name}
-                onClick={() => handleCategoryClick(cat.name)}
+                onClick={() => handleTopPillClick(cat.name)}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className={`bg-white rounded-[999px] px-[19px] py-[7px] flex items-center gap-[8px] border border-[#e3dff0] font-semibold text-[13px] transition-all ${selectedCategory === cat.name ? "ring-2 ring-[#6b2cc9]" : ""}`}
+                className={`hidden lg:flex rounded-[999px] px-[19px] py-[7px] items-center gap-[8px] border font-semibold text-[13px] transition-all ${selectedCategory === cat.name ? "bg-[#f2eefc] border-[#6b2cc9]" : "bg-white border-[#e3dff0]"}`}
               >
-                <span className="text-[#1a1530]">{cat.name}</span>
-                <span className="text-[#9a97ab] text-[11px] font-medium">
+                <span
+                  className={
+                    selectedCategory === cat.name
+                      ? "text-[#6b2cc9]"
+                      : "text-[#1a1530]"
+                  }
+                >
+                  {cat.name}
+                </span>
+                <span
+                  className={`text-[11px] font-medium ${selectedCategory === cat.name ? "text-[#6b2cc9]" : "text-[#9a97ab]"}`}
+                >
                   · {cat.count}
                 </span>
               </motion.button>
@@ -447,13 +550,6 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
           </div>
         </div>
       </div>
-
-      {/* Featured */}
-      {featuredPost && !selectedCategory && !debouncedSearch && (
-        <div className="plcont perspective-origin-center mt-[32px] lg:mt-[55px] mb-[28px] lg:mb-[40px]">
-          <FeaturedPost post={featuredPost} />
-        </div>
-      )}
 
       {/* Latest Posts */}
       <div className="plcont perspective-origin-center mb-[48px] lg:mb-[80px] mt-[28px] lg:mt-[40px]">
@@ -561,7 +657,7 @@ export default function BlogLandingClient({ posts }: { posts: BlogPost[] }) {
           </button>
         </motion.div>
       </div> */}
-      <CTA />
+      <CTA onStartClick={openLeadForm} />
     </div>
   );
 }

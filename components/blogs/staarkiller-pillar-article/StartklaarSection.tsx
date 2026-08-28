@@ -229,7 +229,7 @@ export default function StartklaarSection() {
         <div className="relative flex flex-col gap-0 rounded-2xl border border-[var(--color-violet-92)] bg-[var(--color-blog-panel)] p-6 sm:p-7">
           {/* Vertical timeline line - centered on icons, starting at first icon bottom and ending at last icon top */}
           <div
-            className="absolute left-[34px] sm:left-[40px] top-[50px] bottom-[60px] -z-10 w-[2px] -translate-x-1/2 bg-[var(--color-violet-92)]"
+            className="absolute left-[34px] sm:left-[40px] top-[50px] bottom-[60px] z-0 w-[2px] -translate-x-1/2 bg-[var(--color-violet-92)]"
             aria-hidden="true"
           />
 

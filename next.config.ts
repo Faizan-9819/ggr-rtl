@@ -29,10 +29,6 @@ const nextConfig: NextConfig = {
         protocol: "http",
         hostname: "wordpress-919508-5996429.cloudwaysapps.com",
       },
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
     ],
   },
   async redirects() {
