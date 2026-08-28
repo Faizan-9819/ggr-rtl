@@ -64,7 +64,7 @@ export function WhySection() {
         />
       </div>
 
-      <h2 className="mt-22 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-22 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Why mobile matters more than you think
       </h2>
       <p className=" mt-6 mb-5 font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
@@ -236,7 +236,7 @@ export function CostSection() {
   ];
   return (
     <section id="kosten" className="scroll-mt-[88px] pt-14 sm:pt-24">
-      <h2 className="mb-[22px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mb-[22px] w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         What a poor mobile experience actually costs
       </h2>
       <p className="mb-7 font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
@@ -323,10 +323,10 @@ export function SignalsSection() {
   ];
   return (
     <section id="signals" className="scroll-mt-[88px] pt-14 sm:pt-24">
-      <h2 className="mb-[22px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mb-[22px] w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         What Growth Rocket sees most often
       </h2>
-      <p className="mb-6 font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
+      <p className="mb-6 w-full font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
         When Growth Rocket audits electrician websites, the same problems appear
         repeatedly. The phone number is difficult to find, pages load slowly on
         mobile data, enquiry forms ask for too much information, and important
@@ -369,7 +369,7 @@ export function SignalsSection() {
         </div>
       </div>
 
-      <p className="font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
+      <p className=" w-full font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
         The encouraging part is that most of these issues can be fixed without
         rebuilding everything from scratch. Small improvements to speed,
         usability, and enquiry flow often have a bigger impact than adding new
@@ -568,10 +568,10 @@ export function RequirementsSection() {
 
   return (
     <section id="eisen" className="scroll-mt-[88px] pt-14 sm:pt-24">
-      <h2 className="mb-5 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mb-5 w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         The mobile requirements that actually move the needle
       </h2>
-      <p className="font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
+      <p className=" w-full font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
         Mobile-first design is often described in vague terms. For a
         tradesperson, only a handful of things really matter. Here is the
         practical list.
@@ -593,13 +593,18 @@ export function RequirementsSection() {
                     : "scroll-mt-24"
                 }
               >
-                <div className="flex gap-3.5">
+                <div className="flex gap-4">
                   <span
                     aria-hidden="true"
-                    className="flex size-[34px] flex-none items-center justify-center rounded-[9px] bg-[#6F4CF5] font-poppins font-bold text-white"
+                    className="flex size-[34px] flex-none items-center justify-center rounded-xl font-poppins text-lg font-bold text-white shadow-[0_12px_32px_rgba(91,33,182,0.10)]"
+                    style={{
+                      background:
+                        "linear-gradient(90deg, #5B219F 0%, #922698 100%)",
+                    }}
                   >
                     {i + 1}
                   </span>
+
                   <div>
                     <h3
                       className="mb-2 font-poppins text-lg font-bold leading-[1.3] text-[#111827] sm:text-xl"
@@ -678,7 +683,7 @@ const COMPARE_ROWS = [
 export function ComparisonSection() {
   return (
     <section id="vergelijking" className="scroll-mt-[88px] pt-14 sm:pt-24">
-      <h2 className="mb-5 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mb-5 w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Mobile-hostile vs. mobile-friendly: a side-by-side
       </h2>
       <p className="mb-7 font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
@@ -850,7 +855,7 @@ export function ComparisonSection() {
         </div>
       </div>
 
-      <p className="mt-6 font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
+      <p className="mt-6  w-full font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
         The visitor on the right calls within 30 seconds. The visitor on the
         left leaves and calls the next electrician.
       </p>
@@ -861,7 +866,7 @@ export function ComparisonSection() {
 export function AuditSection() {
   return (
     <section id="test" className="scroll-mt-[88px] pt-14 sm:pt-24">
-      <h2 className="mb-5 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mb-5 w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         How to audit your own electrician website on mobile
       </h2>
       <p className="font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
@@ -924,7 +929,7 @@ export function LayersSection() {
   ];
   return (
     <section id="lagen" className="scroll-mt-[88px] pt-14 sm:pt-24">
-      <h2 className="mb-5 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mb-5 w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         What a mobile-ready electrician website looks like in practice
       </h2>
       <p className="mb-7 font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
@@ -1010,7 +1015,7 @@ export function LayersSection() {
         ))}
       </div>
 
-      <p className="mt-6 font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
+      <p className="mt-6  w-full font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
         You do not need to build all three yourself. A managed service handles
         the website, the enquiry flow, and the back-end together — so the mobile
         experience is consistent from the first tap to the follow-up call.
@@ -1036,10 +1041,10 @@ export function LayersSection() {
 export function ClosingSection() {
   return (
     <section id="samenvatting" className="scroll-mt-[88px] pt-14 sm:pt-24">
-      <h2 className="mb-[22px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mb-[22px] w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         In short
       </h2>
-      <p className="mb-5 font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
+      <p className="mb-5 w-full font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
         A mobile website for electricians is not about looking modern. It is
         about being callable in one tap, readable in one glance, and trustworthy
         in three seconds. Most of the work is removing friction, not adding
@@ -1057,7 +1062,7 @@ export function ClosingSection() {
         />
       </blockquote>
 
-      <p className="mb-5 font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
+      <p className="mb-5 w-full font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
         Run the audit above. Fix the two or three things that matter most — see{" "}
         <InlineLink href="/blog/electrician-website-checklist">
           what a good electrician website should include
@@ -1066,7 +1071,7 @@ export function ClosingSection() {
         it is usually faster to start with a mobile-first build than to patch an
         old one.
       </p>
-      <p className="font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
+      <p className="w-full font-poppins text-base leading-[1.62] text-[#374151] sm:text-lg">
         Growth Rocket helps electricians do exactly that by combining a
         mobile-first website, enquiry capture tools, and Growth Rocket Hub into
         one managed system. Instead of juggling multiple providers, you get a

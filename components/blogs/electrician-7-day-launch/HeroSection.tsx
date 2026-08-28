@@ -82,12 +82,18 @@ export default function HeroSection() {
         </h1>
 
         <p className="mt-6 max-w-[520px] text-pretty font-poppins text-lg leading-8 text-[var(--color-dolphin)] sm:text-xl">
-          Not by rushing the work — by replacing a six-to-twelve-week project with a complete, managed system that
-          removes the delays.
+          Not by rushing the work — by replacing a six-to-twelve-week project
+          with a complete, managed system that removes the delays.
         </p>
 
         <div className="mt-9 flex flex-wrap items-center gap-4">
-          <Button onClick={openLeadForm} variant="primary" arrow="up-right">
+          <Button
+            onClick={openLeadForm}
+            variant="primary"
+            size="lg"
+            arrow="up-right"
+            className="w-[267px]"
+          >
             Start your 7-day intake
           </Button>
           <button
@@ -124,7 +130,17 @@ export default function HeroSection() {
                       : "border-[var(--color-violet-92)] bg-white text-[var(--color-haiti)]")
                   }
                 >
-                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <svg
+                    width="21"
+                    height="21"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden
+                  >
                     {step.icon}
                   </svg>
                 </div>

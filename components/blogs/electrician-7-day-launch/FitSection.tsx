@@ -13,10 +13,11 @@ export default function FitSection() {
 
       <FitGrid />
 
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-8 font-poppins text-[19px] leading-[31px] text-[var(--color-haiti)]">
-          Those projects deserve a different process and a different timeline. By narrowing our focus, we&apos;ve
-          been able to simplify the process, improve the experience and consistently deliver websites that are
+          Those projects deserve a different process and a different timeline.
+          By narrowing our focus, we&apos;ve been able to simplify the process,
+          improve the experience and consistently deliver websites that are
           ready to perform from day one.
         </p>
       </div>

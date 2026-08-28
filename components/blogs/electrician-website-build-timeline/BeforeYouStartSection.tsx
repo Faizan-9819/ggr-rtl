@@ -38,16 +38,16 @@ export default function BeforeYouStartSection({
       <h2
         className={
           (isFirst ? "mt-0" : "mt-12") +
-          " text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]"
+          " w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]"
         }
         dangerouslySetInnerHTML={{ __html: heading }}
       />
       <p
-        className="mt-7 max-w-[720px] text-pretty font-poppins text-[19px] leading-[31px] text-[var(--color-haiti)]"
+        className="mt-7 w-full text-pretty font-poppins text-[19px] leading-[31px] text-[var(--color-haiti)]"
         dangerouslySetInnerHTML={{ __html: intro }}
       />
 
-      <div className="mt-8 grid max-w-[760px] gap-3.5 sm:grid-cols-2">
+      <div className="mt-8 grid w-full gap-3.5 sm:grid-cols-2">
         {items.map((item) => (
           <div key={item} className="flex items-start gap-3">
             <CheckIcon />
@@ -60,7 +60,7 @@ export default function BeforeYouStartSection({
       </div>
 
       <p
-        className="mt-7 max-w-[720px] text-pretty font-poppins text-base leading-[26px] text-[var(--color-dolphin)]"
+        className="mt-7 w-full text-pretty font-poppins text-base leading-[26px] text-[var(--color-dolphin)]"
         dangerouslySetInnerHTML={{ __html: outro }}
       />
     </section>

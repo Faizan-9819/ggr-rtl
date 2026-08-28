@@ -516,18 +516,18 @@ export function IntroSection() {
 
   return (
     <section id="intro" className="scroll-mt-24">
-      <p className="mt-19 max-w-[720px] font-poppins text-[19px] leading-[31px] text-[#1F2937]">
+      <p className="mt-19 w-full font-poppins text-[19px] leading-[31px] text-[#1F2937]">
         Een homepage die aanvragen oplevert, doet zeven specifieke dingen. Mis
         er één, en het aantal aanvragen daalt. Mis er drie, en de site wordt een
         digitaal visitekaartje waar niemand iets mee doet.
       </p>
-      <p className="mt-5 max-w-[720px] font-poppins text-[16.5px] leading-[26px] text-[#4B5563]">
+      <p className="mt-5 w-full font-poppins text-[16.5px] leading-[26px] text-[#4B5563]">
         Deze gids is opgebouwd uit patronen op werkende Nederlandse
         elektriciensites — waaronder de sites die wij bij Growth Rocket bouwen.
         Elk element krijgt een goed voorbeeld, een fout voorbeeld en de
         Nederlandse marktcontext die algemene webdesign-adviezen overslaan.
       </p>
-      <div className="mt-[34px] max-w-[760px] rounded-2xl border border-[#EEF0F4] bg-[#FBFBFD] p-6 sm:p-8">
+      <div className="mt-[34px] w-full rounded-2xl border border-[#EEF0F4] bg-[#FBFBFD] p-6 sm:p-8">
         <p className="font-poppins text-[11px] font-semibold uppercase tracking-[1.1px] text-[#9AA1AC]">
           Hoe deze zeven zijn gekozen
         </p>
@@ -713,13 +713,13 @@ export function FrameworkSection() {
   ];
   return (
     <section id="framework" className="scroll-mt-24">
-      <p className="font-poppins text-[13px] font-semibold uppercase tracking-[1.1px] text-[var(--color-violet-42)]">
+      <p className="font-poppins w-full text-[13px] font-semibold uppercase tracking-[1.1px] text-[var(--color-violet-42)]">
         Het raamwerk
       </p>
-      <h2 className="mt-3 font-poppins text-[26px] font-bold leading-[1.25] text-[var(--color-haiti)] sm:text-[30px]">
+      <h2 className="mt-3 w-full font-poppins text-[26px] font-bold leading-[1.25] text-[var(--color-haiti)] sm:text-[30px]">
         De drie vragen die elke bezoeker in vijftien seconden stelt
       </h2>
-      <p className="mt-4 max-w-[720px] font-poppins text-[17px] leading-7 text-[#6B7280]">
+      <p className="mt-4 w-full font-poppins text-[17px] leading-7 text-[#6B7280]">
         Een bezoeker voert razendsnel drie controles uit in zijn hoofd. Elk van
         de zeven elementen bestaat om één van die vragen binnen seconden te
         beantwoorden. Ontwerpkeuzes die deze drie vragen niet dienen, zijn
@@ -784,10 +784,10 @@ export function ElementsSection() {
           alt="Example electrician homepage"
         />
       </div>
-      <h2 className="mt-22 font-poppins text-[26px] font-bold leading-[1.25] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-22 w-full font-poppins text-[26px] font-bold leading-[1.25] text-[var(--color-violet-42)] sm:text-[30px]">
         De 7 elementen
       </h2>
-      <p className="mt-5 max-w-[720px] font-poppins text-[16.5px] leading-[26px] text-[#4B5563]">
+      <p className="mt-5  font-poppins text-[16.5px] leading-[26px] text-[#4B5563]">
         Elk element krijgt een goed en een fout voorbeeld — zoals ze op een
         echte homepage verschijnen — plus de tips die specifiek voor de
         Nederlandse markt gelden.
@@ -871,7 +871,7 @@ const comparisonRows: ComparisonRow[] = [
 export function ComparisonSection() {
   return (
     <section id="comparison" className="scroll-mt-24">
-      <h2 className="mt-20 font-poppins text-[26px] font-bold leading-[1.25] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-20 w-full font-poppins text-[26px] font-bold leading-[1.25] text-[var(--color-violet-42)] sm:text-[30px]">
         Naast elkaar: wat wél en wat niet werkt
       </h2>
       <p className="mt-4 font-poppins text-[16px] leading-[26px] text-[#4B5563]">
@@ -939,7 +939,7 @@ export function RebuildPatternsSection() {
   ];
   return (
     <section id="patterns" className="scroll-mt-24">
-      <h2 className="mt-20 font-poppins text-[26px] font-bold leading-[1.25] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-20 w-full font-poppins text-[26px] font-bold leading-[1.25] text-[var(--color-violet-42)] sm:text-[30px]">
         De drie ingrepen die bij een herbouw het vaakst het verschil maken
       </h2>
       <p className="mt-4 font-poppins text-[16px] leading-[26px] text-[#4B5563]">
@@ -1039,13 +1039,13 @@ export function FaqAndCta({ faq }: { faq: BlogFaqItem[] }) {
   return (
     <>
       <section id="faq" className="scroll-mt-24">
-        <h2 className="mt-20 font-poppins text-[26px] font-bold leading-[1.25] text-[var(--color-violet-42)] sm:text-[30px]">
+        <h2 className="mt-20 w-full font-poppins text-[26px] font-bold leading-[1.25] text-[var(--color-violet-42)] sm:text-[30px]">
           Veelgestelde vragen
         </h2>
         <BlogFAQ items={faq} />
       </section>
       <section id="final-word" className="scroll-mt-24">
-        <h2 className="mt-20 font-poppins text-[26px] font-bold leading-[1.25] text-[var(--color-violet-42)] sm:text-[30px]">
+        <h2 className="mt-20 w-full font-poppins text-[26px] font-bold leading-[1.25] text-[var(--color-violet-42)] sm:text-[30px]">
           Tot slot
         </h2>
         <p className="mt-6 font-poppins text-[19px] leading-[31px] text-[#1F2937]">
@@ -1111,8 +1111,9 @@ export function MoreForElectriciansSection() {
             heading: "Bouw & proces",
             links: [
               {
-                label: "Hoe lang duurt het om een elektricienwebsite te maken?",
-                href: "/nl/blog/hoe-lang-duurt-een-elektricienwebsite",
+                label:
+                  "Hoe lang duurt het om een elektricien website te maken?",
+                href: "/nl/blog/hoe-lang-duurt-een-elektricien-website",
               },
               {
                 label:
@@ -1121,7 +1122,7 @@ export function MoreForElectriciansSection() {
               },
               {
                 label: "Test je elektricienwebsite in 7 stappen op mobiel",
-                href: "/nl/blog/mobielvriendelijke-elektricienwebsite-de-praktische-gids-om-het-goed-te-doen",
+                href: "/nl/blog/mobielvriendelijke-elektricien-website-de-praktische-gids-om-het-goed-te-doen",
               },
               {
                 label: "Binnen 7 dagen online: zo werkt het",

@@ -127,7 +127,7 @@ export function ShortAnswerSection() {
           alt="Example electrician homepage"
         />
       </div>
-      <h2 className=" mt-22 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className=" mt-22 w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         The short answer
       </h2>
       <div className="mt-6 overflow-hidden rounded-[18px] border border-[#E6E8EF]">
@@ -162,7 +162,7 @@ export function ShortAnswerSection() {
 export function WhatEachIsSection() {
   return (
     <section id="what-each-is" className="mt-24 scroll-mt-[88px]">
-      <h2 className="text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         What each option actually is
       </h2>
       <p className="mt-4.5 font-sans text-base leading-[26px] text-[#374151] sm:text-[19px] sm:leading-[31px]">
@@ -336,7 +336,7 @@ function DeepDiveSection({
   return (
     <section id={id} className="mt-24 scroll-mt-[88px]">
       <h2
-        className="text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]"
+        className="w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]"
         dangerouslySetInnerHTML={{ __html: title }}
       />
       <div className="mt-5.5 flex flex-col gap-5.5">
@@ -512,7 +512,7 @@ const SEO_CARDS = [
 export function SeoSection() {
   return (
     <section id="seo" className="mt-24 scroll-mt-[88px]">
-      <h2 className="text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         SEO ceiling: can a managed site rank like a WordPress site?
       </h2>
       <p className="mt-4.5 font-sans text-base leading-[26px] text-[#374151] sm:text-[19px] sm:leading-[31px]">
@@ -586,7 +586,7 @@ const EDGE_CASES: EdgeCase[] = [
 export function EdgeCasesSection() {
   return (
     <section id="edge-cases" className="mt-24 scroll-mt-[88px]">
-      <h2 className="text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className=" w-full  font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Edge cases and honest caveats
       </h2>
       <p className="mt-4.5 font-sans text-base leading-[26px] text-[#374151] sm:text-[19px] sm:leading-[31px]">
@@ -646,7 +646,7 @@ export function VerdictSection() {
   };
   return (
     <section id="verdict" className="mt-24 scroll-mt-[88px]">
-      <h2 className="text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="w-full font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         The final word
       </h2>
       <p className="mt-4.5 font-sans text-base leading-[26px] text-[#374151] sm:text-[19px] sm:leading-[31px]">

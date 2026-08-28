@@ -53,7 +53,7 @@ function PullQuote({ children }: { children: React.ReactNode }) {
 export function OpeningSection() {
   return (
     <section id="opening" className="scroll-mt-24">
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="font-sans text-[19px] leading-[31px] text-[#1F2937]">
           Most electricians expect a new website to take anywhere from 6 to 12
           weeks.
@@ -110,10 +110,10 @@ export function SystemSection() {
         />
       </div>
 
-      <h2 className="mt-24 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-24 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Why a 7-day launch is a system, not a promise
       </h2>
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-7 font-sans text-[19px] leading-[31px] text-[#1F2937]">
           If you&rsquo;ve ever worked with a traditional web agency,
           you&rsquo;ve probably experienced why projects take so long.
@@ -223,7 +223,7 @@ export function SystemSection() {
         </div>
       </figure>
 
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-11 font-sans text-[19px] leading-[31px] text-[#1F2937]">
           While content is being written, the website framework is already being
           prepared. While images are being optimised, technical configurations
@@ -278,10 +278,10 @@ const INTAKE_ITEMS = [
 export function IntakeSection() {
   return (
     <section id="intake" className="scroll-mt-24">
-      <h2 className="mt-24 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-24 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         What Growth Rocket needs before Day 1
       </h2>
-      <p className="mt-7 max-w-[720px] font-sans text-[19px] leading-[31px] text-[#1F2937]">
+      <p className="mt-7 w-full font-sans text-[19px] leading-[31px] text-[#1F2937]">
         The entire process starts with one simple onboarding. To keep your
         website on track for launch within seven days, we&rsquo;ll ask you for a
         few practical details before work begins:
@@ -363,10 +363,10 @@ const OWNERSHIP_STEPS: {
 export function OwnershipSection() {
   return (
     <section id="ownership" className="scroll-mt-24">
-      <h2 className="mt-24 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-24 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Once your intake is complete, Growth Rocket takes over
       </h2>
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-7 font-sans text-[19px] leading-[31px] text-[#1F2937]">
           This is where our process differs most from a traditional website
           project.
@@ -420,7 +420,7 @@ export function OwnershipSection() {
         </div>
       </div>
 
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-11 font-sans text-[19px] leading-[31px] text-[#1F2937]">
           Once you&rsquo;ve completed your onboarding, our team takes ownership
           of the project. We write your content, prepare and optimise your
@@ -481,10 +481,10 @@ const CMP_ROWS = [
 export function ComparisonSection() {
   return (
     <section id="comparison" className="scroll-mt-24">
-      <h2 className="mt-24 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-24 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Why traditional agencies need 6–12 weeks
       </h2>
-      <p className="mt-7 max-w-[720px] font-sans text-[19px] leading-[31px] text-[#1F2937]">
+      <p className="mt-7 w-full font-sans text-[19px] leading-[31px] text-[#1F2937]">
         The difference between a traditional agency and Growth Rocket
         isn&rsquo;t simply speed. It&rsquo;s the way the work is organised. A
         traditional website project is usually treated as a bespoke creative
@@ -532,7 +532,7 @@ export function ComparisonSection() {
         workload.
       </PullQuote>
 
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="font-sans text-[19px] leading-[31px] text-[#1F2937]">
           With a traditional agency, you&rsquo;re often managing the project
           alongside your business. With Growth Rocket, you complete one
@@ -606,10 +606,10 @@ const ECO_NODES = [
 export function WhatYouGetSection() {
   return (
     <section id="whatyouget" className="scroll-mt-24">
-      <h2 className="mt-24 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-24 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         What you&rsquo;re actually getting in 7 days
       </h2>
-      <p className="mt-7 max-w-[720px] font-sans text-[19px] leading-[31px] text-[#1F2937]">
+      <p className="mt-7 w-full font-sans text-[19px] leading-[31px] text-[#1F2937]">
         A seven-day launch isn&rsquo;t about delivering the fastest possible
         website. It&rsquo;s about giving your business everything it needs to
         establish a professional online presence without months of project
@@ -672,7 +672,7 @@ export function WhatYouGetSection() {
         </div>
       </div>
 
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-10 font-sans text-[19px] leading-[31px] text-[#1F2937]">
           That&rsquo;s what makes the seven-day system different. It&rsquo;s not
           simply about building websites faster. It&rsquo;s about giving
@@ -703,10 +703,10 @@ const NOT_FOR = [
 export function FitSection() {
   return (
     <section id="fit" className="scroll-mt-24">
-      <h2 className="mt-24 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-24 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         What this system is (and isn&rsquo;t) built for
       </h2>
-      <p className="mt-7 max-w-[720px] font-sans text-[19px] leading-[31px] text-[#1F2937]">
+      <p className="mt-7 w-full font-sans text-[19px] leading-[31px] text-[#1F2937]">
         A 7-day website launch isn&rsquo;t the right solution for every business
         — and that&rsquo;s intentional. Growth Rocket is designed for service
         businesses that want a professional online presence without spending
@@ -747,7 +747,7 @@ export function FitSection() {
         </div>
       </div>
 
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-8 font-sans text-[19px] leading-[31px] text-[#1F2937]">
           Those projects deserve a different process and a different timeline.
           By narrowing our focus, we&rsquo;ve been able to simplify the process,
@@ -767,10 +767,10 @@ export function WhySection() {
   };
   return (
     <section id="why" className="scroll-mt-24">
-      <h2 className="mt-24 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-24 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Why this matters for electricians
       </h2>
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-7 font-sans text-xl font-medium leading-[1.42] tracking-[-0.15px] text-[#1F2937] sm:text-2xl sm:leading-[34px] sm:tracking-[-0.2px]">
           As an electrician, your website isn&rsquo;t the work. Your customers
           are.
@@ -799,7 +799,7 @@ export function WhySection() {
         </figcaption>
       </figure>
 
-      <div className="max-w-[720px]">
+      <div className="w-full">
         <p className="mt-10 font-sans text-[19px] leading-[31px] text-[#1F2937]">
           Instead of coordinating designers, developers, hosting providers and
           support companies, you work with one team that manages the entire
@@ -854,7 +854,7 @@ export function WhySection() {
 export function ClosingSection() {
   return (
     <section id="closing" className="scroll-mt-24">
-      <div className="max-w-[640px]">
+      <div className="w-full">
         <h2 className="mt-28 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
           A better way to get your business online
         </h2>
@@ -888,7 +888,7 @@ export function ClosingSection() {
         </p>
       </div>
 
-      <div className="max-w-[640px]">
+      <div className="w-full">
         <p className="font-sans text-[19px] leading-[31px] text-[#1F2937]">
           If you&rsquo;ve been putting off a new website because you thought it
           would take months of meetings and project management, it doesn&rsquo;t

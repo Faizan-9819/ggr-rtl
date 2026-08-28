@@ -1,4 +1,6 @@
-import OptionCard, { type OptionCardProps } from "@/components/blogs/shared/OptionCard";
+import OptionCard, {
+  type OptionCardProps,
+} from "@/components/blogs/shared/OptionCard";
 
 export type OptionSectionProps = {
   id: string;
@@ -7,7 +9,12 @@ export type OptionSectionProps = {
   midCta?: { text: string; label: string; href: string };
 };
 
-export default function OptionSection({ id, option, outro, midCta }: OptionSectionProps) {
+export default function OptionSection({
+  id,
+  option,
+  outro,
+  midCta,
+}: OptionSectionProps) {
   return (
     <section id={id} className="scroll-mt-24">
       <OptionCard {...option} />
@@ -28,7 +35,7 @@ export default function OptionSection({ id, option, outro, midCta }: OptionSecti
 
       {outro && (
         <p
-          className="mt-6 max-w-[720px] font-poppins text-[16.5px] leading-[26px] text-[var(--color-dolphin)]"
+          className="mt-6 w-full font-poppins text-[16.5px] leading-[26px] text-[var(--color-dolphin)]"
           dangerouslySetInnerHTML={{ __html: outro }}
         />
       )}

@@ -521,7 +521,7 @@ const SEO_CARDS = [
 export function SeoSection() {
   return (
     <section id="vindbaarheid" className="mt-24 scroll-mt-[88px]">
-      <h2 className="text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="w-full  font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Het vindbaarheidsplafond: kan een beheerde site net zo goed scoren als
         WordPress?
       </h2>
@@ -784,8 +784,8 @@ const MORE_GROUPS: MoreGroup[] = [
     heading: "Bouw & proces",
     links: [
       {
-        label: "Hoe lang duurt het om een elektricienwebsite te maken?",
-        href: "/nl/blog/hoe-lang-duurt-een-elektricienwebsite",
+        label: "Hoe lang duurt het om een elektricien website te maken?",
+        href: "/nl/blog/hoe-lang-duurt-een-elektricien-website",
       },
       {
         label: "Mobiele website voor elektriciens: waarom het zwaarder telt",
@@ -793,7 +793,7 @@ const MORE_GROUPS: MoreGroup[] = [
       },
       {
         label: "Test je elektricienwebsite in 7 stappen op mobiel",
-        href: "/nl/blog/mobielvriendelijke-elektricienwebsite-de-praktische-gids-om-het-goed-te-doen",
+        href: "/nl/blog/mobielvriendelijke-elektricien-website-de-praktische-gids-om-het-goed-te-doen",
       },
       {
         label: "Binnen 7 dagen online: zo werkt het",
@@ -831,8 +831,8 @@ export function MoreForElectriciansSection() {
         Meer voor elektriciens
       </h2>
       <p className="mt-4.5 font-sans text-base leading-[26px] text-[#374151] sm:text-[19px] sm:leading-[31px]">
-        Alles wat je helpt om online meer aanvragen binnen te halen — van
-        kosten en keuzes tot de bouw en de losse pagina&apos;s.
+        Alles wat je helpt om online meer aanvragen binnen te halen — van kosten
+        en keuzes tot de bouw en de losse pagina&apos;s.
       </p>
       <div className="mt-7 overflow-hidden rounded-[14px] border border-[#E6E8EF] bg-[#F8F9FC]">
         <details className="group">

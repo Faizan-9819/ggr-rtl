@@ -32,10 +32,10 @@ const OVERZICHT_ITEMS = [
 export function OverzichtSection() {
   return (
     <section id="overzicht" className="scroll-mt-24">
-      <h2 className="mt-0 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-0 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         At a glance: DIY vs Done-For-You
       </h2>
-      <div className="mt-7 flex max-w-[720px] flex-col gap-3.5 rounded-2xl border border-[#E6E8EF] bg-[#F8F9FC] p-7 sm:p-[28px_30px]">
+      <div className="mt-7 flex w-full flex-col gap-3.5 rounded-2xl border border-[#E6E8EF] bg-[#F8F9FC] p-7 sm:p-[28px_30px]">
         {OVERZICHT_ITEMS.map((item) => (
           <div key={item} className="flex items-start gap-3">
             <CheckIcon />
@@ -59,16 +59,16 @@ export function VoorWieSection() {
           alt="Example electrician homepage"
         />
       </div>
-      <h2 className="mt-22 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-22 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Who this comparison is for
       </h2>
-      <p className="mt-7 max-w-[720px] text-pretty font-sans text-[16.5px] leading-[1.58] text-[#4B5563]">
+      <p className="mt-7 w-full text-pretty font-sans text-[16.5px] leading-[1.58] text-[#4B5563]">
         This is written for Dutch electricians running a solo business (ZZP) or
         a small team of two to ten people. If you&rsquo;re a mid-size contractor
         with an in-house marketer, your decision is different — you&rsquo;ll
         likely pick a freelancer or agency and manage it internally.
       </p>
-      <p className="mt-5 max-w-[720px] text-pretty font-sans text-[16.5px] leading-[1.58] text-[#4B5563]">
+      <p className="mt-5 w-full text-pretty font-sans text-[16.5px] leading-[1.58] text-[#4B5563]">
         For everyone else, the three routes below cover almost every realistic
         path. We&rsquo;ll start with the route most owners think of first.
       </p>
@@ -164,7 +164,7 @@ function RouteCard({
 export function RoutesSection() {
   return (
     <section id="routes" className="scroll-mt-24">
-      <h2 className="mt-24 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-24 w-full  font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         The three routes for an electrician website
       </h2>
 
@@ -341,14 +341,14 @@ const ADVIES_ITEMS = [
 export function AdviesSection() {
   return (
     <section id="advies" className="scroll-mt-24">
-      <h2 className="mt-24 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-24 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         Scenario-based recommendations
       </h2>
-      <p className="mt-7 max-w-[720px] text-pretty font-sans text-[19px] leading-[1.63] text-[#1F2937]">
+      <p className="mt-7 w-full text-pretty font-sans text-[19px] leading-[1.63] text-[#1F2937]">
         A comparison table only gets you halfway. The real choice depends on
         your situation.
       </p>
-      <div className="mt-9 flex max-w-[720px] flex-col gap-4">
+      <div className="mt-9 flex w-full flex-col gap-4">
         {ADVIES_ITEMS.map((item) => (
           <div
             key={item.q}
@@ -427,10 +427,10 @@ function FlowArrow() {
 export function SysteemSection() {
   return (
     <section id="systeem" className="scroll-mt-24">
-      <h2 className="mt-24 max-w-[720px] text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
+      <h2 className="mt-24 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]">
         The part most comparisons skip
       </h2>
-      <p className="mt-7 max-w-[720px] text-pretty font-sans text-[19px] leading-[1.63] text-[#1F2937]">
+      <p className="mt-7 w-full text-pretty font-sans text-[19px] leading-[1.63] text-[#1F2937]">
         A website alone doesn&rsquo;t grow your business. What grows it is the
         system around it:
       </p>
@@ -465,14 +465,14 @@ export function SysteemSection() {
           ))}
         </div>
       </div>
-      <p className="mt-8 max-w-[720px] text-pretty font-sans text-[16.5px] leading-[1.58] text-[#4B5563]">
+      <p className="mt-8 w-full text-pretty font-sans text-[16.5px] leading-[1.58] text-[#4B5563]">
         This is where the three routes diverge most. DIY and freelancer projects
         usually give you only the first piece. The second and third are rarely
         included. A managed service like Growth Rocket includes all three: the
         website, the enquiry form, and the Growth Rocket Hub — the dashboard
         where enquiries and bookings come together in one clear place.
       </p>
-      <p className="mt-5 max-w-[720px] text-pretty font-sans text-[16.5px] leading-[1.58] text-[#4B5563]">
+      <p className="mt-5 w-full text-pretty font-sans text-[16.5px] leading-[1.58] text-[#4B5563]">
         If you only need a digital business card, that third piece doesn&rsquo;t
         matter. If the website has to bring in work and keep track of it, it
         does.

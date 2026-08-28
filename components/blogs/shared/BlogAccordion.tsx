@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 export type BlogAccordionItem = {
   key: string;
@@ -32,14 +33,19 @@ export default function BlogAccordion({
   onOpenIndexChange,
   className = "mt-7 overflow-hidden rounded-2xl border border-[var(--color-violet-92)] bg-[var(--color-blog-panel)]",
 }: BlogAccordionProps) {
-  const [uncontrolledOpenIndex, setUncontrolledOpenIndex] = useState<number | null>(null);
+  const [uncontrolledOpenIndex, setUncontrolledOpenIndex] = useState<
+    number | null
+  >(0);
   const isControlled = controlledOpenIndex !== undefined;
   const openIndex = isControlled ? controlledOpenIndex : uncontrolledOpenIndex;
 
   const toggle = (index: number) => {
-    const next = openIndex === index ? null : index;
-    if (!isControlled) setUncontrolledOpenIndex(next);
-    onOpenIndexChange?.(next);
+    // If clicking the currently open item, do nothing (it stays open)
+    if (openIndex === index) return;
+
+    // Otherwise, open the clicked item
+    if (!isControlled) setUncontrolledOpenIndex(index);
+    onOpenIndexChange?.(index);
   };
 
   return (
@@ -47,7 +53,14 @@ export default function BlogAccordion({
       {items.map((item, i) => {
         const isOpen = openIndex === i;
         return (
-          <div key={item.key} className={i < items.length - 1 ? "border-b border-[var(--color-violet-92)]" : ""}>
+          <div
+            key={item.key}
+            className={
+              i < items.length - 1
+                ? "border-b border-[var(--color-violet-92)]"
+                : ""
+            }
+          >
             <button
               type="button"
               onClick={() => toggle(i)}
@@ -55,34 +68,30 @@ export default function BlogAccordion({
               className={item.headerClassName ?? DEFAULT_HEADER_CLASS}
             >
               {item.header}
-              <span
-                className={
-                  "flex-none font-light text-[22px] leading-none text-[var(--color-dolphin)] transition-transform duration-200 " +
-                  (isOpen ? "rotate-45" : "")
-                }
+              <motion.span
+                animate={{ rotate: isOpen ? 45 : 0 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="flex-none font-light text-[22px] leading-none text-[var(--color-dolphin)]"
               >
                 +
-              </span>
+              </motion.span>
             </button>
-            <div
-              className="blog-accordion-panel grid"
-              style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
-            >
-              <div className="min-h-0 overflow-hidden">{item.content}</div>
-            </div>
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  style={{ overflow: "hidden" }}
+                >
+                  {item.content}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         );
       })}
-      <style jsx>{`
-        .blog-accordion-panel {
-          transition: grid-template-rows 0.25s ease;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .blog-accordion-panel {
-            transition: none;
-          }
-        }
-      `}</style>
     </div>
   );
 }

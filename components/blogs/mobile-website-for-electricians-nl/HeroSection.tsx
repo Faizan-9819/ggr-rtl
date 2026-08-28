@@ -16,14 +16,16 @@ export default function HeroSection() {
           </span>
         </div>
         <h1 className="mt-5 text-balance font-poppins text-[32px] font-[650] leading-[1.15] tracking-[-0.6px] text-[var(--color-haiti)] sm:text-[40px] lg:text-[46px] lg:leading-[54px]">
-          Mobiele website voor elektriciens: waarom het zwaarder telt dan je denkt
+          Mobiele website voor elektriciens: waarom het zwaarder telt dan je
+          denkt
         </h1>
         <p className="mt-6 max-w-[520px] text-pretty font-poppins text-lg leading-8 text-[#6B7280] sm:text-xl">
-          Een spoedzoeker met één duim op de telefoon belt de eerste elektricien die bij de eerste tik werkt. Is je
-          site traag of verstopt hij je nummer, dan belt hij het volgende resultaat.
+          Een spoedzoeker met één duim op de telefoon belt de eerste elektricien
+          die bij de eerste tik werkt. Is je site traag of verstopt hij je
+          nummer, dan belt hij het volgende resultaat.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-4">
-          <Button href="#check" variant="primary" arrow="down">
+          <Button href="#decision" variant="primary" size="lg" arrow="up-right">
             Doe de mobiele check
           </Button>
           <a
@@ -109,7 +111,9 @@ export default function HeroSection() {
                         Van Dijk Elektro
                       </div>
                       <div className="flex items-center gap-1 font-poppins text-[11px] text-[#6B7280]">
-                        <span className="tracking-[-1px] text-[#F59E0B]">★★★★★</span>
+                        <span className="tracking-[-1px] text-[#F59E0B]">
+                          ★★★★★
+                        </span>
                         <span>4,9 · 128 reviews</span>
                       </div>
                     </div>

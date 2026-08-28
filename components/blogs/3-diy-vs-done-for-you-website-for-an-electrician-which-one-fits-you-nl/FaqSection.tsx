@@ -8,7 +8,7 @@ const FAQS = [
     a: "Een freelancer past beter als je een volledig eigen ontwerp wilt en de site helemaal in eigendom wilt hebben. Een ontzorgde dienst past beter als je de site gebouwd, gehost, bijgewerkt en onderhouden wilt hebben voor één vast bedrag — zonder losse facturen na te jagen.",
   },
   {
-    q: "Hoe lang duurt het om een elektricienwebsite te maken?",
+    q: "Hoe lang duurt het om een elektricien website te maken?",
     a: "Zelf bouwen: 2 weken tot 3 maanden of langer. Freelancer: gemiddeld 4 tot 8 weken. Volledig ontzorgd: meestal 5 tot 10 dagen, omdat de aanbieder op beproefde structuren bouwt.",
   },
   {
@@ -33,9 +33,14 @@ export default function FaqSection() {
       </h2>
       <div className="mt-7 overflow-hidden rounded-[14px] border border-[#E6E8EF] bg-[#F8F9FC]">
         {FAQS.map((item, i) => (
-          <details key={item.q} className={"group " + (i > 0 ? "border-t border-[#E6E8EF]" : "")}>
+          <details
+            key={item.q}
+            className={"group " + (i > 0 ? "border-t border-[#E6E8EF]" : "")}
+          >
             <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 px-7 py-6">
-              <span className="font-sans text-lg font-semibold text-[#1F2937]">{item.q}</span>
+              <span className="font-sans text-lg font-semibold text-[#1F2937]">
+                {item.q}
+              </span>
               <span
                 aria-hidden="true"
                 className="flex-none font-sans text-[22px] font-normal leading-none text-[#9AA1AC] transition-transform duration-200 group-open:rotate-45"
@@ -43,7 +48,9 @@ export default function FaqSection() {
                 +
               </span>
             </summary>
-            <p className="max-w-[700px] px-7 pb-6 font-sans text-base leading-[1.63] text-[#6B7280]">{item.a}</p>
+            <p className="max-w-[700px] px-7 pb-6 font-sans text-base leading-[1.63] text-[#6B7280]">
+              {item.a}
+            </p>
           </details>
         ))}
       </div>

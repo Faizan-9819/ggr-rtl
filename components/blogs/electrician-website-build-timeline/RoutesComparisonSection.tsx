@@ -24,11 +24,11 @@ export default function RoutesComparisonSection({
   return (
     <section id="routes-comparison" className="scroll-mt-24">
       <h2
-        className="mt-12 text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]"
+        className="mt-12 w-full text-balance font-poppins text-[26px] font-bold leading-[1.25] tracking-[-0.15px] text-[var(--color-violet-42)] sm:text-[30px]"
         dangerouslySetInnerHTML={{ __html: heading }}
       />
       <p
-        className="mt-7 max-w-[720px] font-poppins text-base leading-[26px] text-[var(--color-dolphin)]"
+        className="mt-7 w-full font-poppins text-base leading-[26px] text-[var(--color-dolphin)]"
         dangerouslySetInnerHTML={{ __html: intro }}
       />
 
@@ -43,7 +43,7 @@ export default function RoutesComparisonSection({
       />
 
       <p
-        className="mt-7 max-w-[720px] font-poppins text-sm leading-[23px] text-[var(--color-dolphin)]"
+        className="mt-7 w-full font-poppins text-sm leading-[23px] text-[var(--color-dolphin)]"
         dangerouslySetInnerHTML={{ __html: outro }}
       />
     </section>

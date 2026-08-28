@@ -28,7 +28,7 @@ export default function HeroSection() {
           inside their home.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-3.5">
-          <Button href="#step-1" variant="primary" size="lg">
+          <Button href="#step-1" variant="primary" arrow="up-right" size="lg">
             Build your About page
           </Button>
           <a

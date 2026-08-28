@@ -2,7 +2,7 @@ import type { BlogFaqItem } from "@/app/lib/blog-content-types";
 
 const faq: BlogFaqItem[] = [
   {
-    question: "Hoe lang duurt het om een elektricienwebsite te maken?",
+    question: "Hoe lang duurt het om een elektricien website te maken?",
     answer:
       "Reken op 3 weken tot 3 maanden als je het zelf bouwt, 4 tot 8 weken via een freelancer, en 7 tot 10 dagen bij een volledig ontzorgde dienst. Het verschil zit niet in het bouwen, maar in wie de teksten, foto's en opzet oppakt.",
   },

@@ -12,8 +12,10 @@ export default function BlogFAQ({ items }: { items: BlogFaqItem[] }) {
         key: item.question,
         header: <span dangerouslySetInnerHTML={{ __html: item.question }} />,
         content: (
-          <div className="max-w-[700px] px-7 pb-6 font-poppins text-base leading-[26px] text-[var(--color-dolphin)]">
-            {item.answerNode ?? <span dangerouslySetInnerHTML={{ __html: item.answer }} />}
+          <div className=" px-7 pb-6 font-poppins text-base leading-[26px] text-[var(--color-dolphin)]">
+            {item.answerNode ?? (
+              <span dangerouslySetInnerHTML={{ __html: item.answer }} />
+            )}
           </div>
         ),
       }))}
