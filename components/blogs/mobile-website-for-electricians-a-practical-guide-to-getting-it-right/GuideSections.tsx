@@ -775,6 +775,7 @@ export function ComparisonSection() {
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   >
+                    {/*  */}
                     <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.4 2.5 1.6 3.6-.9 4.8a16 16 0 0 0 6 6c1.2-2.5 2.3-1.3 4.8-.9a2 2 0 0 1 1.7 2Z" />
                   </svg>
                   020 - 123 4567
