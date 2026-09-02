@@ -764,6 +764,7 @@ export function ComparisonSection() {
                 </div>
                 {/* Call Button */}
                 <div className="mt-2 flex h-[38px] items-center justify-center gap-1.5 rounded-[9px] bg-[#16A34A] font-poppins text-xs font-bold text-white">
+                  {/*  */}
                   <svg
                     width="13"
                     height="13"

@@ -75,12 +75,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/nl/blog/mobile-website-for-electricians-2",
-        destination: "/blog/mobile-website-for-electricians-a-practical-guide-to-getting-it-right",
+        destination: "/blog/6-mobile-website-for-electricians",
         permanent: true,
       },
       {
         source: "/nl/blog/mobile-website-for-electricians-2/",
-        destination: "/blog/mobile-website-for-electricians-a-practical-guide-to-getting-it-right",
+        destination: "/blog/6-mobile-website-for-electricians",
         permanent: true,
       },
       {
