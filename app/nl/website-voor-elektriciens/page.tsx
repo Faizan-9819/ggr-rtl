@@ -18,6 +18,6 @@ export const metadata: Metadata = {
 };
 
 export default async function NlElectriciansPage() {
-  const posts = await getAllBlogPosts();
+  const posts = await getAllBlogPosts("nl");
   return <ElectricianClient posts={posts} />;
 }

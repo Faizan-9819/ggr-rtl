@@ -74,6 +74,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/nl/blog/mobile-website-for-electricians-2",
+        destination: "/blog/6-mobile-website-for-electricians",
+        permanent: true,
+      },
+      {
+        source: "/nl/blog/mobile-website-for-electricians-2/",
+        destination: "/blog/6-mobile-website-for-electricians",
+        permanent: true,
+      },
+      {
         source: "/ggr-electrician",
         destination: "/website-for-electricians",
         permanent: true,
