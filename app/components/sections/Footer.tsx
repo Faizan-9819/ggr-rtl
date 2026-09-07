@@ -14,6 +14,7 @@ import {
 } from "react-icons/fa6";
 import { RiTwitterXFill } from "react-icons/ri";
 import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
+import { OPEN_COOKIE_PREFERENCES_EVENT } from "../CookieConsent";
 
 type Column = {
   heading: Translation;
@@ -257,6 +258,16 @@ export default function Footer() {
             >
               {t({ en: "Privacy", nl: "Privacy" })}
             </Link>
+            <span>·</span>
+            <button
+              type="button"
+              onClick={() =>
+                window.dispatchEvent(new Event(OPEN_COOKIE_PREFERENCES_EVENT))
+              }
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              {t({ en: "Cookie settings", nl: "Cookie-instellingen" })}
+            </button>
             <span>·</span>
             <Link
               href={localizedHref("/imprint", locale)}
