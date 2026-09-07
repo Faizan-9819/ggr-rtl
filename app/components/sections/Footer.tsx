@@ -259,6 +259,21 @@ export default function Footer() {
               {t({ en: "Privacy", nl: "Privacy" })}
             </Link>
             <span>·</span>
+            <Link
+              href={localizedHref("/imprint", locale)}
+              className="hover:text-white transition-colors"
+            >
+              {t({ en: "Imprint", nl: "Colofon" })}
+            </Link>
+            <span>·</span>
+
+            <Link
+              href={localizedHref("/cookie-policy", locale)}
+              className="hover:text-white transition-colors"
+            >
+              {t({ en: "Cookies", nl: "Cookies" })}
+            </Link>
+            <span>·</span>
             <button
               type="button"
               onClick={() =>
@@ -268,21 +283,21 @@ export default function Footer() {
             >
               {t({ en: "Cookie settings", nl: "Cookie-instellingen" })}
             </button>
-            <span>·</span>
+            {/* <span>·</span>
             <Link
               href={localizedHref("/imprint", locale)}
               className="hover:text-white transition-colors"
             >
               {t({ en: "Imprint", nl: "Colofon" })}
             </Link>
-            <span>·</span>
-            <Link
+            <span>·</span> */}
+            {/* <Link
               href={localizedHref("/cookie-policy", locale)}
               className="hover:text-white transition-colors"
             >
               {t({ en: "Cookies", nl: "Cookies" })}
             </Link>
-            <span>·</span>
+            <span>·</span> */}
             <Link
               href={localizedHref("/terms-and-conditions", locale)}
               className="hover:text-white transition-colors"
