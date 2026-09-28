@@ -147,6 +147,7 @@ const VIDEO_CARDS: VideoCard[] = [
     thumb: "",
     youtubeId: { en: "YZrpo-sSOIM", nl: "uesLJ1tvj0M" },
   },
+  //
   {
     id: "contacts",
     title: { en: "Customer Contacts", nl: "Klantgegevens" },
@@ -183,9 +184,10 @@ export default function FeatureGrid({
   features,
 }: FeatureGridProps) {
   const { t, locale } = useLanguage();
-  const [video, setVideo] = useState<{ youtubeId: string; title: string } | null>(
-    null
-  );
+  const [video, setVideo] = useState<{
+    youtubeId: string;
+    title: string;
+  } | null>(null);
 
   /* Close the lightbox on Escape. */
   useEffect(() => {
@@ -248,9 +250,7 @@ export default function FeatureGrid({
                 key={card.id}
                 type="button"
                 aria-label={t(card.title)}
-                onClick={() =>
-                  setVideo({ youtubeId, title: t(card.title) })
-                }
+                onClick={() => setVideo({ youtubeId, title: t(card.title) })}
                 className="group relative block aspect-video w-full overflow-hidden rounded-[16px] bg-[var(--color-haiti)] text-left cursor-pointer"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
