@@ -1,10 +1,33 @@
-import AboutPageClient from "@/components/about/AboutPageClient";
 import type { Metadata } from "next";
+import HomeShell from "../../components/sections/home2/HomeShell";
+import AboutHero from "../../components/sections/about/AboutHero";
+import AboutIntro from "../../components/sections/about/AboutIntro";
+import AboutPurpose from "../../components/sections/about/AboutPurpose";
+import AboutClosing from "../../components/sections/about/AboutClosing";
+import JsonLd from "../../components/JsonLd";
+import { buildPageSchema, socialMeta } from "../../lib/seo";
+
+/* ------------------------------------------------------------------ */
+/*  PREVIOUS NL ABOUT PAGE — kept for reference, replaced by the same  */
+/*  folds /about renders. The old folds still live in components/about/. */
+/* ------------------------------------------------------------------ */
+/*
+import AboutPageClient from "@/components/about/AboutPageClient";
+
+export default function AboutPage() {
+  return <AboutPageClient />;
+}
+*/
+
+/* Title and description from GGR Pages.xlsx (see META-TAGS.md). */
+const TITLE = "Over Growth Rocket | Technologie voor zzp en mkb";
+const DESCRIPTION =
+  "Maak kennis met Growth Rocket, een initiatief van Parashift Technologies. Wij maken bruikbare technologie toegankelijk voor het mkb en zzp’ers.";
 
 export const metadata: Metadata = {
-  title: "Over Growth Rocket | Beheerde websites voor lokale vakmensen",
-  description:
-    "Growth Rocket bouwt en beheert professionele websites voor elektriciens, loodgieters en lokale dienstverleners in Nederland. Eén vaste prijs.",
+  title: TITLE,
+  description: DESCRIPTION,
+  ...socialMeta(TITLE, DESCRIPTION, "/nl/over-ons"),
   alternates: {
     canonical: "https://www.getgrowthrocket.com/nl/over-ons",
     languages: {
@@ -18,6 +41,18 @@ export const metadata: Metadata = {
   },
 };
 
+/** /nl/over-ons — the folds of app/about/page.tsx, each handed `locale="nl"`. */
 export default function AboutPage() {
-  return <AboutPageClient />;
+  return (
+    <main className="relative min-h-screen">
+      <JsonLd data={buildPageSchema("/nl/over-ons", TITLE, DESCRIPTION)} />
+
+      <HomeShell>
+        <AboutHero locale="nl" />
+        <AboutIntro locale="nl" />
+        <AboutPurpose locale="nl" />
+        <AboutClosing locale="nl" />
+      </HomeShell>
+    </main>
+  );
 }

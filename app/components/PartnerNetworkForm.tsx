@@ -2,16 +2,20 @@
 
 import { Check, ChevronDown, Loader2 } from "lucide-react";
 import { useState, type ChangeEvent, type FormEvent } from "react";
-import Button from "./ui/Button";
+import ButtonF from "./ui/ButtonF";
+import { useLanguage } from "../i18n/LanguageProvider";
+import type { Translation } from "../i18n/config";
 
-const PARTNER_TYPES = [
-  "Agency / Service Provider",
-  "Business Owner",
-  "Community Builder",
-  "Consultant / Advisor",
-  "Freelancer / Creator",
-  "Student",
-  "Other",
+// `en` is the value submitted to the API (as `industry`), so it stays the
+// same in both languages; only the visible label is translated.
+const PARTNER_TYPES: Translation[] = [
+  { en: "Agency / Service Provider", nl: "Bureau / dienstverlener" },
+  { en: "Business Owner", nl: "Ondernemer" },
+  { en: "Community Builder", nl: "Communitybouwer" },
+  { en: "Consultant / Advisor", nl: "Consultant / adviseur" },
+  { en: "Freelancer / Creator", nl: "Freelancer / creator" },
+  { en: "Student", nl: "Student" },
+  { en: "Other", nl: "Anders" },
 ];
 
 const INITIAL = {
@@ -29,6 +33,7 @@ export default function PartnerNetworkForm({
 }: {
   onClose?: () => void;
 }) {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState(INITIAL);
   const [emailError, setEmailError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -39,7 +44,14 @@ export default function PartnerNetworkForm({
     const valid = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(
       value,
     );
-    setEmailError(valid || !value ? "" : "Please enter a valid email address");
+    setEmailError(
+      valid || !value
+        ? ""
+        : t({
+            en: "Please enter a valid email address",
+            nl: "Vul een geldig e-mailadres in",
+          }),
+    );
     return valid;
   };
 
@@ -78,12 +90,22 @@ export default function PartnerNetworkForm({
         },
       );
 
-      if (!res.ok) throw new Error("Failed to submit. Please try again.");
+      if (!res.ok)
+        throw new Error(
+          t({
+            en: "Failed to submit. Please try again.",
+            nl: "Versturen mislukt. Probeer het opnieuw.",
+          }),
+        );
 
       setIsSuccess(true);
       onClose?.();
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Something went wrong.");
+      setError(
+        err instanceof Error
+          ? err.message
+          : t({ en: "Something went wrong.", nl: "Er ging iets mis." }),
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -96,7 +118,7 @@ export default function PartnerNetworkForm({
           <Check className="w-10 h-10 text-green-500" />
         </div>
         <p className="text-2xl font-semibold text-slate-800 mb-2">
-          Interest submitted!
+          {t({ en: "Interest submitted!", nl: "Interesse verstuurd!" })}
         </p>
       </div>
     );
@@ -130,7 +152,7 @@ export default function PartnerNetworkForm({
             htmlFor="pn-fullName"
             className="text-[13px] font-medium text-slate-700 ml-1"
           >
-            Full name
+            {t({ en: "Full name", nl: "Volledige naam" })}
           </label>
           <input
             id="pn-fullName"
@@ -150,7 +172,7 @@ export default function PartnerNetworkForm({
             htmlFor="pn-email"
             className="text-[13px] font-medium text-slate-700 ml-1"
           >
-            Email
+            {t({ en: "Email", nl: "E-mail" })}
           </label>
           <input
             id="pn-email"
@@ -175,14 +197,14 @@ export default function PartnerNetworkForm({
             htmlFor="pn-country"
             className="text-[13px] font-medium text-slate-700 ml-1"
           >
-            Country
+            {t({ en: "Country", nl: "Land" })}
           </label>
           <input
             id="pn-country"
             required
             name="country"
             type="text"
-            placeholder="e.g. Netherlands"
+            placeholder={t({ en: "e.g. Netherlands", nl: "bijv. Nederland" })}
             value={formData.country}
             onChange={handleChange}
             className="w-full h-fit p-2 rounded-xl border border-slate-300 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700 placeholder:text-slate-400"
@@ -195,13 +217,13 @@ export default function PartnerNetworkForm({
             htmlFor="pn-business"
             className="text-[13px] font-medium text-slate-700 ml-1"
           >
-            Business / Organisation
+            {t({ en: "Business / Organisation", nl: "Bedrijf / organisatie" })}
           </label>
           <input
             id="pn-business"
             name="business"
             type="text"
-            placeholder="Optional"
+            placeholder={t({ en: "Optional", nl: "Optioneel" })}
             value={formData.business}
             onChange={handleChange}
             className="w-full h-fit p-2 rounded-xl border border-slate-300 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700 placeholder:text-slate-400"
@@ -214,7 +236,7 @@ export default function PartnerNetworkForm({
             htmlFor="pn-partnerType"
             className="text-[13px] font-medium text-slate-700 ml-1"
           >
-            Type of partner
+            {t({ en: "Type of partner", nl: "Soort partner" })}
           </label>
           <div className="relative">
             <select
@@ -226,11 +248,11 @@ export default function PartnerNetworkForm({
               className="w-full h-[41.45px] py-1 pl-4 pr-10 rounded-xl border border-slate-300 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700 appearance-none cursor-pointer"
             >
               <option value="" disabled>
-                Select a category
+                {t({ en: "Select a category", nl: "Kies een categorie" })}
               </option>
               {PARTNER_TYPES.map((pt) => (
-                <option key={pt} value={pt}>
-                  {pt}
+                <option key={pt.en} value={pt.en}>
+                  {t(pt)}
                 </option>
               ))}
             </select>
@@ -247,14 +269,20 @@ export default function PartnerNetworkForm({
             htmlFor="pn-about"
             className="text-[13px] font-medium text-slate-700 ml-1"
           >
-            Tell us about your network or audience
+            {t({
+              en: "Tell us about your network or audience",
+              nl: "Vertel ons over je netwerk of doelgroep",
+            })}
           </label>
           <textarea
             id="pn-about"
             required
             name="about"
             rows={4}
-            placeholder="A short description helps us tailor the conversation."
+            placeholder={t({
+              en: "A short description helps us tailor the conversation.",
+              nl: "Een korte omschrijving helpt ons het gesprek af te stemmen.",
+            })}
             value={formData.about}
             onChange={handleChange}
             className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-sm text-slate-700 placeholder:text-slate-400 resize-none"
@@ -264,7 +292,7 @@ export default function PartnerNetworkForm({
 
       {error && <p className="text-red-500 text-[13px] font-medium">{error}</p>}
 
-      <Button
+      <ButtonF
         type="submit"
         disabled={isSubmitting}
         arrow={isSubmitting ? false : "right"}
@@ -274,12 +302,12 @@ export default function PartnerNetworkForm({
         {isSubmitting ? (
           <span className="flex items-center gap-2">
             <Loader2 className="animate-spin h-5 w-5 shrink-0" />
-            Submitting...
+            {t({ en: "Submitting...", nl: "Versturen..." })}
           </span>
         ) : (
-          "Submit Interest"
+          t({ en: "Submit Interest", nl: "Interesse versturen" })
         )}
-      </Button>
+      </ButtonF>
     </form>
   );
 }

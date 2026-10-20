@@ -12,7 +12,7 @@ export default function ComparisonTable() {
   return (
     <div className="mt-11 overflow-hidden rounded-2xl border border-[var(--color-violet-92)]">
       <div className="overflow-x-auto">
-        <div className="grid min-w-[560px] grid-cols-[1.1fr_1.4fr_1.4fr]">
+        <div className="grid w-max min-w-full grid-cols-[1.1fr_1.4fr_1.4fr] whitespace-nowrap">
           <div className="border-b border-[var(--color-violet-92)] bg-[var(--color-blog-panel-light)] px-6 py-4.5" />
           <div className="border-b border-l border-[var(--color-violet-92)] bg-[var(--color-blog-panel-light)] px-6 py-4.5 font-poppins text-xs font-semibold uppercase tracking-[1px] text-[var(--color-dolphin)]">
             Traditional agency

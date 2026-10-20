@@ -1,6 +1,6 @@
 "use client";
 
-import Button from "@/app/components/ui/Button";
+import ButtonF from "@/app/components/ui/ButtonF";
 
 export default function FounderSection() {
   const openLeadForm = () => {
@@ -84,7 +84,7 @@ export default function FounderSection() {
         </p>
 
         <div className="mt-10">
-          <Button
+          <ButtonF
             onClick={openLeadForm}
             variant="primary"
             arrow="up-right"
@@ -92,7 +92,7 @@ export default function FounderSection() {
             className="blog-cta-button"
           >
             Ontdek Growth Rocket
-          </Button>
+          </ButtonF>
         </div>
 
         <p className="mt-6 font-poppins text-[13px] text-[var(--color-dolphin)]">

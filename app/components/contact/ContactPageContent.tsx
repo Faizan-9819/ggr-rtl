@@ -13,7 +13,7 @@ import {
 } from "react-icons/fa6";
 import { RiTwitterXFill } from "react-icons/ri";
 import LeadEnquiryForm from "../LeadEnquiryForm";
-import Button from "../ui/Button";
+import ButtonF from "../ui/ButtonF";
 import { CONTACT_INFO, phoneHref } from "../../lib/contact";
 
 type ContactPageContentProps = {
@@ -279,13 +279,13 @@ export default function ContactPageContent({
                 </ContactRow>
 
                 <motion.div variants={itemVariants} className="pt-2">
-                  <Button
+                  <ButtonF
                     onClick={openBookingForm}
                     arrow="up-right"
                     className="w-full sm:w-full py-3!"
                   >
                     {copy.bookAppointmentLabel}
-                  </Button>
+                  </ButtonF>
                 </motion.div>
               </div>
             </motion.div>

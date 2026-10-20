@@ -8,12 +8,11 @@ import Pricing from "./components/sections/Pricing";
 import TradesShowcase from "./components/sections/TradesShowcase";
 import CTA from "./components/sections/CTA";
 import FAQ from "./components/sections/FAQ";
-// import FloatingBlobs from "./components/FloatingBlobs"; // disabled: causes scroll lag
 import JsonLd from "./components/JsonLd";
-import { buildFaqJsonLd, HOME_FAQS } from "./lib/faqs";
+import { buildFaqJsonLd } from "./lib/faqs";
 import { buildPageSchema } from "./lib/seo";
 import LocaleMeta from "./components/LocaleMeta";
-
+//
 export default function HomeClient() {
   const openLeadForm = () => {
     if (typeof window !== "undefined") {
@@ -28,7 +27,7 @@ export default function HomeClient() {
   };
 
   return (
-    <main className="relative min-h-screen bg-white overflow-x-hidden pb-[80px] lg:pb-0">
+    <main className="relative min-h-screen overflow-x-hidden bg-white lg:pb-0">
       <JsonLd
         data={buildPageSchema(
           "/",
@@ -36,7 +35,7 @@ export default function HomeClient() {
           "A professional website for your small business — built, hosted and managed for you. Fixed yearly price, live in 7 days. See how it works.",
         )}
       />
-      <JsonLd data={buildFaqJsonLd(HOME_FAQS)} />
+      <JsonLd data={buildFaqJsonLd()} />
       <LocaleMeta
         title={{
           en: "Professional Websites for Small Businesses | Growth Rocket",
@@ -47,7 +46,6 @@ export default function HomeClient() {
           nl: "A professional website for your small business — built, hosted and managed for you. Fixed yearly price, live in 7 days. See how it works.",
         }}
       />
-      {/* <FloatingBlobs /> */}
       <Hero onStartClick={openLeadForm} onBookClick={openBookingForm} />
       <ThreePillars />
       <Evolution />
@@ -55,7 +53,7 @@ export default function HomeClient() {
       <Pricing onStartClick={openLeadForm} />
       <TradesShowcase />
       <CTA onStartClick={openLeadForm} />
-      <FAQ onBookClick={openBookingForm} items={HOME_FAQS} />
+      <FAQ onBookClick={openBookingForm} />
     </main>
   );
 }

@@ -8,6 +8,13 @@ export const metadata: Metadata = {
   title: "Cookie Policy — Growth Rocket",
   description:
     "Learn how Growth Rocket uses cookies and similar tracking technologies on our website.",
+  alternates: {
+    canonical: "https://www.getgrowthrocket.com/cookie-policy",
+    languages: {
+      en: "https://www.getgrowthrocket.com/cookie-policy",
+      nl: "https://www.getgrowthrocket.com/nl/cookiebeleid",
+    },
+  },
 };
 
 const LAST_UPDATED = "02/05/2026";
@@ -17,10 +24,10 @@ type SectionProps = { title: string; children: React.ReactNode };
 function Section({ title, children }: SectionProps) {
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="font-poppins font-bold text-[22px] leading-[1.25] tracking-[-0.3px] text-[var(--color-haiti)] pt-2">
+      <h2 className="pt-2 font-bricolage text-[26px] leading-[1.2] font-semibold tracking-[-0.03em] text-[#0a0516]">
         {title}
       </h2>
-      <div className="flex flex-col gap-3 font-poppins text-[15px] leading-[1.75] text-[var(--color-dolphin)]">
+      <div className="flex flex-col gap-3 font-sans text-[16px] leading-[1.7] text-[#625a70]">
         {children}
       </div>
     </section>
@@ -29,7 +36,7 @@ function Section({ title, children }: SectionProps) {
 
 function Ul({ items }: { items: string[] }) {
   return (
-    <ul className="list-disc pl-5 flex flex-col gap-1.5">
+    <ul className="flex list-disc flex-col gap-1.5 pl-5 marker:text-[#5b2dce]">
       {items.map((item) => (
         <li key={item}>{item}</li>
       ))}
@@ -45,11 +52,11 @@ function CookieType({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-2 rounded-[14px] border border-[var(--color-slate-200)] bg-[var(--color-violet-98)] px-5 py-4">
-      <p className="font-poppins font-semibold text-[15px] text-[var(--color-violet-42)]">
+    <div className="flex flex-col gap-2 rounded-[13px] border border-[#ded8e7] bg-[#f5f3ff] px-5 py-4">
+      <p className="font-sans text-[15px] font-semibold text-[#5b2dce]">
         {title}
       </p>
-      <div className="flex flex-col gap-2 font-poppins text-[14px] leading-[1.75] text-[var(--color-dolphin)]">
+      <div className="flex flex-col gap-2 font-sans text-[15px] leading-[1.7] text-[#625a70]">
         {children}
       </div>
     </div>
@@ -58,7 +65,9 @@ function CookieType({
 
 export default function CookiePolicyPage() {
   return (
-    <main className="min-h-screen bg-white">
+    // pt-22 clears the fixed Navbar, as HomeShell does, so the dark hero
+    // card sits below the bar rather than under it.
+    <main className="min-h-screen bg-white pt-22">
       <JsonLd
         data={buildPageSchema(
           "/cookie-policy",
@@ -68,45 +77,23 @@ export default function CookiePolicyPage() {
       />
       {/* Hero */}
       <section
-        className="relative overflow-hidden pt-[72px] pb-[56px]"
-        style={{
-          background:
-            "linear-gradient(174deg, var(--color-violet-42) 0%, var(--color-violet-23) 100%)",
-        }}
+        className="relative mx-3.5 overflow-hidden rounded-[13px] bg-[#0a0516] pt-[72px] pb-[56px] md:pt-[96px] md:pb-[80px]"
       >
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-[145px] -left-[143px] w-[390px] h-[393px] rotate-[52deg] -scale-y-100"
-          style={{
-            background:
-              "radial-gradient(50% 50% at 50% 50%, rgba(254,229,102,0.22) 0%, rgba(254,229,102,0) 70%)",
-            filter: "blur(10px)",
-          }}
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -bottom-[120px] -right-[60px] w-[390px] h-[393px] rotate-[127deg]"
-          style={{
-            background:
-              "radial-gradient(50% 50% at 50% 50%, rgba(254,229,102,0.25) 0%, rgba(254,229,102,0) 70%)",
-            filter: "blur(12px)",
-          }}
-        />
-        <div className="md:max-w-[1400px] md:mx-auto fix relative flex flex-col items-center gap-3 text-center">
-          {/* <p className="font-poppins font-semibold uppercase text-[11px] tracking-[2.5px] text-white/60">
+        <div className="fix relative flex flex-col items-center gap-3 text-center">
+          {/* <p className="font-sans text-[11px] font-semibold tracking-[0.12em] text-[#e4fa65] uppercase">
             Growth Rocket
           </p> */}
-          <h1 className="font-poppins font-bold text-[clamp(32px,6vw,52px)] leading-[1.1] tracking-[-1.5px] text-white">
+          <h1 className="font-bricolage text-[clamp(40px,5vw,64px)] leading-[1.05] font-semibold tracking-[-0.045em] text-white">
             Cookie Policy — Growth Rocket
           </h1>
-          {/* <p className="font-poppins text-[13px] text-white/50 mt-1">
+          {/* <p className="mt-1 font-sans text-[13px] text-[#c9c2d4]">
             Last updated: {LAST_UPDATED}
           </p> */}
         </div>
       </section>
 
       {/* Content */}
-      <div className="md:max-w-[1400px] md:mx-auto fix py-[72px]">
+      <div className="fix py-[56px] md:py-[80px]">
         <div className="mx-auto max-w-[780px] flex flex-col gap-10">
           <Section title="1. Introduction">
             <p>
@@ -163,7 +150,7 @@ export default function CookiePolicyPage() {
                     "Basic website functionality",
                   ]}
                 />
-                <p className="font-medium text-[var(--color-haiti)]">
+                <p className="font-medium text-[#0a0516]">
                   You cannot disable these cookies.
                 </p>
               </CookieType>
@@ -214,7 +201,7 @@ export default function CookiePolicyPage() {
                     "Google Ads tracking",
                   ]}
                 />
-                <p className="font-medium text-[var(--color-haiti)]">
+                <p className="font-medium text-[#0a0516]">
                   These are only activated with user consent.
                 </p>
               </CookieType>
@@ -274,7 +261,7 @@ export default function CookiePolicyPage() {
               with our{" "}
               <Link
                 href="/privacy-policy"
-                className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
+                className="font-medium text-[#5b2dce] underline underline-offset-[4px] transition-colors hover:text-[#0a0516]"
               >
                 Privacy Policy
               </Link>
@@ -308,29 +295,29 @@ export default function CookiePolicyPage() {
               If you have any questions about this Cookie Policy, contact us:
             </p>
             <ul className="list-none flex flex-col gap-1.5 pl-0">
-              <li className="font-semibold text-[var(--color-haiti)]">
+              <li className="font-semibold text-[#0a0516]">
                 Growth Rocket / Parashift Technologies B.V.
               </li>
               {CONTACT_INFO.emails.map((email) => (
                 <li key={email} className="flex gap-2">
-                  <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                  <span className="min-w-[80px] font-semibold text-[#0a0516]">
                     Email:
                   </span>
                   <a
                     href={`mailto:${email}`}
-                    className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
+                    className="font-medium text-[#5b2dce] underline underline-offset-[4px] transition-colors hover:text-[#0a0516]"
                   >
                     {email}
                   </a>
                 </li>
               ))}
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                <span className="min-w-[80px] font-semibold text-[#0a0516]">
                   Phone:
                 </span>
                 <a
                   href={phoneHref(CONTACT_INFO.phone)}
-                  className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
+                  className="font-medium text-[#5b2dce] underline underline-offset-[4px] transition-colors hover:text-[#0a0516]"
                 >
                   {CONTACT_INFO.phone}
                 </a>
@@ -338,9 +325,9 @@ export default function CookiePolicyPage() {
             </ul>
           </Section>
 
-          {/* <div className="h-px w-full bg-[var(--color-slate-200)]" />
+          {/* <div className="h-px w-full bg-[#ded8e7]" />
 
-          <p className="font-poppins text-[13px] text-[var(--color-slate-500)] text-center">
+          <p className="text-center font-sans text-[13px] text-[#625a70]">
             © {new Date().getFullYear()} Growth Rocket by Parashift Technologies
             · All rights reserved
           </p> */}

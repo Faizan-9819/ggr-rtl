@@ -1,6 +1,6 @@
 "use client";
 
-import Button from "@/app/components/ui/Button";
+import ButtonF from "@/app/components/ui/ButtonF";
 
 type CtaBridgeProps = {
   eyebrow: string;
@@ -31,9 +31,9 @@ export default function CtaBridge({ eyebrow, body, primaryLabel, secondaryLabel 
         dangerouslySetInnerHTML={{ __html: body }}
       />
       <div className="mt-6 flex flex-wrap items-center gap-5">
-        <Button onClick={openLeadForm} variant="primary" arrow="up-right">
+        <ButtonF onClick={openLeadForm} variant="primary" arrow="up-right">
           <span dangerouslySetInnerHTML={{ __html: primaryLabel }} />
-        </Button>
+        </ButtonF>
         {secondaryLabel && (
           <button
             type="button"

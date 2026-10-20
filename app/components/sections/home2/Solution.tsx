@@ -1,502 +1,469 @@
-// "use client";
-// import { useEffect, useRef, useState } from "react";
-// import { motion, useInView } from "framer-motion";
-// import { Check } from "lucide-react";
-// import Reveal from "../../Reveal";
-// import EyebrowLabel from "../../ui/EyebrowLabel";
-// import { useLanguage } from "../../../i18n/LanguageProvider";
-// import type { Translation } from "../../../i18n/config";
-
-// const EASE = [0.22, 1, 0.36, 1] as const;
-
-// type PackageItem = { label: Translation; indent?: 0 | 1 | 2 | 3 };
-
-// const WEBSITE_ITEMS: PackageItem[] = [
-//   { label: { en: "8–10 page website", nl: "Website van 8-10 pagina's" } },
-//   { label: { en: "Mobile-friendly website", nl: "Mobielvriendelijke website" } },
-//   { label: { en: "Request & contact forms", nl: "Aanvraag- en contactformulieren" } },
-//   { label: { en: "Your own domain name", nl: "Eigen domeinnaam" }, indent: 1 },
-//   { label: { en: "Hosting & SSL", nl: "Hosting & SSL" }, indent: 2 },
-//   { label: { en: "Maintenance & updates", nl: "Onderhoud & updates" }, indent: 3 },
-// ];
-
-// const HUB_ITEMS: PackageItem[] = [
-//   { label: { en: "Manage leads", nl: "Leads beheren" } },
-//   { label: { en: "Online booking system", nl: "Online afsprakensysteem" }, indent: 1 },
-//   { label: { en: "Organize client contacts", nl: "Klantcontacten organiseren" }, indent: 1 },
-//   {
-//     label: { en: "Create & send quotes and invoices", nl: "Offertes en facturen maken en versturen" },
-//     indent: 1,
-//   },
-//   { label: { en: "Manage everything from one place", nl: "Alles beheren vanuit één plek" }, indent: 1 },
-// ];
-
-// const INDENT_CLASS = ["pl-0", "pl-6", "pl-11", "pl-16"];
-
-// function PackageHandle() {
-//   return (
-//     <div
-//       aria-hidden
-//       className="absolute -top-[26px] left-1/2 -translate-x-1/2 h-[42px] w-[86px] rounded-t-full border-[9px] border-b-0 border-[var(--color-amber-300)]"
-//     />
-//   );
-// }
-
-// function PackageCard({
-//   badge,
-//   title,
-//   items,
-//   gradient,
-// }: {
-//   badge: string;
-//   title: string;
-//   items: PackageItem[];
-//   gradient: string;
-// }) {
-//   const { t } = useLanguage();
-//   return (
-//     <div
-//       className="relative w-full max-w-[470px] rounded-[32px] px-8 pt-11 pb-9 flex flex-col gap-5 mt-[26px]"
-//       style={{ background: gradient }}
-//     >
-//       <PackageHandle />
-//       <span className="self-center rounded-full bg-[var(--color-kournikova)]/15 px-4 py-[6px] font-poppins text-[12px] font-semibold tracking-[0.5px] text-[var(--color-amber-200)]">
-//         {badge}
-//       </span>
-//       <h3 className="m-0 text-center font-poppins text-[22px] font-bold text-white">
-//         {title}
-//       </h3>
-//       <ul className="flex flex-col gap-3">
-//         {items.map((item) => (
-//           <li
-//             key={item.label.en}
-//             className={`flex items-center gap-[10px] ${INDENT_CLASS[item.indent ?? 0]}`}
-//           >
-//             <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--color-kournikova)]/20">
-//               <Check size={12} strokeWidth={3} className="text-[var(--color-amber-200)]" />
-//             </span>
-//             <span className="font-sans text-[14px] text-white/80">{t(item.label)}</span>
-//           </li>
-//         ))}
-//       </ul>
-//     </div>
-//   );
-// }
-
-// function useStackedLayout() {
-//   const [stacked, setStacked] = useState(false);
-//   useEffect(() => {
-//     const mq = window.matchMedia("(max-width: 819px)");
-//     const apply = () => setStacked(mq.matches);
-//     apply();
-//     mq.addEventListener("change", apply);
-//     return () => mq.removeEventListener("change", apply);
-//   }, []);
-//   return stacked;
-// }
-
-// export default function Solution() {
-//   const { t } = useLanguage();
-//   const stacked = useStackedLayout();
-
-//   return (
-//     <section
-//       id="oplossing"
-//       className="relative overflow-hidden rounded-[28px] bg-[var(--color-haiti)] fix-wide pt-16 lg:pt-28 pb-16 lg:pb-24 flex flex-col items-center gap-[18px]"
-//     >
-//       <div
-//         aria-hidden
-//         className="pointer-events-none absolute -top-40 -right-30 w-[460px] h-[460px] rounded-full opacity-45"
-//         style={{ background: "var(--color-violet-58)", filter: "blur(140px)" }}
-//       />
-//       <div
-//         aria-hidden
-//         className="pointer-events-none absolute -bottom-50 -left-35 w-[420px] h-[420px] rounded-full opacity-40"
-//         style={{ background: "var(--color-violet-42)", filter: "blur(140px)" }}
-//       />
-
-//       <div className="relative flex flex-col items-center gap-4">
-//         <EyebrowLabel color="var(--color-violet-75)">
-//           {t({ en: "The solution", nl: "De oplossing" })}
-//         </EyebrowLabel>
-//         <Reveal delay={0.05}>
-//           <h2 className="m-0 max-w-[820px] text-center font-poppins font-bold text-[clamp(28px,3.4vw,42px)] leading-[1.12] tracking-[-1px] text-white">
-//             {t({
-//               en: "Everything comes together in Growth Rocket.",
-//               nl: "Alles komt samen in Growth Rocket.",
-//             })}
-//           </h2>
-//         </Reveal>
-//         <Reveal delay={0.1}>
-//           <p className="m-0 max-w-160 text-center font-poppins text-[17px] leading-[1.55] text-white/68">
-//             {t({
-//               en: "From your online presence to your customers and admin — managed from a single place.",
-//               nl: "Van je online aanwezigheid tot je klanten en administratie — geregeld vanuit één plek.",
-//             })}
-//           </p>
-//         </Reveal>
-//       </div>
-
-//       <SolutionReveal stacked={stacked} />
-
-//       <Reveal delay={0.15} className="relative w-full max-w-[1058px] mt-4">
-//         <div className="flex items-center justify-center rounded-full border border-white/12 bg-white/6 px-8 py-5">
-//           <span className="text-center font-poppins text-[20px] font-medium text-white">
-//             {t({
-//               en: "One complete package, from €69 per month.",
-//               nl: "Eén compleet pakket, vanaf €69 per maand.",
-//             })}
-//           </span>
-//         </div>
-//       </Reveal>
-//     </section>
-//   );
-// }
-
-// function SolutionReveal({ stacked }: { stacked: boolean }) {
-//   const { t } = useLanguage();
-//   const wrapRef = useRef<HTMLDivElement>(null);
-//   const inView = useInView(wrapRef, { once: true, amount: 0.3 });
-
-//   const startD1 = stacked ? { y: 24, x: 0 } : { x: "calc(50% + 9px)", y: 0 };
-//   const startD2 = stacked ? { y: -24, x: 0 } : { x: "calc(-50% - 9px)", y: 0 };
-
-//   return (
-//     <div
-//       ref={wrapRef}
-//       className="relative w-full max-w-[1320px] mt-8 lg:mt-12 grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch"
-//     >
-//       <motion.div
-//         initial={startD1}
-//         animate={inView ? { x: 0, y: 0 } : startD1}
-//         transition={{ duration: 1, ease: EASE }}
-//         className="relative z-[2] flex flex-col items-center justify-center gap-5"
-//       >
-//         <PackageCard
-//           badge={t({ en: "PART 1", nl: "DEEL 01" })}
-//           title={t({ en: "Professional website", nl: "Professionele website" })}
-//           items={WEBSITE_ITEMS}
-//           gradient="radial-gradient(120% 100% at 30% 0%, #241a3d 0%, var(--color-haiti) 100%)"
-//         />
-//         <a
-//           href="#"
-//           className="inline-flex items-center gap-[6px] font-poppins font-semibold text-[15px] tracking-[-0.2px] text-[var(--color-amber-500)]"
-//         >
-//           {t({ en: "See what's included →", nl: "See what's included →" })}
-//         </a>
-//       </motion.div>
-
-//       <motion.div
-//         initial={startD2}
-//         animate={inView ? { x: 0, y: 0 } : startD2}
-//         transition={{ duration: 1, ease: EASE }}
-//         className="relative z-[1] flex flex-col items-center justify-center gap-5"
-//       >
-//         <PackageCard
-//           badge={t({ en: "PART 2", nl: "DEEL 02" })}
-//           title="Growth Rocket Hub"
-//           items={HUB_ITEMS}
-//           gradient="radial-gradient(120% 100% at 70% 0%, #58147a 0%, #2a0a3d 100%)"
-//         />
-//         <a
-//           href="#"
-//           className="inline-flex items-center gap-[6px] font-poppins font-semibold text-[15px] tracking-[-0.2px] text-[var(--color-amber-500)]"
-//         >
-//           {t({ en: "See all features →", nl: "See all features →" })}
-//         </a>
-//       </motion.div>
-
-//       <motion.img
-//         src="/home/circle-titles.svg"
-//         alt={t({
-//           en: "Marketing website + business tools in one",
-//           nl: "Marketingwebsite + bedrijfstools in één",
-//         })}
-//         initial={{ opacity: 0, scale: 0.8 }}
-//         animate={inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-//         transition={{ duration: 0.8, delay: 0.26, ease: EASE }}
-//         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[3] w-[160px] sm:w-[220px] h-[160px] sm:h-[220px] block"
-//         style={{ filter: "drop-shadow(0 24px 60px rgba(91,33,182,0.45))" }}
-//       />
-//     </div>
-//   );
-// }
-//
-//
-//
-//
-//
-
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
-import { Check } from "lucide-react";
-import Reveal from "../../Reveal";
-import EyebrowLabel from "../../ui/EyebrowLabel";
+
+import type { ReactNode } from "react";
+import { Plus } from "lucide-react";
+import ButtonF from "../../ui/ButtonF";
+import { RevealGroup, RevealItem } from "../../../features/FeatureReveal";
+import { FEATURE_ICON_PATHS, type FeatureIconName } from "../featureIcons";
 import { useLanguage } from "../../../i18n/LanguageProvider";
 import type { Translation } from "../../../i18n/config";
+import { localizedHref } from "../../../i18n/locale-href";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+/* `h-full` is what keeps the two cards the same height now that each one sits
+   inside a RevealItem: the grid stretches that wrapper, not the <article>, so
+   without it the Hub card would shrink to its own five rows. When the article
+   was the grid item, `stretch` did this for free. */
+const CARD_SHELL =
+  "flex h-full min-w-0 flex-col rounded-[13px] px-[18px] pt-6 text-white " +
+  "2xs:px-[23px] 2xs:pt-7 md:px-[25px] lg:px-[34px] lg:pt-[35px]";
 
-type PackageItem = { label: Translation; indent?: 0 | 1 | 2 | 3 };
+type FeatureItem = { label: Translation; icon: FeatureIconName };
 
-const WEBSITE_ITEMS: PackageItem[] = [
-  { label: { en: "8–10 page website", nl: "Website van 8–10 pagina's" } },
-  {
-    label: { en: "Mobile-friendly website", nl: "Mobielvriendelijke website" },
-  },
-  {
-    label: {
-      en: "Request & contact forms",
-      nl: "Aanvraag- en contactformulieren",
-    },
-  },
-  { label: { en: "Your own domain name", nl: "Eigen domeinnaam" }, indent: 1 },
-  { label: { en: "Hosting & SSL", nl: "Hosting & SSL" }, indent: 2 },
-  {
-    label: { en: "Maintenance & updates", nl: "Onderhoud & updates" },
-    indent: 3,
-  },
-];
+const ROW_LABEL_EN =
+  "m-0 font-bricolage text-[18px] font-medium leading-[1.18] tracking-[-0.02em] 2xs:text-[21px] lg:text-[18px]";
 
-const HUB_ITEMS: PackageItem[] = [
-  { label: { en: "Manage leads", nl: "Leads beheren" } },
-  {
-    label: { en: "Online booking system", nl: "Online afsprakensysteem" },
-    indent: 1,
-  },
-  {
-    label: { en: "Organize client contacts", nl: "Klantcontacten organiseren" },
-    indent: 1,
-  },
-  {
-    label: {
-      en: "Create & send quotes and invoices",
-      nl: "Offertes en facturen maken en versturen",
-    },
-    indent: 1,
-  },
-  {
-    label: {
-      en: "Manage everything from one place",
-      nl: "Alles beheren vanuit één plek",
-    },
-    indent: 1,
-  },
-];
+/* NL only, below md. "zoekmachinevriendelijk" is a single 22-letter word, so
+   its row cannot wrap it, and at the usual 18px / 21px it ran up to ~27px past
+   the card edge on 320–390px phones. Below md the list is made a size container
+   (NL_ROW_LIST) and the label size follows its width: what is left beside the
+   38px icon and 15px gap (100cqi - 53px), divided by that word's width per px
+   of type (~10.8, rounded up for slack). It is capped at the usual sizes, so a
+   phone with room to spare renders exactly as before, and md up is unchanged. */
+const NL_ROW_LIST = "max-md:@container";
 
-const INDENT_CLASS = ["pl-0", "pl-4", "pl-8", "pl-12"];
+const ROW_LABEL_NL =
+  "m-0 font-bricolage text-[length:min(18px,calc((100cqi_-_53px)_/_11.2))] font-medium leading-[1.18] tracking-[-0.02em] 2xs:text-[length:min(21px,calc((100cqi_-_53px)_/_11.2))] md:text-[21px] lg:text-[18px]";
 
-function PackageHandle() {
+/* NL only, 1024–1439px. "Een professionele uitstraling." runs ~7% wider than
+   the heading column at 4.6vw (748px against 696px at 1280), so the two-line
+   heading broke into four where the English one holds two. In that range the
+   column is made a size container and the size is capped at the column width
+   over that line's width per px of type (~12.7, rounded up for slack). Below
+   1024 and from 1440 up, where the column widens enough, nothing changes. */
+const NL_HEADING_COL = "lg:max-[1440px]:@container";
+
+const NL_HEADING_SIZE =
+  "lg:max-[1440px]:text-[length:min(clamp(40px,4.6vw,65px),calc(100cqi_/_13))]";
+
+/**
+ * Shared attributes of the feature-row icons, copied from the source markup.
+ * The marks themselves live in `../featureIcons` so this card and the pricing
+ * page's `OfferCards.tsx` list the same inclusions with the same glyphs; only
+ * the size differs (23px here, 19px in the narrower pricing card).
+ */
+function FeatureIcon({ name }: { name: FeatureIconName }) {
   return (
-    <div
-      aria-hidden
-      className="absolute -top-[36px] left-1/2 -translate-x-1/2 h-[52px] w-[140px] rounded-t-[20px] border-[14px] border-b-0 border-[#f2d89c]"
-      style={{
-        boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
-      }}
-    />
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.65}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="h-[23px] w-[23px]"
+    >
+      {FEATURE_ICON_PATHS[name]}
+    </svg>
   );
 }
 
-function PackageCard({
-  badge,
-  title,
-  items,
-  gradient,
-}: {
-  badge: string;
-  title: string;
-  items: PackageItem[];
-  gradient: string;
-}) {
-  const { t } = useLanguage();
+/** The rotated card-header icon. Same SVG attributes, four size steps. */
+function BigIcon({ children }: { children: ReactNode }) {
   return (
-    <div
-      className="relative w-full max-w-[470px] rounded-[40px] px-2 lg:px-8 pt-10 pb-12 flex flex-col items-center gap-5 mt-[36px] border border-white/10 shadow-2xl"
-      style={{ background: gradient }}
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.65}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="h-6 w-6 2xs:h-7 2xs:w-7 md:h-[29px] md:w-[29px] lg:h-8 lg:w-8"
     >
-      <PackageHandle />
+      {children}
+    </svg>
+  );
+}
 
-      <span className="self-center rounded-full bg-white/10 border border-white/10 px-5 py-[5px] font-poppins text-[11.4px] font-semibold tracking-[0.8px] text-amber-200/90 uppercase">
-        {badge}
-      </span>
+/* Both lists match the pricing page's `OfferCards.tsx` row for row, so the two
+   folds promise the same package. If a row is added here, add it there too —
+   and mind WEBSITE_ROWS below. */
+const WEBSITE_FEATURES: FeatureItem[] = [
+  {
+    label: {
+      en: "8–10 pages, built for your business",
+      nl: "8–10 pagina’s voor jouw bedrijf",
+    },
+    icon: "pages",
+  },
+  {
+    label: {
+      en: "Mobile-friendly & SEO-ready",
+      nl: "Mobiel- en zoekmachinevriendelijk",
+    },
+    icon: "mobileSeo",
+  },
+  {
+    label: {
+      en: "30-second business video",
+      nl: "Bedrijfsvideo van 30 seconden",
+    },
+    icon: "video",
+  },
+  {
+    label: {
+      en: "Enquiry & contact forms",
+      nl: "Aanvraag- en contactformulieren",
+    },
+    icon: "forms",
+  },
+  {
+    label: { en: "Your own domain name", nl: "Je eigen domeinnaam" },
+    icon: "domain",
+  },
+  {
+    label: { en: "Hosting & SSL included", nl: "Inclusief hosting en SSL" },
+    icon: "hosting",
+  },
+  {
+    label: { en: "Maintenance & updates", nl: "Onderhoud en updates" },
+    icon: "maintenance",
+  },
+];
 
-      <h3 className="m-0 text-center font-poppins text-[22px] font-semibold text-white mb-2">
-        {title}
-      </h3>
+const HUB_FEATURES: FeatureItem[] = [
+  {
+    label: {
+      en: "Inquiry Management",
+      nl: "Aanvragen beheren",
+    },
+    icon: "leads",
+  },
+  {
+    label: { en: "Online appointment booking", nl: "Online afspraken boeken" },
+    icon: "booking",
+  },
+  {
+    label: {
+      en: "Customer & contact records",
+      nl: "Klanten en contacten beheren",
+    },
+    icon: "customers",
+  },
+  {
+    label: { en: "Create & send quotes", nl: "Offertes maken en versturen" },
+    icon: "quotes",
+  },
+  {
+    label: { en: "Create & send invoices", nl: "Facturen maken en versturen" },
+    icon: "invoices",
+  },
+  {
+    label: { en: "Help & support requests", nl: "Supportverzoeken indienen" },
+    icon: "support",
+  },
+];
 
-      <ul className="flex flex-col gap-3.5  w-full items-center">
-        {items.map((item) => (
+function OfferCard({
+  id,
+  surface,
+  headerIcon,
+  headerIconClass,
+  titlePrefix,
+  titleHighlight,
+  titleLine2,
+  tagline,
+  taglineClass,
+  features,
+  featureIconClass,
+  evenRows,
+  footNote,
+}: {
+  id: string;
+  surface: string;
+  headerIcon: ReactNode;
+  headerIconClass: string;
+  titlePrefix?: Translation;
+  titleHighlight: Translation | string;
+  titleLine2: Translation;
+  tagline: Translation;
+  taglineClass: string;
+  features: FeatureItem[];
+  featureIconClass: string;
+  evenRows?: boolean;
+  footNote: Translation;
+}) {
+  const { locale, t } = useLanguage();
+  const nl = locale === "nl";
+
+  return (
+    <article className={`${CARD_SHELL} ${surface}`} aria-labelledby={id}>
+      <header>
+        <div className="flex items-center justify-between gap-[13px] md:gap-3 lg:gap-5">
+          <h3
+            id={id}
+            className="m-0 font-bricolage text-[28px] font-semibold leading-[1.14] tracking-[-0.035em] 2xs:text-[31px] md:text-[30px] lg:text-[33px]"
+          >
+            {titlePrefix ? t(titlePrefix) : ""}
+            <span className="text-[#e4fa65]">
+              {typeof titleHighlight === "string"
+                ? titleHighlight
+                : t(titleHighlight)}
+            </span>
+            .
+            <br />
+            {t(titleLine2)}
+          </h3>
+
+          <span
+            className={`grid h-[39px] w-[39px] flex-shrink-0 place-items-center rounded-[13px] 2xs:h-12 2xs:w-12 md:h-[49px] md:w-[49px] lg:h-[52px] lg:w-[52px] ${headerIconClass}`}
+          >
+            {headerIcon}
+          </span>
+        </div>
+
+        <p
+          className={`mt-[15px] mb-[22px] font-sans text-[16px] leading-[1.7] md:mb-[23px] md:min-h-[54px] lg:min-h-0 ${taglineClass}`}
+        >
+          {t(tagline)}
+        </p>
+      </header>
+
+      {/* The list is deliberately not `flex-1`. The two cards are grid siblings,
+          so the shorter one (the Hub, six rows against the website's seven) is
+          stretched to its neighbour's height; letting the list absorb that
+          difference pushed its foot note to the card's bottom edge, away from
+          the last row. Without it the rows and the note keep the same rhythm in
+          both cards and the slack falls below the note instead.
+
+          The row count is a literal because Tailwind resolves arbitrary values
+          at build time — it has to track WEBSITE_FEATURES.length by hand. */}
+      <ul
+        className={
+          "m-0 list-none p-0 " +
+          (evenRows ? "md:grid md:grid-rows-[repeat(7,1fr)]" : "") +
+          (nl ? ` ${NL_ROW_LIST}` : "")
+        }
+      >
+        {features.map((item) => (
           <li
             key={item.label.en}
-            className={`flex items-center justify-center gap-2.5 w-full ${INDENT_CLASS[item.indent ?? 0]}`}
+            className="flex items-center gap-[15px] border-t border-[#ffffff29] py-[14px]"
           >
-            <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-amber-200/20">
-              <Check size={10} strokeWidth={3} className="text-amber-200" />
+            <span
+              className={`grid h-[38px] w-[38px] flex-shrink-0 place-items-center rounded-[13px] text-[#e4fa65] ${featureIconClass}`}
+            >
+              <FeatureIcon name={item.icon} />
             </span>
-            <span className="font-poppins text-[14px] text-white/80 ">
+            <h4 className={nl ? ROW_LABEL_NL : ROW_LABEL_EN}>
               {t(item.label)}
-            </span>
+            </h4>
           </li>
         ))}
       </ul>
-    </div>
-  );
-}
 
-function useStackedLayout() {
-  const [stacked, setStacked] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 819px)");
-    const apply = () => setStacked(mq.matches);
-    apply();
-    mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
-  }, []);
-  return stacked;
+      <p className="m-0 flex items-center gap-[10px] border-t border-white/25 pt-[17px] pb-[19px] font-sans text-[13px] font-medium text-[#e4fa65] md:gap-[13px] lg:text-[14px]">
+        <span
+          aria-hidden="true"
+          className="text-[23px] leading-none md:text-[27px]"
+        >
+          ✳
+        </span>
+        {t(footNote)}
+      </p>
+    </article>
+  );
 }
 
 export default function Solution() {
-  const { t } = useLanguage();
-  const stacked = useStackedLayout();
-
+  const { t, locale } = useLanguage();
+  //
   return (
     <section
       id="oplossing"
-      className="relative overflow-hidden rounded-[28px] bg-[var(--color-haiti)] fix-wide py-[50px] lg:pt-28 lg:pb-24 flex flex-col items-center gap-[18px]"
+      aria-labelledby="offer-heading"
+      className="rounded-[13px] bg-[#e4fa65] pt-14 pb-14 text-[#0a0516] md:pt-20 md:pb-16"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-40 -right-30 w-[460px] h-[460px] rounded-full opacity-15"
-        style={{ background: "var(--color-violet-58)", filter: "blur(140px)" }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-50 -left-35 w-[420px] h-[420px] rounded-full opacity-40"
-        style={{ background: "var(--color-violet-42)", filter: "blur(140px)" }}
-      />
+      <div className="fix">
+        {/* The `.eyebrow` ("01 / THE COMPLETE PICTURE") is display:none in the
+            source, so it is left out rather than rendered and hidden. */}
+        <RevealGroup className="mb-[30px] lg:mb-[44px] grid grid-cols-1 items-end gap-[10px] md:grid-cols-[2fr_1fr] md:gap-[30px] lg:grid-cols-[1.9fr_1fr] lg:gap-[55px]">
+          <RevealItem className={locale === "nl" ? NL_HEADING_COL : undefined}>
+            <h2
+              id="offer-heading"
+              className={`m-0 font-bricolage text-[clamp(35px,9.7vw,52px)] font-semibold leading-[1.07] tracking-[-0.045em] md:text-[clamp(40px,4.6vw,65px)]${locale === "nl" ? ` ${NL_HEADING_SIZE}` : ""}`}
+            >
+              {t({
+                en: "Good on the outside.",
+                nl: "Een professionele uitstraling.",
+              })}
+              <br />
+              <span>
+                {t({
+                  en: "Connected on the inside.",
+                  nl: "Alles daarachter verbonden.",
+                })}
+              </span>
+            </h2>
+          </RevealItem>
 
-      <div className="relative flex flex-col items-center gap-4">
-        <EyebrowLabel color="var(--color-violet-75)">
-          {t({ en: "The solution", nl: "De oplossing" })}
-        </EyebrowLabel>
-        <Reveal delay={0.05}>
-          <h2 className="m-0 max-w-[1200px] text-center font-poppins font-bold text-[clamp(28px,3.4vw,42px)] leading-[1.12] tracking-[-1px] text-white">
+          <RevealItem
+            as="p"
+            className="m-0 font-sans text-[16px] leading-[1.6] text-[#625a70] md:mb-[5px] md:ml-auto md:max-w-[340px]"
+          >
             {t({
-              en: "Everything comes together in Growth Rocket.",
-              nl: "Alles komt samen in Growth Rocket.",
+              en: "A professional website ",
+              nl: "Een professionele website ",
             })}
-          </h2>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p className="m-0  text-center font-poppins text-[17px] leading-[1.55] text-white/68">
+            <strong className="font-semibold text-[#0a0516]">
+              {t({ en: "and", nl: "en" })}
+            </strong>
             {t({
-              en: "From your online presence to your customers and admin — managed from a single place.",
-              nl: "Van je online aanwezigheid tot je klanten en administratie — geregeld vanuit één plek.",
+              en: " a system to run the business behind it. Here’s what comes together in your package.",
+              nl: " een systeem voor het dagelijkse werk achter je bedrijf. Dit zit er allemaal in je pakket.",
             })}
-          </p>
-        </Reveal>
+          </RevealItem>
+        </RevealGroup>
+
+        {/* Two tall cards and the badge between them — `amount: 0.1` so the
+            pair plays when its top edge is in rather than a fifth of a fold
+            that is most of a screen tall. */}
+        <RevealGroup
+          amount={0.1}
+          className="relative grid grid-cols-1 gap-0 md:grid-cols-2 md:gap-6"
+        >
+          <RevealItem className="min-w-0">
+            <OfferCard
+              id="website-heading"
+              surface="bg-[#0a0516]"
+              headerIcon={
+                <BigIcon>
+                  <rect x="2" y="4" width="20" height="16" rx="3" />
+                  <path d="M2 9h20M6 6.5h.1M9 6.5h.1M7 14h10M7 17h6" />
+                </BigIcon>
+              }
+              headerIconClass="rotate-[-7deg] bg-[#e4fa65] text-[#0a0516]"
+              titlePrefix={{ en: "Your ", nl: "Jouw " }}
+              titleHighlight={{ en: "Website", nl: "website" }}
+              titleLine2={{
+                en: "Made for your business.",
+                nl: "Gemaakt voor jouw bedrijf.",
+              }}
+              tagline={{
+                en: "We design it. We build it. We look after it.",
+                nl: "Wij ontwerpen, bouwen en onderhouden je website.",
+              }}
+              taglineClass="text-[#c9c2d4]"
+              features={WEBSITE_FEATURES}
+              featureIconClass="bg-[#ffffff0d]"
+              evenRows
+              footNote={{
+                en: "Built for you. Looked after for you.",
+                nl: "Voor jou gemaakt. Voor jou onderhouden.",
+              }}
+            />
+          </RevealItem>
+
+          {/* The `+` that joins the two cards. From 761px up it is absolutely
+              centred on the column gap in *both* axes — the source pins it near
+              the top (`top:46/51px`), which is the one place this port departs
+              from the HTML. Below 761px it folds back into the flow so it
+              straddles the two stacked cards.
+
+              It reveals with the cards rather than sitting there waiting for
+              them: a `+` floating alone on the lime is what you would see for
+              the length of the stagger otherwise. The centring translate is
+              safe on a motion element — Tailwind v4 compiles it to the
+              `translate` property, which composes with the `transform` the
+              reveal writes instead of overwriting it. */}
+          <RevealItem className="relative z-[1] mx-auto my-[-8px] w-max md:absolute md:top-1/2 md:left-1/2 md:mx-0 md:my-0 md:-translate-x-1/2 md:-translate-y-1/2">
+            <span
+              aria-hidden="true"
+              className="grid h-[74px] w-[74px] place-items-center rounded-full border-[6px] border-[#e4fa65] bg-[#0a0516] text-[#e4fa65] md:h-[68px] md:w-[68px] lg:h-[76px] lg:w-[76px]"
+            >
+              <Plus size={38} strokeWidth={2.5} />
+            </span>
+          </RevealItem>
+
+          <RevealItem className="min-w-0">
+            <OfferCard
+              id="hub-heading"
+              surface="bg-[#5b2dce]"
+              headerIcon={
+                <BigIcon>
+                  <rect x="8" y="8" width="8" height="8" rx="2" />
+                  <path d="M12 2v6M12 16v6M2 12h6M16 12h6M5 5l3 3m8 8 3 3M19 5l-3 3m-8 8-3 3" />
+                </BigIcon>
+              }
+              headerIconClass="rotate-[7deg] bg-white text-[#5b2dce]"
+              titleHighlight="Growth Rocket Hub"
+              titleLine2={{
+                en: "Your work, in one place.",
+                nl: "Al je werk op één plek.",
+              }}
+              tagline={{
+                en: "Manage customers, bookings, quotes and invoices.",
+                nl: "Beheer klanten, afspraken, offertes en facturen.",
+              }}
+              taglineClass="text-white/[0.88]"
+              features={HUB_FEATURES}
+              featureIconClass="bg-white/[0.12]"
+              footNote={{
+                en: "Your everyday work. All in one place.",
+                nl: "Je dagelijkse werk. Alles op één plek.",
+              }}
+            />
+          </RevealItem>
+        </RevealGroup>
+
+        {/* Package summary bar. Its eyebrow ("TWO PARTS. ONE COMPLETE
+            PACKAGE.") is hidden by the same global rule as the one above. */}
+        <RevealGroup className="block pt-[30px] md:flex md:items-start md:justify-between md:gap-[25px] md:pt-9 lg:items-center">
+          <RevealItem className="flex items-center gap-[13px] md:gap-5">
+            <span
+              aria-hidden="true"
+              className="flex-shrink-0 text-[39px] leading-none text-[#5b2dce] md:text-[57px]"
+            >
+              ✳
+            </span>
+            <h3 className="m-0 font-bricolage text-[27px] font-semibold leading-[1.12] tracking-[-0.035em] md:text-[26px] lg:text-[29px]">
+              {t({
+                en: "Your website + your business tools.",
+                nl: "Je website, met alles om je dagelijkse werk te regelen.",
+              })}
+            </h3>
+          </RevealItem>
+
+          <RevealItem className="mt-[25px] flex flex-wrap items-start justify-between gap-[18px] md:mt-0 md:flex-col md:flex-nowrap md:items-end md:justify-start md:gap-[14px] lg:flex-row lg:items-center lg:gap-6">
+            <p className="m-0 font-sans text-[14px] leading-[1.3] whitespace-nowrap">
+              <span className="block">{t({ en: "From ", nl: "Vanaf " })}</span>
+              <strong className="font-bricolage text-[28px] font-semibold tracking-[-0.05em] md:text-[42px]">
+                €69
+              </strong>
+              <span>{t({ en: " / month", nl: " / maand" })}</span>
+            </p>
+
+            {/* Same CTA behaviour as every other call to action on the page
+                (cf. "View full pricing" in PricingTeaser): `arrow-cta` supplies
+                the hover lift and drives ArrowIcon's two-slot swap. No colour
+                change on hover — the source's `#49217b` is dropped so this
+                reacts like the rest. */}
+            {/*  */}
+            {/* /pricing, not the old `#pricing` anchor — the fold that owned
+                that id (PricingTeaser) is no longer mounted on home2. */}
+            <ButtonF
+              href={localizedHref("/pricing", locale)}
+              variant="ink"
+              size="custom"
+              arrowSize={18}
+              className="min-h-[51px] justify-center gap-2 border border-transparent px-3 py-1 text-[12px] leading-[1.35] whitespace-nowrap md:min-h-[52px] md:gap-2 md:px-5 md:py-[14px] md:text-[15px] lg:px-[17px] lg:py-[13px]"
+            >
+              {t({ en: "Explore the package", nl: "Bekijk het pakket" })}
+            </ButtonF>
+          </RevealItem>
+        </RevealGroup>
       </div>
-
-      <SolutionReveal stacked={stacked} />
-
-      <Reveal delay={0.15} className="relative w-full max-w-[1058px] mt-4">
-        <div className="flex items-center justify-center rounded-2xl lg:rounded-full border border-white/12 bg-white/6 px-8 py-5">
-          <span className="text-center font-poppins text-[14px] lg:text-[20px] font-medium text-white">
-            {t({
-              en: "One complete package, from €69 per month.",
-              nl: "Eén compleet pakket, vanaf €69 per maand.",
-            })}
-          </span>
-        </div>
-      </Reveal>
     </section>
-  );
-}
-
-function SolutionReveal({ stacked }: { stacked: boolean }) {
-  const { t } = useLanguage();
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(wrapRef, { once: true, amount: 0.3 });
-
-  const startD1 = stacked ? { y: 24, x: 0 } : { x: "calc(50% + 9px)", y: 0 };
-  const startD2 = stacked ? { y: -24, x: 0 } : { x: "calc(-50% - 9px)", y: 0 };
-
-  return (
-    <div
-      ref={wrapRef}
-      className="relative w-full max-w-[1320px] mt-8 lg:mt-12 grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch"
-    >
-      <motion.div
-        initial={startD1}
-        animate={inView ? { x: 0, y: 0 } : startD1}
-        transition={{ duration: 1, ease: EASE }}
-        className="relative z-[2] flex flex-col items-center justify-center gap-5"
-      >
-        <PackageCard
-          badge={t({ en: "PART 1", nl: "DEEL 01" })}
-          title={t({ en: "Professional website", nl: "Professionele website" })}
-          items={WEBSITE_ITEMS}
-          gradient="linear-gradient(180deg, #181330 0%, #0d0a1d 100%)"
-        />
-        <a
-          href="#"
-          className="inline-flex items-center gap-[6px] font-poppins font-semibold text-[15px] tracking-[-0.2px] text-[var(--color-amber-500)]"
-        >
-          {t({ en: "See what's included →", nl: "See what's included →" })}
-        </a>
-      </motion.div>
-
-      {/* On mobile the badge sits in normal flow, overlapping the seam between
-          the stacked cards. From md up it becomes an absolutely centered
-          circle straddling the two side-by-side cards, as on desktop. */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-        transition={{ duration: 0.8, delay: 0.26, ease: EASE }}
-        className="relative z-[3] mx-auto my-6 sm:my-8 md:mt-0 md:mb-0 md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 w-[160px] sm:w-[220px] h-[160px] sm:h-[220px] flex items-center justify-center rounded-full md:rounded-full pointer-events-none text-center"
-        style={{
-          background: "#b3a5fa",
-          border: "8px solid #ebe3de",
-          filter: "drop-shadow(0 24px 60px rgba(91,33,182,0.45))",
-        }}
-      >
-        <span className="flex flex-col items-center gap-0.5 px-4 font-poppins leading-tight mt-5 font-semibold">
-          <span className="text-[15px] sm:text-[20px]  text-[var(--color-violet-42)]">
-            {t({ en: "Marketing website", nl: "Marketingwebsite" })}
-          </span>
-          <span className="text-[16px] sm:text-[20px]  text-[var(--color-haiti)]">
-            +
-          </span>
-          <span className="text-[15px] sm:text-[19px]  text-[var(--color-violet-42)]">
-            {t({ en: "business tools", nl: "bedrijfstools" })}
-          </span>
-          <span className="text-[14px] sm:text-[17px]  text-[var(--color-haiti)]">
-            {t({ en: "in one", nl: "in één" })}
-          </span>
-        </span>
-      </motion.div>
-
-      <motion.div
-        initial={startD2}
-        animate={inView ? { x: 0, y: 0 } : startD2}
-        transition={{ duration: 1, ease: EASE }}
-        className="relative z-[1] flex flex-col items-center justify-center gap-5"
-      >
-        <PackageCard
-          badge={t({ en: "PART 2", nl: "DEEL 02" })}
-          title="Growth Rocket Hub"
-          items={HUB_ITEMS}
-          gradient="linear-gradient(180deg, #53117d 0%, #290842 100%)"
-        />
-        <a
-          href="#"
-          className="inline-flex items-center gap-[6px] font-poppins font-semibold text-[15px] tracking-[-0.2px] text-[var(--color-amber-500)]"
-        >
-          {t({ en: "See all features →", nl: "See all features →" })}
-        </a>
-      </motion.div>
-    </div>
   );
 }

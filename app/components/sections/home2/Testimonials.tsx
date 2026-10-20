@@ -113,7 +113,7 @@ export default function Testimonials() {
           <h2 className="m-0 max-w-160 font-poppins font-bold text-[clamp(28px,3.2vw,40px)] leading-[1.12] tracking-[-1px] text-[var(--color-haiti)]">
             {withBreaks(
               t({
-                en: "What entrepreneurs say  <br/> about Growth Rocket",
+                en: "What entrepreneurs say about Growth Rocket",
                 nl: "Wat ondernemers over <br/> Growth Rocket zeggen",
               }),
             )}

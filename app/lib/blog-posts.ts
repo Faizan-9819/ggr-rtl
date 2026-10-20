@@ -89,6 +89,25 @@ export async function getAllBlogPosts(
   return entries.map(toBlogPost);
 }
 
+export type HomeBlogPosts = { en: BlogPost[]; nl: BlogPost[] };
+
+/**
+ * Every listed post in both locales, newest first, for the homepage
+ * BlogTeaser — the same set the blog listing shows. Both lists go down so the
+ * carousel follows the language switch without a refetch.
+ */
+export async function getHomeBlogPosts(): Promise<HomeBlogPosts> {
+  const newest = (posts: BlogPost[]) =>
+    [...posts].sort(
+      (a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt),
+    );
+  const [en, nl] = await Promise.all([
+    getAllBlogPosts("en"),
+    getAllBlogPosts("nl"),
+  ]);
+  return { en: newest(en), nl: newest(nl) };
+}
+
 export async function getBlogPostBySlug(
   slug: string,
   locale: "en" | "nl" = "en",

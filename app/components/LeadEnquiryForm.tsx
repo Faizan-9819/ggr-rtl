@@ -4,6 +4,7 @@ import { Check, ChevronDown, Loader2 } from "lucide-react";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { useLanguage } from "../i18n/LanguageProvider";
 import type { Translation } from "../i18n/config";
+import ButtonF from "./ui/ButtonF";
 
 type LeadEnquiryFormProps = {
   idPrefix?: string;
@@ -211,13 +212,13 @@ export default function LeadEnquiryForm({
   if (isSuccess) {
     return (
       <div className="flex flex-col items-center justify-center py-10 text-center">
-        <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-4">
-          <Check className="w-10 h-10 text-green-500" />
+        <div className="w-20 h-20 bg-[#e4fa65] rounded-full flex items-center justify-center mb-4">
+          <Check className="w-10 h-10 text-[#5b2dce]" />
         </div>
-        <p className="text-2xl font-semibold text-slate-800 mb-2">
+        <p className="font-bricolage text-2xl font-semibold tracking-[-0.03em] text-[#0a0516] mb-2">
           {t({ en: "Message Sent!", nl: "Bericht verzonden!" })}
         </p>
-        <p className="text-slate-600">
+        <p className="font-sans text-[#625a70]">
           {t({
             en: "We'll get back to you shortly.",
             nl: "We nemen zo snel mogelijk contact met je op.",
@@ -246,7 +247,7 @@ export default function LeadEnquiryForm({
         <div className="space-y-1.5">
           <label
             htmlFor={fieldId("name")}
-            className="text-[13px] font-medium text-slate-700 ml-1"
+            className="font-sans text-[13px] font-medium text-[#554c64] ml-1"
           >
             {t({ en: "Full Name", nl: "Volledige naam" })}
           </label>
@@ -257,14 +258,14 @@ export default function LeadEnquiryForm({
             type="text"
             value={formData.name}
             onChange={handleInputChange}
-            className="w-full h-fit p-2 rounded-xl border border-slate-300 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700"
+            className="w-full h-fit p-2 rounded-xl border border-[#ded8e7] focus:border-[#5b2dce] focus:ring-2 focus:ring-[#5b2dce]/20 outline-none transition-all font-sans text-[#0a0516]"
           />
         </div>
 
         <div className="space-y-1.5">
           <label
             htmlFor={fieldId("phone")}
-            className="text-[13px] font-medium text-slate-700 ml-1"
+            className="font-sans text-[13px] font-medium text-[#554c64] ml-1"
           >
             {t({ en: "Phone Number", nl: "Telefoonnummer" })}
           </label>
@@ -276,7 +277,7 @@ export default function LeadEnquiryForm({
             placeholder="+31 85 744 4176"
             value={formData.phone}
             onChange={handleInputChange}
-            className={`w-full h-fit p-2 rounded-xl border ${fieldErrors.phone ? "border-red-500" : "border-slate-300"} focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700 placeholder:text-slate-400`}
+            className={`w-full h-fit p-2 rounded-xl border ${fieldErrors.phone ? "border-red-500" : "border-[#ded8e7]"} focus:border-[#5b2dce] focus:ring-2 focus:ring-[#5b2dce]/20 outline-none transition-all font-sans text-[#0a0516] placeholder:text-[#8b8398]`}
           />
           {fieldErrors.phone && (
             <p className="text-red-500 text-[11px] font-medium ml-1">
@@ -288,7 +289,7 @@ export default function LeadEnquiryForm({
         <div className="space-y-1.5">
           <label
             htmlFor={fieldId("email")}
-            className="text-[13px] font-medium text-slate-700 ml-1"
+            className="font-sans text-[13px] font-medium text-[#554c64] ml-1"
           >
             {t({ en: "Email Address", nl: "E-mailadres" })}
           </label>
@@ -299,7 +300,7 @@ export default function LeadEnquiryForm({
             type="email"
             value={formData.email}
             onChange={handleInputChange}
-            className={`w-full h-fit p-2 rounded-xl border ${fieldErrors.email ? "border-red-500" : "border-slate-300"} focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700`}
+            className={`w-full h-fit p-2 rounded-xl border ${fieldErrors.email ? "border-red-500" : "border-[#ded8e7]"} focus:border-[#5b2dce] focus:ring-2 focus:ring-[#5b2dce]/20 outline-none transition-all font-sans text-[#0a0516]`}
           />
           {fieldErrors.email && (
             <p className="text-red-500 text-[11px] font-medium ml-1">
@@ -311,7 +312,7 @@ export default function LeadEnquiryForm({
         <div className="space-y-1.5">
           <label
             htmlFor={fieldId("businessName")}
-            className="text-[13px] font-medium text-slate-700 ml-1"
+            className="font-sans text-[13px] font-medium text-[#554c64] ml-1"
           >
             {t({ en: "Business Name", nl: "Bedrijfsnaam" })}
           </label>
@@ -322,14 +323,14 @@ export default function LeadEnquiryForm({
             type="text"
             value={formData.businessName}
             onChange={handleInputChange}
-            className="w-full h-fit p-2 rounded-xl border border-slate-300 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700"
+            className="w-full h-fit p-2 rounded-xl border border-[#ded8e7] focus:border-[#5b2dce] focus:ring-2 focus:ring-[#5b2dce]/20 outline-none transition-all font-sans text-[#0a0516]"
           />
         </div>
 
         <div className="space-y-1.5">
           <label
             htmlFor={fieldId("industry")}
-            className="text-[13px] font-medium text-slate-700 ml-1"
+            className="font-sans text-[13px] font-medium text-[#554c64] ml-1"
           >
             {t({
               en: "Type of Work / Industry",
@@ -343,7 +344,7 @@ export default function LeadEnquiryForm({
               name="industry"
               value={formData.industry}
               onChange={handleInputChange}
-              className="w-full h-[41.45px] py-1 pl-4 pr-10 rounded-xl border border-slate-300 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700 appearance-none cursor-pointer"
+              className="w-full h-[41.45px] py-1 pl-4 pr-10 rounded-xl border border-[#ded8e7] focus:border-[#5b2dce] focus:ring-2 focus:ring-[#5b2dce]/20 outline-none transition-all font-sans text-[#0a0516] appearance-none cursor-pointer"
             >
               <option value="" disabled>
                 {t({ en: "Select Industry", nl: "Kies een branche" })}
@@ -355,7 +356,7 @@ export default function LeadEnquiryForm({
               ))}
             </select>
             <ChevronDown
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8b8398] pointer-events-none"
               size={18}
             />
           </div>
@@ -364,7 +365,7 @@ export default function LeadEnquiryForm({
         <div className="space-y-1.5">
           <label
             htmlFor={fieldId("serviceArea")}
-            className="text-[13px] font-medium text-slate-700 ml-1"
+            className="font-sans text-[13px] font-medium text-[#554c64] ml-1"
           >
             {t({
               en: "Service Area / Location",
@@ -378,7 +379,7 @@ export default function LeadEnquiryForm({
             type="text"
             value={formData.serviceArea}
             onChange={handleInputChange}
-            className="w-full h-fit p-2 rounded-xl border border-slate-300 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700"
+            className="w-full h-fit p-2 rounded-xl border border-[#ded8e7] focus:border-[#5b2dce] focus:ring-2 focus:ring-[#5b2dce]/20 outline-none transition-all font-sans text-[#0a0516]"
           />
         </div>
 
@@ -386,7 +387,7 @@ export default function LeadEnquiryForm({
           <div className="space-y-1.5">
             <label
               htmlFor={fieldId("industryOther")}
-              className="text-[13px] font-medium text-slate-700 ml-1"
+              className="font-sans text-[13px] font-medium text-[#554c64] ml-1"
             >
               {t({ en: "Please specify", nl: "Specificeer" })}
             </label>
@@ -397,13 +398,13 @@ export default function LeadEnquiryForm({
               type="text"
               value={formData.industryOther}
               onChange={handleInputChange}
-              className="w-full h-fit p-2 rounded-xl border border-slate-300 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700"
+              className="w-full h-fit p-2 rounded-xl border border-[#ded8e7] focus:border-[#5b2dce] focus:ring-2 focus:ring-[#5b2dce]/20 outline-none transition-all font-sans text-[#0a0516]"
             />
           </div>
         )}
 
         <fieldset className="space-y-2 lg:space-y-0 lg:col-span-2 lg:flex lg:gap-5 lg:my-1 lg:items-center pt-1">
-          <legend className="text-[13px] font-medium text-slate-700 ml-1 mb-0">
+          <legend className="font-sans text-[13px] font-medium text-[#554c64] ml-1 mb-0">
             {t({
               en: "Do you currently have a website?",
               nl: "Heb je op dit moment een website?",
@@ -430,15 +431,15 @@ export default function LeadEnquiryForm({
                   <div
                     className={`w-5 h-5 rounded-full border-2 transition-all ${
                       formData.hasWebsite === opt.value
-                        ? "border-[var(--color-violet-42)] bg-[var(--color-violet-42)]"
-                        : "border-slate-300 group-hover:border-slate-300"
+                        ? "border-[#5b2dce] bg-[#5b2dce]"
+                        : "border-[#ded8e7] group-hover:border-[#b9a6f0]"
                     }`}
                   />
                   {formData.hasWebsite === opt.value && (
                     <div className="absolute w-2 h-2 rounded-full bg-white" />
                   )}
                 </div>
-                <span className="text-slate-600 font-inter text-sm">
+                <span className="font-sans text-sm text-[#625a70]">
                   {t(opt.label)}
                 </span>
               </label>
@@ -450,7 +451,7 @@ export default function LeadEnquiryForm({
           <div className="space-y-1.5">
             <label
               htmlFor={fieldId("websiteUrl")}
-              className="text-[13px] font-medium text-slate-700 ml-1"
+              className="font-sans text-[13px] font-medium text-[#554c64] ml-1"
             >
               {t({ en: "Website URL", nl: "Website-URL" })}
             </label>
@@ -461,7 +462,7 @@ export default function LeadEnquiryForm({
               type="text"
               value={formData.websiteUrl}
               onChange={handleInputChange}
-              className={`w-full h-fit p-2 rounded-xl border ${fieldErrors.websiteUrl ? "border-red-500" : "border-slate-300"} focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-slate-700`}
+              className={`w-full h-fit p-2 rounded-xl border ${fieldErrors.websiteUrl ? "border-red-500" : "border-[#ded8e7]"} focus:border-[#5b2dce] focus:ring-2 focus:ring-[#5b2dce]/20 outline-none transition-all font-sans text-[#0a0516]`}
             />
             {fieldErrors.websiteUrl && (
               <p className="text-red-500 text-[11px] font-medium ml-1">
@@ -474,7 +475,7 @@ export default function LeadEnquiryForm({
         <div className="space-y-1.5 lg:col-span-2">
           <label
             htmlFor={fieldId("message")}
-            className="text-[13px] font-medium text-slate-700 ml-1"
+            className="font-sans text-[13px] font-medium text-[#554c64] ml-1"
           >
             {t({
               en: "Message (Optional)",
@@ -487,17 +488,25 @@ export default function LeadEnquiryForm({
             rows={3}
             value={formData.message}
             onChange={handleInputChange}
-            className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-sm text-slate-700 resize-none"
+            className="w-full px-4 py-3 rounded-xl border border-[#ded8e7] focus:border-[#5b2dce] focus:ring-2 focus:ring-[#5b2dce]/20 outline-none transition-all font-sans text-sm text-[#0a0516] resize-none"
           />
         </div>
       </div>
 
       {error && <p className="text-red-500 text-[13px] font-medium">{error}</p>}
 
-      <button
+      {/* The navbar's "Start with Growth Rocket" pill: violet, fully rounded,
+          lime on hover, with its arrow. Taller here as the form's one action.
+          label={false}: the spinner and its text are two flex items. */}
+      <ButtonF
+        variant="violet"
+        size="custom"
         disabled={isSubmitting}
         type="submit"
-        className="btn btn--primary btn--md btn--full mt-4 flex items-center justify-center gap-2 shadow-lg shadow-[var(--color-violet-42)]/20 h-[52px] disabled:opacity-60 disabled:cursor-not-allowed"
+        fullWidth
+        arrow={isSubmitting ? false : "up-right"}
+        label={false}
+        className="mt-4 flex h-[52px] justify-center gap-[9px] px-[18px] text-[15px] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[#5b2dce] disabled:hover:text-white"
       >
         {isSubmitting ? (
           <>
@@ -511,7 +520,7 @@ export default function LeadEnquiryForm({
             )}
           </span>
         )}
-      </button>
+      </ButtonF>
     </form>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import Button from "@/app/components/ui/Button";
+import ButtonF from "@/app/components/ui/ButtonF";
 
 export default function HeroSection() {
   return (
@@ -23,9 +23,9 @@ export default function HeroSection() {
           toch weinig aanvragen opleveren.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-4">
-          <Button href="#decision" variant="primary" size="lg" arrow="up-right">
+          <ButtonF href="#decision" variant="primary" size="lg" arrow="up-right">
             Bekijk de 7 elementen
-          </Button>
+          </ButtonF>
           <a
             href="#comparison"
             className="border-b-[1.5px] border-[#C5B7FB] pb-0.5 font-poppins text-[15px] font-semibold text-[#1F2937]"

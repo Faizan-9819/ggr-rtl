@@ -223,7 +223,7 @@ export function WhatEachIsSection() {
             boekings- en afsprakensysteem, en de Growth Rocket Hub met
             contactbeheer — plus hosting, SSL-beveiliging, back-ups en updates,
             zoals{" "}
-            <InlineLink href="/elektricien-website/">
+            <InlineLink href="/nl/website-voor-elektriciens">
               websitepakketten voor elektriciens
             </InlineLink>{" "}
             van Growth Rocket.
@@ -573,11 +573,8 @@ const EDGE_CASES = [
       <>
         Dan werken beide opties. De winst zit in het bezitten van je eigen
         aanvraagbron, niet in het specifieke platform. Wie zijn afhankelijkheid
-        van marktplaatsen afweegt, leest ook vaak over{" "}
-        <InlineLink href="/blog/werkspot-alternatieven-elektriciens/">
-          alternatieven voor Werkspot
-        </InlineLink>
-        .
+        van marktplaatsen afweegt, leest ook vaak over alternatieven voor
+        Werkspot.
       </>
     ),
   },

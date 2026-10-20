@@ -73,7 +73,7 @@ export default function ComparisonSection() {
       </div>
 
       {/* Desktop table */}
-      <div className="mt-5 hidden overflow-hidden rounded-[18px] border border-[#E6E8EF] sm:block">
+      <div className="mt-5 hidden overflow-x-auto rounded-[18px] border border-[#E6E8EF] sm:block">
         <table className="w-full border-collapse">
           <caption className="sr-only">Vergelijking van WordPress en een website-abonnement op elf onderdelen</caption>
           <thead>

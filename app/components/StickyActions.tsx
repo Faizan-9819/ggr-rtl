@@ -47,41 +47,52 @@ export default function StickyActions() {
     };
   }, []);
 
+  /* The bars sit above the form modals (z-1000 against their 101), so while a
+     form is open they would cover its bottom edge — on a short phone, the
+     form's own Back / Continue buttons. They also only open forms, so they
+     step aside until it closes. */
+  const anyFormOpen = isBookingOpen || isLeadOpen || isPartnerOpen;
+
   return (
     <>
-      {/* Desktop Sticky Buttons */}
+      {/* Desktop Sticky Buttons — in the home2 palette rather than the old
+          magenta gradient: "Book an Appointment" violet #5b2dce on white,
+          "Start Now" deep #0a0516 with lime #e4fa65 text. Colours hold on
+          hover; the only hover is the slight grow. */}
+      {!anyFormOpen && (
       <div className="gr-sticky-actions hidden lg:flex flex-col gap-6 fixed right-0 top-1/2 -translate-y-1/2 z-[1000]">
         <button
           onClick={openBooking}
-          className="text-[#fff] cursor-pointer rounded-r-[10px] px-[12px] py-[10px] shadow-lg -rotate-180 [writing-mode:vertical-rl] font-poppins font-medium text-[15px] tracking-wide transition-all hover:scale-105 "
-          style={{ background: "var(--grad-brand)" }}
+          className="cursor-pointer rounded-r-[10px] bg-[#5b2dce] px-[12px] py-[10px] font-sans text-[15px] font-semibold tracking-wide text-white shadow-lg transition-all -rotate-180 [writing-mode:vertical-rl] hover:scale-105"
         >
           {t({ en: "Book an Appointment", nl: "Maak een afspraak" })}
         </button>
         <button
           onClick={openLead}
-          className="text-[#fff] cursor-pointer rounded-r-[10px] px-[12px] py-[10px] shadow-lg -rotate-180 [writing-mode:vertical-rl] font-poppins font-medium text-[15px] tracking-wide transition-all  hover:scale-105 bg-[#170B33]"
+          className="cursor-pointer rounded-r-[10px] bg-[#0a0516] px-[12px] py-[10px] font-sans text-[15px] font-semibold tracking-wide text-[#e4fa65] shadow-lg transition-all -rotate-180 [writing-mode:vertical-rl] hover:scale-105"
         >
           {t({ en: "Start Now", nl: "Start nu" })}
         </button>
       </div>
+      )}
 
-      {/* Mobile Bottom Bar */}
+      {/* Mobile Bottom Bar — same pairing as the desktop tabs. */}
+      {!anyFormOpen && (
       <div className="gr-sticky-actions lg:hidden fixed bottom-0 left-0 right-0 z-[1000] flex bg-white/80 backdrop-blur-md shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
         <button
           onClick={openBooking}
-          className="flex-1 h-[52px] flex items-center justify-center text-white font-poppins font-semibold text-[15px] shadow-lg shadow-[var(--color-violet-42)]/20"
-          style={{ background: "var(--grad-brand)" }}
+          className="flex h-[52px] flex-1 items-center justify-center bg-[#5b2dce] font-sans text-[15px] font-semibold text-white"
         >
           {t({ en: "Book an Appointment", nl: "Maak een afspraak" })}
         </button>
         <button
           onClick={openLead}
-          className="flex-1 h-[52px] flex items-center justify-center text-white font-poppins font-semibold text-[15px] bg-[#0A0516] shadow-lg"
+          className="flex h-[52px] flex-1 items-center justify-center bg-[#0a0516] font-sans text-[15px] font-semibold text-[#e4fa65]"
         >
           {t({ en: "Start Now", nl: "Start nu" })}
         </button>
       </div>
+      )}
 
       <BookingForm
         isOpen={isBookingOpen}

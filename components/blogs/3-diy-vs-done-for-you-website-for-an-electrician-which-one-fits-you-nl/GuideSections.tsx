@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment } from "react";
-import Button from "@/app/components/ui/Button";
+import ButtonF from "@/app/components/ui/ButtonF";
 
 function CheckIcon({ size = 18 }: { size?: number }) {
   return (
@@ -525,14 +525,14 @@ export function CtaSection() {
           ))}
         </div>
         <div className="mt-9">
-          <Button
+          <ButtonF
             onClick={openLeadForm}
             variant="primary"
             arrow="up-right"
             size="lg"
           >
             Bekijk hoe het werkt
-          </Button>
+          </ButtonF>
         </div>
       </div>
     </section>

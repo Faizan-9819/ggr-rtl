@@ -1,22 +1,26 @@
 import type { Metadata } from "next";
+import { socialMeta } from "../lib/seo";
+import HomeShell from "@/app/components/sections/home2/HomeShell";
 import PartnersHero from "@/components/partners/hero";
 import Opportunity from "@/components/partners/opportunity";
 import PartnerTypes from "@/components/partners/partner-types";
-import Product from "@/components/partners/product";
+import Solution from "@/app/components/sections/home2/Solution";
 import Process from "@/components/partners/process";
 import Commission from "@/components/partners/commission";
 import WhyWorks from "@/components/partners/why-works";
 import WhyPartners from "@/components/partners/why-partners";
 import BiggerVision from "@/components/partners/bigger-vision";
 import PartnersFAQ from "@/components/partners/faq";
-import PartnersCTA from "@/components/partners/cta";
 import PartnerInterest from "@/components/partners/partner-interest";
-import Hub from "@/components/partners/hub";
+
+const TITLE = "Become a Growth Rocket Partner | Partner Network";
+const DESCRIPTION =
+  "Help small businesses with Growth Rocket. Earn a €200 one-time commission for each successful referral when their website goes live.";
 
 export const metadata: Metadata = {
-  title: "Partner Network | Growth Rocket",
-  description:
-    "Join the Growth Rocket Partner Network. Refer small businesses, earn recurring commissions, and help them grow online.",
+  title: TITLE,
+  description: DESCRIPTION,
+  ...socialMeta(TITLE, DESCRIPTION, "/partner-network"),
   alternates: {
     canonical: "https://www.getgrowthrocket.com/partner-network",
     languages: {
@@ -28,20 +32,23 @@ export const metadata: Metadata = {
 
 export default function PartnersPage() {
   return (
-    <main>
-      <PartnersHero />
-      <Opportunity />
-      <Product />
-      <Hub />
-      <WhyWorks />
-      <PartnerTypes />
-      <Process />
-      <Commission />
-      <WhyPartners />
-      <BiggerVision />
-      <PartnersFAQ />
-      <PartnersCTA />
-      <PartnerInterest />
+    // HomeShell gives the page home2's bento macro-layout (rounded folds on
+    // white, uniform gap, navbar clearance); `.partner-theme` repoints the old
+    // brand tokens at the home2 palette for the mockups and the shared form.
+    <main className="partner-theme relative min-h-screen">
+      <HomeShell>
+        <PartnersHero />
+        <Opportunity />
+        <Solution />
+        <WhyWorks />
+        <PartnerTypes />
+        <Process />
+        <Commission />
+        <WhyPartners />
+        <BiggerVision />
+        <PartnersFAQ />
+        <PartnerInterest />
+      </HomeShell>
     </main>
   );
 }

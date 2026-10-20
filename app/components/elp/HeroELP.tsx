@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Button from "../ui/Button";
+import ButtonF from "../ui/ButtonF";
 
 function Check({ text }: { text: string }) {
   return (
@@ -58,21 +58,21 @@ export default function HeroELP({
             </p>
 
             <div className="mt-[18px] flex w-full max-w-[340px] flex-col gap-[12px] sm:max-w-none sm:flex-row sm:flex-wrap">
-              <Button
+              <ButtonF
                 onClick={onStartClick}
                 arrow="up-right"
                 className="w-full sm:w-auto"
               >
                 Request a quote
-              </Button>
-              <Button
+              </ButtonF>
+              <ButtonF
                 onClick={onBookClick}
                 variant="secondary"
                 arrow="right"
                 className="w-full sm:w-auto"
               >
                 Book an Appointment
-              </Button>
+              </ButtonF>
             </div>
 
             <ul className="mt-[18px] flex flex-wrap items-center gap-x-[20px] gap-y-[10px]">

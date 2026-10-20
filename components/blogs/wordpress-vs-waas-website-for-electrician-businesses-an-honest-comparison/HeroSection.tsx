@@ -1,4 +1,4 @@
-import Button from "@/app/components/ui/Button";
+import ButtonF from "@/app/components/ui/ButtonF";
 
 export default function HeroSection() {
   return (
@@ -28,12 +28,12 @@ export default function HeroSection() {
           on who you are.
         </p>
         <div className="mt-[30px] flex flex-wrap gap-3.5">
-          <Button href="#decision" variant="primary" size="lg" arrow="up-right">
+          <ButtonF href="#decision" variant="primary" size="lg" arrow="up-right">
             Take the decision test
-          </Button>
-          <Button href="#side-by-side" variant="secondary" size="lg">
+          </ButtonF>
+          <ButtonF href="#side-by-side" variant="secondary" size="lg" arrow={false}>
             See the comparison
-          </Button>
+          </ButtonF>
         </div>
       </div>
 

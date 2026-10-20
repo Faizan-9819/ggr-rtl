@@ -1,6 +1,6 @@
 "use client";
 
-import Button from "@/app/components/ui/Button";
+import ButtonF from "@/app/components/ui/ButtonF";
 import BlogCtaSection from "@/components/blogs/shared/BlogCtaSection";
 
 const FEATURES = [
@@ -29,9 +29,9 @@ export default function FinalCtaSection() {
       ctaLabel="Start your 7-day intake"
     >
       <div className="mt-4.5">
-        <Button onClick={openLeadForm} variant="secondary" arrow="up-right" size="lg">
+        <ButtonF onClick={openLeadForm} variant="secondary" arrow="up-right" size="lg">
           Check out our professional electrician website designs
-        </Button>
+        </ButtonF>
       </div>
     </BlogCtaSection>
   );

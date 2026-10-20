@@ -1,6 +1,6 @@
 "use client";
 
-import Button from "@/app/components/ui/Button";
+import ButtonF from "@/app/components/ui/ButtonF";
 
 export default function HeroSection() {
   return (
@@ -31,9 +31,9 @@ export default function HeroSection() {
             past.
           </p>
           <div className="mt-[30px] flex flex-wrap items-center gap-3.5">
-            <Button href="#test" variant="primary" arrow="up-right" size="lg">
+            <ButtonF href="#test" variant="primary" arrow="up-right" size="lg">
               Take the 10-minute audit
-            </Button>
+            </ButtonF>
             <a
               href="#eisen"
               className="inline-flex min-h-[52px] items-center rounded-[11px] border border-[#E6E8EF] bg-white px-6 font-poppins text-base font-semibold text-[#1F2937] transition-colors hover:border-[#C5B7FB]"

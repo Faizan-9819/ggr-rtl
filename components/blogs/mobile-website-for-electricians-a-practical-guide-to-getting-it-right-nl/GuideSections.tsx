@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import Button from "@/app/components/ui/Button";
+import ButtonF from "@/app/components/ui/ButtonF";
 import MoreLinksAccordion from "@/components/blogs/shared/MoreLinksAccordion";
 import AuditTool from "./AuditTool";
 import InlineLink from "./InlineLink";
@@ -1032,14 +1032,14 @@ export function LayersSection() {
         <p className="m-0 max-w-[520px] text-pretty font-poppins text-base font-medium text-[#3B2E63]">
           Benieuwd hoe die drie lagen er samen uitzien?
         </p>
-        <Button
+        <ButtonF
           onClick={openLeadForm}
           variant="primary"
           arrow="right"
           className="flex-none"
         >
           Bekijk hoe het werkt
-        </Button>
+        </ButtonF>
       </div>
     </section>
   );
@@ -1114,14 +1114,14 @@ export function FinalCtaSection() {
             website, het aanvraag- en boekingssysteem en de Growth Rocket Hub —
             als één beheerd geheel.
           </p>
-          <Button
+          <ButtonF
             onClick={openLeadForm}
             variant="primary"
             arrow="right"
             size="lg"
           >
             Bekijk hoe het werkt
-          </Button>
+          </ButtonF>
         </div>
       </div>
     </section>

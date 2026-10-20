@@ -4,7 +4,7 @@ import { motion, useSpring, useTransform, useMotionValue } from "framer-motion";
 import { useEffect } from "react";
 import Reveal from "../Reveal";
 import Parallax from "../Parallax";
-import Button from "../ui/Button";
+import ButtonF from "../ui/ButtonF";
 import { useLanguage } from "../../i18n/LanguageProvider";
 
 function Check() {
@@ -109,7 +109,7 @@ export default function Hero({
         }}
       />
 
-      <div className="md:max-w-[1400px] md:mx-auto fix border-x-2 border-[rgba(148,163,184,.2)] relative lg:pt-[60px] pt-[60px]">
+      <div className="md:max-w-[1400px] md:mx-auto fix border-x-2 border-[rgba(148,163,184,.2)] relative lg:pt-[120px] pt-[60px]">
         {/* Calendar widget — inline to receive mouse values */}
         <motion.div
           initial={{ opacity: 0, x: 20 }}
@@ -191,7 +191,7 @@ export default function Hero({
         <Reveal delay={0.15}>
           <Parallax offset={10}>
             <div className="mx-auto mt-[18px] flex w-full max-w-[340px] flex-col justify-center gap-[12px] sm:max-w-none sm:flex-row sm:flex-wrap">
-              <Button
+              <ButtonF
                 onClick={onStartClick}
                 arrow="up-right"
                 className="w-full sm:w-auto"
@@ -200,15 +200,15 @@ export default function Hero({
                   en: "Start now — it's simple",
                   nl: "Begin nu — zo simpel is het",
                 })}
-              </Button>
-              <Button
+              </ButtonF>
+              <ButtonF
                 href="#features"
                 variant="secondary"
                 arrow="right"
                 className="w-full sm:w-auto"
               >
                 {t({ en: "See how it works", nl: "Bekijk hoe het werkt" })}
-              </Button>
+              </ButtonF>
             </div>
           </Parallax>
         </Reveal>
@@ -231,7 +231,7 @@ export default function Hero({
               </li>
             ))}
           </ul>
-        </Reveal> 
+        </Reveal>
 
         <div className="mt-[36px]">
           {/* <Parallax offset={30}> */}

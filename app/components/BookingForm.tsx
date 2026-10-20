@@ -2,7 +2,7 @@
 import { useLanguage } from "../i18n/LanguageProvider";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Button from "./ui/Button";
+import ButtonF from "./ui/ButtonF";
 import { lenisStop, lenisStart } from "./LenisProvider";
 import { fireLeadConversion } from "./Analytics";
 
@@ -59,6 +59,16 @@ const API_ORIGIN = "https://api.getgrowthrocket.com";
 const TENANT_SLUG = "growth-rocket";
 const SITE_SLUG = "growth-rocket";
 const API_BASE = `${API_ORIGIN}/api/v1/public/tenants/${TENANT_SLUG}/sites/${SITE_SLUG}`;
+
+/* Button geometry for the form's actions, on top of ButtonF's pills. Primary
+   (`variant="violet"`) is the navbar's "Start with Growth Rocket" pill —
+   violet, fully rounded, lime on hover. Back (`variant="pill"`) shares the
+   shape and palette but is outlined, so it reads as the lesser action beside
+   Continue. A disabled pill holds its colours instead of turning lime. */
+const BTN_BASE =
+  "h-[46px] [@media(max-height:700px)]:h-[42px] justify-center gap-[9px] px-[20px] text-[14px] whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-50";
+const PRIMARY_BTN = `${BTN_BASE} disabled:hover:bg-[#5b2dce] disabled:hover:text-white`;
+const SECONDARY_BTN = `${BTN_BASE} border border-[#5b2dce] bg-white text-[#5b2dce] hover:border-[#e4fa65] hover:bg-[#e4fa65] hover:text-[#0a0516] disabled:hover:border-[#5b2dce] disabled:hover:bg-white disabled:hover:text-[#5b2dce]`;
 
 function toLocalDateKey(d: Date): string {
   const y = d.getFullYear();
@@ -264,9 +274,9 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
   useEffect(() => {
     if (isOpen) {
       lenisStop();
-      document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden"; // <html>, not <body>: see globals.css
       return () => {
-        document.body.style.overflow = "";
+        document.documentElement.style.overflow = "";
         lenisStart();
       };
     }
@@ -464,7 +474,7 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 z-[100] bg-[var(--color-haiti)]/50 backdrop-blur-sm"
+            className="fixed inset-0 z-[100] bg-[#0a0516]/50 backdrop-blur-sm"
           />
 
           <div className="fixed inset-0 z-[101] flex items-center justify-center p-3 lg:p-6 pointer-events-none">
@@ -473,7 +483,20 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 24 }}
               transition={{ type: "spring", duration: 0.55, bounce: 0.28 }}
-              className="relative w-full max-w-[600px] bg-white rounded-3xl shadow-2xl pointer-events-auto overflow-hidden flex flex-col max-h-[calc(100vh-24px)]"
+              /* Width drives the calendar's height (its day cells keep a
+                 fixed aspect ratio from lg up), so the width is what keeps
+                 the step buttons on screen — there is no scroll fallback.
+                 Below 1440px (90rem — rem so it sorts after `lg`) the form
+                 is 460px; on any window it is also capped at 2.2 × the
+                 viewport height − 1000px (floored at 360px), which shrinks
+                 it further on shorter windows instead of pushing Back /
+                 Continue out of view. Measured at full spacing: the date
+                 step needs ≈ 476px + 0.454 × (width − 122px) of height, and
+                 the modal gets 100vh − 24px. On windows ≤ 700px tall the
+                 `[@media(max-height:700px)]:` classes below also tighten the
+                 spacing, saving ≈ 88px, so the cap there relaxes to 2.2 × vh
+                 − 830px (still at most 460px). */
+              className="@container relative w-full max-w-[600px] lg:max-w-[min(460px,max(360px,calc(220vh_-_1000px)))] min-[90rem]:max-w-[min(600px,max(360px,calc(220vh_-_1000px)))] lg:[@media(max-height:700px)]:max-w-[min(460px,max(360px,calc(220vh_-_830px)))] bg-white rounded-3xl shadow-2xl pointer-events-auto overflow-hidden flex flex-col max-h-[calc(100vh-24px)]"
               role="dialog"
               aria-modal="true"
               aria-label={t({
@@ -481,30 +504,13 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
                 nl: "Maak een afspraak",
               })}
             >
-              {/* Header */}
-              <div
-                className="relative shrink-0 px-6 lg:px-8 pt-5 pb-5 text-white overflow-hidden"
-                style={{ background: "var(--grad-brand)" }}
-              >
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute -top-24 -right-16 w-[320px] h-[320px] rounded-full opacity-30"
-                  style={{
-                    background:
-                      "radial-gradient(50% 50% at 50% 50%, rgba(254,229,102,0.55) 0%, rgba(254,229,102,0) 70%)",
-                  }}
-                />
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute -bottom-20 -left-10 w-[260px] h-[260px] rounded-full opacity-30"
-                  style={{
-                    background:
-                      "radial-gradient(50% 50% at 50% 50%, rgba(192,132,252,0.6) 0%, rgba(192,132,252,0) 70%)",
-                  }}
-                />
+              {/* Header — the same flat site-violet band as the lead form
+                  (#5b2dce, the navbar CTA's fill), Bricolage title, lime
+                  progress. The body below stays white. */}
+              <div className="relative shrink-0 px-6 lg:px-8 pt-5 pb-5 [@media(max-height:700px)]:pt-4 [@media(max-height:700px)]:pb-4 text-white overflow-hidden bg-[#5b2dce]">
                 <div className="relative flex items-start justify-between gap-4">
-                  <div>
-                    <p className="font-poppins text-[11px] uppercase tracking-[2px] text-white/70">
+                  <div className="min-w-0">
+                    <p className="font-sans font-semibold text-[11px] uppercase tracking-[2px] text-white/70">
                       {step === "success"
                         ? t({ en: "All done", nl: "Klaar" })
                         : t({
@@ -512,7 +518,12 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
                             nl: "Maak een afspraak",
                           })}
                     </p>
-                    <h2 className="font-poppins font-semibold text-[clamp(20px,3.8vw,24px)] leading-[1.15] mt-1">
+                    {/* One line on every step, so the header — and with it the form —
+                        is the same height throughout. 28px in the 460/600px
+                        form; 22px once it is narrower than 420px (short
+                        windows, phones), where "Choose a date & time" would
+                        otherwise wrap. */}
+                    <h2 className="m-0 whitespace-nowrap font-bricolage font-semibold text-[28px] @max-[420px]:text-[22px] leading-[1.15] tracking-[-0.03em] mt-1">
                       {step === "service" &&
                         t({ en: "Pick a service", nl: "Kies een dienst" })}
                       {step === "slot" &&
@@ -550,13 +561,13 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
                 </div>
 
                 {step !== "success" && (
-                  <div className="relative mt-4 flex items-center gap-2">
+                  <div className="relative mt-4 [@media(max-height:700px)]:mt-3 flex items-center gap-2">
                     {[1, 2, 3].map((n) => {
                       const active = stepNumber[step] >= n;
                       return (
                         <div
                           key={n}
-                          className="flex-1 h-[5px] rounded-full overflow-hidden bg-white/15"
+                          className="flex-1 h-[5px] rounded-full overflow-hidden bg-white/20"
                         >
                           <motion.div
                             initial={false}
@@ -565,7 +576,7 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
                               duration: 0.45,
                               ease: [0.22, 1, 0.36, 1],
                             }}
-                            className="h-full bg-white"
+                            className="h-full bg-[#e4fa65]"
                           />
                         </div>
                       );
@@ -574,8 +585,20 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
                 )}
               </div>
 
-              {/* Body — fixed min-height so every step lines up */}
-              <div className="relative px-6 lg:px-8 py-6 min-h-[480px] flex flex-col">
+              {/* Body — every step is the same height. The date & time step is
+                  the tallest, so an invisible copy of it (StepSizer) shares one
+                  grid cell with the live step and sets the cell's height; each
+                  step then fills that height with its buttons pinned to the
+                  bottom. The copy tracks the real step exactly — same width,
+                  same calendar aspect ratio, same short-window spacing — so the
+                  form never grows or shrinks between steps, nor in the gap
+                  while one step slides out and the next slides in. */}
+              {/* minmax(0,1fr): the one column is the body's width, not its
+                  content's — the time-slot row and the aspect-ratio day cells
+                  would otherwise widen an `auto` track past the dialog. */}
+              <div className="relative grid grid-cols-[minmax(0,1fr)] px-6 lg:px-8 py-6 [@media(max-height:700px)]:py-4">
+                <StepSizer dateRange={dateRange} />
+                <div className="col-start-1 row-start-1 flex flex-col">
                 <AnimatePresence mode="wait" custom={direction}>
                   {step === "service" && (
                     <Slide key="service" direction={direction}>
@@ -646,6 +669,7 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
                     </Slide>
                   )}
                 </AnimatePresence>
+                </div>
               </div>
             </motion.div>
           </div>
@@ -653,6 +677,47 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
         </>
       )}
     </AnimatePresence>
+  );
+}
+
+/* The sizer's date step is drawn in its tallest state: a date picked, and that
+   date's only slot unavailable. That shows the "All slots are booked…" notice,
+   the longest of the step's messages (it wraps to two lines on a phone), which
+   is taller than the row of time pills. Sized to that, the real date step
+   can't outgrow the form whichever day the visitor picks. */
+const SIZER_NO_DATES = new Set<string>();
+const SIZER_SLOTS: Slot[] = [
+  {
+    startsAt: "2000-01-01T09:00:00Z",
+    endsAt: "2000-01-01T09:30:00Z",
+    isAvailable: false,
+  },
+];
+const SIZER_NO_SLOTS: Slot[] = [];
+const noop = () => {};
+
+function StepSizer({ dateRange }: { dateRange: string[] }) {
+  return (
+    <div
+      aria-hidden
+      inert
+      className="invisible pointer-events-none col-start-1 row-start-1 flex flex-col"
+    >
+      <SlotStep
+        loading={false}
+        error={null}
+        dateRange={dateRange}
+        availableDateSet={SIZER_NO_DATES}
+        selectedDate={dateRange[0] ?? null}
+        onSelectDate={noop}
+        slots={SIZER_SLOTS}
+        availableSlots={SIZER_NO_SLOTS}
+        selectedSlot={null}
+        onSelectSlot={noop}
+        onBack={noop}
+        onContinue={noop}
+      />
+    </div>
   );
 }
 
@@ -712,7 +777,7 @@ function ServiceStep({
 
       {!loading && !error && (
         <>
-          <p className="font-inter text-[13px] text-[var(--color-dolphin)] -mt-1">
+          <p className="font-sans text-[13px] text-[#625a70] -mt-1">
             {t({
               en: "Choose what you'd like to book.",
               nl: "Kies welke dienst je wilt boeken.",
@@ -721,7 +786,7 @@ function ServiceStep({
 
           <div className="services-list grid grid-cols-1 gap-2.5 overflow-y-auto max-h-[340px] -mx-1 px-1 pb-1" data-lenis-prevent>
             {services.length === 0 && (
-              <div className="rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-[13px] text-slate-600">
+              <div className="rounded-xl border border-[#ded8e7] bg-[#faf8ff] px-4 py-3 text-[13px] text-[#554c64]">
                 {t({
                   en: "No services are available right now.",
                   nl: "Er zijn op dit moment geen diensten beschikbaar.",
@@ -741,21 +806,21 @@ function ServiceStep({
                   className={
                     "group relative text-left rounded-xl border px-4 py-3.5 transition-all cursor-pointer " +
                     (active
-                      ? "border-[var(--color-violet-42)] bg-[var(--color-violet-98)] shadow-[0_8px_24px_-12px_rgba(91,33,182,0.35)]"
-                      : "border-slate-300 hover:border-[var(--color-violet-76)] hover:bg-[var(--color-violet-98)]/40")
+                      ? "border-[#5b2dce] bg-[#f5f3ff] shadow-[0_8px_24px_-12px_rgba(91,45,206,0.35)]"
+                      : "border-[#ded8e7] hover:border-[#b9a6f0] hover:bg-[#f5f3ff]/40")
                   }
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <div className="font-poppins font-semibold text-[15px] text-[var(--color-haiti)]">
+                      <div className="font-bricolage font-semibold text-[16px] tracking-[-0.02em] text-[#0a0516]">
                         {s.name}
                       </div>
                       {s.description && (
-                        <div className="mt-0.5 font-inter text-[12.5px] leading-[1.45] text-[var(--color-dolphin)] line-clamp-2">
+                        <div className="mt-0.5 font-sans text-[12.5px] leading-[1.45] text-[#625a70] line-clamp-2">
                           {s.description}
                         </div>
                       )}
-                      <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-inter text-[12px] text-[var(--color-slate-500)]">
+                      <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[12px] text-[#8b8398]">
                         <span className="inline-flex items-center gap-1">
                           <svg
                             width="13"
@@ -773,7 +838,7 @@ function ServiceStep({
                           {s.durationMinutes} {t({ en: "min", nl: "min" })}
                         </span>
                         {price && (
-                          <span className="inline-flex items-center gap-1 text-[var(--color-violet-42)] font-medium">
+                          <span className="inline-flex items-center gap-1 text-[#5b2dce] font-medium">
                             {price}
                           </span>
                         )}
@@ -783,8 +848,8 @@ function ServiceStep({
                       className={
                         "shrink-0 mt-0.5 inline-flex size-[20px] items-center justify-center rounded-full border-2 transition-colors " +
                         (active
-                          ? "border-[var(--color-violet-42)] bg-[var(--color-violet-42)]"
-                          : "border-slate-300 bg-white")
+                          ? "border-[#5b2dce] bg-[#5b2dce]"
+                          : "border-[#ded8e7] bg-white")
                       }
                     >
                       {active && (
@@ -812,14 +877,16 @@ function ServiceStep({
           </div>
 
           <div className="flex items-center justify-end gap-3 pt-2 mt-auto">
-            <Button
+            <ButtonF
+              variant="violet"
+              size="custom"
               onClick={onContinue}
               disabled={!canContinue}
               arrow="right"
-              className="cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0"
+              className={PRIMARY_BTN}
             >
               {t({ en: "Continue", nl: "Verder" })}
-            </Button>
+            </ButtonF>
           </div>
         </>
       )}
@@ -876,11 +943,11 @@ function SlotStep({
   }, [selectedSlot]);
 
   return (
-    <div className="flex flex-col gap-5 flex-1">
+    <div className="flex flex-col gap-5 [@media(max-height:700px)]:gap-3 flex-1">
       {loading && (
         <div className="flex flex-col items-center justify-center gap-3 py-10 flex-1">
           <Spinner />
-          <p className="font-inter text-[13px] text-[var(--color-dolphin)]">
+          <p className="font-sans text-[13px] text-[#625a70]">
             {t({
               en: "Finding available times…",
               nl: "Beschikbare tijden worden gezocht…",
@@ -906,25 +973,25 @@ function SlotStep({
 
           <div>
             {selectedDate && (
-              <p className="mb-1 font-inter font-semibold text-[13px] text-[var(--color-haiti)]">
+              <p className="mb-1 font-sans font-semibold text-[13px] text-[#0a0516] [@media(max-height:700px)]:hidden">
                 {dateFromKey(selectedDate).toLocaleDateString(
                   locale === "nl" ? "nl-NL" : "en-US",
                   { month: "long", year: "numeric" },
                 )}
               </p>
             )}
-            <p className="mb-2 font-inter text-[11.5px] uppercase tracking-[1.4px] text-[var(--color-slate-500)] font-semibold">
+            <p className="mb-2 font-sans text-[11.5px] uppercase tracking-[1.4px] text-[#8b8398] font-semibold">
               {t({ en: "Available times", nl: "Beschikbare tijden" })}{" "}
               {selectedDate && (
-                <span className="text-[var(--color-haiti)] normal-case tracking-normal font-medium">
+                <span className="text-[#0a0516] normal-case tracking-normal font-medium">
                   · {formatDateShort(selectedDate)}
                 </span>
               )}
             </p>
 
             {!selectedDate ? (
-              <div className="rounded-xl border border-slate-300 bg-slate-50 px-4 py-5 text-center">
-                <p className="font-inter text-[13px] text-[var(--color-slate-600)]">
+              <div className="rounded-xl border border-[#ded8e7] bg-[#faf8ff] px-4 py-5 [@media(max-height:700px)]:py-3 text-center">
+                <p className="font-sans text-[13px] text-[#554c64]">
                   {t({
                     en: "Pick a date above to see available times.",
                     nl: "Kies hierboven een datum om beschikbare tijden te zien.",
@@ -932,8 +999,8 @@ function SlotStep({
                 </p>
               </div>
             ) : slots.length === 0 ? (
-              <div className="rounded-xl border border-slate-300 bg-slate-50 px-4 py-5 text-center">
-                <p className="font-inter text-[13px] text-[var(--color-slate-600)]">
+              <div className="rounded-xl border border-[#ded8e7] bg-[#faf8ff] px-4 py-5 [@media(max-height:700px)]:py-3 text-center">
+                <p className="font-sans text-[13px] text-[#554c64]">
                   {t({
                     en: "No times on this day. Try another date.",
                     nl: "Geen tijden op deze dag. Probeer een andere datum.",
@@ -941,8 +1008,8 @@ function SlotStep({
                 </p>
               </div>
             ) : availableSlots.length === 0 ? (
-              <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-5 text-center">
-                <p className="font-inter text-[13px] text-amber-800">
+              <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-5 [@media(max-height:700px)]:py-3 text-center">
+                <p className="font-sans text-[13px] text-amber-800">
                   {t({
                     en: "All slots are booked or unavailable on this day.",
                     nl: "Alle tijdvakken zijn geboekt of niet beschikbaar op deze dag.",
@@ -969,10 +1036,10 @@ function SlotStep({
                       whileHover={{ scale: 0.96 }}
                       whileTap={{ scale: 0.96 }}
                       className={
-                        "shrink-0 rounded-xl border px-4 py-2.5 font-inter font-medium text-[13px] whitespace-nowrap transition-colors cursor-pointer " +
+                        "shrink-0 rounded-full border px-4 py-2.5 [@media(max-height:700px)]:py-2 font-sans font-medium text-[13px] whitespace-nowrap transition-colors cursor-pointer " +
                         (active
-                          ? "border-[var(--color-violet-42)] bg-[var(--color-violet-42)] text-white shadow-[0_8px_20px_-10px_rgba(91,33,182,0.6)]"
-                          : "border-slate-300 bg-white text-[var(--color-haiti)] hover:border-[var(--color-violet-76)] hover:bg-[var(--color-violet-98)]/40")
+                          ? "border-[#5b2dce] bg-[#5b2dce] text-white shadow-[0_8px_20px_-10px_rgba(91,45,206,0.6)]"
+                          : "border-[#ded8e7] bg-white text-[#0a0516] hover:border-[#b9a6f0] hover:bg-[#f5f3ff]/40")
                       }
                     >
                       {formatTimeFromStartsAt(slot)}
@@ -984,21 +1051,25 @@ function SlotStep({
           </div>
 
           <div className="flex items-center justify-between gap-3 pt-1 mt-auto">
-            <button
-              type="button"
+            <ButtonF
+              variant="pill"
+              size="custom"
               onClick={onBack}
-              className="btn-secondary cursor-pointer"
+              arrow={false}
+              className={SECONDARY_BTN}
             >
               {t({ en: "← Back", nl: "← Terug" })}
-            </button>
-            <Button
+            </ButtonF>
+            <ButtonF
+              variant="violet"
+              size="custom"
               onClick={onContinue}
               disabled={!selectedSlot}
               arrow="right"
-              className="cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0"
+              className={PRIMARY_BTN}
             >
               {t({ en: "Continue", nl: "Verder" })}
-            </Button>
+            </ButtonF>
           </div>
         </>
       )}
@@ -1007,6 +1078,12 @@ function SlotStep({
 }
 
 /* ────────────── CUSTOM CALENDAR ────────────── */
+
+/* Day cell size. Phones keep the fixed 36px row. From lg up the cell keeps
+   the 68 × 36 shape it has in the 600px form, so narrowing the form (see the
+   dialog's max-width) shortens the calendar without squashing the dates. The
+   empty filler cells take the same size so the grid rows stay even. */
+const DAY_CELL_SIZE = "h-9 lg:h-auto lg:aspect-[17/9]";
 
 function Calendar({
   dateRange,
@@ -1093,14 +1170,14 @@ function Calendar({
     });
 
   return (
-    <div className="rounded-2xl border border-slate-300 bg-white p-3 lg:p-4">
-      <div className="flex items-center justify-between mb-3">
+    <div className="rounded-2xl border border-[#ded8e7] bg-white p-3 lg:p-4 [@media(max-height:700px)]:p-2.5">
+      <div className="flex items-center justify-between mb-3 [@media(max-height:700px)]:mb-1.5">
         <button
           type="button"
           onClick={prevMonth}
           disabled={!canPrev}
           aria-label={t({ en: "Previous month", nl: "Vorige maand" })}
-          className="inline-flex items-center justify-center size-[32px] rounded-lg border border-slate-300 text-[var(--color-haiti)] hover:border-[var(--color-violet-76)] hover:bg-[var(--color-violet-98)]/40 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          className="inline-flex items-center justify-center size-[32px] rounded-full border border-[#ded8e7] text-[#0a0516] hover:border-[#b9a6f0] hover:bg-[#f5f3ff]/40 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
         >
           <svg
             width="14"
@@ -1115,7 +1192,7 @@ function Calendar({
             <path d="M15 18l-6-6 6-6" />
           </svg>
         </button>
-        <div className="font-poppins font-semibold text-[14.5px] text-[var(--color-haiti)]">
+        <div className="font-bricolage font-semibold text-[16px] tracking-[-0.02em] text-[#0a0516]">
           {monthLabel}
         </div>
         <button
@@ -1123,7 +1200,7 @@ function Calendar({
           onClick={nextMonth}
           disabled={!canNext}
           aria-label={t({ en: "Next month", nl: "Volgende maand" })}
-          className="inline-flex items-center justify-center size-[32px] rounded-lg border border-slate-300 text-[var(--color-haiti)] hover:border-[var(--color-violet-76)] hover:bg-[var(--color-violet-98)]/40 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          className="inline-flex items-center justify-center size-[32px] rounded-full border border-[#ded8e7] text-[#0a0516] hover:border-[#b9a6f0] hover:bg-[#f5f3ff]/40 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
         >
           <svg
             width="14"
@@ -1147,7 +1224,7 @@ function Calendar({
         ).map((d, i) => (
           <div
             key={i}
-            className="text-center font-inter text-[10.5px] uppercase tracking-[1px] text-[var(--color-slate-500)] py-1"
+            className="text-center font-sans text-[10.5px] uppercase tracking-[1px] text-[#8b8398] py-1"
           >
             {d}
           </div>
@@ -1157,7 +1234,7 @@ function Calendar({
       <div className="grid grid-cols-7 gap-1">
         {cells.map((cell, i) => {
           if (!cell.key || !cell.day) {
-            return <div key={i} className="h-9" />;
+            return <div key={i} className={DAY_CELL_SIZE} />;
           }
           const available = availableDateSet.has(cell.key);
           const inRange = cell.key >= minKey && cell.key <= maxKey;
@@ -1172,25 +1249,25 @@ function Calendar({
               disabled={disabled}
               onClick={() => !disabled && onSelectDate(cell.key!)}
               className={
-                "relative h-9 rounded-lg font-inter text-[13px] transition-all cursor-pointer " +
+                `relative ${DAY_CELL_SIZE} rounded-lg font-sans text-[13px] transition-all cursor-pointer ` +
                 (active
-                  ? "bg-[var(--color-violet-42)] text-white font-semibold shadow-[0_8px_20px_-10px_rgba(91,33,182,0.6)]"
+                  ? "bg-[#5b2dce] text-white font-semibold shadow-[0_8px_20px_-10px_rgba(91,45,206,0.6)]"
                   : available && inRange
-                    ? "bg-white text-[var(--color-haiti)] hover:bg-[var(--color-violet-98)] hover:text-[var(--color-violet-42)] font-medium"
-                    : "text-slate-300 cursor-not-allowed")
+                    ? "bg-white text-[#0a0516] hover:bg-[#f5f3ff] hover:text-[#5b2dce] font-medium"
+                    : "text-[#c9c2d4] cursor-not-allowed")
               }
             >
               <span>{cell.day}</span>
               {!active && available && inRange && (
                 <span
                   aria-hidden
-                  className="absolute left-1/2 -translate-x-1/2 bottom-[3px] size-[3px] rounded-full bg-[var(--color-violet-42)]"
+                  className="absolute left-1/2 -translate-x-1/2 bottom-[3px] size-[3px] rounded-full bg-[#5b2dce]"
                 />
               )}
               {!active && isToday && (
                 <span
                   aria-hidden
-                  className="absolute inset-[2px] rounded-lg ring-1 ring-[var(--color-violet-76)] pointer-events-none"
+                  className="absolute inset-[2px] rounded-lg ring-1 ring-[#b9a6f0] pointer-events-none"
                 />
               )}
             </button>
@@ -1287,7 +1364,7 @@ function DetailsStep({
         e.preventDefault();
         if (canSubmit) onSubmit();
       }}
-      className="flex flex-col gap-4 flex-1"
+      className="flex flex-col gap-4 [@media(max-height:700px)]:gap-3 flex-1"
     >
       <div aria-hidden="true" style={{ display: "none" }}>
         <input
@@ -1300,11 +1377,8 @@ function DetailsStep({
         />
       </div>
       {service && slot && (
-        <div className="flex items-center gap-2.5 rounded-xl bg-[var(--color-violet-98)]/60 border border-[var(--color-violet-92)] px-3 py-2.5">
-          <span
-            className="inline-flex items-center justify-center size-[32px] rounded-lg text-white shrink-0"
-            style={{ background: "var(--grad-brand)" }}
-          >
+        <div className="flex items-center gap-2.5 rounded-xl bg-[#f5f3ff]/60 border border-[#ded8e7] px-3 py-2.5">
+          <span className="inline-flex items-center justify-center size-[32px] rounded-lg bg-[#5b2dce] text-white shrink-0">
             <svg
               width="15"
               height="15"
@@ -1320,10 +1394,10 @@ function DetailsStep({
             </svg>
           </span>
           <div className="min-w-0 flex-1">
-            <div className="font-poppins font-medium text-[13px] text-[var(--color-haiti)] truncate">
+            <div className="font-sans font-semibold text-[13px] text-[#0a0516] truncate">
               {service.name}
             </div>
-            <div className="font-inter text-[12px] text-[var(--color-dolphin)] truncate">
+            <div className="font-sans text-[12px] text-[#625a70] truncate">
               {dateLabel} · {timeLabel} · {service.durationMinutes}{" "}
               {t({ en: "min", nl: "min" })}
             </div>
@@ -1331,7 +1405,7 @@ function DetailsStep({
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 [@media(max-height:700px)]:gap-2.5">
         <Field label={t({ en: "Your name *", nl: "Jouw naam *" })}>
           <Input
             required
@@ -1392,7 +1466,7 @@ function DetailsStep({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               rows={3}
-              className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-[var(--color-violet-42)] focus:ring-2 focus:ring-[var(--color-violet-42)]/20 outline-none transition-all font-inter text-[14px] text-[var(--color-haiti)] resize-none"
+              className="w-full px-4 py-3 [@media(max-height:700px)]:py-2 [@media(max-height:700px)]:h-[64px] rounded-xl border border-[#ded8e7] focus:border-[#5b2dce] focus:ring-2 focus:ring-[#5b2dce]/20 outline-none transition-all font-sans text-[14px] text-[#0a0516] resize-none"
             />
           </Field>
         </div>
@@ -1405,28 +1479,33 @@ function DetailsStep({
       )}
 
       <div className="flex items-center justify-between gap-3 pt-1 mt-auto">
-        <button
-          type="button"
+        <ButtonF
+          variant="pill"
+          size="custom"
           onClick={onBack}
           disabled={submitting}
-          className="btn-secondary cursor-pointer disabled:opacity-50"
+          arrow={false}
+          className={SECONDARY_BTN}
         >
           {t({ en: "← Back", nl: "← Terug" })}
-        </button>
-        <button
+        </ButtonF>
+        <ButtonF
+          variant="violet"
+          size="custom"
           type="submit"
           disabled={!canSubmit}
-          className="btn-primary cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0"
+          arrow={submitting ? false : "right"}
+          className={PRIMARY_BTN}
         >
           {submitting ? (
             <span className="inline-flex items-center gap-2">
-              <Spinner small />
+              <Spinner small light />
               {t({ en: "Booking…", nl: "Boeken…" })}
             </span>
           ) : (
             <>{t({ en: "Confirm booking", nl: "Boeking bevestigen" })}</>
           )}
-        </button>
+        </ButtonF>
       </div>
     </form>
   );
@@ -1467,11 +1546,7 @@ function SuccessStep({
           damping: 18,
           delay: 0.05,
         }}
-        className="size-[68px] rounded-full flex items-center justify-center text-white shadow-[0_18px_40px_-12px_rgba(34,160,107,0.5)]"
-        style={{
-          background:
-            "linear-gradient(135deg, var(--color-green-500) 0%, var(--color-green-700) 100%)",
-        }}
+        className="size-[68px] rounded-full flex items-center justify-center bg-[#e4fa65] text-[#5b2dce] shadow-[0_18px_40px_-12px_rgba(91,45,206,0.45)]"
       >
         <motion.svg
           initial={{ pathLength: 0, opacity: 0 }}
@@ -1491,11 +1566,11 @@ function SuccessStep({
       </motion.div>
 
       <div className="flex flex-col gap-1.5">
-        <h3 className="font-poppins font-semibold text-[22px] leading-[1.2] text-[var(--color-haiti)]">
+        <h3 className="m-0 font-bricolage font-semibold text-[26px] leading-[1.15] tracking-[-0.03em] text-[#0a0516]">
           {t({ en: "Thanks", nl: "Bedankt" })}
           {name ? `, ${name.split(" ")[0]}` : ""}!
         </h3>
-        <p className="font-inter text-[14px] leading-[1.5] text-[var(--color-dolphin)] max-w-[420px]">
+        <p className="font-sans text-[14px] leading-[1.5] text-[#625a70] max-w-[420px]">
           {t({
             en: "Your booking is in. We've sent a confirmation and our team will be in touch shortly.",
             nl: "Je boeking is binnen. We hebben een bevestiging gestuurd en ons team neemt zo snel mogelijk contact met je op.",
@@ -1504,7 +1579,7 @@ function SuccessStep({
       </div>
 
       {(service || slot) && (
-        <div className="w-full max-w-[420px] mt-2 rounded-2xl border border-slate-300 bg-white px-4 py-3 text-left">
+        <div className="w-full max-w-[420px] mt-2 rounded-2xl border border-[#ded8e7] bg-white px-4 py-3 text-left">
           <div className="grid grid-cols-2 gap-2 text-[13px]">
             {service?.name && (
               <SummaryRow
@@ -1534,9 +1609,14 @@ function SuccessStep({
         </div>
       )}
 
-      <button onClick={onClose} className="btn-primary mt-3 cursor-pointer">
+      <ButtonF
+        variant="violet"
+        size="custom"
+        onClick={onClose}
+        className={`${PRIMARY_BTN} mt-3`}
+      >
         {t({ en: "Done", nl: "Klaar" })}
-      </button>
+      </ButtonF>
     </div>
   );
 }
@@ -1552,7 +1632,7 @@ function Field({
 }) {
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="font-inter font-medium text-[12.5px] text-[var(--color-slate-700)]">
+      <span className="font-sans font-medium text-[13px] text-[#554c64]">
         {label}
       </span>
       {children}
@@ -1568,11 +1648,11 @@ function Input({
     <input
       {...props}
       className={
-        "w-full h-[46px] px-4 rounded-xl border focus:ring-2 outline-none transition-all font-inter text-[14px] text-[var(--color-haiti)] " +
+        "w-full h-[46px] [@media(max-height:700px)]:h-[42px] px-4 rounded-xl border focus:ring-2 outline-none transition-all font-sans text-[14px] text-[#0a0516] " +
         (error
           ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
-          : "border-slate-300 focus:border-[var(--color-violet-42)] focus:ring-[var(--color-violet-42)]/20") +
-        (props.placeholder ? " placeholder:text-slate-400" : "") +
+          : "border-[#ded8e7] focus:border-[#5b2dce] focus:ring-[#5b2dce]/20") +
+        (props.placeholder ? " placeholder:text-[#8b8398]" : "") +
         " " +
         (props.className ?? "")
       }
@@ -1583,21 +1663,34 @@ function Input({
 function SummaryRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col">
-      <span className="font-inter text-[11px] uppercase tracking-[1px] text-[var(--color-slate-500)]">
+      <span className="font-sans text-[11px] uppercase tracking-[1px] text-[#8b8398]">
         {label}
       </span>
-      <span className="font-inter font-medium text-[13.5px] text-[var(--color-haiti)] mt-0.5">
+      <span className="font-sans font-medium text-[13.5px] text-[#0a0516] mt-0.5">
         {value}
       </span>
     </div>
   );
 }
 
-function Spinner({ small = false }: { small?: boolean }) {
+/** `light` is for use on the violet button, where the default track and head
+    would disappear into the fill. */
+function Spinner({
+  small = false,
+  light = false,
+}: {
+  small?: boolean;
+  light?: boolean;
+}) {
   const size = small ? 16 : 28;
   return (
     <span
-      className="inline-block animate-spin rounded-full border-[2.5px] border-[var(--color-violet-92)] border-t-[var(--color-violet-42)]"
+      className={
+        "inline-block animate-spin rounded-full border-[2.5px] " +
+        (light
+          ? "border-white/30 border-t-white"
+          : "border-[#ded8e7] border-t-[#5b2dce]")
+      }
       style={{ width: size, height: size }}
       aria-label="Loading"
     />

@@ -1,6 +1,6 @@
 "use client";
 
-import Button from "@/app/components/ui/Button";
+import ButtonF from "@/app/components/ui/ButtonF";
 
 function CheckIcon() {
   return (
@@ -83,7 +83,7 @@ export default function BlogCtaSection({
       </div>
 
       <div className="mt-10">
-        <Button
+        <ButtonF
           onClick={openLeadForm}
           variant="primary"
           arrow="up-right"
@@ -91,7 +91,7 @@ export default function BlogCtaSection({
           className="blog-cta-button"
         >
           <span dangerouslySetInnerHTML={{ __html: ctaLabel }} />
-        </Button>
+        </ButtonF>
       </div>
 
       {children}

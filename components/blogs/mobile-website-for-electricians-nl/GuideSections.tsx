@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import Button from "@/app/components/ui/Button";
+import ButtonF from "@/app/components/ui/ButtonF";
 import CostComparisonTable, {
   type ComparisonRow,
 } from "@/components/blogs/shared/CostComparisonTable";
@@ -574,14 +574,14 @@ function MidCtaBar({
           dangerouslySetInnerHTML={{ __html: body }}
         />
       </div>
-      <Button
+      <ButtonF
         onClick={openLeadForm}
         variant="primary"
         arrow="right"
         className="flex-none"
       >
         Bekijk hoe het werkt
-      </Button>
+      </ButtonF>
     </div>
   );
 }
@@ -945,14 +945,14 @@ export function FinalCtaSection({
         </div>
 
         <div className="mt-9 flex flex-wrap items-center gap-5">
-          <Button
+          <ButtonF
             onClick={openLeadForm}
             variant="primary"
             arrow="right"
             size="lg"
           >
             <span dangerouslySetInnerHTML={{ __html: ctaLabel }} />
-          </Button>
+          </ButtonF>
           <span className="font-poppins text-sm text-[#9AA1AC]">
             Volledig ontzorgd, één vaste prijs per jaar.
           </span>

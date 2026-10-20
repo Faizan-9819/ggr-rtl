@@ -1,6 +1,6 @@
 "use client";
 
-import Button from "@/app/components/ui/Button";
+import ButtonF from "@/app/components/ui/ButtonF";
 import PriceRangeCard, { type PriceRangeItem } from "@/components/blogs/shared/PriceRangeCard";
 
 export type HeroSectionProps = {
@@ -66,9 +66,9 @@ export default function HeroSection({
         />
 
         <div className="mt-9 flex flex-wrap items-center gap-4">
-          <Button onClick={openLeadForm} variant="primary" arrow="up-right">
+          <ButtonF onClick={openLeadForm} variant="primary" arrow="up-right">
             <span dangerouslySetInnerHTML={{ __html: ctaLabel }} />
-          </Button>
+          </ButtonF>
           <button
             type="button"
             onClick={openLeadForm}

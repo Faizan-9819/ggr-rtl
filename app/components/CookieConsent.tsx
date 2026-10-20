@@ -2,8 +2,9 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { lenisStop, lenisStart } from "./LenisProvider";
+import ButtonF from "./ui/ButtonF";
 import { useLanguage } from "../i18n/LanguageProvider";
 
 export const COOKIE_CONSENT_NAME = "gr_cookie_consent";
@@ -15,6 +16,11 @@ export type ConsentPrefs = {
   marketing: boolean;
   functional: boolean;
 };
+
+export function openCookiePreferences() {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new CustomEvent(OPEN_COOKIE_PREFERENCES_EVENT));
+}
 
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
@@ -284,18 +290,45 @@ function PreferencesPanel({
 
         {/* Footer */}
         <div className="px-6 py-4 border-t border-[var(--color-slate-200)] flex flex-col sm:flex-row gap-2">
-          <button
+          <ButtonF
+            variant="secondary"
+            size="sm"
+            arrow={false}
             onClick={onAcceptAll}
-            className="btn btn--secondary btn--sm flex-1"
+            className="flex-1"
           >
             {t({ en: "Accept all", nl: "Alles accepteren" })}
-          </button>
-          <button onClick={onSave} className="btn btn--primary btn--sm flex-1">
+          </ButtonF>
+          <ButtonF size="sm" arrow={false} onClick={onSave} className="flex-1">
             {t({ en: "Save preferences", nl: "Voorkeuren opslaan" })}
-          </button>
+          </ButtonF>
         </div>
       </motion.div>
     </div>
+  );
+}
+
+// ── Cookie icon ───────────────────────────────────────────────────────────────
+function CookieIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      className="h-4.5 w-4.5"
+      aria-hidden
+    >
+      <circle
+        cx="12"
+        cy="12"
+        r="9.25"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
+      <circle cx="9" cy="9.2" r="1.15" fill="currentColor" />
+      <circle cx="15" cy="11" r="1.05" fill="currentColor" />
+      <circle cx="10.4" cy="15" r="1.15" fill="currentColor" />
+      <circle cx="14.6" cy="15.6" r="0.9" fill="currentColor" />
+    </svg>
   );
 }
 
@@ -305,6 +338,8 @@ export default function CookieConsent() {
   const [bannerOpen, setBannerOpen] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
   const [prefs, setPrefs] = useState<Prefs>(DEFAULT_PREFS);
+  const barRef = useRef<HTMLDivElement | null>(null);
+  const [barHeight, setBarHeight] = useState(0);
 
   useEffect(() => {
     const { consent, prefs: stored } = readStored();
@@ -323,18 +358,30 @@ export default function CookieConsent() {
     }
   }, [panelOpen]);
 
-  // Allow other components (e.g. the footer "Cookie settings" link) to open the panel
+  // Keep the WhatsApp FAB clear of the full-width consent bar
   useEffect(() => {
-    function handleOpenRequest() {
+    if (!bannerOpen) {
+      setBarHeight(0);
+      return;
+    }
+    const el = barRef.current;
+    if (!el) return;
+    const measure = () => setBarHeight(el.offsetHeight);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [bannerOpen]);
+
+  // Allow other parts of the app (e.g. the footer "Cookie settings" link) to open the panel
+  useEffect(() => {
+    const handler = () => {
       setBannerOpen(false);
       setPanelOpen(true);
-    }
-    window.addEventListener(OPEN_COOKIE_PREFERENCES_EVENT, handleOpenRequest);
+    };
+    window.addEventListener(OPEN_COOKIE_PREFERENCES_EVENT, handler);
     return () =>
-      window.removeEventListener(
-        OPEN_COOKIE_PREFERENCES_EVENT,
-        handleOpenRequest,
-      );
+      window.removeEventListener(OPEN_COOKIE_PREFERENCES_EVENT, handler);
   }, []);
 
   function commit(consent: "granted" | "denied", p: Prefs) {
@@ -363,66 +410,104 @@ export default function CookieConsent() {
 
   return (
     <>
-      {/* Banner */}
+      {/* Banner — full-width bottom strip: icon · title · description · actions */}
       <AnimatePresence>
         {bannerOpen && (
           <motion.div
-            initial={{ y: 80, opacity: 0 }}
+            ref={barRef}
+            initial={{ y: "100%", opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 80, opacity: 0 }}
-            transition={{ type: "spring", duration: 0.5, bounce: 0.22 }}
+            exit={{ y: "100%", opacity: 0 }}
+            transition={{ type: "spring", duration: 0.5, bounce: 0.18 }}
             role="dialog"
             aria-live="polite"
             aria-label="Cookie consent"
-            // Desktop only — hidden on mobile/tablet.
-            className="hidden lg:block fixed z-[1500] right-6 bottom-6 w-[420px]"
+            // Sits above the 52px mobile sticky bar; flush to the bottom on desktop.
+            className="fixed inset-x-0 bottom-[52px] z-[1500] lg:bottom-0"
           >
-            <div className="rounded-2xl border border-[var(--color-slate-200)] bg-white p-5 shadow-2xl">
-              <p className="text-[15px] font-bold text-[var(--color-haiti)]">
-                {t({ en: "We use cookies", nl: "Wij gebruiken cookies" })}
-              </p>
-              <p className="mt-1.5 text-[13px] leading-[1.6] text-[var(--color-dolphin)]">
-                {t({
-                  en: "We use cookies to make this website work properly and to understand how it's used. You can accept all, reject non-essential, or choose which ones to allow.",
-                  nl: "We gebruiken cookies om deze website goed te laten werken en om te begrijpen hoe deze wordt gebruikt. Je kunt alle cookies accepteren, niet-essentiële cookies weigeren of zelf kiezen welke cookies je toestaat.",
-                })}{" "}
-                <Link
-                  href={t({ en: "/cookie-policy", nl: "/nl/cookie-policy" })}
-                  className="underline text-[var(--color-violet-42)] hover:text-[var(--color-violet-58)] font-medium"
-                >
-                  {t({ en: "Cookie Policy", nl: "Cookiebeleid" })}
-                </Link>
-                {" · "}
-                <Link
-                  href={t({ en: "/privacy-policy", nl: "/nl/privacy-policy" })}
-                  className="underline text-[var(--color-violet-42)] hover:text-[var(--color-violet-58)] font-medium"
-                >
-                  {t({ en: "Privacy Policy", nl: "Privacybeleid" })}
-                </Link>
-              </p>
-              <div className="mt-4 flex flex-col gap-2">
-                <button
-                  onClick={acceptAll}
-                  className="btn btn--primary btn--sm btn--full"
-                >
-                  {t({ en: "Accept all", nl: "Alles accepteren" })}
-                </button>
-                <div className="flex gap-2">
-                  <button
-                    onClick={rejectAll}
-                    className="btn btn--secondary btn--sm flex-1"
+            <div className="border-t border-[var(--color-slate-200)] bg-white shadow-[0_-10px_34px_rgba(10,5,22,0.10)]">
+              <div className="flex w-full flex-col gap-3 px-4 py-3.5 sm:px-6 sm:py-4 lg:flex-row lg:items-center lg:gap-6 lg:px-8">
+                {/* Icon + title + description */}
+                <div className="flex min-w-0 items-start gap-3 lg:items-center">
+                  <span className="mt-0.5 grid h-8 w-8 flex-shrink-0 place-items-center rounded-full bg-[var(--color-violet-98)] text-[var(--color-violet-42)] lg:mt-0">
+                    <CookieIcon />
+                  </span>
+                  <p className="min-w-0 text-[13px] leading-[1.6] text-[var(--color-dolphin)]">
+                    <span className="font-bold text-[var(--color-haiti)]">
+                      {t({
+                        en: "We use cookies",
+                        nl: "Wij gebruiken cookies",
+                      })}
+                    </span>
+                    <span
+                      className="mx-1.5 hidden text-[var(--color-slate-300)] sm:inline"
+                      aria-hidden
+                    >
+                      —
+                    </span>
+                    <span className="block sm:inline">
+                      {t({
+                        en: "We use cookies to make this website work properly and to understand how it's used. You can accept all, reject non-essential, or choose which ones to allow.",
+                        nl: "We gebruiken cookies om deze website goed te laten werken en om te begrijpen hoe deze wordt gebruikt. Je kunt alle cookies accepteren, niet-essentiële cookies weigeren of zelf kiezen welke cookies je toestaat.",
+                      })}{" "}
+                      <Link
+                        href={t({
+                          en: "/cookie-policy",
+                          nl: "/nl/cookiebeleid",
+                        })}
+                        className="underline text-[var(--color-violet-42)] hover:text-[var(--color-violet-58)] font-medium"
+                      >
+                        {t({ en: "Cookie Policy", nl: "Cookiebeleid" })}
+                      </Link>
+                      {" · "}
+                      <Link
+                        href={t({
+                          en: "/privacy-policy",
+                          nl: "/nl/privacybeleid",
+                        })}
+                        className="underline text-[var(--color-violet-42)] hover:text-[var(--color-violet-58)] font-medium"
+                      >
+                        {t({ en: "Privacy Policy", nl: "Privacybeleid" })}
+                      </Link>
+                    </span>
+                  </p>
+                </div>
+
+                {/* Actions */}
+                <div className="flex flex-shrink-0 flex-col gap-2 sm:flex-row sm:items-center lg:ml-auto">
+                  <div className="flex gap-2">
+                    <ButtonF
+                      variant="secondary"
+                      size="sm"
+                      arrow={false}
+                      onClick={rejectAll}
+                      className="flex-1 sm:flex-none"
+                      style={{ whiteSpace: "normal" }}
+                    >
+                      {t({
+                        en: "Reject non-essential",
+                        nl: "Niet-essentiële cookies weigeren",
+                      })}
+                    </ButtonF>
+                    <ButtonF
+                      variant="secondary"
+                      size="sm"
+                      arrow={false}
+                      onClick={openPanel}
+                      className="flex-1 sm:flex-none"
+                      style={{ whiteSpace: "normal" }}
+                    >
+                      {t({ en: "Manage preferences", nl: "Voorkeuren beheren" })}
+                    </ButtonF>
+                  </div>
+                  <ButtonF
+                    size="sm"
+                    arrow={false}
+                    onClick={acceptAll}
+                    className="w-full sm:w-auto"
                   >
-                    {t({
-                      en: "Reject non-essential",
-                      nl: "Niet-essentiële cookies weigeren",
-                    })}
-                  </button>
-                  <button
-                    onClick={openPanel}
-                    className="btn btn--ghost btn--sm flex-1 text-[var(--color-violet-42)] hover:text-[var(--color-violet-58)] font-medium text-[13px]"
-                  >
-                    {t({ en: "Manage preferences", nl: "Voorkeuren beheren" })}
-                  </button>
+                    {t({ en: "Accept all", nl: "Alles accepteren" })}
+                  </ButtonF>
                 </div>
               </div>
             </div>
@@ -449,13 +534,13 @@ export default function CookieConsent() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
-        className="fixed z-[1400] bottom-[calc(52px+12px)] right-4 sm:bottom-6 sm:right-6 group w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-violet-42)]"
-        style={{ background: "var(--grad-brand)" }}
+        style={{ "--cc-bar-h": `${barHeight}px` } as CSSProperties}
+        className="fixed z-[1400] bottom-[calc(52px+var(--cc-bar-h,0px))] right-2 lg:bottom-[var(--cc-bar-h,0px)] top-auto sm:right-4 group w-12 h-12 rounded-t-full rounded-b-none flex items-center justify-center shadow-lg border border-b-0 border-[var(--color-mist)] bg-white origin-bottom transition-[bottom,transform] duration-300 hover:scale-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-violet-42)]"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 32 32"
-          className="w-6 h-6 text-white fill-white"
+          className="w-6 h-6 text-[var(--color-violet-42)] fill-[var(--color-violet-42)]"
           aria-hidden
         >
           <path d="M16 2C8.268 2 2 8.268 2 16c0 2.52.664 4.882 1.822 6.928L2 30l7.302-1.79A13.9 13.9 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2Zm0 25.4a11.47 11.47 0 0 1-5.852-1.606l-.42-.25-4.332 1.064 1.094-4.21-.273-.432A11.384 11.384 0 0 1 4.6 16C4.6 9.7 9.7 4.6 16 4.6S27.4 9.7 27.4 16 22.3 27.4 16 27.4Zm6.26-8.48c-.342-.172-2.024-1-2.338-1.112-.314-.114-.542-.172-.77.172-.228.342-.884 1.112-1.082 1.342-.2.228-.4.258-.742.086-.342-.172-1.444-.532-2.75-1.696-1.016-.906-1.702-2.026-1.902-2.368-.2-.342-.022-.526.15-.698.156-.154.342-.4.514-.6.17-.2.228-.342.342-.57.114-.228.056-.428-.028-.6-.086-.172-.77-1.856-1.056-2.542-.278-.668-.56-.578-.77-.588l-.656-.012c-.228 0-.6.086-.914.428s-1.2 1.172-1.2 2.856 1.228 3.312 1.4 3.542c.17.228 2.416 3.688 5.854 5.172.818.354 1.456.566 1.954.724.82.262 1.568.226 2.158.138.658-.1 2.024-.828 2.31-1.626.284-.8.284-1.484.2-1.626-.086-.142-.314-.228-.656-.4Z" />

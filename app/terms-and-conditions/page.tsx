@@ -8,6 +8,13 @@ export const metadata: Metadata = {
   title: "Terms and Conditions — Growth Rocket",
   description:
     "Read the Growth Rocket Terms and Conditions that govern the use of our Website-as-a-Service platform.",
+  alternates: {
+    canonical: "https://www.getgrowthrocket.com/terms-and-conditions",
+    languages: {
+      en: "https://www.getgrowthrocket.com/terms-and-conditions",
+      nl: "https://www.getgrowthrocket.com/nl/algemene-voorwaarden",
+    },
+  },
 };
 
 const LAST_UPDATED = "06/05/2026";
@@ -20,10 +27,10 @@ type SectionProps = {
 function Section({ title, children }: SectionProps) {
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="font-poppins font-bold text-[22px] leading-[1.25] tracking-[-0.3px] text-[var(--color-haiti)] pt-2">
+      <h2 className="pt-2 font-bricolage text-[26px] leading-[1.2] font-semibold tracking-[-0.03em] text-[#0a0516]">
         {title}
       </h2>
-      <div className="flex flex-col gap-3 font-poppins text-[15px] leading-[1.75] text-[var(--color-dolphin)]">
+      <div className="flex flex-col gap-3 font-sans text-[16px] leading-[1.7] text-[#625a70]">
         {children}
       </div>
     </section>
@@ -32,7 +39,7 @@ function Section({ title, children }: SectionProps) {
 
 function Ul({ items }: { items: string[] }) {
   return (
-    <ul className="list-disc pl-5 flex flex-col gap-1.5">
+    <ul className="flex list-disc flex-col gap-1.5 pl-5 marker:text-[#5b2dce]">
       {items.map((item) => (
         <li key={item}>{item}</li>
       ))}
@@ -42,7 +49,9 @@ function Ul({ items }: { items: string[] }) {
 
 export default function TermsAndConditionsPage() {
   return (
-    <main className="min-h-screen bg-white">
+    // pt-22 clears the fixed Navbar, as HomeShell does, so the dark hero
+    // card sits below the bar rather than under it.
+    <main className="min-h-screen bg-white pt-22">
       <JsonLd
         data={buildPageSchema(
           "/terms-and-conditions",
@@ -52,44 +61,22 @@ export default function TermsAndConditionsPage() {
       />
       {/* Hero */}
       <section
-        className="relative overflow-hidden pt-[72px] pb-[56px]"
-        style={{
-          background:
-            "linear-gradient(174deg, var(--color-violet-42) 0%, var(--color-violet-23) 100%)",
-        }}
+        className="relative mx-3.5 overflow-hidden rounded-[13px] bg-[#0a0516] pt-[72px] pb-[56px] md:pt-[96px] md:pb-[80px]"
       >
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-[145px] -left-[143px] w-[390px] h-[393px] rotate-[52deg] -scale-y-100"
-          style={{
-            background:
-              "radial-gradient(50% 50% at 50% 50%, rgba(254,229,102,0.22) 0%, rgba(254,229,102,0) 70%)",
-            filter: "blur(10px)",
-          }}
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -bottom-[120px] -right-[60px] w-[390px] h-[393px] rotate-[127deg]"
-          style={{
-            background:
-              "radial-gradient(50% 50% at 50% 50%, rgba(254,229,102,0.25) 0%, rgba(254,229,102,0) 70%)",
-            filter: "blur(12px)",
-          }}
-        />
-        <div className="md:max-w-[1400px] md:mx-auto fix relative flex flex-col items-center gap-3 text-center">
-          <h1 className="font-poppins font-bold text-[clamp(32px,6vw,52px)] leading-[1.1] tracking-[-1.5px] text-white">
+        <div className="fix relative flex flex-col items-center gap-3 text-center">
+          <h1 className="font-bricolage text-[clamp(40px,5vw,64px)] leading-[1.05] font-semibold tracking-[-0.045em] text-white">
             Terms and Conditions
           </h1>
         </div>
       </section>
 
       {/* Content */}
-      <div className="md:max-w-[1400px] md:mx-auto fix py-[72px]">
+      <div className="fix py-[56px] md:py-[80px]">
         <div className="mx-auto max-w-[780px] flex flex-col gap-10">
           {/* Preamble */}
-          <section className="flex flex-col gap-3 font-poppins text-[15px] leading-[1.75] text-[var(--color-dolphin)]">
+          <section className="flex flex-col gap-3 font-sans text-[16px] leading-[1.7] text-[#625a70]">
             <p>
-              <span className="font-semibold text-[var(--color-haiti)]">
+              <span className="font-semibold text-[#0a0516]">
                 Last updated: {LAST_UPDATED}
               </span>
             </p>
@@ -140,31 +127,31 @@ export default function TermsAndConditionsPage() {
           </Section>
 
           <Section title="3. Subscription and Pricing">
-            <p className="font-semibold text-[var(--color-haiti)]">Plans</p>
+            <p className="font-semibold text-[#0a0516]">Plans</p>
             <p>
               We offer fixed annual subscription plans. Plan details and prices
               are published on our website.
             </p>
-            <p className="font-semibold text-[var(--color-haiti)]">
+            <p className="font-semibold text-[#0a0516]">
               Annual billing
             </p>
             <p>
               All subscriptions are billed yearly. We do not offer monthly
               billing.
             </p>
-            <p className="font-semibold text-[var(--color-haiti)]">Renewal</p>
+            <p className="font-semibold text-[#0a0516]">Renewal</p>
             <p>
               Subscriptions renew automatically each year at the same price,
               unless cancelled before the renewal date.
             </p>
-            <p className="font-semibold text-[var(--color-haiti)]">
+            <p className="font-semibold text-[#0a0516]">
               No refunds
             </p>
             <p>
               Because we commit to infrastructure and resources for the full
               year, we do not offer refunds for unused time.
             </p>
-            <p className="font-semibold text-[var(--color-haiti)]">
+            <p className="font-semibold text-[#0a0516]">
               Price changes
             </p>
             <p>
@@ -227,14 +214,14 @@ export default function TermsAndConditionsPage() {
           </Section>
 
           <Section title="7. Intellectual Property">
-            <p className="font-semibold text-[var(--color-haiti)]">
+            <p className="font-semibold text-[#0a0516]">
               Your content
             </p>
             <p>
               You keep ownership of all content you provide to us. You grant us
               a licence to use it only as needed to deliver the service.
             </p>
-            <p className="font-semibold text-[var(--color-haiti)]">
+            <p className="font-semibold text-[#0a0516]">
               Our platform
             </p>
             <p>
@@ -242,7 +229,7 @@ export default function TermsAndConditionsPage() {
               tools. You receive a licence to use the website we build for you
               for the duration of your subscription.
             </p>
-            <p className="font-semibold text-[var(--color-haiti)]">
+            <p className="font-semibold text-[#0a0516]">
               After cancellation
             </p>
             <p>
@@ -271,7 +258,7 @@ export default function TermsAndConditionsPage() {
               We process personal data in line with our{" "}
               <Link
                 href="/privacy-policy"
-                className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
+                className="font-medium text-[#5b2dce] underline underline-offset-[4px] transition-colors hover:text-[#0a0516]"
               >
                 Privacy Policy
               </Link>{" "}
@@ -356,13 +343,13 @@ export default function TermsAndConditionsPage() {
             <p>For questions about these Terms, contact us:</p>
             <ul className="list-none flex flex-col gap-1.5 pl-0">
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                <span className="min-w-[80px] font-semibold text-[#0a0516]">
                   Company:
                 </span>
                 <span>Parashift Technologies B.V.</span>
               </li>
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                <span className="min-w-[80px] font-semibold text-[#0a0516]">
                   Address:
                 </span>
                 <span>
@@ -372,24 +359,24 @@ export default function TermsAndConditionsPage() {
               </li>
               {CONTACT_INFO.emails.map((email) => (
                 <li key={email} className="flex gap-2">
-                  <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                  <span className="min-w-[80px] font-semibold text-[#0a0516]">
                     Email:
                   </span>
                   <a
                     href={`mailto:${email}`}
-                    className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
+                    className="font-medium text-[#5b2dce] underline underline-offset-[4px] transition-colors hover:text-[#0a0516]"
                   >
                     {email}
                   </a>
                 </li>
               ))}
               <li className="flex gap-2">
-                <span className="font-semibold text-[var(--color-haiti)] min-w-[80px]">
+                <span className="min-w-[80px] font-semibold text-[#0a0516]">
                   Phone:
                 </span>
                 <a
                   href={phoneHref(CONTACT_INFO.phone)}
-                  className="text-[var(--color-violet-42)] underline hover:text-[var(--color-violet-58)] transition-colors"
+                  className="font-medium text-[#5b2dce] underline underline-offset-[4px] transition-colors hover:text-[#0a0516]"
                 >
                   {CONTACT_INFO.phone}
                 </a>

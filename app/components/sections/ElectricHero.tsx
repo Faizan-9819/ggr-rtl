@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Reveal from "../Reveal";
-import Button from "../ui/Button";
+import ButtonF from "../ui/ButtonF";
 import { useLanguage } from "../../i18n/LanguageProvider";
 
 function Check() {
@@ -150,7 +150,7 @@ export default function ElectricHero({
 
           <Reveal delay={0.2}>
             <div className="mt-[22px] flex w-full flex-col justify-center gap-[12px] sm:flex-row lg:justify-start flex-wrap">
-              <Button
+              <ButtonF
                 onClick={onStartClick}
                 arrow="right"
                 className="w-full sm:w-auto"
@@ -159,15 +159,15 @@ export default function ElectricHero({
                   en: "Start now — it's simple",
                   nl: "Start vandaag nog — eenvoudig geregeld",
                 })}
-              </Button>
-              <Button
+              </ButtonF>
+              <ButtonF
                 href="#how"
                 variant="secondary"
                 arrow={false}
                 className="w-full sm:w-auto"
               >
                 {t({ en: "See how it works", nl: "Bekijk hoe het werkt" })}
-              </Button>
+              </ButtonF>
             </div>
           </Reveal>
 

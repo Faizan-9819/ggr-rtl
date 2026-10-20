@@ -14,7 +14,7 @@ import JsonLd from "./components/JsonLd";
 import LenisProvider from "./components/LenisProvider";
 import StickyActions from "./components/StickyActions";
 import Navbar from "./components/Navbar";
-import Footer from "./components/sections/Footer";
+import SiteFooter from "./components/SiteFooter";
 import { LanguageProvider } from "./i18n/LanguageProvider";
 import { DEFAULT_LOCALE } from "./i18n/config";
 import {
@@ -55,32 +55,29 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   icons: { icon: "/favicon.ico" },
-  title: "Professional Websites for Small Businesses | Growth Rocket",
+  title: "Small Business Website & Business Tools – From €69/Month",
   description:
-    "A professional website for your small business — built, hosted and managed for you. Fixed yearly price, live in 7 days. See how it works.",
+    "A complete online business system for small businesses: your professional website and Growth Rocket Hub, with hosting, maintenance and support handled for you.",
   alternates: {
     canonical: "/",
     languages: {
       en: `${SITE_URL}/`,
-      nl: `${SITE_URL}/nl/`,
+      nl: `${SITE_URL}/nl`,
     },
   },
   openGraph: {
     type: "website",
     url: SITE_URL,
     siteName: "Growth Rocket",
-    title: "Professional Websites for Small Businesses | Growth Rocket",
+    title: "Small Business Website & Business Tools – From €69/Month",
     description:
-      "A professional website for your small business — built, hosted and managed for you. Fixed yearly price, live in 7 days. See how it works.",
+      "A complete online business system for small businesses: your professional website and Growth Rocket Hub, with hosting, maintenance and support handled for you.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Professional Websites for Small Businesses | Growth Rocket",
+    title: "Small Business Website & Business Tools – From €69/Month",
     description:
-      "A professional website for your small business — built, hosted and managed for you. Fixed yearly price, live in 7 days. See how it works.",
-  },
-  other: {
-    "facebook-domain-verification": "eotab64mkpim9ucl1767hfex9hoypl",
+      "A complete online business system for small businesses: your professional website and Growth Rocket Hub, with hosting, maintenance and support handled for you.",
   },
 };
 
@@ -123,7 +120,7 @@ export default function RootLayout({
           <LenisProvider>
             <Navbar />
             {children}
-            <Footer />
+            <SiteFooter />
             <StickyActions />
             <CookieConsent />
           </LenisProvider>

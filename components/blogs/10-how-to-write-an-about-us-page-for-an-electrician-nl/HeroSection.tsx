@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Button from "@/app/components/ui/Button";
+import ButtonF from "@/app/components/ui/ButtonF";
 
 export default function HeroSection() {
   return (
@@ -28,9 +28,9 @@ export default function HeroSection() {
           persoon dat ze in hun huis willen hebben.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-3.5">
-          <Button href="#stap-1" variant="primary" arrow="up-right" size="lg">
+          <ButtonF href="#stap-1" variant="primary" arrow="up-right" size="lg">
             Bouw je over-ons-pagina
-          </Button>
+          </ButtonF>
           <a
             href="#voor-na"
             className="inline-flex min-h-11 items-center border-0 border-b-[1.5px] border-[#C5B7FB] bg-transparent px-0.5 pb-0.5 font-sans text-[15px] font-semibold text-[#1F2937] no-underline"

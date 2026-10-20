@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import Button from "@/app/components/ui/Button";
+import ButtonF from "@/app/components/ui/ButtonF";
 import type { BlogFaqItem } from "@/app/lib/blog-content-types";
 import BlogAccordion from "@/components/blogs/shared/BlogAccordion";
 import MoreLinksAccordion from "@/components/blogs/shared/MoreLinksAccordion";
@@ -615,7 +615,7 @@ export function CtaSection() {
           ))}
         </div>
         <div className="flex flex-wrap gap-3">
-          <Button
+          <ButtonF
             onClick={() => {
               window.location.href = "/nl/contact";
             }}
@@ -624,10 +624,10 @@ export function CtaSection() {
             size="lg"
           >
             Bekijk hoe het werkt
-          </Button>
-          <Button onClick={openLeadForm} variant="secondary" size="lg">
+          </ButtonF>
+          <ButtonF onClick={openLeadForm} variant="secondary" size="lg" arrow={false}>
             Websitepakketten voor elektriciens
-          </Button>
+          </ButtonF>
         </div>
       </div>
     </section>

@@ -9,65 +9,70 @@ import {
   Wrench,
   ShieldCheck,
 } from "lucide-react";
+import { useLanguage } from "@/app/i18n/LanguageProvider";
+import { RevealGroup, RevealItem } from "@/app/features/FeatureReveal";
+import { CARD_LIGHT, FOLD, ICON_TILE } from "./theme";
 
 const ICONS = [MapPin, TrendingUp, Star, Tag, Wrench, ShieldCheck];
 
 export default function WhyWorks() {
+  const { t } = useLanguage();
   return (
-    <section className="relative bg-white py-[60px] lg:py-[100px] ">
-      <div className="md:max-w-[1400px] md:mx-auto fix">
-        <div className="flex flex-col items-center text-center max-w-[720px] mx-auto mb-[30px] lg:mb-[56px] gap-[18px]">
-          <Reveal>
-            <span className="font-poppins text-[13px] font-semibold uppercase leading-[19.5px] tracking-[2px] text-[var(--color-violet-42)]">
-              Why It Works
-            </span>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h2 className="font-poppins font-bold text-[clamp(32px,5vw,44px)] leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
-              A product small businesses
+    <section className={`relative bg-white text-[#0a0516] ${FOLD}`}>
+      <div className="fix">
+        {/* Head laid out like home2's Audience: heading on the left, the
+            description in a `minmax(260px,420px)` column on the right,
+            bottom-aligned; one column with an 18px gap below md. */}
+        <RevealGroup className="mb-[30px] grid grid-cols-1 items-start gap-[18px] md:grid-cols-[1fr_minmax(260px,420px)] md:items-end md:gap-[42px] lg:mb-[48px]">
+          <RevealItem>
+            <h2 className="m-0 font-bricolage text-[clamp(40px,4vw,58px)] font-semibold leading-[1.1] tracking-[-0.04em] text-[#0a0516]">
+              {t({
+                en: "A product small businesses",
+                nl: "Een product dat kleine bedrijven",
+              })}
               <br />
-              <span className="text-grad-brand">already need.</span>
+              <span className="text-[#5b2dce]">
+                {t({
+                  en: "already need.",
+                  nl: "al nodig hebben.",
+                })}
+              </span>
             </h2>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="max-w-[514px] font-poppins text-[16px] leading-[1.4] tracking-[0.16px] text-[var(--color-dolphin)]">
-              You aren&apos;t selling complexity. You&apos;re helping businesses
-              solve a very visible problem.
-            </p>
-          </Reveal>
-        </div>
+          </RevealItem>
+          <RevealItem
+            as="p"
+            className="m-0 mb-[4px] font-sans text-[16px] leading-[1.6] tracking-[0.1em] text-[#625a70]"
+          >
+            {t({
+              en: "You aren’t selling complexity. You’re helping businesses solve a very visible problem.",
+              nl: "Je verkoopt geen complexiteit. Je helpt bedrijven een heel zichtbaar probleem op te lossen.",
+            })}
+          </RevealItem>
+        </RevealGroup>
 
         <Reveal className="grid sm:grid-cols-2 lg:grid-cols-3 gap-[14px] duration-100">
           {whyWorksItems.map((item, index) => {
             const Icon = ICONS[index % ICONS.length];
             return (
               <div
-                key={item.title}
-                className="group relative flex flex-col gap-[7px] px-[24px] py-[28px] rounded-[16px] transition-all duration-300 hover:-translate-y-[2px] hover:shadow-[0_14px_40px_-12px_rgba(91,33,182,0.18)]"
+                key={item.title.en}
+                className={`${CARD_LIGHT} flex flex-col gap-[7px] px-[24px] py-[28px]`}
               >
-                <span
-                  aria-hidden
-                  className="absolute inset-0 rounded-[16px] pointer-events-none bg-[var(--color-violet-98)] group-hover:bg-[linear-gradient(170deg,var(--color-violet-98)_0%,var(--color-violet-92)_100%)] transition-colors duration-300"
-                />
-                <div className="relative flex items-center gap-[10px] lg:flex-col lg:items-start">
-                  <span className="flex items-center justify-center size-[44px] rounded-[12px] bg-white border border-[var(--color-amber-50)] shrink-0">
-                    <Icon
-                      size={20}
-                      strokeWidth={2}
-                      className="text-[var(--color-violet-42)]"
-                    />
+                <div className="flex items-center gap-[10px] lg:flex-col lg:items-start">
+                  <span className={ICON_TILE}>
+                    <Icon size={20} strokeWidth={1.9} />
                   </span>
-                  <h3 className="sm:hidden font-poppins font-semibold text-[18px] leading-[25.5px] tracking-[-0.3px] text-[var(--color-haiti)] lg:pt-[8.6px]">
-                    {item.title}
+                  <h3 className="sm:hidden m-0 font-bricolage text-[22px] font-semibold leading-[1.18] tracking-[-0.03em] lg:pt-[8.6px]">
+                    {t(item.title)}
                   </h3>
                 </div>
-                <div className="relative pt-[8.6px]">
-                  <h3 className="hidden sm:block font-poppins font-semibold text-[18px] leading-[25.5px] tracking-[-0.3px] text-[var(--color-haiti)]">
-                    {item.title}
+                <div className="pt-[8.6px]">
+                  <h3 className="hidden sm:block m-0 font-bricolage text-[22px] font-semibold leading-[1.18] tracking-[-0.03em]">
+                    {t(item.title)}
                   </h3>
                 </div>
-                <p className="relative font-poppins text-[13px] leading-[20.8px] text-[var(--color-slate-500)]">
-                  {item.body}
+                <p className="m-0 font-sans text-[15px] leading-[1.6] text-[#554c64]">
+                  {t(item.body)}
                 </p>
               </div>
             );

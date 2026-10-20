@@ -4,7 +4,7 @@ import { useState } from "react";
 import Reveal from "../Reveal";
 import Parallax from "../Parallax";
 import { useLanguage } from "../../i18n/LanguageProvider";
-import Button from "../ui/Button";
+import ButtonF from "../ui/ButtonF";
 
 type Plan = {
   eyebrow: string;
@@ -294,7 +294,7 @@ function PlanCard({
           ))}
         </ul>
 
-        <Button
+        <ButtonF
           variant={
             p.buttonVariant === "filled-white" ? "secondary" : "secondary"
           }
@@ -316,7 +316,7 @@ function PlanCard({
           }
         >
           {p.button}
-        </Button>
+        </ButtonF>
       </div>
     </Reveal>
   );
@@ -462,7 +462,7 @@ function AccordionPlanCard({
             </ul>
 
             {/* Button */}
-            <Button
+            <ButtonF
               variant="secondary"
               arrow="right"
               fullWidth
@@ -482,7 +482,7 @@ function AccordionPlanCard({
               }
             >
               {p.button}
-            </Button>
+            </ButtonF>
           </div>
         </div>
       </div>
