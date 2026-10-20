@@ -1,8 +1,6 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
-import { Globe, MapPin, Phone } from "lucide-react";
-import Link from "next/link";
+import { Globe, Mail, MapPin, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 import type { IconType } from "react-icons";
 import {
@@ -12,7 +10,9 @@ import {
   FaYoutube,
 } from "react-icons/fa6";
 import { RiTwitterXFill } from "react-icons/ri";
+import { RevealGroup, RevealItem } from "../../features/FeatureReveal";
 import LeadEnquiryForm from "../LeadEnquiryForm";
+import HomeShell from "../sections/home2/HomeShell";
 import ButtonF from "../ui/ButtonF";
 import { CONTACT_INFO, phoneHref } from "../../lib/contact";
 
@@ -20,28 +20,38 @@ type ContactPageContentProps = {
   locale: "en" | "nl";
 };
 
+/* The hero intro is each page's meta description; the rest is the copy the
+   page has always had. */
 const COPY = {
   en: {
-    eyebrow: "Contact",
-    title: "Contact Us",
+    title: "Contact",
+    titleAccent: "Us",
+    heroIntro:
+      "Questions about Growth Rocket? Talk to our team about the package, setup and what suits your business. We’re happy to help, with no obligation.",
     intro: "Connect With Us",
     addressLabel: "Address",
     emailLabel: "Email",
     phoneLabel: "Phone",
+    whatsappLabel: "WhatsApp",
+    callLabel: "Call",
     followUsLabel: "Follow us",
     bookAppointmentLabel: "Book an Appointment",
     formLabel: "Let's Connect",
   },
   nl: {
-    eyebrow: "Contact",
-    title: "Neem contact met ons op",
+    title: "Neem contact",
+    titleAccent: "met ons op",
+    heroIntro:
+      "Vragen over Growth Rocket? Bespreek het pakket, de inrichting en wat bij je bedrijf past met ons team. We helpen je graag, helemaal vrijblijvend.",
     intro: "Neem contact met ons op",
     addressLabel: "Adres",
     emailLabel: "E-mail",
     phoneLabel: "Telefoon",
+    whatsappLabel: "WhatsApp",
+    callLabel: "Bellen",
     followUsLabel: "Volg ons",
     bookAppointmentLabel: "Maak een afspraak",
-    formLabel: " Laten we kennismaken.",
+    formLabel: "Laten we kennismaken.",
   },
 } as const;
 
@@ -52,25 +62,12 @@ const socialIcons: Record<string, IconType> = {
   "X / Twitter": RiTwitterXFill,
 };
 
-const parentVariants: Variants = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.08,
-    },
-  },
-};
+const LINK =
+  "break-words text-[#0a0516] underline decoration-[#0a051633] underline-offset-[4px] transition-colors hover:text-[#5b2dce] hover:decoration-current";
 
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-function ContactRow({
+/* One row of the details column, after ManagedFold's numbered points: a lime
+   disc, a Bricolage label, and the detail in body grey. */
+function DetailRow({
   icon,
   label,
   children,
@@ -80,23 +77,33 @@ function ContactRow({
   children: ReactNode;
 }) {
   return (
-    <motion.div
-      variants={itemVariants}
-      className="rounded-[18px] last:pb-0 pb-4"
+    <RevealItem
+      as="article"
+      className="flex items-start gap-[15px] border-t border-[#0a05161a] py-[20px] first:border-t-0 first:pt-0"
     >
-      <div className="min-w-0 flex flex-col gap-2">
-        <h3 className="font-poppins text-[16px] text-grad-brand font-semibold leading-[19.5px] flex items-center gap-2">
-          {icon}
+      <span
+        aria-hidden
+        className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#e4fa65] text-[#0a0516]"
+      >
+        {icon}
+      </span>
+      <div className="min-w-0 pt-[2px]">
+        <h3 className="font-bricolage text-[18px] leading-[1.3] font-bold tracking-[-0.035em] text-[#0a0516]">
           {label}
         </h3>
-        <div className="flex flex-col gap-1 font-poppins text-[16px] leading-[1.6] text-[var(--color-dolphin)]">
+        <div className="mt-[4px] flex flex-col gap-[4px] font-sans text-[15px] leading-[1.55] text-[#625a70]">
           {children}
         </div>
       </div>
-    </motion.div>
+    </RevealItem>
   );
 }
 
+/**
+ * /contact and /nl/contact, in the Features / Pricing palette: HomeShell's
+ * rounded folds, an ink hero, then a silver fold with the contact details
+ * beside the lead enquiry form on a white card.
+ */
 export default function ContactPageContent({
   locale,
 }: ContactPageContentProps) {
@@ -110,59 +117,49 @@ export default function ContactPageContent({
     locale === "nl" ? CONTACT_INFO.addressLinesNl : CONTACT_INFO.addressLines;
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-white">
-      <section
-        className="relative overflow-hidden pt-[72px] pb-[56px]"
-        style={{
-          background:
-            "linear-gradient(174deg, var(--color-violet-42) 0%, var(--color-violet-23) 100%)",
-        }}
-      >
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-[145px] -left-[143px] w-[390px] h-[393px] rotate-[52deg] -scale-y-100"
-          style={{
-            background:
-              "radial-gradient(50% 50% at 50% 50%, rgba(254,229,102,0.22) 0%, rgba(254,229,102,0) 70%)",
-            filter: "blur(10px)",
-          }}
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -bottom-[120px] -right-[60px] w-[390px] h-[393px] rotate-[127deg]"
-          style={{
-            background:
-              "radial-gradient(50% 50% at 50% 50%, rgba(254,229,102,0.25) 0%, rgba(254,229,102,0) 70%)",
-            filter: "blur(12px)",
-          }}
-        />
-        <div className="md:max-w-[1400px] md:mx-auto fix relative flex flex-col items-center gap-3 text-center">
-          <h1 className="font-poppins font-bold text-[clamp(32px,6vw,52px)] leading-[1.1] tracking-[-1.5px] text-white">
-            {copy.title}
-          </h1>
-        </div>
-      </section>
-
-      <section className="py-[56px] lg:py-[72px]">
-        <div className="md:max-w-[1400px] md:mx-auto fix relative">
-          <div className="flex flex-col gap-12 lg:gap-8 lg:flex-row lg:items-start lg:gap-[48px]">
-            <motion.div
-              variants={parentVariants}
-              initial="hidden"
-              animate="show"
-              className="flex flex-1 flex-col lg:gap-6 pt-8 lg:max-w-[500px]"
+    <main className="relative min-h-screen">
+      <HomeShell>
+        <section
+          aria-labelledby="contact-heading"
+          className="overflow-hidden rounded-[13px] bg-[#0a0516] py-[clamp(42px,5vw,64px)] text-white"
+        >
+          <RevealGroup className="fix">
+            <RevealItem>
+              <h1
+                id="contact-heading"
+                className="m-0 font-bricolage text-[clamp(38px,4.3vw,64px)] leading-[1.02] font-semibold tracking-[-0.055em] text-white"
+              >
+                {copy.title}{" "}
+                <span className="text-[#e4fa65]">{copy.titleAccent}</span>
+              </h1>
+            </RevealItem>
+            <RevealItem
+              as="p"
+              className="mt-[18px] max-w-[760px] font-sans text-[clamp(15px,1.25vw,18px)] leading-[1.6] text-[#c9c2d4]"
             >
-              <h2 className="mb-5 font-poppins font-medium text-[clamp(22px,5vw,30px)] leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
-                {copy.intro}
-              </h2>
-              <div className="flex flex-col gap-3">
-                <ContactRow
-                  icon={
-                    <MapPin
-                      size={18}
-                      className="text-[var(--color-violet-42)] shrink-0"
-                    />
-                  }
+              {copy.heroIntro}
+            </RevealItem>
+          </RevealGroup>
+        </section>
+
+        <section
+          aria-labelledby="contact-details-heading"
+          className="rounded-[13px] bg-[#eeeeee] py-[clamp(46px,5vw,68px)] text-[#0a0516] max-[600px]:py-[38px]"
+        >
+          <div className="fix grid grid-cols-1 items-start gap-[clamp(34px,5vw,72px)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <RevealGroup>
+              <RevealItem>
+                <h2
+                  id="contact-details-heading"
+                  className="font-bricolage text-[clamp(30px,2.8vw,44px)] leading-[1.02] font-bold tracking-[-0.05em]"
+                >
+                  {copy.intro}
+                </h2>
+              </RevealItem>
+
+              <div className="mt-[26px] flex flex-col">
+                <DetailRow
+                  icon={<MapPin size={18} strokeWidth={2} />}
                   label={copy.addressLabel}
                 >
                   <address className="not-italic">
@@ -172,142 +169,118 @@ export default function ContactPageContent({
                       </span>
                     ))}
                   </address>
-                </ContactRow>
+                </DetailRow>
 
-                <ContactRow
-                  icon={
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="w-[18px] h-[18px] text-[var(--color-violet-42)] shrink-0"
-                      aria-hidden
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <rect x="2" y="4" width="20" height="16" rx="2" />
-                      <path d="m2 7 10 7 10-7" />
-                    </svg>
-                  }
+                <DetailRow
+                  icon={<Mail size={18} strokeWidth={2} />}
                   label={copy.emailLabel}
                 >
-                  <span className="flex flex-col gap-1">
-                    <span className="flex flex-wrap items-baseline gap-1">
-                      <span className="font-semibold text-[var(--color-haiti)]">
-                        Sales:
-                      </span>
-                      <a
-                        href={`mailto:${CONTACT_INFO.emails[0]}`}
-                        className="break-words underline transition-colors hover:text-[var(--color-violet-58)]"
-                      >
-                        {CONTACT_INFO.emails[0]}
-                      </a>
-                    </span>
-                    <span className="flex flex-wrap items-baseline gap-1">
-                      <span className="font-semibold text-[var(--color-haiti)]">
-                        Support:
-                      </span>
-                      <a
-                        href={`mailto:${CONTACT_INFO.emails[1]}`}
-                        className="break-words underline transition-colors hover:text-[var(--color-violet-58)]"
-                      >
-                        {CONTACT_INFO.emails[1]}
-                      </a>
-                    </span>
+                  <span>
+                    <span className="font-semibold text-[#0a0516]">
+                      Sales:
+                    </span>{" "}
+                    <a
+                      href={`mailto:${CONTACT_INFO.emails[0]}`}
+                      className={LINK}
+                    >
+                      {CONTACT_INFO.emails[0]}
+                    </a>
                   </span>
-                </ContactRow>
+                  <span>
+                    <span className="font-semibold text-[#0a0516]">
+                      Support:
+                    </span>{" "}
+                    <a
+                      href={`mailto:${CONTACT_INFO.emails[1]}`}
+                      className={LINK}
+                    >
+                      {CONTACT_INFO.emails[1]}
+                    </a>
+                  </span>
+                </DetailRow>
 
-                <ContactRow
-                  icon={
-                    <Phone
-                      size={18}
-                      className="text-[var(--color-violet-42)] shrink-0"
-                    />
-                  }
+                <DetailRow
+                  icon={<Phone size={18} strokeWidth={2} />}
                   label={copy.phoneLabel}
                 >
-                  <div className="flex flex-col gap-1">
-                    <a
-                      href={`https://wa.me/${CONTACT_INFO.phone.replace(/[^\d]/g, "")}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 break-words underline transition-colors hover:text-[var(--color-violet-58)]"
-                    >
-                      <FaWhatsapp className="w-4 h-4 text-black shrink-0" />
-                      {CONTACT_INFO.phone}
-                    </a>
-                    <a
-                      href={phoneHref(CONTACT_INFO.phone)}
-                      className="flex items-center gap-2 break-words underline transition-colors hover:text-[var(--color-violet-58)]"
-                    >
-                      <Phone size={16} className="shrink-0" />
-                      {CONTACT_INFO.phone}
-                    </a>
-                  </div>
-                </ContactRow>
+                  <a
+                    href={`https://wa.me/${CONTACT_INFO.phone.replace(/[^\d]/g, "")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex w-fit items-center gap-[8px] ${LINK}`}
+                  >
+                    <FaWhatsapp aria-hidden className="h-4 w-4 shrink-0" />
+                    <span className="sr-only">{copy.whatsappLabel}: </span>
+                    {CONTACT_INFO.phone}
+                  </a>
+                  <a
+                    href={phoneHref(CONTACT_INFO.phone)}
+                    className={`inline-flex w-fit items-center gap-[8px] ${LINK}`}
+                  >
+                    <Phone aria-hidden size={16} className="shrink-0" />
+                    <span className="sr-only">{copy.callLabel}: </span>
+                    {CONTACT_INFO.phone}
+                  </a>
+                </DetailRow>
 
-                <ContactRow
-                  icon={
-                    <Globe
-                      size={18}
-                      className="text-[var(--color-violet-42)] shrink-0"
-                    />
-                  }
+                <DetailRow
+                  icon={<Globe size={18} strokeWidth={2} />}
                   label={copy.followUsLabel}
                 >
-                  <div className="flex items-center gap-[12px]">
+                  <div className="mt-[4px] flex flex-wrap items-center gap-[8px]">
                     {CONTACT_INFO.socialLinks
                       .filter((s) => s.label !== "WhatsApp")
                       .map((social) => {
                         const Icon = socialIcons[social.label];
                         if (!Icon) return null;
                         return (
-                          <Link
+                          <a
                             key={social.label}
                             href={social.href}
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={social.label}
-                            className="flex items-center justify-center rounded-xl bg-white text-black/70 transition-all duration-200 hover:scale-110 hover:text-[var(--color-violet-42)]"
+                            className="flex h-[40px] w-[40px] items-center justify-center rounded-full bg-white text-[#0a0516] transition-colors duration-200 hover:bg-[#5b2dce] hover:text-white"
                           >
-                            <Icon size={20} />
-                          </Link>
+                            <Icon size={18} />
+                          </a>
                         );
                       })}
                   </div>
-                </ContactRow>
-
-                <motion.div variants={itemVariants} className="pt-2">
-                  <ButtonF
-                    onClick={openBookingForm}
-                    arrow="up-right"
-                    className="w-full sm:w-full py-3!"
-                  >
-                    {copy.bookAppointmentLabel}
-                  </ButtonF>
-                </motion.div>
+                </DetailRow>
               </div>
-            </motion.div>
 
-            <motion.div
-              variants={itemVariants}
-              initial="hidden"
-              animate="show"
-              transition={{ delay: 0.12 }}
-              className="w-full flex-1 rounded-[24px] bg-[var(--color-violet-98)] p-5 sm:p-6 lg:p-8"
-            >
-              <h2 className="mb-5 font-poppins font-medium text-[clamp(22px,5vw,30px)] leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
-                {copy.formLabel}
-              </h2>
-              <LeadEnquiryForm
-                idPrefix={`contact-${locale}`}
-                submitLabel={{ en: "Submit", nl: "Versturen" }}
-              />
-            </motion.div>
+              <RevealItem className="mt-[26px]">
+                {/* Opens the booking form StickyActions listens for. */}
+                <ButtonF
+                  variant="violet"
+                  size="lg"
+                  arrowSize={17}
+                  onClick={openBookingForm}
+                  className="w-full justify-between text-[14px] sm:w-fit md:text-[15px]"
+                >
+                  {copy.bookAppointmentLabel}
+                </ButtonF>
+              </RevealItem>
+            </RevealGroup>
+
+            <RevealGroup delay={0.08}>
+              <RevealItem
+                media
+                className="rounded-[13px] bg-white p-[clamp(22px,3vw,40px)]"
+              >
+                <h2 className="mb-[20px] font-bricolage text-[clamp(26px,2.4vw,36px)] leading-[1.05] font-bold tracking-[-0.045em] text-[#0a0516]">
+                  {copy.formLabel}
+                </h2>
+                <LeadEnquiryForm
+                  idPrefix={`contact-${locale}`}
+                  submitLabel={{ en: "Submit", nl: "Versturen" }}
+                />
+              </RevealItem>
+            </RevealGroup>
           </div>
-        </div>
-      </section>
+        </section>
+      </HomeShell>
     </main>
   );
 }

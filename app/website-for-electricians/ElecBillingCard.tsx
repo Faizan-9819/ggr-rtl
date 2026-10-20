@@ -6,6 +6,10 @@ import { useElecCopy } from "./data";
 
 type Billing = "annual" | "monthly";
 
+function openLeadForm() {
+  window.dispatchEvent(new CustomEvent("open-lead-form"));
+}
+
 /* Design is the pricing page's BillingCard; every string comes from
    electricians.html's `[data-price-*]` / `[data-billing-*]` nodes. */
 export default function ElecBillingCard() {
@@ -91,8 +95,9 @@ export default function ElecBillingCard() {
         </p>
       </div>
 
+      {/* Opens the site-wide lead enquiry form StickyActions listens for. */}
       <ButtonF
-        href={PRICING.cta.href}
+        onClick={openLeadForm}
         variant="lime"
         arrowSize={18}
         className="mt-[24px] flex w-fit cursor-pointer"

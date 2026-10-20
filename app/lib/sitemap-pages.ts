@@ -82,15 +82,17 @@ async function getSitemapPages(): Promise<SitemapPage[]> {
 
 const abs = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
 
-/** The <urlset> for one locale, with hreflang alternates on every entry. */
+/**
+ * The <urlset> for one locale. No `<xhtml:link>` hreflang alternates: every
+ * page already declares its EN and NL alternates in its <head>, and an element
+ * in the XHTML namespace makes browsers render the file as run-together text
+ * instead of the XML tree /sitemap.xml shows.
+ */
 export async function buildSitemapXml(locale: Locale): Promise<string> {
   const pages = await getSitemapPages();
   const urls = pages.map((page) => {
     const lines = [
       `    <loc>${abs(page[locale])}</loc>`,
-      `    <xhtml:link rel="alternate" hreflang="en" href="${abs(page.en)}"/>`,
-      `    <xhtml:link rel="alternate" hreflang="nl" href="${abs(page.nl)}"/>`,
-      `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(page.en)}"/>`,
       ...(page.lastmod ? [`    <lastmod>${page.lastmod}</lastmod>`] : []),
       `    <changefreq>${page.changefreq}</changefreq>`,
       `    <priority>${page.priority}</priority>`,
@@ -99,7 +101,7 @@ export async function buildSitemapXml(locale: Locale): Promise<string> {
   });
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.join("\n")}
 </urlset>`;
 }

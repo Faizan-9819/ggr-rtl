@@ -54,8 +54,6 @@ const GUIDE_HREFS = [
 const PRICING_LINKS = {
   bespoke:
     "mailto:sales@getgrowthrocket.com?subject=Bespoke%20electrician%20website",
-  start:
-    "mailto:sales@getgrowthrocket.com?subject=Get%20started%20with%20Growth Rocket",
   call: "mailto:sales@getgrowthrocket.com?subject=Book%20a%20call%20about%20Growth%20Rocket",
 };
 
@@ -233,7 +231,6 @@ const en = {
     },
     cta: {
       label: "Start with Growth Rocket",
-      href: PRICING_LINKS.start,
     },
   },
 
@@ -624,7 +621,6 @@ const nl: ElecCopy = {
     },
     cta: {
       label: "Start met Growth Rocket",
-      href: PRICING_LINKS.start,
     },
   },
 
