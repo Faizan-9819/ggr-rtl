@@ -3,7 +3,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Reveal from "../Reveal";
 import Parallax from "../Parallax";
-import Button from "../ui/Button";
+import ButtonF from "../ui/ButtonF";
 import { useLanguage } from "../../i18n/LanguageProvider";
 import { FAQS, type FaqAnswer, type FaqEntry } from "../../lib/faqs";
 
@@ -192,14 +192,14 @@ function HelpCard({ onBookClick }: { onBookClick?: () => void }) {
             nl: "Staat uw vraag er niet tussen? Neem gerust contact met ons op.",
           })}
         </p>
-        <Button
+        <ButtonF
           onClick={onBookClick}
           arrow="up-right"
           size="lg"
           className="self-start"
         >
           {t({ en: "Book an Appointment", nl: "Plan een afspraak" })}
-        </Button>
+        </ButtonF>
       </div>
     </Reveal>
   );

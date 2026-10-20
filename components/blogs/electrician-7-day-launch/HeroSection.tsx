@@ -1,6 +1,6 @@
 "use client";
 
-import Button from "@/app/components/ui/Button";
+import ButtonF from "@/app/components/ui/ButtonF";
 
 type HeroStep = {
   label: string;
@@ -87,7 +87,7 @@ export default function HeroSection() {
         </p>
 
         <div className="mt-9 flex flex-wrap items-center gap-4">
-          <Button
+          <ButtonF
             onClick={openLeadForm}
             variant="primary"
             size="lg"
@@ -95,7 +95,7 @@ export default function HeroSection() {
             className="w-[267px]"
           >
             Start your 7-day intake
-          </Button>
+          </ButtonF>
           <button
             type="button"
             onClick={openLeadForm}

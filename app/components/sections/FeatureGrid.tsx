@@ -1,8 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
 import Reveal from "../Reveal";
 import { useLanguage } from "../../i18n/LanguageProvider";
 import type { Translation } from "../../i18n/config";
@@ -97,79 +95,6 @@ const DEFAULT_FEATURES: Feature[] = [
   },
 ];
 
-type VideoCard = {
-  id: string;
-  title: Translation;
-  caption: Translation;
-  /* Custom thumbnail path (e.g. "/thumbs/website.jpg"). Empty falls back to the YouTube thumbnail. */
-  thumb: string;
-  youtubeId: { en: string; nl: string };
-};
-
-const VIDEO_CARDS: VideoCard[] = [
-  {
-    id: "website",
-    title: { en: "Website Features", nl: "Websitefuncties" },
-    caption: {
-      en: "Watch the website features overview",
-      nl: "Bekijk het overzicht van alle websitefuncties",
-    },
-    thumb: "",
-    youtubeId: { en: "g1rPnsdTHkc", nl: "CV0l0U2dMwY" },
-  },
-  {
-    id: "appointments",
-    title: { en: "Appointment System", nl: "Afsprakensysteem" },
-    caption: {
-      en: "See how booking works",
-      nl: "Bekijk hoe het boeken van afspraken werkt",
-    },
-    thumb: "",
-    youtubeId: { en: "vp_esay0ULE", nl: "exvgPGtNZAs" },
-  },
-  {
-    id: "enquiries",
-    title: { en: "Enquiry Management", nl: "Aanvragen beheren" },
-    caption: {
-      en: "See how enquiries are managed",
-      nl: "Bekijk hoe je aanvragen beheert",
-    },
-    thumb: "",
-    youtubeId: { en: "_wpnT3UcLk8", nl: "uuD00Ka03P8" },
-  },
-  {
-    id: "quotes",
-    title: { en: "Quotes & Invoices", nl: "Offertes & facturen" },
-    caption: {
-      en: "See quotes and invoices in action",
-      nl: "Bekijk hoe offertes en facturen werken",
-    },
-    thumb: "",
-    youtubeId: { en: "YZrpo-sSOIM", nl: "uesLJ1tvj0M" },
-  },
-  //
-  {
-    id: "contacts",
-    title: { en: "Customer Contacts", nl: "Klantgegevens" },
-    caption: {
-      en: "See how contacts work",
-      nl: "Bekijk hoe je klantgegevens beheert",
-    },
-    thumb: "",
-    youtubeId: { en: "pWbc4fkOJgQ", nl: "zpSzR2pALJk" },
-  },
-  {
-    id: "support",
-    title: { en: "Support System", nl: "Support" },
-    caption: {
-      en: "Explore support inside your Hub",
-      nl: "Ontdek de support in je Hub",
-    },
-    thumb: "",
-    youtubeId: { en: "cC7Y3YO1rjg", nl: "QSnJV05YRoE" },
-  },
-];
-
 type FeatureGridProps = {
   eyebrow?: Translation;
   heading?: { line1: Translation; line2: Translation };
@@ -183,19 +108,7 @@ export default function FeatureGrid({
   subheading,
   features,
 }: FeatureGridProps) {
-  const { t, locale } = useLanguage();
-  const [video, setVideo] = useState<{
-    youtubeId: string;
-    title: string;
-  } | null>(null);
-
-  /* Close the lightbox on Escape. */
-  useEffect(() => {
-    if (!video) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setVideo(null);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [video]);
+  const { t } = useLanguage();
 
   const resolvedEyebrow = eyebrow ?? {
     en: "What you get",
@@ -241,63 +154,6 @@ export default function FeatureGrid({
           </Reveal>
         </div>
 
-        {/* 8% wider than .fix, capped to the viewport minus a side gutter (20px mobile, 48px md, 80px lg). */}
-        <Reveal className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[24px] w-[min(calc(100vw-40px),calc(var(--content-width)*1.08))] md:w-[min(calc(100vw-96px),calc(var(--content-width)*1.08))] lg:w-[min(calc(100vw-160px),calc(var(--content-width)*1.08))] max-w-none shrink-0 duration-100">
-          {VIDEO_CARDS.map((card) => {
-            const youtubeId = card.youtubeId[locale] ?? card.youtubeId.en;
-            return (
-              <button
-                key={card.id}
-                type="button"
-                aria-label={t(card.title)}
-                onClick={() => setVideo({ youtubeId, title: t(card.title) })}
-                className="group relative block aspect-video w-full overflow-hidden rounded-[16px] bg-[var(--color-haiti)] text-left cursor-pointer"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={
-                    card.thumb ||
-                    `https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`
-                  }
-                  /* Not every video has a 1280px thumbnail; drop to 640px, then 480px. */
-                  onError={(e) => {
-                    const img = e.currentTarget;
-                    if (img.src.includes("maxresdefault")) {
-                      img.src = `https://i.ytimg.com/vi/${youtubeId}/sddefault.jpg`;
-                    } else if (img.src.includes("sddefault")) {
-                      img.src = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
-                    }
-                  }}
-                  alt=""
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                />
-                <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.05)_40%,rgba(0,0,0,0.75)_100%)]" />
-                <span className="absolute right-[18px] bottom-[18px]">
-                  <span className="flex size-[40px] items-center justify-center rounded-full bg-white/95 shadow-lg transition-transform duration-300 group-hover:scale-110">
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="size-[22px] fill-[var(--color-violet-42)]"
-                      aria-hidden
-                    >
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </span>
-                </span>
-                <span className="absolute inset-x-0 bottom-0 flex flex-col gap-[2px] p-[18px] pr-[72px]">
-                  <span className="font-poppins font-semibold text-[17px] leading-[1.3] text-white">
-                    {t(card.title)}
-                  </span>
-                  <span className="font-poppins text-[13px] leading-[1.4] text-white/80">
-                    {t(card.caption)}
-                  </span>
-                </span>
-              </button>
-            );
-          })}
-        </Reveal>
-
-        {/* Previous feature grid — kept for reference.
         <Reveal className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[14px] w-full duration-100">
           {resolvedFeatures.map((f, i) => (
             <div
@@ -328,54 +184,7 @@ export default function FeatureGrid({
             </div>
           ))}
         </Reveal>
-        */}
       </div>
-
-      <AnimatePresence>
-        {video ? (
-          <motion.div
-            key="video-lightbox"
-            role="dialog"
-            aria-modal="true"
-            aria-label={video.title}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => setVideo(null)}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-[16px]"
-          >
-            <motion.div
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.94, opacity: 0 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-[1000px]"
-            >
-              <button
-                type="button"
-                aria-label="Close video"
-                onClick={() => setVideo(null)}
-                className="absolute -top-[44px] right-0 flex size-[36px] cursor-pointer items-center justify-center rounded-full bg-white/15 text-[22px] text-white hover:bg-white/25"
-              >
-                ×
-              </button>
-              <div className="aspect-video w-full overflow-hidden rounded-[14px] bg-black">
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0&playsinline=1&origin=${encodeURIComponent(window.location.origin)}`}
-                  title={video.title}
-                  /* YouTube rejects embeds without a Referer (error 153). */
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                  allowFullScreen
-                  className="h-full w-full"
-                />
-              </div>
-            </motion.div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
     </section>
   );
 }

@@ -1,21 +1,22 @@
 "use client";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import Reveal from "@/app/components/Reveal";
 import { opportunityBad, opportunityGood } from "@/app/partner-network/data";
+import { useLanguage } from "@/app/i18n/LanguageProvider";
+import type { Translation } from "@/app/i18n/config";
+import { FOLD, LEAD, MUTED } from "./theme";
+import SectionHead from "./SectionHead";
 
 function ComparePill({
   children,
-  background,
-  color,
+  className,
 }: {
   children: ReactNode;
-  background: string;
-  color: string;
+  className: string;
 }) {
   return (
     <span
-      className="inline-flex w-fit items-center rounded-[100px] px-[28px] py-[10px] font-poppins text-[13px] lg:text-[16px] font-medium uppercase tracking-[1.5px]"
-      style={{ background, color }}
+      className={`inline-flex w-fit items-center rounded-full px-[18px] py-[9px] font-sans text-[12px] font-bold uppercase tracking-[0.12em] lg:text-[13px] ${className}`}
     >
       {children}
     </span>
@@ -32,23 +33,22 @@ function BulletRow({
   const isBefore = tone === "before";
 
   return (
-    <li className="flex items-start gap-[10px]">
+    <li className="flex items-start gap-[12px]">
       <span
-        className="mt-[2px] inline-flex size-[20px] shrink-0 items-center justify-center rounded-[10px] font-sans text-[10px] font-bold leading-[15px]"
-        style={{
-          background: isBefore
-            ? "var(--color-red-200)"
-            : "rgba(255, 229, 102, 0.2)",
-          color: isBefore ? "var(--color-red-600)" : "var(--color-amber-200)",
-        }}
+        className={
+          "mt-[3px] inline-flex size-[20px] shrink-0 items-center justify-center rounded-full font-sans text-[10px] font-bold leading-none " +
+          (isBefore
+            ? "bg-[#0a0516]/[0.08] text-[#625a70]"
+            : "bg-[#e4fa65] text-[#0a0516]")
+        }
       >
         {isBefore ? <>&#10005;</> : <>&#10003;</>}
       </span>
       <span
-        className="font-poppins text-[14px] leading-[21px]"
-        style={{
-          color: isBefore ? "var(--color-red-900)" : "rgba(255,255,255,0.8)",
-        }}
+        className={
+          "font-sans text-[15px] leading-[1.6] " +
+          (isBefore ? "text-[#554c64]" : "text-[#c9c2d4]")
+        }
       >
         {children}
       </span>
@@ -66,46 +66,46 @@ function CompareCard({
   tone: "before" | "after";
   label: string;
   title: string;
-  items: string[];
+  items: Translation[];
   delay?: number;
 }) {
+  const { t } = useLanguage();
   const isBefore = tone === "before";
-  const cardStyle: CSSProperties = isBefore
-    ? {
-        background: "#f7f4fc",
-        border: "1px solid var(--color-red-200)",
-      }
-    : {
-        background: "var(--color-violet-12)",
-        border: "1px solid rgba(255,255,255,0.04)",
-        boxShadow: "0 16px 48px -28px rgba(10,5,22,0.7)",
-      };
 
   return (
     <Reveal as="article" delay={delay} className="w-full h-full">
       <div
-        className="flex min-h-[425px] h-full flex-col gap-[28px] rounded-[18px] px-[20px] py-[34px] lg:px-[32px] lg:py-[38px]"
-        style={cardStyle}
+        className={
+          "flex min-h-[425px] h-full flex-col gap-[28px] rounded-[13px] px-[20px] py-[34px] lg:px-[32px] lg:py-[38px] " +
+          (isBefore
+            ? "border border-[#ebe6ff] bg-[#f5f3ff]"
+            : "bg-[#0a0516] shadow-[0_22px_46px_rgba(10,5,22,0.18)]")
+        }
       >
         <ComparePill
-          background={isBefore ? "#FFEFE0" : "rgba(255, 229, 102, 0.15)"}
-          color={isBefore ? "var(--color-red-600)" : "var(--color-amber-200)"}
+          className={
+            isBefore
+              ? "bg-white text-[#5b2dce]"
+              : "bg-[#e4fa65]/[0.14] text-[#e4fa65]"
+          }
         >
           {label}
         </ComparePill>
 
         <div className="flex flex-col gap-[12px]">
           <h3
-            className="font-poppins text-[22px] font-semibold leading-[25.5px] tracking-[-0.3px]"
-            style={{ color: isBefore ? "var(--color-haiti)" : "#ffffff" }}
+            className={
+              "m-0 font-bricolage text-[25px] font-semibold leading-[1.18] tracking-[-0.03em] " +
+              (isBefore ? "text-[#0a0516]" : "text-white")
+            }
           >
             {title}
           </h3>
 
           <ul className="flex flex-col gap-[14px] pt-[4px]">
             {items.map((item) => (
-              <BulletRow key={item} tone={tone}>
-                {item}
+              <BulletRow key={item.en} tone={tone}>
+                {t(item)}
               </BulletRow>
             ))}
           </ul>
@@ -116,68 +116,71 @@ function CompareCard({
 }
 
 export default function Opportunity() {
+  const { t } = useLanguage();
   return (
     <section
       id="opportunity"
-      className="relative overflow-hidden bg-white pb-[60px] lg:pb[100px]"
+      className={`relative overflow-hidden bg-white text-[#0a0516] ${FOLD}`}
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-[170px] top-[4px] h-[360px] w-[224px] rotate-[37deg] opacity-70"
-        style={{
-          background:
-            "radial-gradient(50% 50% at 50% 50%, rgba(245, 158, 11, 0.18) 0%, rgba(245, 158, 11, 0) 70%)",
-        }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-[122px] top-[161px] h-[270px] w-[289px] rotate-[52deg] opacity-80"
-        style={{
-          background:
-            "radial-gradient(50% 50% at 50% 50%, rgba(167, 139, 250, 0.34) 0%, rgba(167, 139, 250, 0) 70%)",
-        }}
-      />
+      <div className="fix relative flex flex-col items-center gap-[30px] lg:gap-[48px]">
+        <SectionHead
+          heading={
+            <>
+              <span className="block">
+                {t({
+                  en: "Small businesses are still losing",
+                  nl: "Kleine bedrijven lopen nog steeds",
+                })}
+              </span>
+              <span className="block text-[#5b2dce]">
+                {t({
+                  en: "opportunities online.",
+                  nl: "online kansen mis.",
+                })}
+              </span>
+            </>
+          }
+          description={t({
+            en: "Most local businesses still rely on social DMs and missed calls. Their customers expect a professional, organised digital front door.",
+            nl: "De meeste lokale bedrijven vertrouwen nog op DM's en gemiste oproepen. Hun klanten verwachten een professionele, overzichtelijke digitale voordeur.",
+          })}
+        />
 
-      <div className="md:max-w-[1400px] md:mx-auto fix relative flex flex-col items-center gap-[48px] lg:gap-[52px]">
-        <div className="flex w-full max-w-[912px] flex-col items-center gap-[18px]">
-          <Reveal>
-            <span className="font-poppins text-[13px] font-semibold uppercase leading-[19.5px] tracking-[2px] text-[var(--color-violet-42)]">
-              The Opportunity
-            </span>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h2 className="max-w-[912px] text-center font-poppins text-[clamp(32px,5vw,44px)] font-bold leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
-              <span className="block">Small businesses are still losing</span>
-              <span className="block">opportunities online.</span>
-            </h2>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="max-w-[514px] text-center font-poppins text-[16px] leading-[1.4] tracking-[0.16px] text-[var(--color-dolphin)]">
-              Most local businesses still rely on social DMs and missed calls.
-              Their customers expect a professional, organised digital front
-              door.
-            </p>
-          </Reveal>
-        </div>
-
-        <div className="grid w-full max-w-[1000px] grid-cols-1 gap-6 lg:gap-[20px] lg:grid-cols-2 items-stretch">
+        <div className="grid w-full grid-cols-1 gap-6 lg:gap-[20px] lg:grid-cols-2 items-stretch">
           <CompareCard
             tone="before"
-            label="Today's reality"
-            title="Where the leaks are happening"
+            label={t({ en: "Today's reality", nl: "De realiteit van nu" })}
+            title={t({
+              en: "Where the leaks are happening",
+              nl: "Waar het misgaat",
+            })}
             items={opportunityBad}
           />
           <CompareCard
             tone="after"
-            label="What customers expect"
-            title="The new minimum bar online"
+            label={t({
+              en: "What customers expect",
+              nl: "Wat klanten verwachten",
+            })}
+            title={t({
+              en: "The new minimum bar online",
+              nl: "De nieuwe ondergrens online",
+            })}
             items={opportunityGood}
             delay={0.08}
           />
         </div>
-        <p className="text-center lg:-mt-5">
-          The demand already exists. Most businesses simply need a simpler
-          solution.
+        <p className={`${LEAD} ${MUTED} m-0 text-center lg:-mt-5`}>
+          <span
+            aria-hidden
+            className="text-[20px] mr-2 leading-none text-[#5b2dce]"
+          >
+            ✳
+          </span>
+          {t({
+            en: "The demand already exists. Most businesses simply need a simpler solution.",
+            nl: "De vraag is er al. De meeste bedrijven hebben gewoon een eenvoudigere oplossing nodig.",
+          })}
         </p>
       </div>
     </section>

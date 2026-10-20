@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { getAllBlogPosts } from "../../lib/blog-posts";
 import ElectricianClient from "@/app/website-for-electricians/ElectricianClient";
+import type { AnimationStyle } from "@/app/features/FeatureReveal";
 
-export const revalidate = 3600;
+/* Keep in step with app/website-for-electricians/page.tsx. */
+const animationStyle: AnimationStyle = "stagger";
 
 export const metadata: Metadata = {
-  title: "Website voor Elektriciens — All-in vanaf €690/jaar | Growth Rocket",
+  title: "Een Website voor Elektriciens | Growth Rocket",
   description:
-    "Een professionele website voor uw elektriciensbedrijf. Gebouwd, gehost en beheerd voor u — vaste jaarprijs, live in 7 dagen.",
+    "Een professionele website voor elektriciens, met Growth Rocket Hub voor aanvragen, afspraken, offertes en facturen. Hosting, onderhoud en support inbegrepen.",
   alternates: {
     canonical: "https://www.getgrowthrocket.com/nl/website-voor-elektriciens",
     languages: {
@@ -17,7 +18,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function NlElectriciansPage() {
-  const posts = await getAllBlogPosts("nl");
-  return <ElectricianClient posts={posts} />;
+/* The same page as /website-for-electricians, with the Dutch copy from
+   app/website-for-electricians/data.ts. */
+export default function NlElectriciansPage() {
+  return <ElectricianClient animationStyle={animationStyle} />;
 }

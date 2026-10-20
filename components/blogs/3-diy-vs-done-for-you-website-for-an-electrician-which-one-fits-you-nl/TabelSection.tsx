@@ -82,8 +82,8 @@ export default function TabelSection() {
         De drie routes naast elkaar
       </h2>
       <div className="mt-9 overflow-x-auto rounded-[14px] border border-[#E6E8EF]">
-        <div className="min-w-[820px]">
-          <div className="grid grid-cols-[1.3fr_1.2fr_1.2fr_1.2fr]">
+        <div className="grid w-max min-w-full grid-cols-[1.3fr_1.2fr_1.2fr_1.2fr] whitespace-nowrap">
+          <div className="contents">
             <div className="border-b border-[#EEF0F4] bg-[#FBFBFD] px-5 py-4.5" />
             <div className="border-b border-l border-[#EEF0F4] bg-[#FBFBFD] px-5 py-4.5 font-sans text-xs font-semibold uppercase tracking-[1px] text-[#9AA1AC]">
               Zelf bouwen
@@ -101,7 +101,7 @@ export default function TabelSection() {
             return (
               <div
                 key={row.label}
-                className="grid grid-cols-[1.3fr_1.2fr_1.2fr_1.2fr]"
+                className="contents"
               >
                 <div
                   className={

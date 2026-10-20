@@ -7,6 +7,13 @@ export const metadata: Metadata = {
   title: "Imprint — Growth Rocket",
   description:
     "Company information and legal imprint for Growth Rocket by Parashift Technologies B.V.",
+  alternates: {
+    canonical: "https://www.getgrowthrocket.com/imprint",
+    languages: {
+      en: "https://www.getgrowthrocket.com/imprint",
+      nl: "https://www.getgrowthrocket.com/nl/colofon",
+    },
+  },
 };
 
 const LAST_UPDATED = "02/05/2026";

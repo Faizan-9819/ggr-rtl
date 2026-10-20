@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
 import ElectricianClient from "./ElectricianClient";
-import { getAllBlogPosts } from "../lib/blog-posts";
+import type { AnimationStyle } from "../features/FeatureReveal";
 
-export const revalidate = 3600;
+/* Scroll-reveal style for this page. See app/features/animationStyle.md.
+   "stagger" — children rise, scale and un-blur in sequence; headlines by word.
+   "simple"  — the original fade + 24px rise, whole blocks at once. */
+const animationStyle: AnimationStyle = "stagger";
 
 export const metadata: Metadata = {
-  title: "Website for Electricians — Built & Managed for You | Growth Rocket",
+  title: "A Website for Electricians | Growth Rocket",
   description:
-    "A professional website for your electrical business. Built, hosted and managed for you — fixed yearly price, live in 7 days.",
+    "A professional website for electricians, with Growth Rocket Hub for enquiries, appointments, quotes and invoices. Hosting, maintenance and support included.",
   alternates: {
     canonical: "https://www.getgrowthrocket.com/website-for-electricians",
     languages: {
       en: "https://www.getgrowthrocket.com/website-for-electricians",
-      nl: "https://www.getgrowthrocket.com/website-voor-elektriciens",
+      nl: "https://www.getgrowthrocket.com/nl/website-voor-elektriciens",
     },
   },
 };
 
-export default async function Home() {
-  const posts = await getAllBlogPosts();
-
-  return <ElectricianClient posts={posts} />;
+export default function ElectriciansPage() {
+  return <ElectricianClient animationStyle={animationStyle} />;
 }

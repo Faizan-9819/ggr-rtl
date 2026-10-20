@@ -16,6 +16,13 @@ const nextConfig: NextConfig = {
     root: process.cwd(),
   },
   images: {
+    // Local images: any path without a query string (the default), plus the
+    // feature thumbnails with their cache-busting version (THUMB_VERSION in
+    // app/features/data.ts — keep the two in step).
+    localPatterns: [
+      { pathname: "/**", search: "" },
+      { pathname: "/features/thumbnails/**", search: "?v=2" },
+    ],
     remotePatterns: [
       {
         protocol: "https",
@@ -28,6 +35,10 @@ const nextConfig: NextConfig = {
       {
         protocol: "http",
         hostname: "wordpress-919508-5996429.cloudwaysapps.com",
+      },
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
       },
     ],
   },
@@ -74,16 +85,6 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/nl/blog/mobile-website-for-electricians-2",
-        destination: "/blog/6-mobile-website-for-electricians",
-        permanent: true,
-      },
-      {
-        source: "/nl/blog/mobile-website-for-electricians-2/",
-        destination: "/blog/6-mobile-website-for-electricians",
-        permanent: true,
-      },
-      {
         source: "/ggr-electrician",
         destination: "/website-for-electricians",
         permanent: true,
@@ -92,6 +93,28 @@ const nextConfig: NextConfig = {
         source: "/ggr-electrician/",
         destination: "/website-for-electricians",
         permanent: true,
+      },
+      // /home2 is retired in favour of the root home page. Temporary (307)
+      // rather than permanent, so browsers don't cache it if /home2 returns.
+      {
+        source: "/home2",
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/home2/",
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/nl/home2",
+        destination: "/nl",
+        permanent: false,
+      },
+      {
+        source: "/nl/home2/",
+        destination: "/nl",
+        permanent: false,
       },
       {
         source: "/nl/about",
@@ -103,6 +126,19 @@ const nextConfig: NextConfig = {
         destination: "/nl/over-ons",
         permanent: true,
       },
+      // NL pages renamed to Dutch slugs (allpageurls.xlsx, NL-URL-CHANGES.md).
+      // EN URLs are unchanged. Designs with their own NL slug redirect from
+      // their old URL in app/nl/ontwerpen/[industry]/[slug] instead.
+      // No trailing-slash variants: Next strips the slash (308) before custom
+      // redirects run, so `/nl/features/` reaches this rule as `/nl/features`.
+      ...[
+        ["/nl/features", "/nl/functies"],
+        ["/nl/pricing", "/nl/prijzen"],
+        ["/nl/privacy-policy", "/nl/privacybeleid"],
+        ["/nl/terms-and-conditions", "/nl/algemene-voorwaarden"],
+        ["/nl/cookie-policy", "/nl/cookiebeleid"],
+        ["/nl/imprint", "/nl/colofon"],
+      ].map(([from, to]) => ({ source: from, destination: to, permanent: true })),
     ];
   },
 };

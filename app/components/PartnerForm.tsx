@@ -21,9 +21,9 @@ export default function PartnerForm({ isOpen, onClose, title }: PartnerFormProps
     if (!isOpen) return;
 
     lenisStop();
-    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden"; // <html>, not <body>: see globals.css
     return () => {
-      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
       lenisStart();
     };
   }, [isOpen]);

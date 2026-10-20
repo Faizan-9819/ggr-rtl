@@ -24,6 +24,15 @@ function persistLocaleCookie(locale: Locale) {
   document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=${oneYear}; SameSite=Lax`;
 }
 
+/* /nl URLs that proxy.ts serves from an EN page (its NL_FALLBACK_TO_EN lists).
+   Their server render ran under the EN path, so they must hydrate on the
+   initial locale and only switch once mounted, or the two renders disagree. */
+const NL_REWRITES = new Set(["/nl/blog"]);
+
+function pathLocale(pathname: string | null): Locale {
+  return pathname === "/nl" || pathname?.startsWith("/nl/") ? "nl" : "en";
+}
+
 export function LanguageProvider({
   initialLocale,
   children,
@@ -32,11 +41,16 @@ export function LanguageProvider({
   children: ReactNode;
 }) {
   const pathname = usePathname();
-  const [locale, setLocaleState] = useState<Locale>(initialLocale);
+  /* Seeded from the URL, so /nl pages render Dutch copy — and /nl links —
+     on the server rather than flipping from EN after hydration. */
+  const [locale, setLocaleState] = useState<Locale>(() =>
+    pathname && !NL_REWRITES.has(pathname)
+      ? pathLocale(pathname)
+      : initialLocale,
+  );
 
   useEffect(() => {
-    const next: Locale =
-      pathname === "/nl" || pathname.startsWith("/nl/") ? "nl" : "en";
+    const next = pathLocale(pathname);
     setLocaleState(next);
     if (typeof document !== "undefined") document.documentElement.lang = next;
   }, [pathname]);

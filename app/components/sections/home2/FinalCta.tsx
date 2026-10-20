@@ -1,6 +1,6 @@
 "use client";
 import Reveal from "../../Reveal";
-import Button from "../../ui/Button";
+import ButtonF from "../../ui/ButtonF";
 import { useLanguage } from "../../../i18n/LanguageProvider";
 import { withBreaks } from "@/app/lib/withBreaks";
 
@@ -28,7 +28,7 @@ export default function FinalCta({
         <h2 className="relative m-0 max-w-190 font-poppins font-bold text-[clamp(30px,3.8vw,46px)] leading-[1.1] tracking-[-1.5px] text-white">
           {withBreaks(
             t({
-              en: "Ready to run your <br/> business  smarter?",
+              en: "Ready to run your business smarter?",
               nl: "Klaar om je bedrijf <br/> slimmer te runnen?",
             }),
           )}
@@ -46,21 +46,25 @@ export default function FinalCta({
         delay={0.1}
         className="relative flex items-center gap-[18px] flex-wrap justify-center mt-3"
       >
-        <Button
+        <ButtonF
           size="lg"
           variant="dark"
           onClick={onStartClick}
           className="rounded-lg font-poppins"
           // style={{ ["--btn-radius" as any]: "999px" }}
+          arrow={false}
         >
           {t({ en: "Start with Growth Rocket", nl: "Start met Growth Rocket" })}
-        </Button>
-        <a
+        </ButtonF>
+        <ButtonF
           href="#faq"
-          className="font-poppins text-[15px] font-semibold text-[var(--color-kournikova)]"
+          native
+          variant="link"
+          arrow="right"
+          className="gap-[8px] font-poppins text-[15px] font-semibold text-[var(--color-kournikova)]"
         >
-          {t({ en: "See what's included →", nl: "Bekijk wat inbegrepen is →" })}
-        </a>
+          {t({ en: "See what's included", nl: "Bekijk wat inbegrepen is" })}
+        </ButtonF>
       </Reveal>
     </section>
   );

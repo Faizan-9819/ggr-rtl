@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import ArrowIcon from "../ui/ArrowIcon";
+import ButtonF from "../ui/ButtonF";
 
 const SITE_ORIGIN = "https://www.getgrowthrocket.com";
 
@@ -83,14 +83,12 @@ export default function SummarizeWithAI({
         ))}
       </div>
 
-      <button
-        type="button"
+      <ButtonF
         onClick={openLeadForm}
-        className="btn btn--primary btn--md mt-5 w-full justify-center shadow-md shadow-[var(--color-violet-42)]/15 cursor-pointer"
+        className="mt-5 w-full justify-center shadow-md shadow-[var(--color-violet-42)]/15 cursor-pointer"
       >
-        <span className="btn__label">Get Started</span>
-        <ArrowIcon direction="up-right" />
-      </button>
+        Get Started
+      </ButtonF>
     </div>
   );
 }

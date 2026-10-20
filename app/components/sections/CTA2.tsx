@@ -1,6 +1,6 @@
 "use client";
 import Reveal from "../Reveal";
-import Button from "../ui/Button";
+import ButtonF from "../ui/ButtonF";
 import { useLanguage } from "../../i18n/LanguageProvider";
 
 export default function CTA() {
@@ -52,13 +52,13 @@ export default function CTA() {
         </Reveal>
         <Reveal delay={0.1}>
           <div className="flex flex-wrap items-center justify-center gap-[12px] pt-[6px]">
-            <Button href="#pricing" arrow="up-right">
+            <ButtonF href="#pricing" arrow="up-right">
               {t({
                 en: "View Pricing",
                 nl: "Bekijk prijzen",
               })}
-            </Button>
-            {/* <Button
+            </ButtonF>
+            {/* <ButtonF
               variant="secondary"
               arrow="right"
               onClick={() => {
@@ -68,7 +68,7 @@ export default function CTA() {
               }}
             >
               {t({ en: "Book an Appointment", nl: "Maak een afspraak" })}
-            </Button> */}
+            </ButtonF> */}
           </div>
         </Reveal>
         <Reveal delay={0.15}>

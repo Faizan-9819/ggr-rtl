@@ -1,206 +1,273 @@
 "use client";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { CalendarCheck, Globe } from "lucide-react";
-import Reveal from "../../Reveal";
-import Button from "../../ui/Button";
+import ButtonF from "../../ui/ButtonF";
+import { RevealGroup, RevealItem } from "../../../features/FeatureReveal";
 import { useLanguage } from "../../../i18n/LanguageProvider";
-import { withBreaks } from "../../../lib/withBreaks";
+import type { Locale } from "../../../i18n/config";
 
-function IconCircle({ children }: { children: React.ReactNode }) {
+/* Copy from Growth-Rocket-Homepage(-NL)-Standalone.html. */
+const HERO_COPY: Record<
+  Locale,
+  {
+    lead: string;
+    phrases: string[];
+    phrasesLabel: string;
+    tail: string;
+    start: string;
+    link: string;
+    audience: string;
+    price: string;
+    fee: string;
+    launch: string;
+    footnote: string;
+    imageAlt: string;
+  }
+> = {
+  en: {
+    lead: "Not just a website.",
+    phrases: [
+      "An appointment system",
+      "A quote desk",
+      "An invoice book",
+      "A front desk",
+      "A complete system",
+    ],
+    phrasesLabel:
+      "An appointment system, a quote desk, an invoice book, a front desk and a complete system",
+    tail: "for your business.",
+    start: "Get Growth Rocket",
+    link: "See what’s included",
+    audience: "Built for small businesses",
+    price: "€69 per month or €690 per year",
+    fee: "Plus €290 one-time onboarding fee.",
+    launch: "Online within 7 working days*",
+    footnote:
+      "* The timeframe starts once we receive all required information and materials and depends on timely approvals.",
+    imageAlt: "Electrician using his phone beside a work van",
+  },
+  nl: {
+    lead: "Meer dan een website.",
+    phrases: [
+      "Een afsprakensysteem",
+      "Een offerteloket",
+      "Een factuurboek",
+      "Een receptie",
+      "Een compleet systeem",
+    ],
+    phrasesLabel:
+      "Een afsprakensysteem, een offerteloket, een factuurboek, een receptie en een compleet systeem",
+    tail: "voor jouw bedrijf.",
+    start: "Start met Growth Rocket",
+    link: "Bekijk wat je krijgt",
+    audience: "Voor kleine bedrijven",
+    price: "€69 per maand of €690 per jaar",
+    fee: "Plus €290 eenmalige opstartkosten.",
+    launch: "Binnen 7 werkdagen online*",
+    footnote:
+      "* De termijn begint zodra we alle benodigde informatie en materialen hebben ontvangen en is afhankelijk van tijdige goedkeuring.",
+    imageAlt: "Elektricien met zijn telefoon naast een bedrijfswagen",
+  },
+};
+
+const PHRASE_HOLD_MS = 2400;
+const PHRASE_FADE_MS = 250;
+
+/* Out and back-in keyframes of the source's `.is-changing` transition
+   (opacity .24s ease, transform .24s ease, translateY(-12px)). */
+const PHRASE_HIDDEN: Keyframe = { opacity: 0, transform: "translateY(-12px)" };
+const PHRASE_SHOWN: Keyframe = { opacity: 1, transform: "translateY(0)" };
+const PHRASE_TIMING: KeyframeAnimationOptions = {
+  duration: 240,
+  easing: "ease",
+  fill: "forwards",
+};
+
+function HeroPhraseRotator({ phrases }: { phrases: string[] }) {
+  const boxRef = useRef<HTMLSpanElement>(null);
+  const phraseRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const box = boxRef.current;
+    const h1 = box?.closest("h1");
+    if (!box || !h1) return;
+    const fit = () => {
+      h1.style.fontSize = "";
+      const base = parseFloat(getComputedStyle(h1).fontSize);
+      const avail =
+        box.clientWidth - parseFloat(getComputedStyle(box).paddingRight);
+      const widest = Math.max(
+        ...Array.from(
+          box.querySelectorAll<HTMLElement>("[data-phrase-measure]"),
+          (m) => m.offsetWidth,
+        ),
+      );
+      if (widest > avail && avail > 0)
+        h1.style.fontSize = `${Math.floor(base * (avail / widest) * 0.98)}px`;
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(h1.parentElement ?? h1);
+    document.fonts?.ready.then(fit);
+    return () => {
+      observer.disconnect();
+      h1.style.fontSize = "";
+    };
+  }, []);
+
+  useEffect(() => {
+    const el = phraseRef.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
+    let current = 0;
+    let timer: number;
+    let animation: Animation | undefined;
+    const advance = () => {
+      animation = el.animate([PHRASE_SHOWN, PHRASE_HIDDEN], PHRASE_TIMING);
+      timer = window.setTimeout(() => {
+        current = (current + 1) % phrases.length;
+        el.textContent = phrases[current];
+        animation = el.animate([PHRASE_HIDDEN, PHRASE_SHOWN], PHRASE_TIMING);
+        timer = window.setTimeout(advance, PHRASE_HOLD_MS);
+      }, PHRASE_FADE_MS);
+    };
+    timer = window.setTimeout(advance, PHRASE_HOLD_MS);
+    return () => {
+      window.clearTimeout(timer);
+      animation?.cancel();
+    };
+  }, [phrases]);
+
   return (
     <span
-      className="flex h-[22px] w-[22px] sm:h-[34px] sm:w-[34px] shrink-0 items-center justify-center rounded-full"
-      style={{ background: "var(--grad-brand)" }}
+      ref={boxRef}
+      aria-hidden
+      className="relative my-[-0.15em] block overflow-x-visible overflow-y-clip py-[0.15em] whitespace-nowrap pr-[0.12em] italic text-[#e4fa65]"
     >
-      {children}
+      <span ref={phraseRef} className="block">
+        {phrases[0]}
+      </span>
+      {phrases.map((phrase) => (
+        <span
+          key={phrase}
+          data-phrase-measure
+          className="invisible absolute left-0 top-0 whitespace-nowrap"
+        >
+          {phrase}
+        </span>
+      ))}
     </span>
   );
 }
 
-function FloatingPill({
-  icon,
-  label,
-  iconPosition,
-  className,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  iconPosition: "start" | "end";
-  className?: string;
-}) {
-  return (
-    <div
-      className={
-        "absolute flex items-center gap-[4px] sm:gap-[12px] rounded-full bg-white py-[4px] sm:py-[8px] shadow-[0_10px_30px_rgba(10,5,22,0.12)] font-poppins text-[10px] sm:text-[15px] font-medium text-[var(--color-haiti)] whitespace-nowrap  sm:max-w-[calc(100%-16px)] overflow-hidden text-ellipsis " +
-        className
-      }
-    >
-      {iconPosition === "start" && icon}
-      {label}
-      {iconPosition === "end" && icon}
-    </div>
-  );
-}
-
 export default function Hero2({ onStartClick }: { onStartClick?: () => void }) {
-  const { t } = useLanguage();
+  const { locale } = useLanguage();
+  const copy = HERO_COPY[locale];
 
   return (
-    <section
-      id="top"
-      className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-stretch pt-19"
-    >
-      {/* Left: headline card */}
-      <div className="relative overflow-hidden rounded-[28px] bg-white px-5 sm:px-10 lg:px-8 xl:px-[94px] 2xl:pl-[140px] min-[1900px]:pl-[200px]! py-12 sm:py-16 lg:py-14 xl:py-24 flex items-center">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-[140px] -left-[120px] w-[420px] h-[420px] rounded-full opacity-35"
-          style={{
-            background: "var(--color-amber-300)",
-            filter: "blur(120px)",
-          }}
-        />
-        <div className="relative flex flex-col items-start gap-[28px] max-w-[560px]">
-          <Reveal>
-            <h1 className="m-0 font-poppins font-bold text-[clamp(34px,4.4vw,60px)] leading-[1.06] tracking-[-2px] text-[var(--color-haiti)]">
-              {withBreaks(
-                t({
-                  en: "Not just a website.",
-                  nl: "Niet alleen een website.",
-                }),
-              )}
-              <br />
-              <span className="text-grad-brand">
-                {t({
-                  en: "A complete system for your business",
-                  nl: "Een compleet systeem voor je bedrijf",
-                })}
-              </span>
-            </h1>
-          </Reveal>
+    <section id="home" className="">
+      <div className=" grid grid-cols-1 lg:grid-cols-[minmax(0,max(55%,720px))_minmax(0,1fr)] min-[1600px]:grid-cols-[minmax(0,max(58%,820px))_minmax(0,1fr)] gap-0 overflow-hidden rounded-[13px]">
+        {/* Left: copy panel */}
 
-          <Reveal delay={0.1}>
-            <div className="flex items-center  gap-[14px] flex-wrap">
-              <Button
-                // size="lg"
-                variant="dark"
+        <div className="fix-left lg:pl-[max(clamp(32px,5vw,86px),calc((100vw-43px)/2-var(--content-width)/2))]! relative flex items-center overflow-hidden rounded-t-[13px] lg:rounded-l-[13px] lg:rounded-tr-none bg-[#0a0516] min-h-[480px] xs:min-h-[510px] lg:min-h-[650px] py-[70px]">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -left-[120px] -top-[130px] h-[410px] w-[410px] rounded-full bg-[#5b2dce] opacity-[0.18] blur-[110px]"
+          />
+
+          <RevealGroup className="relative w-full max-w-[700px] lg:pr-[24px] [container-type:inline-size]">
+            <RevealItem>
+              <h1
+                aria-label={`${copy.lead} ${copy.phrasesLabel} ${copy.tail}`}
+                className="m-0 font-bricolage text-[min(36px,9cqw)] xs:text-[62px] font-semibold leading-[1.05] tracking-[-0.06em] text-white"
+              >
+                <span aria-hidden className="block whitespace-nowrap">
+                  {copy.lead}
+                </span>
+                <HeroPhraseRotator phrases={copy.phrases} />
+                <span aria-hidden className="block whitespace-nowrap">
+                  {copy.tail}
+                </span>
+              </h1>
+            </RevealItem>
+
+            <RevealItem className="mt-[30px] flex flex-wrap items-center gap-[18px]">
+              <ButtonF
+                variant="violet"
+                size="sm"
+                arrow="right"
                 onClick={onStartClick}
-                className="rounded-lg px-[22px]! py-[16px]! text-[15px]!"
-                // style={{ ["--btn-radius" as any]: "999px" }}
+                className="px-[20px]"
               >
-                {t({
-                  en: "Start with Growth Rocket",
-                  nl: "Start met Growth Rocket",
-                })}
-              </Button>
-              <a
-                href="#oplossing"
-                className="font-poppins text-[15px] font-semibold text-[var(--color-violet-42)] hover:text-[var(--color-violet-58)] transition-colors"
-              >
-                {t({ en: "See how it works →", nl: "Bekijk hoe het werkt →" })}
-              </a>
-            </div>
-          </Reveal>
+                {copy.start}
+              </ButtonF>
 
-          <Reveal delay={0.15}>
-            <div className="flex items-center gap-[10px] -mt-4 md:mt-0 lg:pt-[8px]">
-              <span className="inline-block w-[8px] h-[8px] rounded-full bg-[var(--color-green-600)]" />
-              <span className="font-sans text-[13px] text-[var(--color-dolphin)]">
-                {t({
-                  en: "For freelancers and small businesses · from €69/month",
-                  nl: "Voor ZZP'ers en MKB · vanaf €69 per maand",
-                })}
+              {/* The package fold (Solution, `#oplossing`) — the source's
+                  `#product`. */}
+              <ButtonF
+                href="#oplossing"
+                native
+                variant="link"
+                arrow="right"
+                className="gap-[8px] border-b border-white/55 font-sans text-[14px] font-semibold text-white"
+              >
+                {copy.link}
+              </ButtonF>
+            </RevealItem>
+
+            {/* `p.system-hero-meta` from Growth-Rocket-Homepage-Standalone.html:
+                three short points split by lime ✳ dividers. Each ✳ is bound to
+                the point before it in one nowrap unit, so a divider never
+                lands alone at a line start or end; the row wraps between
+                units and stacks them when there is no room. */}
+            <RevealItem
+              as="p"
+              className="mt-[22px] flex flex-wrap items-center gap-[12px] min-[1200px]:w-max max-[1599px]:gap-[8px] max-[1599px]:text-[12px] font-sans text-[13px] leading-[1.5] text-[#c9c2d4]"
+            >
+              <span className="inline-flex items-center gap-[12px] whitespace-nowrap">
+                {copy.audience}
+                <span aria-hidden className="text-[22px] text-[#e4fa65]">
+                  ✳
+                </span>
               </span>
-            </div>
-          </Reveal>
+              {/* The source's `.compact-price-summary`: the price, with the
+                  one-time fee on its own line beneath it. */}
+              <span className="inline-flex items-center gap-[12px] whitespace-nowrap">
+                <span>
+                  {copy.price}
+                  <br />
+                  {copy.fee}
+                </span>
+                <span aria-hidden className="text-[22px] text-[#e4fa65]">
+                  ✳
+                </span>
+              </span>
+              <span className="whitespace-nowrap">{copy.launch}</span>
+            </RevealItem>
+
+            {/* `.home-system-hero .launch-condition`: margin 12px 0 0,
+                max-width 620px, 12px/1.5, --gr-text-inverse-muted. */}
+            <RevealItem
+              as="p"
+              className="mt-[12px] max-w-[620px] font-sans text-[12px] leading-[1.5] text-[#c9c2d4]"
+            >
+              {copy.footnote}
+            </RevealItem>
+          </RevealGroup>
+        </div>
+
+        {/* Right: photo panel */}
+        <div className="relative overflow-hidden rounded-b-[13px] lg:rounded-r-[13px] lg:rounded-bl-none bg-[#e7e1f5] min-h-[480px] lg:min-h-[650px]">
+          <Image
+            src="/home2/hero-electrician.png"
+            alt={copy.imageAlt}
+            fill
+            sizes="(min-width: 901px) 50vw, 100vw"
+            className="object-cover object-[38%_50%]"
+            priority
+          />
         </div>
       </div>
-
-      {/* Right: product visual */}
-      <Reveal
-        delay={0.1}
-        y={16}
-        className="relative overflow-hidden rounded-[28px] min-h-[420px] lg:min-h-[680px]"
-      >
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(160deg, var(--color-violet-98) 0%, #e7e1f5 100%)",
-          }}
-        />
-        <Image
-          src="/home/hero-professionals.png"
-          alt={t({
-            en: "Freelancers: a tradesperson and a healthcare professional",
-            nl: "ZZP'ers: een vakman en een zorgprofessional",
-          })}
-          fill
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          className="object-cover object-[50%_20%]"
-          priority
-        />
-
-        <FloatingPill
-          className="top-[10px] left-[6px] sm:top-[20px] sm:left-[10px] pl-[7px] pr-[5px] sm:pl-[22px] sm:pr-[8px]"
-          iconPosition="end"
-          label={t({
-            en: "Requests & appointments",
-            nl: "Aanvragen & afspraken",
-          })}
-          icon={
-            <IconCircle>
-              <CalendarCheck
-                className="w-[12px] h-[12px] sm:w-[17px] sm:h-[17px]"
-                color="#fff"
-              />
-            </IconCircle>
-          }
-        />
-
-        <FloatingPill
-          className="top-[10px] right-[6px] sm:top-[100px] sm:right-[10px] lg:top-[56%] lg:right-12 pr-[7px] pl-[5px] sm:pr-[22px] sm:pl-[8px]"
-          iconPosition="start"
-          label={t({ en: "Professional website", nl: "Professionele website" })}
-          icon={
-            <IconCircle>
-              <Globe
-                className="w-[12px] h-[12px] sm:w-[17px] sm:h-[17px]"
-                color="#fff"
-              />
-            </IconCircle>
-          }
-        />
-
-        <div className="absolute bottom-[14px] left-[14px] sm:bottom-[28px] sm:left-[28px] w-[calc(100%-28px)] sm:w-[min(64%,300px)] flex flex-col gap-[8px] sm:gap-[12px] rounded-[16px] sm:rounded-[20px] bg-white p-[14px] sm:p-[20px] shadow-[0_16px_40px_rgba(10,5,22,0.14)]">
-          <div className="flex items-center justify-between gap-[10px]">
-            <span className="font-poppins text-[13px] sm:text-[15px] font-semibold text-[var(--color-haiti)]">
-              {t({ en: "Requests", nl: "Aanvragen" })}
-            </span>
-            <span className="rounded-full bg-[var(--color-violet-98)] px-[8px] sm:px-[10px] py-[3px] sm:py-[4px] font-sans text-[10px] sm:text-[11px] text-[var(--color-dolphin)] whitespace-nowrap">
-              {t({ en: "This month", nl: "Deze maand" })}
-            </span>
-          </div>
-          <span className="font-poppins text-[26px] sm:text-[34px] font-bold leading-none tracking-[-1px] text-[var(--color-violet-42)]">
-            24
-          </span>
-          <div className="flex h-[48px] sm:h-[74px] items-end gap-[6px] sm:gap-[8px]">
-            {[38, 58, 34, 46, 74, 100].map((h, i) => (
-              <span
-                key={i}
-                className="flex-1 rounded-full"
-                style={{
-                  height: `${h}%`,
-                  background:
-                    i < 3
-                      ? "var(--color-violet-92)"
-                      : "linear-gradient(180deg, #922698 0%, #5b219f 100%)",
-                }}
-              />
-            ))}
-          </div>
-        </div>
-      </Reveal>
     </section>
   );
 }

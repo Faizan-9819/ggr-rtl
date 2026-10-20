@@ -1,34 +1,14 @@
 "use client";
-import type { CSSProperties, ReactNode } from "react";
 import Reveal from "@/app/components/Reveal";
-
-function ComparePill({
-  children,
-  background,
-  color,
-}: {
-  children: ReactNode;
-  background: string;
-  color: string;
-}) {
-  return (
-    <span
-      className="inline-flex w-fit items-center rounded-[100px] px-[28px] py-[10px] font-poppins text-[13px] lg:text-[16px] font-medium uppercase tracking-[1.5px]"
-      style={{ background, color }}
-    >
-      {children}
-    </span>
-  );
-}
+import { useLanguage } from "@/app/i18n/LanguageProvider";
+import { FOLD } from "./theme";
+import SectionHead from "./SectionHead";
 
 function CommissionCard({
   dark,
   pill,
-  pillBg,
-  pillColor,
   amount,
   amountSup,
-  supColor,
   title,
   description,
   tags,
@@ -36,79 +16,75 @@ function CommissionCard({
 }: {
   dark?: boolean;
   pill: string;
-  pillBg: string;
-  pillColor: string;
   amount: string;
   amountSup: string;
-  supColor: string;
   title: string;
   description: string;
   tags: string[];
   delay?: number;
 }) {
-  const cardStyle: CSSProperties = dark
-    ? {
-        background: "var(--color-violet-12)",
-        border: "1px solid rgba(255,255,255,0.04)",
-        boxShadow: "0 16px 48px -28px rgba(10,5,22,0.7)",
-      }
-    : {
-        background: "#ffffff",
-        border: "1px solid var(--color-violet-92)",
-        boxShadow: "0 4px 24px -8px rgba(91,33,182,0.10)",
-      };
-
   return (
     <Reveal delay={delay} className="w-full h-full">
       <div
-        className="flex min-h-[320px] h-full flex-col gap-[24px] rounded-[18px] px-[32px] py-[38px]"
-        style={cardStyle}
+        className={
+          "flex min-h-[320px] h-full flex-col gap-[24px] rounded-[13px] px-[24px] py-[34px] lg:px-[32px] lg:py-[38px] " +
+          (dark ? "bg-[#0a0516] text-white" : "bg-white text-[#0a0516]")
+        }
       >
-        <ComparePill background={pillBg} color={pillColor}>
-          {pill}
-        </ComparePill>
-
-        <div
-          className="font-poppins font-bold leading-none tracking-[-0.04em] flex items-end gap-[4px]"
-          style={{ color: dark ? "#ffffff" : "var(--color-haiti)" }}
+        <span
+          className={
+            "inline-flex w-fit items-center rounded-full px-[18px] py-[9px] font-sans text-[12px] font-bold uppercase tracking-[0.12em] lg:text-[13px] " +
+            (dark
+              ? "bg-[#e4fa65]/[0.14] text-[#e4fa65]"
+              : "bg-[#f5f3ff] text-[#5b2dce]")
+          }
         >
-          <span className="lg:text-[84px] text-[62px]">{amount}</span>
+          {pill}
+        </span>
+
+        <div className="flex items-end gap-[4px] font-bricolage font-bold leading-[0.88] tracking-[-0.025em]">
           <span
-            className="font-semibold lg:text-[38px] text-[28px] pb-[6px]"
-            style={{ color: supColor }}
+            className={
+              "text-[66px] lg:text-[86px] " +
+              (dark ? "text-[#e4fa65]" : "text-[#0a0516]")
+            }
+          >
+            {amount}
+          </span>
+          <span
+            className={
+              "pb-[6px] text-[28px] font-semibold lg:text-[38px] " +
+              (dark ? "text-[#c9c2d4]" : "text-[#5b2dce]")
+            }
           >
             {amountSup}
           </span>
         </div>
 
         <div className="flex flex-col gap-[10px]">
-          <h3
-            className="font-poppins font-semibold text-[20px] leading-[1.3] tracking-[-0.3px]"
-            style={{ color: dark ? "#ffffff" : "var(--color-haiti)" }}
-          >
+          <h3 className="m-0 font-bricolage text-[25px] font-semibold leading-[1.18] tracking-[-0.03em]">
             {title}
           </h3>
           <p
-            className="font-poppins text-[15px] leading-[1.5]"
-            style={{
-              color: dark ? "rgba(255,255,255,0.7)" : "var(--color-dolphin)",
-            }}
+            className={
+              "m-0 font-sans text-[16px] leading-[1.6] " +
+              (dark ? "text-[#c9c2d4]" : "text-[#625a70]")
+            }
           >
             {description}
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-[8px] mt-auto">
+        <div className="mt-auto flex flex-wrap gap-[8px]">
           {tags.map((tag) => (
             <span
               key={tag}
-              className="font-poppins text-[12px] font-medium px-[12px] py-[6px] rounded-full"
-              style={{
-                background: dark
-                  ? "rgba(255,255,255,0.1)"
-                  : "var(--color-violet-98)",
-                color: dark ? "#ffffff" : "var(--color-violet-42)",
-              }}
+              className={
+                "rounded-full px-[12px] py-[6px] font-sans text-[12px] font-semibold " +
+                (dark
+                  ? "bg-white/10 text-white"
+                  : "bg-[rgba(228,250,101,0.42)] text-[#0a0516]")
+              }
             >
               {tag}
             </span>
@@ -119,79 +95,76 @@ function CommissionCard({
   );
 }
 
+/* Lime fold with a light and a deep card side by side — home2's Solution. */
 export default function Commission() {
+  const { t } = useLanguage();
   return (
     <section
       id="commission"
-      className="relative overflow-hidden bg-white py-[60px] lg:py-[100px]"
+      className={`relative overflow-hidden bg-[#e4fa65] text-[#0a0516] ${FOLD}`}
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-[170px] top-[4px] h-[360px] w-[224px] rotate-[37deg] opacity-70"
-        style={{
-          background:
-            "radial-gradient(50% 50% at 50% 50%, rgba(245, 158, 11, 0.18) 0%, rgba(245, 158, 11, 0) 70%)",
-        }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-[122px] top-[161px] h-[270px] w-[289px] rotate-[52deg] opacity-80"
-        style={{
-          background:
-            "radial-gradient(50% 50% at 50% 50%, rgba(167, 139, 250, 0.34) 0%, rgba(167, 139, 250, 0) 70%)",
-        }}
-      />
+      <div className="fix relative flex flex-col items-center gap-[30px] lg:gap-[48px]">
+        <SectionHead
+          tone="lime"
+          heading={t({
+            en: "Transparent and recurring.",
+            nl: "Transparant en terugkerend.",
+          })}
+          description={t({
+            en: "Two simple commission structures designed for long-term partnerships.",
+            nl: "Twee eenvoudige commissiestructuren, ontworpen voor langdurige samenwerkingen.",
+          })}
+        />
 
-      <div className="md:max-w-[1400px] md:mx-auto fix relative flex flex-col items-center gap-[48px] lg:gap-[56px]">
-        <div className="flex w-full max-w-[912px] flex-col items-center gap-[18px]">
-          <Reveal>
-            <span className="font-poppins text-[13px] font-semibold uppercase leading-[19.5px] tracking-[2px] text-[var(--color-violet-42)]">
-              Commissions
-            </span>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h2 className="max-w-[912px] text-center font-poppins text-[clamp(32px,5vw,44px)] font-bold leading-[1.2] tracking-[-1px] text-[var(--color-haiti)]">
-              Transparent and recurring.
-            </h2>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="max-w-[514px] text-center font-poppins text-[16px] leading-[1.4] tracking-[0.16px] text-[var(--color-dolphin)]">
-              Two simple commission structures designed for long-term
-              partnerships.
-            </p>
-          </Reveal>
-        </div>
-
-        <div className="grid w-full max-w-[1000px] grid-cols-1 gap-6 lg:gap-[20px] lg:grid-cols-2 items-stretch">
+        <div className="grid w-full grid-cols-1 gap-6 lg:gap-[20px] lg:grid-cols-2 items-stretch">
           <CommissionCard
-            pill="Website Plans"
-            pillBg="rgba(146,39,153,0.08)"
-            pillColor="var(--color-violet-42)"
+            pill={t({ en: "Website Plans", nl: "Websiteabonnementen" })}
             amount="15"
             amountSup="%"
-            supColor="var(--color-dolphin)"
-            title="Recurring website commission"
-            description="Paid every year, as long as the client remains active on a Growth Rocket website plan."
-            tags={["Annual plan", "Recurring", "No cap"]}
+            title={t({
+              en: "Recurring website commission",
+              nl: "Terugkerende websitecommissie",
+            })}
+            description={t({
+              en: "Paid every year, as long as the client remains active on a Growth Rocket website plan.",
+              nl: "Elk jaar uitbetaald, zolang de klant actief blijft op een Growth Rocket-websiteabonnement.",
+            })}
+            tags={[
+              t({ en: "Annual plan", nl: "Jaarabonnement" }),
+              t({ en: "Recurring", nl: "Terugkerend" }),
+              t({ en: "No cap", nl: "Geen maximum" }),
+            ]}
             delay={0.05}
           />
           <CommissionCard
             dark
-            pill="Upsell Services"
-            pillBg="rgba(255, 229, 102, 0.15)"
-            pillColor="var(--color-amber-200)"
+            pill={t({ en: "Upsell Services", nl: "Aanvullende diensten" })}
             amount="10"
             amountSup="%"
-            supColor="var(--color-amber-300)"
-            title="On qualifying services"
-            description="Applies to digital marketing, SEO, content services and qualifying Growth Rocket services."
-            tags={["Marketing", "SEO", "Content"]}
+            title={t({
+              en: "On qualifying services",
+              nl: "Op in aanmerking komende diensten",
+            })}
+            description={t({
+              en: "Applies to digital marketing, SEO, content services and qualifying Growth Rocket services.",
+              nl: "Geldt voor digitale marketing, SEO, contentdiensten en in aanmerking komende Growth Rocket-diensten.",
+            })}
+            tags={[
+              t({ en: "Marketing", nl: "Marketing" }),
+              t({ en: "SEO", nl: "SEO" }),
+              t({ en: "Content", nl: "Content" }),
+            ]}
             delay={0.1}
           />
         </div>
-        <p className="text-center">
-          Excludes domain bookings, standalone hosting, and pass-through
-          infrastructure services.
+        <p className="m-0 flex items-center gap-[10px] text-center font-sans text-[14px] font-medium text-[#3d3550]">
+          <span aria-hidden className="text-[20px] leading-none text-[#5b2dce]">
+            ✳
+          </span>
+          {t({
+            en: "Excludes domain bookings, standalone hosting, and pass-through infrastructure services.",
+            nl: "Exclusief domeinregistraties, losse hosting en doorbelaste infrastructuurdiensten.",
+          })}
         </p>
       </div>
     </section>

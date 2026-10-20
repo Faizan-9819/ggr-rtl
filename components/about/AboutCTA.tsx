@@ -1,7 +1,7 @@
 "use client";
 
 import Reveal from "@/app/components/Reveal";
-import Button from "@/app/components/ui/Button";
+import ButtonF from "@/app/components/ui/ButtonF";
 
 export default function AboutCTA() {
   const openLeadForm = () => {
@@ -56,17 +56,17 @@ export default function AboutCTA() {
           </Reveal>
           <Reveal delay={0.15}>
             <div className="mt-[28px] flex flex-col justify-center gap-[12px] sm:flex-row">
-              <Button onClick={openLeadForm} arrow="up-right" size="lg">
+              <ButtonF onClick={openLeadForm} arrow="up-right" size="lg">
                 Start your Growth Rocket journey
-              </Button>
-              <Button
+              </ButtonF>
+              <ButtonF
                 onClick={openBookingForm}
                 variant="secondary"
                 arrow="right"
                 size="lg"
               >
                 Talk to the team
-              </Button>
+              </ButtonF>
             </div>
           </Reveal>
           <Reveal delay={0.2}>

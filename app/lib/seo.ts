@@ -10,6 +10,46 @@ export function toAbsoluteUrl(url: string) {
   return `${SITE_URL}${url.startsWith("/") ? url : `/${url}`}`;
 }
 
+/**
+ * Open Graph + Twitter tags for a page. Next merges metadata shallowly, so a
+ * page without its own `openGraph`/`twitter` inherits the root layout's (the
+ * home page text). Spread this into each page's metadata alongside its title
+ * and description so link previews and SEO tools see the right copy.
+ *
+ * Setting `openGraph` also drops the image inherited from app/opengraph-image,
+ * so it is listed again here (same route, size and alt as that file).
+ */
+const SHARE_IMAGE = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "Growth Rocket - Not just a website. A complete business system.",
+};
+
+export function socialMeta(
+  title: string,
+  description: string,
+  path: string,
+): Pick<Metadata, "openGraph" | "twitter"> {
+  return {
+    openGraph: {
+      type: "website",
+      url: `${SITE_URL}${path === "/" ? "" : path}`,
+      siteName: "Growth Rocket",
+      locale: path === "/nl" || path.startsWith("/nl/") ? "nl_NL" : "en_US",
+      title,
+      description,
+      images: [SHARE_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [SHARE_IMAGE],
+    },
+  };
+}
+
 export function buildPageSchema(
   path: string,
   name: string,

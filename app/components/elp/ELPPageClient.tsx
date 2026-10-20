@@ -11,7 +11,7 @@ import Pricing from "../sections/Pricing";
 import ThreePillars from "../sections/ThreePillars";
 import TradesShowcase from "../sections/TradesShowcase";
 import RelatedPostsCarousel from "../blog/RelatedPostsCarousel";
-import Button from "../ui/Button";
+import ButtonF from "../ui/ButtonF";
 import BuiltForElectricians from "./BuiltForElectricians";
 import HeroELP from "./HeroELP";
 import { buildFaqJsonLd } from "../../lib/faqs";
@@ -71,14 +71,14 @@ export default function ELPPageClient({
                   </span>
                 </h2>
               </div>
-              <Button
+              <ButtonF
                 href={localizedHref("/blog", locale)}
                 variant="primary"
                 arrow="up-right"
                 className="self-start sm:self-end"
               >
                 View all posts
-              </Button>
+              </ButtonF>
             </div>
 
             <RelatedPostsCarousel posts={relatedPosts} />

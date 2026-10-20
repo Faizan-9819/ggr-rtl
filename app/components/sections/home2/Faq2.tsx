@@ -3,7 +3,7 @@
 // import { Mail, Plus } from "lucide-react";
 // import { motion, AnimatePresence } from "framer-motion";
 // import Reveal from "../../Reveal";
-// import Button from "../../ui/Button";
+// import ButtonF from "../../ui/ButtonF";
 // import EyebrowLabel from "../../ui/EyebrowLabel";
 // import { useLanguage } from "../../../i18n/LanguageProvider";
 // import { localizedHref } from "../../../i18n/locale-href";
@@ -180,7 +180,7 @@
 //             nl: "Staat je vraag er niet bij? We denken graag even mee over wat Growth Rocket voor jouw bedrijf kan betekenen.",
 //           })}
 //         </p>
-//         <Button
+//         <ButtonF
 //           href={localizedHref("/contact", locale)}
 //           variant="secondary"
 //           size="md"
@@ -190,7 +190,7 @@
 //             <Mail size={16} className="mr-1" />
 //             {t({ en: "Get in touch", nl: "Neem contact op" })}
 //           </span>
-//         </Button>
+//         </ButtonF>
 //       </div>
 
 //       <div className="flex flex-col">
@@ -217,7 +217,7 @@ import { useState } from "react";
 import { Mail, Plus } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Reveal from "../../Reveal";
-import Button from "../../ui/Button";
+import ButtonF from "../../ui/ButtonF";
 import EyebrowLabel from "../../ui/EyebrowLabel";
 import { useLanguage } from "../../../i18n/LanguageProvider";
 import { localizedHref } from "../../../i18n/locale-href";
@@ -376,20 +376,21 @@ function AccordionItem({
 
 export default function Faq2() {
   const { t, locale } = useLanguage();
-  const [open, setOpen] = useState(0);
+  // `null` = every item collapsed. It has to be a distinct value from any index
+  // for the second click on an open item to have somewhere to go — with a plain
+  // `number` the only reachable states are "some item is open", so a click on
+  // the open one was a no-op and the fold could never be fully closed.
+  const [open, setOpen] = useState<number | null>(0);
 
   return (
     <section
       id="faq"
-      // items-start is the fix: without it the grid stretches the left column
-      // to the full row height, leaving sticky nothing to travel inside.
+      // items-start is what makes the sticky column work: a grid item stretches
+      // to the full row height by default, leaving sticky nothing to travel in.
       className="relative rounded-[28px] bg-white fix-wide py-[50px] lg:py-28 grid grid-cols-1 lg:grid-cols-[1fr_1fr] items-start gap-10 lg:gap-14"
     >
-      <div
-        className="flex flex-col gap-4 max-w-90 self-start lg:sticky lg:top-[120px] lg:h-fit"
-        // Forced fallback in case a utility class is purged or overridden.
-        style={{ alignSelf: "start" }}
-      >
+      {/* top-[120px] clears the fixed navbar (76px) with breathing room. */}
+      <div className="flex flex-col gap-4 max-w-90 self-start lg:sticky lg:top-[120px]">
         <EyebrowLabel align="left">FAQ</EyebrowLabel>
         <h2 className="m-0 font-poppins font-bold text-[clamp(26px,2.8vw,36px)] leading-[1.15] tracking-[-1px] text-[var(--color-haiti)]">
           {t({ en: "Frequently asked questions", nl: "Veelgestelde vragen" })}
@@ -400,17 +401,18 @@ export default function Faq2() {
             nl: "Staat je vraag er niet bij? We denken graag even mee over wat Growth Rocket voor jouw bedrijf kan betekenen.",
           })}
         </p>
-        <Button
+        <ButtonF
           href={localizedHref("/contact", locale)}
           variant="secondary"
           size="md"
           className="self-start mt-2 flex! flex-row! text-[13px]! gap-1 font-poppins! text-[#5b21b6]! py-[10px]! px-[18px]!  "
+          arrow={false}
         >
           <span className="flex items-center">
             <Mail size={16} className="mr-1" />
             {t({ en: "Get in touch", nl: "Neem contact op" })}
           </span>
-        </Button>
+        </ButtonF>
       </div>
 
       <div className="flex flex-col">
@@ -419,7 +421,7 @@ export default function Faq2() {
             <AccordionItem
               item={item}
               isOpen={open === i}
-              onToggle={() => setOpen(i)}
+              onToggle={() => setOpen((cur) => (cur === i ? null : i))}
             />
           </Reveal>
         ))}

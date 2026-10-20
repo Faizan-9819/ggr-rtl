@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import JsonLd from "../../components/JsonLd";
-import { buildPageSchema, SITE_URL } from "../../lib/seo";
+import { buildPageSchema, SITE_URL, socialMeta } from "../../lib/seo";
 import ContactPageContent from "@/app/components/contact/ContactPageContent";
 
-const title = "Contact opnemen met Growth Rocket";
+const title = "Contact Growth Rocket | Vrijblijvend je vraag stellen";
 const description =
-  "Neem contact op met Growth Rocket voor professionele websites, boekingssystemen, de Growth Rocket Hub, samenwerkingen en zakelijke ondersteuning.";
+  "Vragen over Growth Rocket? Bespreek het pakket, de inrichting en wat bij je bedrijf past met ons team. We helpen je graag, helemaal vrijblijvend.";
 
 export const metadata: Metadata = {
   title,
   description,
+  ...socialMeta(title, description, "/nl/contact"),
   alternates: {
     canonical: `${SITE_URL}/nl/contact`,
     languages: {

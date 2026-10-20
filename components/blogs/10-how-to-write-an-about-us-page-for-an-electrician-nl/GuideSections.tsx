@@ -539,7 +539,7 @@ export function SummarySection() {
       </p>
       <p className="mt-5.5 w-full font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
         Zorg daarna dat de{" "}
-        <InlineLink href="/nl/blog/website-checklist-elektriciens/">
+        <InlineLink href="/nl/blog/website-checklist-elektriciens">
           website
         </InlineLink>{" "}
         eromheen snel is, goed werkt op mobiel en het makkelijk maakt om contact

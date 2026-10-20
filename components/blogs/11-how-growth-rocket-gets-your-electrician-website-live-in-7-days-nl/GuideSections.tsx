@@ -515,7 +515,7 @@ export function ComparisonSection() {
 
       <div className="mt-11 overflow-hidden rounded-2xl border border-[#E6E8EF]">
         <div className="overflow-x-auto">
-          <div className="grid min-w-[560px] grid-cols-[1.1fr_1.4fr_1.4fr]">
+          <div className="grid w-max min-w-full grid-cols-[1.1fr_1.4fr_1.4fr] whitespace-nowrap">
             <div className="border-b border-[#EEF0F4] bg-[#FBFBFD] px-6 py-4.5" />
             <div className="border-b border-l border-[#EEF0F4] bg-[#FBFBFD] px-6 py-4.5 font-sans text-xs font-semibold uppercase tracking-[1px] text-[#9AA1AC]">
               Traditioneel bureau

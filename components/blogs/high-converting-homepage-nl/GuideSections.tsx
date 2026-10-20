@@ -881,7 +881,6 @@ export function ComparisonSection() {
       <CostComparisonTable
         labelColumnWidth="auto"
         labelColumnHeader="Element"
-        wrapCells
         columns={[
           {
             label: (

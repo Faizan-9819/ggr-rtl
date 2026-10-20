@@ -4,7 +4,7 @@ import RelatedPostsCarousel from "../blog/RelatedPostsCarousel";
 import Reveal from "../Reveal";
 import { useLanguage } from "../../i18n/LanguageProvider";
 import type { BlogPost } from "../../lib/blog-posts";
-import Button from "../ui/Button";
+import ButtonF from "../ui/ButtonF";
 import { useRouter } from "next/navigation";
 
 type Props = {
@@ -42,12 +42,12 @@ export default function EBlogSec({ posts }: Props) {
               </span>
             </h2>
 
-            <Button onClick={() => router.push("/blog")} arrow="up-right">
+            <ButtonF onClick={() => router.push("/blog")} arrow="up-right">
               {t({
                 en: "View all articles",
                 nl: "Start nu — zo eenvoudig is het",
               })}
-            </Button>
+            </ButtonF>
           </Reveal>
         </div>
 

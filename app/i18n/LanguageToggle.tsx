@@ -1,14 +1,10 @@
 "use client";
 import clsx from "clsx";
 import { usePathname, useRouter } from "next/navigation";
-import { blogEnToNlSlug, blogNlToEnSlug } from "./blog-locale-slugs";
 
 const NL_PREFIX = "/nl";
-const BLOG_PREFIX = "/blog/";
 
-// Map of EN paths that have different NL slugs (non-blog static pages only —
-// blog slugs are resolved dynamically via app/i18n/blog-locale-slugs.ts so
-// adding a blog there is the only step needed, nothing to duplicate here).
+// Map of EN paths that have different NL slugs
 const EN_TO_NL: Record<string, string> = {
   "/website-for-electricians": "/website-voor-elektriciens",
   "/partner-network": "/partnernetwerk",
@@ -21,10 +17,6 @@ const NL_TO_EN: Record<string, string> = {
 };
 
 function toNlPath(enPath: string): string {
-  if (enPath.startsWith(BLOG_PREFIX)) {
-    const enSlug = enPath.slice(BLOG_PREFIX.length);
-    return `${NL_PREFIX}${BLOG_PREFIX}${blogEnToNlSlug(enSlug)}`;
-  }
   const mapped = EN_TO_NL[enPath];
   if (mapped) return NL_PREFIX + mapped;
   return NL_PREFIX + (enPath === "/" ? "" : enPath);
@@ -32,10 +24,6 @@ function toNlPath(enPath: string): string {
 
 function toEnPath(nlPath: string): string {
   const withoutPrefix = nlPath.slice(NL_PREFIX.length) || "/";
-  if (withoutPrefix.startsWith(BLOG_PREFIX)) {
-    const nlSlug = withoutPrefix.slice(BLOG_PREFIX.length);
-    return `${BLOG_PREFIX}${blogNlToEnSlug(nlSlug)}`;
-  }
   const mapped = NL_TO_EN[withoutPrefix];
   return mapped ?? withoutPrefix;
 }

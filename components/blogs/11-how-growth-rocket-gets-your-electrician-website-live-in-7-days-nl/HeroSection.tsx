@@ -1,6 +1,6 @@
 "use client";
 
-import Button from "@/app/components/ui/Button";
+import ButtonF from "@/app/components/ui/ButtonF";
 
 type HeroStep = {
   label: string;
@@ -86,14 +86,14 @@ export default function HeroSection() {
           vertragingen wegneemt.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-4">
-          <Button
+          <ButtonF
             onClick={openLeadForm}
             variant="primary"
             arrow="up-right"
             size="lg"
           >
             Begin je 7-daagse intake
-          </Button>
+          </ButtonF>
           <button
             type="button"
             onClick={() =>

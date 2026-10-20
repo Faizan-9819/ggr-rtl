@@ -1,9 +1,12 @@
+"use client";
 import Reveal from "@/app/components/Reveal";
+import { useLanguage } from "@/app/i18n/LanguageProvider";
 import {
   hubFeatures,
   hubMetrics,
   hubEnquiries,
 } from "@/app/partner-network/data";
+import { FOLD, H2, LEAD } from "./theme";
 
 const metricColors = [
   "bg-[var(--color-violet-98)]",
@@ -20,8 +23,9 @@ const sparkColors = [
 const sparkHeights = [10, 14, 8, 16, 12, 18, 14];
 
 function HubMockup() {
+  const { t } = useLanguage();
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl shadow-2xl p-6">
+    <div className="bg-white text-[#0a0516] rounded-[13px] shadow-[0_30px_70px_rgba(10,5,22,0.35)] p-6">
       {/* Topbar */}
       <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
         <div className="flex items-center gap-2.5">
@@ -47,7 +51,7 @@ function HubMockup() {
               <path d="M22 2 11 13" />
             </svg>
           </span>
-          <span className="font-poppins font-semibold text-[14px] text-[var(--color-haiti)]">
+          <span className="font-bricolage font-semibold text-[14px] text-[var(--color-haiti)]">
             Hub · Bridge Café
           </span>
         </div>
@@ -62,18 +66,18 @@ function HubMockup() {
         {/* Sidebar */}
         <nav className="flex flex-col gap-1">
           {[
-            { label: "Overview", active: true },
-            { label: "Enquiries", active: false },
-            { label: "Bookings", active: false },
-            { label: "Customers", active: false },
-            { label: "Analytics", active: false },
-            { label: "Settings", active: false },
+            { label: { en: "Overview", nl: "Overzicht" }, active: true },
+            { label: { en: "Enquiries", nl: "Aanvragen" }, active: false },
+            { label: { en: "Bookings", nl: "Afspraken" }, active: false },
+            { label: { en: "Customers", nl: "Klanten" }, active: false },
+            { label: { en: "Analytics", nl: "Analyses" }, active: false },
+            { label: { en: "Settings", nl: "Instellingen" }, active: false },
           ].map((item) => (
             <div
-              key={item.label}
+              key={item.label.en}
               className={`flex items-center gap-2 px-2.5 py-2 rounded-lg text-[13px] ${item.active ? "bg-[var(--color-violet-98)] text-[var(--color-violet-42)] font-semibold" : "text-[var(--color-dolphin)]"}`}
             >
-              {item.label}
+              {t(item.label)}
             </div>
           ))}
         </nav>
@@ -83,13 +87,13 @@ function HubMockup() {
           <div className="grid grid-cols-2 gap-3 mb-5">
             {hubMetrics.map((m, i) => (
               <div
-                key={m.label}
+                key={m.label.en}
                 className={`p-4 border border-transparent rounded-xl ${metricColors[i]}`}
               >
                 <div className="text-[12px] text-[var(--color-dolphin)]">
-                  {m.label}
+                  {t(m.label)}
                 </div>
-                <div className="font-poppins text-[28px] font-bold text-[var(--color-haiti)] my-1">
+                <div className="font-bricolage text-[28px] font-bold text-[var(--color-haiti)] my-1">
                   {m.value}
                 </div>
                 <div className="text-[11px] font-semibold text-[var(--color-green-600)]">
@@ -111,10 +115,10 @@ function HubMockup() {
           <div className="border border-slate-200 rounded-xl p-3.5">
             <div className="flex justify-between items-center mb-3">
               <div className="text-[13px] font-semibold text-[var(--color-haiti)]">
-                Today's enquiries
+                {t({ en: "Today’s enquiries", nl: "Aanvragen vandaag" })}
               </div>
               <div className="text-[11px] text-[var(--color-dolphin)]">
-                3 unread
+                {t({ en: "3 unread", nl: "3 ongelezen" })}
               </div>
             </div>
             {hubEnquiries.map((e, i) => (
@@ -130,7 +134,7 @@ function HubMockup() {
                     {e.name}
                   </div>
                   <div className="text-[12px] text-[var(--color-dolphin)] truncate">
-                    {e.topic}
+                    {t(e.topic)}
                   </div>
                 </div>
                 <div className="text-[11px] text-[var(--color-slate-500)]">
@@ -146,26 +150,35 @@ function HubMockup() {
 }
 
 export default function Hub() {
+  const { t } = useLanguage();
   return (
-    <section id="hub" className="py-[60px] lg:py-[100px] bg-[#F6F3FF]">
-      <div className="md:max-w-[1400px] md:mx-auto fix">
+    <section
+      id="hub"
+      className={`relative overflow-hidden bg-[#5b2dce] text-white ${FOLD}`}
+    >
+      <div className="fix">
         <div className="grid lg:grid-cols-[1fr_1.4fr] gap-14 items-center">
           <Reveal>
             <div>
-              <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--color-violet-42)] ">
-                The Hub
-              </span>
-              <h2 className="font-poppins font-bold text-[clamp(32px,5vw,44px)] leading-[1.2] tracking-[-1px] text-[var(--color-haiti)] mt-4">
-                More than just a website.
+              <h2 className={`${H2} text-white`}>
+                {t({
+                  en: "More than just a website.",
+                  nl: "Meer dan alleen een website.",
+                })}
               </h2>
-              <p className="mt-4 font-poppins text-[16px] leading-[1.4] tracking-[0.16px] text-[var(--color-dolphin)]">
-                The Growth Rocket Hub is a simple business dashboard — a cleaner
-                workflow instead of managing everything manually.
+              <p className={`${LEAD} m-0 mt-4 text-white/[0.88]`}>
+                {t({
+                  en: "The Growth Rocket Hub is a simple business dashboard — a cleaner workflow instead of managing everything manually.",
+                  nl: "De Growth Rocket Hub is een eenvoudig bedrijfsdashboard — een overzichtelijkere werkwijze in plaats van alles handmatig bij te houden.",
+                })}
               </p>
-              <ul className="mt-7 flex flex-col gap-3.5">
+              <ul className="m-0 mt-7 flex list-none flex-col p-0">
                 {hubFeatures.map(([title, sub]) => (
-                  <li key={title} className="flex gap-3.5">
-                    <span className="w-8 h-8 rounded-[9px] flex items-center justify-center shrink-0 bg-white text-[var(--color-violet-42)]">
+                  <li
+                    key={title.en}
+                    className="flex gap-[15px] border-t border-[#ffffff29] py-[14px]"
+                  >
+                    <span className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-[13px] bg-white/[0.12] text-[#e4fa65]">
                       <svg
                         width="14"
                         height="14"
@@ -181,11 +194,11 @@ export default function Hub() {
                       </svg>
                     </span>
                     <div>
-                      <div className="font-semibold text-[15px] text-[var(--color-haiti)]">
-                        {title}
+                      <div className="font-bricolage text-[19px] font-medium leading-[1.25] tracking-[-0.02em] text-white">
+                        {t(title)}
                       </div>
-                      <div className="text-[14px] text-[var(--color-dolphin)]">
-                        {sub}
+                      <div className="mt-[2px] font-sans text-[14px] leading-[1.6] text-white/[0.75]">
+                        {t(sub)}
                       </div>
                     </div>
                   </li>
