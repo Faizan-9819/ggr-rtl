@@ -66,8 +66,11 @@ export default function FeaturesCta() {
             </ButtonF>
           </div>
 
+          {/* Opens the site-wide lead enquiry form StickyActions listens for. */}
           <ButtonF
-            href="mailto:sales@getgrowthrocket.com"
+            onClick={() =>
+              window.dispatchEvent(new CustomEvent("open-lead-form"))
+            }
             variant="pill"
             size="lg"
             label

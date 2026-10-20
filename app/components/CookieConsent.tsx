@@ -528,14 +528,16 @@ export default function CookieConsent() {
         )}
       </AnimatePresence>
 
-      {/* WhatsApp FAB — always visible */}
+      {/* WhatsApp FAB — always visible. Below lg it is a tab on the right
+          edge, 12px above the mobile action bar, rounded and bordered on its
+          left; from lg it stands on the bottom edge, rounded on top. */}
       <a
         href="https://wa.me/31857444176"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
         style={{ "--cc-bar-h": `${barHeight}px` } as CSSProperties}
-        className="fixed z-[1400] bottom-[calc(52px+var(--cc-bar-h,0px))] right-2 lg:bottom-[var(--cc-bar-h,0px)] top-auto sm:right-4 group w-12 h-12 rounded-t-full rounded-b-none flex items-center justify-center shadow-lg border border-b-0 border-[var(--color-mist)] bg-white origin-bottom transition-[bottom,transform] duration-300 hover:scale-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-violet-42)]"
+        className="fixed z-[1400] bottom-[calc(64px+var(--cc-bar-h,0px))] right-0 lg:bottom-[var(--cc-bar-h,0px)] top-auto lg:right-4 group w-12 h-12 rounded-l-full lg:rounded-bl-none lg:rounded-tr-full flex items-center justify-center shadow-lg border border-r-0 lg:border-r lg:border-b-0 border-[var(--color-mist)] bg-white origin-right lg:origin-bottom transition-[bottom,transform] duration-300 hover:scale-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-violet-42)]"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"

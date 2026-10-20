@@ -161,11 +161,12 @@ export default function DesignPreview({
       <div className="fix">
         {/* .dc-preview-toolbar */}
         <div className="flex flex-wrap items-center justify-between gap-[14px] pb-[18px] min-[701px]:flex-nowrap min-[701px]:gap-[20px]">
-          {/* .dc-device-controls */}
+          {/* .dc-device-controls — not on phones: the frame is already
+              phone-width there, so the switch would change nothing. */}
           <div
             role="group"
             aria-label={text.devicesLabel}
-            className="flex w-full justify-center gap-[4px] rounded-[50px] bg-[#dedee1] p-[4px] min-[701px]:w-auto min-[701px]:justify-start"
+            className="hidden gap-[4px] rounded-[50px] bg-[#dedee1] p-[4px] min-[701px]:flex"
           >
             {DEVICES.map(({ id, icon }) => (
               <button
@@ -174,7 +175,7 @@ export default function DesignPreview({
                 onClick={() => setDevice(id)}
                 aria-pressed={device === id}
                 className={
-                  "flex flex-1 cursor-pointer items-center justify-center gap-[7px] rounded-[40px] p-[9px] font-sans text-[12px] transition-colors min-[701px]:flex-none min-[701px]:justify-start min-[701px]:px-[13px] min-[701px]:py-[9px] " +
+                  "flex cursor-pointer items-center gap-[7px] rounded-[40px] px-[13px] py-[9px] font-sans text-[12px] transition-colors " +
                   (device === id
                     ? "bg-white text-[#0a0516] shadow-[0_2px_5px_#0001]"
                     : "bg-transparent text-[#615b69]")
