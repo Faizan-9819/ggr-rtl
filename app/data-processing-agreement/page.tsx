@@ -13,6 +13,7 @@ import {
   Ul,
 } from "../components/legal/LegalContent";
 
+import LegalDocument from "../components/legal/LegalDocument";
 const TITLE = "Data Processing Agreement — Growth Rocket";
 const DESCRIPTION =
   "Read the Growth Rocket Data Processing Agreement: how we process personal data on your behalf, the security measures we apply and our sub-processors.";
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: {
-    canonical: "https://www.getgrowthrocket.com/data-processing-agreement",
+    canonical: "https://legal.getgrowthrocket.com/data-processing-agreement",
   },
 };
 
@@ -42,8 +43,7 @@ export default function DataProcessingAgreementPage() {
       <LegalHero title="Data Processing Agreement" />
 
       {/* Content */}
-      <div className="fix py-[56px] md:py-[80px]">
-        <div className="mx-auto max-w-[780px] flex flex-col gap-10">
+      <LegalDocument tocHeading="Contents">
           <Section title="Annexure A — Data Processing Agreement">
             <p>
               This Data Processing Agreement (DPA), including Annexes
@@ -726,8 +726,7 @@ export default function DataProcessingAgreementPage() {
               6.
             </p>
           </Section>
-        </div>
-      </div>
+      </LegalDocument>
     </main>
   );
 }

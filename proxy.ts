@@ -1,6 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { translateDesignsPath } from "./app/designs/design-routes";
 import { localizedHref } from "./app/i18n/locale-href";
+import {
+  LEGAL_HOST,
+  LEGAL_ORIGIN,
+  MAIN_HOSTS,
+  MAIN_ORIGIN,
+  isLegalPath,
+} from "./app/lib/legal";
 
 const LOCALE_COOKIE = "NEXT_LOCALE";
 const NL_PREFIX = "/nl";
@@ -15,7 +22,52 @@ const ONE_YEAR = 60 * 60 * 24 * 365;
  * own app/nl/blog/page.tsx so /nl/blog gets Dutch metadata.
  */
 const NL_FALLBACK_TO_EN: string[] = [];
-const NL_FALLBACK_TO_EN_EXACT: string[] = [];
+// The DPA has no Dutch translation yet; this keeps the language switch on it
+// from landing on a 404.
+const NL_FALLBACK_TO_EN_EXACT: string[] = ["/data-processing-agreement"];
+
+/* Files served at fixed paths: the language handling below never applies to
+   them. On the legal host, /sitemap.xml and /robots.txt are its own. */
+const ROOT_FILES = new Set([
+  "/sitemap.xml",
+  "/ensitemap.xml",
+  "/nlsitemap.xml",
+  "/robots.txt",
+  "/llms.txt",
+]);
+const LEGAL_FILES: Record<string, string> = {
+  "/sitemap.xml": "/legal-sitemap.xml",
+  "/robots.txt": "/legal-robots.txt",
+};
+
+/**
+ * legal.getgrowthrocket.com serves only the legal pages, www everything else
+ * (see app/lib/legal.ts). Returns the redirect or rewrite that keeps a
+ * request on the right host, or null to carry on. Other hosts (localhost,
+ * Vercel previews) are left alone.
+ */
+function routeByHost(request: NextRequest): NextResponse | null {
+  const { pathname, search } = request.nextUrl;
+  const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase();
+
+  if (host === LEGAL_HOST) {
+    const legalFile = LEGAL_FILES[pathname];
+    if (legalFile) {
+      return NextResponse.rewrite(new URL(legalFile, request.url));
+    }
+    // Assets (images, fonts, files) load from either host.
+    const isFile = /\.[a-z0-9]+$/i.test(pathname);
+    if (!isFile && !isLegalPath(pathname)) {
+      return NextResponse.redirect(`${MAIN_ORIGIN}${pathname}${search}`, 308);
+    }
+    return null;
+  }
+
+  if (MAIN_HOSTS.includes(host) && isLegalPath(pathname)) {
+    return NextResponse.redirect(`${LEGAL_ORIGIN}${pathname}${search}`, 308);
+  }
+  return null;
+}
 
 function parseAcceptLanguage(header: string | null): "en" | "nl" | null {
   if (!header) return null;
@@ -35,6 +87,11 @@ function parseAcceptLanguage(header: string | null): "en" | "nl" | null {
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+
+  const hostRoute = routeByHost(request);
+  if (hostRoute) return hostRoute;
+  if (ROOT_FILES.has(pathname)) return NextResponse.next();
+
   const startsWithNl =
     pathname === NL_PREFIX || pathname.startsWith(`${NL_PREFIX}/`);
 
@@ -113,6 +170,9 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|figma|favicon.ico|sitemap.xml|ensitemap.xml|nlsitemap.xml|robots.txt|llms.txt).*)",
+    // Sitemaps, robots.txt and llms.txt reach the proxy so the legal host can
+    // serve its own; on every other host they pass straight through
+    // (ROOT_FILES above).
+    "/((?!api|_next/static|_next/image|figma|favicon.ico).*)",
   ],
 };

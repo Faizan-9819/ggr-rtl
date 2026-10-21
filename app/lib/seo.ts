@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
 import type { BlogPost } from "./blog-posts";
+import { LEGAL_ORIGIN, isLegalPath } from "./legal";
 
 export const SITE_URL = "https://www.getgrowthrocket.com";
+
+/** The absolute URL of a site path — on legal.getgrowthrocket.com for the
+    legal pages, www for everything else. */
+function pageUrl(path: string) {
+  if (isLegalPath(path)) return `${LEGAL_ORIGIN}${path}`;
+  return `${SITE_URL}${path === "/" ? "" : path}`;
+}
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/figma/hero-dashboard.png`;
 
 export function toAbsoluteUrl(url: string) {
@@ -34,7 +42,7 @@ export function socialMeta(
   return {
     openGraph: {
       type: "website",
-      url: `${SITE_URL}${path === "/" ? "" : path}`,
+      url: pageUrl(path),
       siteName: "Growth Rocket",
       locale: path === "/nl" || path.startsWith("/nl/") ? "nl_NL" : "en_US",
       title,
@@ -60,7 +68,7 @@ export function buildPageSchema(
     "@type": "WebPage",
     name,
     description,
-    url: `${SITE_URL}${path === "/" ? "" : path}`,
+    url: pageUrl(path),
     isPartOf: {
       "@type": "WebSite",
       name: "Growth Rocket",

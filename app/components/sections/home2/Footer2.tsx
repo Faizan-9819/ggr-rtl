@@ -15,6 +15,7 @@ import ButtonF from "../../ui/ButtonF";
 import { openCookiePreferences } from "../../CookieConsent";
 import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
 import { localizedHref } from "@/app/i18n/locale-href";
+import { legalHref } from "@/app/lib/legal";
 import type { Locale } from "@/app/i18n/config";
 
 /**
@@ -120,11 +121,14 @@ const SOCIALS: { label: string; href: string; Icon: ComponentType }[] = [
   },
 ];
 
+/** EN paths of the legal pages; they link to legal.getgrowthrocket.com in the
+    visitor's language (legalHref). */
 const LEGAL: FooterLink[] = [
   { label: "Privacy", href: "/privacy-policy" },
   { label: "Imprint", href: "/imprint" },
   { label: "Cookies", href: "/cookie-policy" },
   { label: "Terms", href: "/terms-and-conditions" },
+  { label: "DPA", href: "/data-processing-agreement" },
 ];
 
 /* ---------- Shared classes ---------- */
@@ -406,7 +410,7 @@ export default function Footer2({
             {LEGAL.map((l) => (
               <Link
                 key={l.href}
-                href={localizedHref(l.href, locale)}
+                href={legalHref(l.href, locale)}
                 className="transition-[color] duration-150 ease-[ease] hover:text-[#f4f2fb]"
               >
                 {l.label}

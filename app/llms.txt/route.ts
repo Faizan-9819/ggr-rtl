@@ -2,6 +2,7 @@ import { templateHref } from "../designs/design-routes";
 import { templates } from "../designs/templates-data";
 import { getAllBlogEntries, urlSlugFor } from "../lib/blog-content";
 import { CONTACT_INFO } from "../lib/contact";
+import { legalHref } from "../lib/legal";
 import { SITE_URL } from "../lib/seo";
 
 // Built from local data only, so it is prerendered at build time.
@@ -59,9 +60,10 @@ ${posts
 
 - [English sitemap](${url("/ensitemap.xml")})
 - [Dutch sitemap](${url("/nlsitemap.xml")})
-- [Privacy policy](${url("/privacy-policy")})
-- [Terms and conditions](${url("/terms-and-conditions")})
-- [Cookie policy](${url("/cookie-policy")})
+- [Privacy policy](${legalHref("/privacy-policy")})
+- [Terms and conditions](${legalHref("/terms-and-conditions")})
+- [Data processing agreement](${legalHref("/data-processing-agreement")})
+- [Cookie policy](${legalHref("/cookie-policy")})
 `;
 
   return new Response(body, {

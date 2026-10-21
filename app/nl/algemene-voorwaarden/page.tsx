@@ -4,15 +4,16 @@ import JsonLd from "../../components/JsonLd";
 import { buildPageSchema } from "../../lib/seo";
 import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
 
+import LegalDocument, { legalSectionId } from "../../components/legal/LegalDocument";
 export const metadata: Metadata = {
   title: "Algemene Voorwaarden — Growth Rocket",
   description:
     "Lees de algemene voorwaarden van Growth Rocket die het gebruik van ons Website-as-a-Service platform regelen.",
   alternates: {
-    canonical: "https://www.getgrowthrocket.com/nl/algemene-voorwaarden",
+    canonical: "https://legal.getgrowthrocket.com/nl/algemene-voorwaarden",
     languages: {
-      en: "https://www.getgrowthrocket.com/terms-and-conditions",
-      nl: "https://www.getgrowthrocket.com/nl/algemene-voorwaarden",
+      en: "https://legal.getgrowthrocket.com/terms-and-conditions",
+      nl: "https://legal.getgrowthrocket.com/nl/algemene-voorwaarden",
     },
   },
 };
@@ -27,7 +28,7 @@ type SectionProps = {
 function Section({ title, children }: SectionProps) {
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="pt-2 font-bricolage text-[26px] leading-[1.2] font-semibold tracking-[-0.03em] text-[#0a0516]">
+      <h2 id={legalSectionId(title)} className="pt-2 font-bricolage text-[26px] leading-[1.2] font-semibold tracking-[-0.03em] text-[#0a0516]">
         {title}
       </h2>
       <div className="flex flex-col gap-3 font-sans text-[16px] leading-[1.7] text-[#625a70]">
@@ -69,8 +70,7 @@ export default function NlTermsAndConditionsPage() {
         </div>
       </section>
 
-      <div className="fix py-[56px] md:py-[80px]">
-        <div className="mx-auto max-w-[780px] flex flex-col gap-10">
+      <LegalDocument tocHeading="Inhoudsopgave">
           <section className="flex flex-col gap-3 font-sans text-[16px] leading-[1.7] text-[#625a70]">
             <p>
               <span className="font-semibold text-[#0a0516]">
@@ -398,8 +398,7 @@ export default function NlTermsAndConditionsPage() {
               </li>
             </ul>
           </Section>
-        </div>
-      </div>
+      </LegalDocument>
     </main>
   );
 }

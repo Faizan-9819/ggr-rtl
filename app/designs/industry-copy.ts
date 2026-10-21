@@ -169,3 +169,32 @@ export function getIndustryCopy(
 ): IndustryCopy | undefined {
   return INDUSTRY_COPY[category]?.[locale];
 }
+
+/** The all-designs listing's meta (/designs, /nl/ontwerpen). */
+export const LISTING_COPY: Record<
+  Locale,
+  { title: string; description: string }
+> = {
+  en: {
+    title: "Website Designs for Small Businesses | Growth Rocket",
+    description:
+      "Explore website designs for small businesses. Choose a style and we’ll adapt it to your brand, services and customers, then build your website for you.",
+  },
+  nl: {
+    title: "Websitevoorbeelden per branche | Growth Rocket",
+    description:
+      "Bekijk websiteontwerpen voor het mkb en zzp’ers. Kies een stijl en wij stemmen je website af op jouw huisstijl, diensten en klanten en bouwen hem voor je.",
+  },
+};
+
+/** Meta title and description of a listing view: the whole listing ("all")
+    or one industry's. */
+export function listingMeta(
+  category: string,
+  locale: Locale,
+): { title: string; description: string } {
+  const industry = category === "all" ? undefined : getIndustryCopy(category, locale);
+  return industry
+    ? { title: industry.title, description: industry.description }
+    : LISTING_COPY[locale];
+}

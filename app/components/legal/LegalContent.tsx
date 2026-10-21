@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { legalSectionId } from "./LegalDocument";
 
 /* Building blocks shared by the long-form legal pages (Terms and Conditions,
    Data Processing Agreement): the same headings, lists, tables and links. */
@@ -27,7 +28,9 @@ export function Section({
 }) {
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="pt-2 font-bricolage text-[26px] leading-[1.2] font-semibold tracking-[-0.03em] text-[#0a0516]">
+      <h2
+        id={legalSectionId(title)}
+        className="pt-2 font-bricolage text-[26px] leading-[1.2] font-semibold tracking-[-0.03em] text-[#0a0516]">
         {title}
       </h2>
       <div className="flex flex-col gap-3 font-sans text-[16px] leading-[1.7] text-[#625a70]">
