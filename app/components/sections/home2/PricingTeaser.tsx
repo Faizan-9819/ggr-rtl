@@ -35,10 +35,15 @@ export default function PricingTeaser() {
             id="pricing-teaser-heading"
             className="m-0 max-w-[760px] font-bricolage text-[clamp(34px,3.35vw,52px)] font-semibold leading-[1.05] tracking-[-0.04em] text-white"
           >
-            {t({
-              en: "Your website. Your business tools.",
-              nl: "Je website, met alles om je dagelijkse werk te regelen.",
-            })}
+            {locale === "en" ? (
+              <>
+                Your website.
+                <br />
+                Your business tools.
+              </>
+            ) : (
+              "Je website, met alles om je dagelijkse werk te regelen."
+            )}
             <br />
             {t({ en: "One ", nl: "Eén " })}
             <span className="text-[#e4fa65]">Growth Rocket</span>
