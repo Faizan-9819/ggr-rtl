@@ -1,0 +1,73 @@
+import { templateHref } from "../designs/design-routes";
+import { templates } from "../designs/templates-data";
+import { getAllBlogEntries, urlSlugFor } from "../lib/blog-content";
+import { CONTACT_INFO } from "../lib/contact";
+import { SITE_URL } from "../lib/seo";
+
+// Built from local data only, so it is prerendered at build time.
+export const dynamic = "force-static";
+
+/**
+ * /llms.txt (llmstxt.org): a plain-Markdown summary of the site for AI
+ * assistants and answer engines. Built from the same data as the sitemaps, so
+ * a new design or blog post is listed without editing this file.
+ */
+export async function GET() {
+  const posts = await getAllBlogEntries("en");
+  const url = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
+
+  const body = `# Growth Rocket
+
+> Growth Rocket is a complete online business system for small businesses and trades: a professional website plus Growth Rocket Hub for enquiries, appointments, a contact book, quotes and invoices. Hosting, SSL, maintenance and support are included. One package: €690 per year or €69 per month, plus a one-time €290 onboarding fee (excl. VAT).
+
+Growth Rocket is run by ${CONTACT_INFO.company}, ${CONTACT_INFO.addressLines.join(", ")}. Sales: ${CONTACT_INFO.emails[0]} · Support: ${CONTACT_INFO.emails[1]} · Phone and WhatsApp: ${CONTACT_INFO.phone}. The site is available in English and in Dutch (under /nl).
+
+## Main pages
+
+- [Home](${url("/")}): What Growth Rocket is and who it is for.
+- [Features](${url("/features")}): The website, appointments, enquiries, quotes and invoices, the contact book and support.
+- [Pricing](${url("/pricing")}): €690 per year or €69 per month, plus €290 onboarding, excl. VAT.
+- [Website designs](${url("/designs")}): Website designs by industry, each adapted to the customer's business.
+- [Website for electricians](${url("/website-for-electricians")}): The package for electrical businesses.
+- [About](${url("/about")}): The company behind Growth Rocket.
+- [Partner network](${url("/partner-network")}): Refer small businesses and earn a €200 one-time commission per website that goes live.
+- [Contact](${url("/contact")}): Talk to the team about the package and setup.
+
+## Website designs
+
+${templates
+  .map(
+    (t) =>
+      `- [${t.title}](${url(templateHref(t, "en"))}): ${t.subtitle} website design.`,
+  )
+  .join("\n")}
+
+## Blog
+
+${posts
+  .map(
+    (entry) =>
+      `- [${entry.blog.title}](${url(`/blog/${urlSlugFor(entry)}`)}): ${entry.seo.description}`,
+  )
+  .join("\n")}
+
+## Dutch
+
+- [Growth Rocket in het Nederlands](${url("/nl")}): The Dutch version of the site, with its own pages, designs and blog.
+
+## Optional
+
+- [English sitemap](${url("/ensitemap.xml")})
+- [Dutch sitemap](${url("/nlsitemap.xml")})
+- [Privacy policy](${url("/privacy-policy")})
+- [Terms and conditions](${url("/terms-and-conditions")})
+- [Cookie policy](${url("/cookie-policy")})
+`;
+
+  return new Response(body, {
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "public, max-age=3600, s-maxage=3600",
+    },
+  });
+}

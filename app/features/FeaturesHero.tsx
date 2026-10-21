@@ -17,7 +17,7 @@ export default function FeaturesHero() {
 
   return (
     <SectionCard className="bg-[#0a0516] mt-17.5 text-white max-[600px]:py-[38px] py-[clamp(52px,6vw,84px)]">
-      <RevealGroup>
+      <RevealGroup eager>
         <div className="w-full max-w-[1060px]">
           <RevealItem>
             <h1 className="font-bricolage text-[clamp(39px,4.3vw,68px)] leading-[0.99] font-bold tracking-[-0.055em] max-[600px]:text-[38px]">

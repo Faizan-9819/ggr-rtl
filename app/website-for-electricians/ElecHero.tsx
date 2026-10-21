@@ -41,7 +41,7 @@ export default function ElecHero() {
             touching the card (under 5px at 375px), so both sides take the 5%
             inset the `.fix` rail has inside every card below instead. */}
         <div className="flex min-h-[540px] items-stretch max-[900px]:min-h-0 max-[900px]:flex-col">
-          <RevealGroup className="w-[60%] py-[52px] pr-[clamp(24px,4.5vw,65px)] pl-[calc(5%-12.6px)] max-[900px]:w-full max-[900px]:py-[38px] max-[900px]:pr-[5%] max-[900px]:pl-[5%] max-[600px]:py-[32px] min-[1440px]:pl-[calc((100%-var(--content-width))/2)]">
+          <RevealGroup eager className="w-[60%] py-[52px] pr-[clamp(24px,4.5vw,65px)] pl-[calc(5%-12.6px)] max-[900px]:w-full max-[900px]:py-[38px] max-[900px]:pr-[5%] max-[900px]:pl-[5%] max-[600px]:py-[32px] min-[1440px]:pl-[calc((100%-var(--content-width))/2)]">
             <RevealItem
               as="p"
               className="mb-[21px] font-sans text-[10px] font-semibold tracking-[0.12em] text-[#ccc5d8]"

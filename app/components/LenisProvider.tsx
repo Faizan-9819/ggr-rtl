@@ -9,6 +9,7 @@ import {
 } from "react";
 import { usePathname } from "next/navigation";
 import { ReactLenis, type LenisRef } from "lenis/react";
+import { useSmoothHashScroll } from "./useSmoothHashScroll";
 
 let _lenis: LenisRef["lenis"] | null = null;
 
@@ -89,6 +90,16 @@ export function lenisScrollTo(
 ) {
   if (target === null || target === undefined) return;
   if (_lenis) {
+    // Lenis hears about a native scroll (scrollbar, keyboard, find-in-page)
+    // only from the next scroll event; until then an element target would be
+    // measured against its old position and the glide would head the wrong
+    // way. Sync it to the real position first.
+    if (
+      !_lenis.isScrolling &&
+      Math.abs(_lenis.animatedScroll - window.scrollY) > 1
+    ) {
+      _lenis.scrollTo(window.scrollY, { immediate: true, force: true });
+    }
     _lenis.scrollTo(target, options);
   } else if (typeof target !== "string" && typeof target !== "number") {
     target.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -99,6 +110,9 @@ export default function LenisProvider({ children }: { children: ReactNode }) {
   const setRef = useCallback((node: LenisRef | null) => {
     _lenis = node?.lenis ?? null;
   }, []);
+
+  // Every link to a #section on the current page glides there, site-wide.
+  useSmoothHashScroll();
 
   useEffect(() => {
     let rafId: number;

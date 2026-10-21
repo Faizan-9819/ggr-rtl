@@ -93,7 +93,9 @@ export function buildWebsiteSchema() {
   };
 }
 
-export function buildFaqJsonLdFromItems(items: { question: string; answer: string }[]) {
+export function buildFaqJsonLdFromItems(
+  items: ReadonlyArray<{ question: string; answer: string }>,
+) {
   if (items.length === 0) return null;
 
   return {
@@ -110,31 +112,36 @@ export function buildFaqJsonLdFromItems(items: { question: string; answer: strin
   };
 }
 
+/**
+ * `urlSlugs.nl` is null for a post with no Dutch translation: its /nl URL
+ * only falls back to the English article, so neither page claims a Dutch
+ * alternate and the /nl page canonicalises to the English one.
+ */
 export function buildBlogPostingMetadata(
   post: BlogPost,
   locale: "en" | "nl" = "en",
-  urlSlugs?: { en: string; nl: string },
+  urlSlugs?: { en: string; nl: string | null },
 ): Metadata {
+  const title = post.title;
+  const hasNl = urlSlugs ? urlSlugs.nl !== null : true;
   const enSlug = urlSlugs?.en ?? post.slug;
   const nlSlug = urlSlugs?.nl ?? post.slug;
-  const canonicalPath = locale === "nl" ? `/nl/blog/${nlSlug}` : `/blog/${enSlug}`;
+  const canonicalPath =
+    locale === "nl" && hasNl ? `/nl/blog/${nlSlug}` : `/blog/${enSlug}`;
   const canonical = `${SITE_URL}${canonicalPath}`;
   const enUrl = `${SITE_URL}/blog/${enSlug}`;
   const nlUrl = `${SITE_URL}/nl/blog/${nlSlug}`;
   const image = toAbsoluteUrl(post.coverImage);
 
   return {
-    title: post.title,
+    title,
     description: post.description,
     alternates: {
       canonical,
-      languages: {
-        en: enUrl,
-        nl: nlUrl,
-      },
+      languages: hasNl ? { en: enUrl, nl: nlUrl } : { en: enUrl },
     },
     openGraph: {
-      title: post.title,
+      title,
       description: post.description,
       url: canonical,
       type: "article",
@@ -142,9 +149,41 @@ export function buildBlogPostingMetadata(
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
+      title,
       description: post.description,
       images: [image],
+    },
+  };
+}
+
+/** A listing page and the items it lists — the designs overview and each
+    industry's filtered view. */
+export function buildCollectionPageSchema(
+  path: string,
+  name: string,
+  description: string,
+  items: { name: string; path: string }[],
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name,
+    description,
+    url: `${SITE_URL}${path === "/" ? "" : path}`,
+    isPartOf: {
+      "@type": "WebSite",
+      name: "Growth Rocket",
+      url: SITE_URL,
+    },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: items.length,
+      itemListElement: items.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        url: `${SITE_URL}${item.path}`,
+      })),
     },
   };
 }

@@ -8,6 +8,7 @@ import type { IconType } from "react-icons";
 import { FaInstagram, FaLinkedin, FaWhatsapp, FaYoutube } from "react-icons/fa6";
 import { RiTwitterXFill } from "react-icons/ri";
 import ButtonF from "./ui/ButtonF";
+import { AUDIENCE_ANCHOR } from "./sections/home2/anchors";
 import { CONTACT_INFO } from "../lib/contact";
 
 import { useLanguage } from "../i18n/LanguageProvider";
@@ -185,7 +186,7 @@ const getLinks = (t: any, locale: Locale) => [
   },
   {
     label: t({ en: "Who It’s For", nl: "Voor wie" }),
-    href: home2Anchor("voorwie", locale),
+    href: home2Anchor(AUDIENCE_ANCHOR[locale], locale),
   },
   {
     label: t({ en: "Designs", nl: "Ontwerpen" }),
@@ -354,6 +355,8 @@ function ProfileLink({ onClick }: { onClick?: () => void }) {
       aria-label="Profile"
       className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full border border-[#0a0516] bg-[#0a0516] text-[#e4fa65] transition-[background,color,border-color,transform] duration-[180ms] ease-in-out hover:-translate-y-px hover:border-[#e4fa65] hover:bg-[#e4fa65] hover:text-[#0a0516]"
     >
+      {/* Anchor text for crawlers; the icon alone reads as an empty link. */}
+      <span className="sr-only">Growth Rocket Hub login</span>
       <svg
         viewBox="0 0 24 24"
         width="20"
@@ -893,6 +896,7 @@ export default function Navbar() {
                           className="grid h-[44px] w-[44px] place-items-center rounded-full border-[1.5px] border-[#5b2dce] text-[#5b2dce] transition-colors duration-200 hover:bg-[#5b2dce] hover:text-white"
                         >
                           <Icon size={18} aria-hidden />
+                          <span className="sr-only">{social.label}</span>
                         </a>
                       </li>
                     );

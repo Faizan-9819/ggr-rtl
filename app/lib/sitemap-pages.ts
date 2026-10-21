@@ -1,15 +1,21 @@
+import { getPageCopy } from "../components/sections/design/page-copy";
 import { designsHref, INDUSTRY_SLUGS, templateHref } from "../designs/design-routes";
 import { templates } from "../designs/templates-data";
 import { localizedHref } from "../i18n/locale-href";
-import { getAllBlogEntries, urlSlugFor } from "./blog-content";
+import { getAllBlogEntries, getNlTranslations, urlSlugFor } from "./blog-content";
 import { SITE_URL } from "./seo";
 
 type Locale = "en" | "nl";
 
-/** One page in both languages; each locale's sitemap lists its own URL. */
+/**
+ * One page in both languages; each locale's sitemap lists its own URL. `nl`
+ * is left out for a page with no Dutch version (an untranslated blog post, a
+ * design without Dutch copy) — its /nl URL only shows the English page, which
+ * canonicalises to the EN URL, so it doesn't belong in the Dutch sitemap.
+ */
 type SitemapPage = {
   en: string;
-  nl: string;
+  nl?: string;
   priority: string;
   changefreq: string;
   lastmod?: string;
@@ -53,24 +59,25 @@ async function getSitemapPages(): Promise<SitemapPage[]> {
 
   const designPages = templates.map((template) => ({
     en: templateHref(template, "en"),
-    nl: templateHref(template, "nl"),
+    nl: getPageCopy(template, "nl") ? templateHref(template, "nl") : undefined,
     priority: "0.6",
     changefreq: "monthly",
   }));
 
   // EN and NL entries of a post share `blog.slug`; the URL uses each
-  // locale's own slug. Hidden posts are already left out.
+  // locale's own slug. Hidden posts are already left out, and so is the NL
+  // URL of a post with no Dutch translation.
   const [enPosts, nlPosts] = await Promise.all([
     getAllBlogEntries("en"),
-    getAllBlogEntries("nl"),
+    getNlTranslations(),
   ]);
   const nlBySlug = new Map(nlPosts.map((entry) => [entry.blog.slug, entry]));
   const blogPages = enPosts.map((entry) => {
-    const nl = nlBySlug.get(entry.blog.slug) ?? entry;
+    const nl = nlBySlug.get(entry.blog.slug);
     const { published, updated } = entry.blog;
     return {
       en: `/blog/${urlSlugFor(entry)}`,
-      nl: `/nl/blog/${urlSlugFor(nl)}`,
+      nl: nl ? `/nl/blog/${urlSlugFor(nl)}` : undefined,
       priority: "0.7",
       changefreq: "monthly",
       lastmod: (updated ?? published)?.slice(0, 10),
@@ -90,9 +97,11 @@ const abs = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
  */
 export async function buildSitemapXml(locale: Locale): Promise<string> {
   const pages = await getSitemapPages();
-  const urls = pages.map((page) => {
+  const urls = pages.flatMap((page) => {
+    const path = page[locale];
+    if (!path) return [];
     const lines = [
-      `    <loc>${abs(page[locale])}</loc>`,
+      `    <loc>${abs(path)}</loc>`,
       ...(page.lastmod ? [`    <lastmod>${page.lastmod}</lastmod>`] : []),
       `    <changefreq>${page.changefreq}</changefreq>`,
       `    <priority>${page.priority}</priority>`,

@@ -1,17 +1,11 @@
 import type { NextConfig } from "next";
 
-// Cloudways WordPress uses a self-signed cert — disable TLS verification for server fetches
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
-
+/* No `typescript.ignoreBuildErrors`: the project type-checks cleanly, so a
+   build with a type error should fail rather than ship. And no
+   NODE_TLS_REJECT_UNAUTHORIZED override — it was for the old Cloudways
+   WordPress backend, which nothing fetches from any more, and it switched off
+   certificate checks for every server-side request. */
 const nextConfig: NextConfig = {
-  typescript: {
-    // !! WARN !!
-    // Dangerously allow production builds to successfully complete even if
-    // your project has type errors.
-    // This is especially useful for production builds.
-    // !! WARN !!
-    ignoreBuildErrors: true,
-  },
   turbopack: {
     root: process.cwd(),
   },
@@ -27,18 +21,6 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "www.getgrowthrocket.com",
-      },
-      {
-        protocol: "https",
-        hostname: "wordpress-919508-5996429.cloudwaysapps.com",
-      },
-      {
-        protocol: "http",
-        hostname: "wordpress-919508-5996429.cloudwaysapps.com",
-      },
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
       },
     ],
   },

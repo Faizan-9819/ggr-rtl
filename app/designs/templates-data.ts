@@ -1,8 +1,3 @@
-export type TemplateFaq = {
-  question: string;
-  answer: string;
-};
-
 export type TemplateFeature = {
   title: string;
   description: string;
@@ -748,56 +743,6 @@ export const templates: Template[] = [
       },
     ],
   },
-];
-
-export const TEMPLATE_ABOUT_EXTRA: string[] = [
-  "Every Growth Rocket template is managed by our team — we keep it fast, secure, and up to date, so you can focus on running your business instead of maintaining a website.",
-  "This template is fully responsive out of the box, delivering a seamless experience across desktops, tablets, and phones, so your brand looks sharp wherever customers find you.",
-  "Every template ships with an integrated enquiry form, so you can start capturing leads directly from your website from day one.",
-  "Ready to make it yours? Get in touch and we'll help you launch a customised version of this design for your business.",
-];
-
-export const TEMPLATE_FAQS_SUBHEADING = "General questions";
-
-export const TEMPLATE_FAQS: TemplateFaq[] = [
-  {
-    question: "What do I get when I purchase this template?",
-    answer:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-  },
-  {
-    question: "Can I customize the design and content?",
-    answer:
-      "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-  },
-  {
-    question: "Do I need any technical skills to use this template?",
-    answer:
-      "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-  },
-  {
-    question: "Is this template mobile-friendly?",
-    answer:
-      "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-  },
-  {
-    question: "How do I get started?",
-    answer:
-      "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.",
-  },
-];
-
-export const PAGE_PREVIEW_TABS: {
-  label: string;
-  anchor: string;
-  img?: string;
-}[] = [
-  { label: "Home", anchor: "home" },
-  { label: "About Us", anchor: "about-us" },
-  { label: "Services", anchor: "services" },
-  { label: "Testimonials", anchor: "testimonials" },
-  { label: "Blog", anchor: "blog" },
-  { label: "Contact Us", anchor: "contact" },
 ];
 
 export function getTemplateBySlug(slug: string): Template | undefined {

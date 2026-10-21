@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import type { Locale } from "../i18n/config";
 import { templateHref } from "./design-routes";
@@ -85,11 +86,17 @@ function TemplatePreview({ img, title }: { img: string; title: string }) {
   }
 
   return (
-    /* .designs-grid img — aspect-ratio 1.22 (1.42 under 600px), cover, top. */
-    <img
+    /* .designs-grid img — aspect-ratio 1.22 (1.42 under 600px), cover, top.
+       next/image so the card gets a resized WebP rather than the full
+       752×678 source (~400 KB each); width/height are the source's, and the
+       aspect class still sets the box (preflight's height:auto lets it).
+       `sizes` follows the 3 / 2 / 1-column grid. */
+    <Image
       src={img}
       alt={title}
-      loading="lazy"
+      width={752}
+      height={678}
+      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
       className="aspect-[1.22] w-full object-cover object-top max-sm:aspect-[1.42]"
     />
   );

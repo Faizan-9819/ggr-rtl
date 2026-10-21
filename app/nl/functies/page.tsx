@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
-import { socialMeta } from "../../lib/seo";
+import JsonLd from "../../components/JsonLd";
+import {
+  buildFaqJsonLdFromItems,
+  buildPageSchema,
+  socialMeta,
+} from "../../lib/seo";
 import FeaturesClient from "@/app/features/FeaturesClient";
+import { FEATURES_COPY } from "@/app/features/data";
 import type { AnimationStyle } from "@/app/features/FeatureReveal";
 
 /* Keep in step with app/features/page.tsx. See animationStyle.md. */
@@ -25,5 +31,12 @@ export const metadata: Metadata = {
 //
 
 export default function NlFeaturesPage() {
-  return <FeaturesClient animationStyle={animationStyle} />;
+  const faqSchema = buildFaqJsonLdFromItems(FEATURES_COPY.nl.faqItems);
+  return (
+    <>
+      <JsonLd data={buildPageSchema("/nl/functies", TITLE, DESCRIPTION)} />
+      {faqSchema && <JsonLd data={faqSchema} />}
+      <FeaturesClient animationStyle={animationStyle} />
+    </>
+  );
 }

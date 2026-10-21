@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
 import { socialMeta } from "./lib/seo";
-// The previous homepage. No longer rendered — the home2 design now lives at /
-// — but HomeClient and its sections are kept in place for reference.
-// import HomeClient from "./HomeClient";
 import Home2Client from "./home2/Home2Client";
 import type { AnimationStyle } from "./features/FeatureReveal";
 import { getHomeBlogPosts } from "./lib/blog-posts";
@@ -30,7 +27,6 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  // return <HomeClient />;
   const blogPosts = await getHomeBlogPosts();
   return <Home2Client animationStyle={animationStyle} blogPosts={blogPosts} />;
 }

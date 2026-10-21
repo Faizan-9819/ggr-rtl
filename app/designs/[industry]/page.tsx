@@ -11,7 +11,9 @@ import {
   designsHref,
   templateHref,
 } from "../design-routes";
+import { getIndustryCopy } from "../industry-copy";
 import { getTemplateBySlug } from "../templates-data";
+import { socialMeta } from "../../lib/seo";
 
 type IndustryPageProps = {
   params: Promise<{ industry: string }>;
@@ -48,11 +50,14 @@ export async function generateMetadata({
   const category = categoryFromIndustrySlug(industry, "en");
   if (!category) return {};
   const origin = "https://www.getgrowthrocket.com";
+  const copy = getIndustryCopy(category, "en");
 
   return {
-    title: "Lorem Ipsum Templates | Growth Rocket",
-    description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+    ...(copy && {
+      title: copy.title,
+      description: copy.description,
+      ...socialMeta(copy.title, copy.description, designsHref("en", category)),
+    }),
     alternates: {
       canonical: `${origin}${designsHref("en", category)}`,
       languages: {
@@ -84,5 +89,13 @@ export default async function IndustryDesignsPage({
     notFound();
   }
 
-  return <DesignsListing locale="en" category={category} />;
+  const copy = getIndustryCopy(category, "en");
+  return (
+    <DesignsListing
+      locale="en"
+      category={category}
+      title={copy?.title ?? ""}
+      description={copy?.description ?? ""}
+    />
+  );
 }

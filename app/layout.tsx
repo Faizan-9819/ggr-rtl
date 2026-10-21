@@ -103,10 +103,14 @@ export default function RootLayout({
             style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>
-        {/* Google Ads base tag — unconditional so Google can verify it */}
+        {/* Google Ads base tag — unconditional so Google can verify it.
+            gtag.js itself loads once the page is idle (lazyOnload), so it
+            doesn't block hydration; the inline snippet below defines gtag()
+            right away, so its config and any conversion are queued in
+            dataLayer until then. */}
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GADS_ID}`}
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
         <Script id="gads-base" strategy="afterInteractive">{`
           window.dataLayer = window.dataLayer || [];

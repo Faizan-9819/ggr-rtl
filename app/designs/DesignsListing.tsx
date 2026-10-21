@@ -1,7 +1,12 @@
 import type { Locale } from "../i18n/config";
+import JsonLd from "../components/JsonLd";
+import { buildCollectionPageSchema } from "../lib/seo";
 import DesignsCta from "./DesignsCta";
 import DesignsHero from "./DesignsHero";
 import TemplatesPageClient from "./TemplatesPageClient";
+import { designsHref, templateHref } from "./design-routes";
+import { getIndustryCopy } from "./industry-copy";
+import { templates } from "./templates-data";
 import {
   AnimationStyleProvider,
   type AnimationStyle,
@@ -25,17 +30,45 @@ const animationStyle: AnimationStyle = "stagger";
 export default function DesignsListing({
   locale,
   category = "all",
+  title,
+  description,
 }: {
   locale: Locale;
   category?: string;
+  /** The page's meta title and description, named in its schema. */
+  title: string;
+  description: string;
 }) {
+  const listed =
+    category === "all"
+      ? templates
+      : templates.filter((t) => t.category === category);
+
   return (
     <AnimationStyleProvider value={animationStyle}>
+      {/* CollectionPage + ItemList of the designs this view shows. */}
+      <JsonLd
+        data={buildCollectionPageSchema(
+          designsHref(locale, category),
+          title,
+          description,
+          listed.map((t) => ({ name: t.title, path: templateHref(t, locale) })),
+        )}
+      />
       <main
         id="main"
         className="relative flex min-h-screen flex-col gap-[14px] bg-white pt-[14px] pb-[14px] text-[16px] leading-[1.65] text-[#0a0516]"
       >
-        <DesignsHero locale={locale} />
+        {/* An industry's view opens with its own intro, so the nine filtered
+            listings don't read as copies of each other. */}
+        <DesignsHero
+          locale={locale}
+          intro={
+            category === "all"
+              ? undefined
+              : getIndustryCopy(category, locale)?.intro
+          }
+        />
         <TemplatesPageClient locale={locale} initialCategory={category} />
         <DesignsCta locale={locale} />
       </main>

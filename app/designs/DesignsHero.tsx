@@ -38,12 +38,19 @@ const COPY: Record<Locale, { line1: string; line2: string; intro: string }> = {
   },
 };
 
-export default function DesignsHero({ locale }: { locale: Locale }) {
+export default function DesignsHero({
+  locale,
+  intro,
+}: {
+  locale: Locale;
+  /** Replaces the opening paragraph — an industry listing's own intro. */
+  intro?: string;
+}) {
   const copy = COPY[locale];
 
   return (
     <DesignsFold className="mt-20 bg-[#0a0516] text-white">
-      <RevealGroup>
+      <RevealGroup eager>
         <RevealItem>
           <h1 className="font-bricolage text-[clamp(48px,6.1vw,88px)] leading-[0.94]! font-semibold tracking-[-0.065em]! max-sm:text-[48px]">
             {copy.line1}
@@ -55,7 +62,7 @@ export default function DesignsHero({ locale }: { locale: Locale }) {
           as="p"
           className="mt-[26px] max-w-[780px] text-[clamp(18px,1.5vw,22px)] leading-[1.55] text-[#c9c2d4]"
         >
-          {copy.intro}
+          {intro ?? copy.intro}
         </RevealItem>
       </RevealGroup>
     </DesignsFold>

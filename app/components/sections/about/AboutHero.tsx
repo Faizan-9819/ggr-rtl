@@ -56,7 +56,7 @@ export default function AboutHero({ locale = "en" }: { locale?: Locale }) {
       aria-labelledby="about-hero-heading"
       className="overflow-hidden rounded-[13px] bg-[#0a0516] py-[clamp(48px,6vw,84px)] text-white max-[600px]:py-[38px]"
     >
-      <RevealGroup className="fix">
+      <RevealGroup eager className="fix">
         <RevealItem>
           <h1
             id="about-hero-heading"

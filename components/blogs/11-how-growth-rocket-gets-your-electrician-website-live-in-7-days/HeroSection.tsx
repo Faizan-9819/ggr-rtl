@@ -1,6 +1,7 @@
 "use client";
 
 import ButtonF from "@/app/components/ui/ButtonF";
+import { lenisScrollTo } from "@/app/components/LenisProvider";
 
 type HeroStep = {
   label: string;
@@ -95,9 +96,7 @@ export default function HeroSection() {
           <button
             type="button"
             onClick={() =>
-              document
-                .getElementById("timeline")
-                ?.scrollIntoView({ behavior: "smooth" })
+              lenisScrollTo(document.getElementById("timeline"))
             }
             className="cursor-pointer border-0 border-b-[1.5px] border-[#C5B7FB] bg-transparent pb-0.5 font-sans text-[15px] font-semibold text-[#1F2937]"
           >
