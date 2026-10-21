@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { socialMeta } from "../lib/seo";
+import JsonLd from "../components/JsonLd";
+import { buildPageSchema, socialMeta } from "../lib/seo";
 import HomeShell from "@/app/components/sections/home2/HomeShell";
 import PartnersHero from "@/components/partners/hero";
 import Opportunity from "@/components/partners/opportunity";
@@ -36,6 +37,7 @@ export default function PartnersPage() {
     // white, uniform gap, navbar clearance); `.partner-theme` repoints the old
     // brand tokens at the home2 palette for the mockups and the shared form.
     <main className="partner-theme relative min-h-screen">
+      <JsonLd data={buildPageSchema("/partner-network", TITLE, DESCRIPTION)} />
       <HomeShell>
         <PartnersHero />
         <Opportunity />

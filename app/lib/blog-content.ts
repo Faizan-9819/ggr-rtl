@@ -52,14 +52,30 @@ export async function getBlogEntryBySlug(
   return entries.find((entry) => entry.blog.slug === slug || urlSlugFor(entry) === slug) ?? null;
 }
 
-/** The EN and NL URL slugs for a given post, resolved by its shared pairing slug — for hreflang alternates. */
-export async function getUrlSlugsForPair(pairingSlug: string): Promise<{ en: string; nl: string }> {
-  const [enEntries, nlEntries] = await Promise.all([getAllBlogEntries("en"), getAllBlogEntries("nl")]);
+/**
+ * The Dutch entries that are real translations — not the English fallback
+ * getAllBlogEntries("nl") substitutes for an untranslated post. Hidden ones
+ * are left out.
+ */
+export async function getNlTranslations(): Promise<BlogEntry[]> {
+  return (await loadNl()).filter((entry) => !entry.blog.hidden);
+}
+
+/**
+ * The EN and NL URL slugs for a given post, resolved by its shared pairing
+ * slug — for hreflang alternates. `nl` is null when the post has no Dutch
+ * translation: its /nl URL then only shows the English article, so it must
+ * not be declared as the Dutch version.
+ */
+export async function getUrlSlugsForPair(
+  pairingSlug: string,
+): Promise<{ en: string; nl: string | null }> {
+  const [enEntries, nlEntries] = await Promise.all([getAllBlogEntries("en"), getNlTranslations()]);
   const en = enEntries.find((entry) => entry.blog.slug === pairingSlug);
   const nl = nlEntries.find((entry) => entry.blog.slug === pairingSlug);
   return {
     en: en ? urlSlugFor(en) : pairingSlug,
-    nl: nl ? urlSlugFor(nl) : pairingSlug,
+    nl: nl ? urlSlugFor(nl) : null,
   };
 }
 

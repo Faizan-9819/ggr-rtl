@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { socialMeta } from "../../lib/seo";
+import JsonLd from "../../components/JsonLd";
+import { buildPageSchema, socialMeta } from "../../lib/seo";
 import HomeShell from "@/app/components/sections/home2/HomeShell";
 import PartnersHero from "@/components/partners/hero";
 import Opportunity from "@/components/partners/opportunity";
@@ -33,6 +34,7 @@ export const metadata: Metadata = {
 export default function NlPartnernetwerkPage() {
   return (
     <main className="partner-theme relative min-h-screen">
+      <JsonLd data={buildPageSchema("/nl/partnernetwerk", TITLE, DESCRIPTION)} />
       <HomeShell>
         <PartnersHero />
         <Opportunity />

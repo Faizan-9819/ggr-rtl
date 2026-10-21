@@ -397,6 +397,7 @@ import { useLanguage } from "../../../i18n/LanguageProvider";
 import type { Translation } from "../../../i18n/config";
 import { localizedHref } from "../../../i18n/locale-href";
 import { withBreaks } from "@/app/lib/withBreaks";
+import { AUDIENCE_ANCHOR } from "./anchors";
 
 /* BlogTeaser's round arrow, repainted for this white fold: the lavender tile
    home2's light cards use, flipping to the brand violet on hover. */
@@ -696,7 +697,9 @@ export default function Audience() {
 
   return (
     <section
-      id="voorwie"
+      // The navbar's "Who It’s For" anchor, in each page's own language
+      // (#who-its-for on /, #voorwie on /nl).
+      id={AUDIENCE_ANCHOR[locale]}
       className="relative rounded-[28px] bg-white py-[50px] lg:pt-28 lg:pb-24 flex flex-col gap-2"
     >
       {/* `.legacy-section-head` from grsolidvariant.html: a `1fr
@@ -789,7 +792,11 @@ export default function Audience() {
                     href={localizedHref(trade.href, locale)}
                     aria-label={t(trade.name)}
                     className="absolute inset-0 z-10"
-                  />
+                  >
+                    {/* Anchor text for crawlers; an empty overlay link
+                        reads as a link with no text. */}
+                    <span className="sr-only">{t(trade.name)}</span>
+                  </Link>
                 )}
               </RevealItem>
             ))}
@@ -903,7 +910,9 @@ export default function Audience() {
                     tabIndex={i >= TRADES.length ? -1 : undefined}
                     draggable={false}
                     className="absolute inset-0 z-10"
-                  />
+                  >
+                    <span className="sr-only">{t(trade.name)}</span>
+                  </Link>
                 )}
               </div>
             ))}

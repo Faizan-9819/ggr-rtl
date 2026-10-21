@@ -1171,3 +1171,72 @@ html.lenis body {
 .blog-theme table :is(th, td) {
   white-space: nowrap;
 }
+
+/* Eager reveal — FeatureReveal's `eager` RevealGroup, used for each page's
+   opening section. The same motion as its framer-motion "stagger" variants
+   (34px rise, 96% scale, 8px blur over 0.9s; 40px / 94% over 1.05s for
+   media; 0.08s between items), but as a CSS animation, so it plays from the
+   first paint instead of after hydration. An item's place in the stagger is
+   its position among its siblings. */
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(34px) scale(0.96);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes reveal-rise-media {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal-rise-simple {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.reveal-eager,
+.reveal-eager-media {
+  --reveal-i: 0;
+  animation: reveal-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(
+    var(--reveal-delay, 0s) + var(--reveal-i) * var(--reveal-step, 0.08s)
+  );
+}
+.reveal-eager-media {
+  animation-name: reveal-rise-media;
+  animation-duration: 1.05s;
+}
+:is(.reveal-eager, .reveal-eager-media):nth-child(2) { --reveal-i: 1; }
+:is(.reveal-eager, .reveal-eager-media):nth-child(3) { --reveal-i: 2; }
+:is(.reveal-eager, .reveal-eager-media):nth-child(4) { --reveal-i: 3; }
+:is(.reveal-eager, .reveal-eager-media):nth-child(5) { --reveal-i: 4; }
+:is(.reveal-eager, .reveal-eager-media):nth-child(6) { --reveal-i: 5; }
+:is(.reveal-eager, .reveal-eager-media):nth-child(7) { --reveal-i: 6; }
+:is(.reveal-eager, .reveal-eager-media):nth-child(n + 8) { --reveal-i: 7; }
+.reveal-eager-simple {
+  animation: reveal-rise-simple 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--reveal-delay, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-eager,
+  .reveal-eager-media,
+  .reveal-eager-simple {
+    animation: none;
+  }
+}

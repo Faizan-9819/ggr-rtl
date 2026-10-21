@@ -40,7 +40,7 @@ export default function PricingHero({ locale = "en" }: { locale?: Locale }) {
       aria-labelledby="pricing-hero-heading"
       className="overflow-hidden rounded-[13px] bg-[#0a0516] py-[42px] text-white"
     >
-      <RevealGroup className="fix">
+      <RevealGroup eager className="fix">
         <RevealItem>
           <h1
             id="pricing-hero-heading"

@@ -123,7 +123,7 @@ export default function ContactPageContent({
           aria-labelledby="contact-heading"
           className="overflow-hidden rounded-[13px] bg-[#0a0516] py-[clamp(42px,5vw,64px)] text-white"
         >
-          <RevealGroup className="fix">
+          <RevealGroup eager className="fix">
             <RevealItem>
               <h1
                 id="contact-heading"
@@ -243,6 +243,7 @@ export default function ContactPageContent({
                             className="flex h-[40px] w-[40px] items-center justify-center rounded-full bg-white text-[#0a0516] transition-colors duration-200 hover:bg-[#5b2dce] hover:text-white"
                           >
                             <Icon size={18} />
+                            <span className="sr-only">{social.label}</span>
                           </a>
                         );
                       })}

@@ -51,10 +51,7 @@ export default function BlogToc({ entries }: { entries: TocEntry[] }) {
           <a
             key={id}
             href={`#${id}`}
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-            }}
+            // The site-wide hash scroll (LenisProvider) glides to the section.
             className={[
               "block border-l-2 py-1.5 pl-3.5 font-poppins text-[13px] leading-relaxed transition-colors",
               activeId === id

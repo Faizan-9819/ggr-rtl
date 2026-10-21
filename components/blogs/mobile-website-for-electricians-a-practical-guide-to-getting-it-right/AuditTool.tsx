@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { lenisScrollTo } from "@/app/components/LenisProvider";
 
 type CheckState = "ok" | "problem" | null;
 
@@ -163,7 +164,7 @@ export default function AuditTool() {
 
   const resetTest = () => {
     setChecks(new Array(7).fill(null));
-    sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    lenisScrollTo(sectionRef.current);
   };
 
   const answered = checks.filter((c) => c !== null).length;

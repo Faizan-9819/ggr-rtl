@@ -6,7 +6,12 @@ import {
   type Transition,
   type Variants,
 } from "framer-motion";
-import { createContext, useContext, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 
 /* Two interchangeable reveal styles, selected per page via AnimationStyleProvider.
 
@@ -124,6 +129,10 @@ function itemVariants(style: AnimationStyle, media: boolean): Variants {
 
 /* ---------- Components ---------- */
 
+/* Set by an `eager` RevealGroup: its items reveal through CSS (globals.css,
+   `.reveal-eager*`) instead of framer-motion. Holds the group's style. */
+const RevealEagerContext = createContext<AnimationStyle | null>(null);
+
 type GroupProps = {
   children: ReactNode;
   className?: string;
@@ -132,6 +141,12 @@ type GroupProps = {
   delay?: number;
   /* How much of the group must be visible before it plays. */
   amount?: number;
+  /* For a page's opening section: reveal with a CSS animation that plays
+     from the first paint, rather than once JavaScript has loaded and
+     hydrated. Same motion, but the server HTML no longer holds the hero at
+     opacity 0 until then — which kept it blank (and LCP late) for seconds
+     on a phone. */
+  eager?: boolean;
 };
 
 export function RevealGroup({
@@ -140,9 +155,32 @@ export function RevealGroup({
   stagger = STAGGER.stagger,
   delay = 0,
   amount = 0.2,
+  eager = false,
 }: GroupProps) {
   const style = useAnimationStyle();
   const reduced = useReducedMotion();
+
+  if (eager) {
+    return (
+      <RevealEagerContext.Provider value={style}>
+        <div
+          className={
+            style === "simple"
+              ? [className, "reveal-eager-simple"].filter(Boolean).join(" ")
+              : className
+          }
+          style={
+            {
+              "--reveal-delay": `${delay}s`,
+              "--reveal-step": `${stagger}s`,
+            } as CSSProperties
+          }
+        >
+          {children}
+        </div>
+      </RevealEagerContext.Provider>
+    );
+  }
 
   /* "simple" has no stagger, so the group itself carries the motion — this
      keeps it identical to the original Reveal even if its children are
@@ -191,7 +229,22 @@ export function RevealItem({
 }: ItemProps) {
   const style = useAnimationStyle();
   const reduced = useReducedMotion();
+  const eager = useContext(RevealEagerContext);
   const Tag = motion[as] as typeof motion.div;
+
+  /* In an eager group the item is plain markup with a CSS reveal class; the
+     stagger comes from its position among its siblings (globals.css). Under
+     "simple" the eager group itself animates, so the item stays inert. */
+  if (eager) {
+    const Plain = as;
+    const reveal =
+      eager === "simple" ? "" : media ? "reveal-eager-media" : "reveal-eager";
+    return (
+      <Plain className={[className, reveal].filter(Boolean).join(" ")}>
+        {children}
+      </Plain>
+    );
+  }
 
   /* Under "simple" the parent group already animates as one block, so items
      render inert rather than animating twice. */

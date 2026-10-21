@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
+import JsonLd from "../components/JsonLd";
+import {
+  buildFaqJsonLdFromItems,
+  buildPageSchema,
+  socialMeta,
+} from "../lib/seo";
 import ElectricianClient from "./ElectricianClient";
+import { ELEC_COPY } from "./data";
 import type { AnimationStyle } from "../features/FeatureReveal";
 
 /* Scroll-reveal style for this page. See app/features/animationStyle.md.
@@ -7,10 +14,14 @@ import type { AnimationStyle } from "../features/FeatureReveal";
    "simple"  — the original fade + 24px rise, whole blocks at once. */
 const animationStyle: AnimationStyle = "stagger";
 
+const TITLE = "A Website for Electricians | Growth Rocket";
+const DESCRIPTION =
+  "A professional website for electricians, with Growth Rocket Hub for enquiries, appointments, quotes and invoices. Hosting, maintenance and support included.";
+
 export const metadata: Metadata = {
-  title: "A Website for Electricians | Growth Rocket",
-  description:
-    "A professional website for electricians, with Growth Rocket Hub for enquiries, appointments, quotes and invoices. Hosting, maintenance and support included.",
+  title: TITLE,
+  description: DESCRIPTION,
+  ...socialMeta(TITLE, DESCRIPTION, "/website-for-electricians"),
   alternates: {
     canonical: "https://www.getgrowthrocket.com/website-for-electricians",
     languages: {
@@ -21,5 +32,14 @@ export const metadata: Metadata = {
 };
 
 export default function ElectriciansPage() {
-  return <ElectricianClient animationStyle={animationStyle} />;
+  const faqSchema = buildFaqJsonLdFromItems(ELEC_COPY.en.FAQ_ITEMS);
+  return (
+    <>
+      <JsonLd
+        data={buildPageSchema("/website-for-electricians", TITLE, DESCRIPTION)}
+      />
+      {faqSchema && <JsonLd data={faqSchema} />}
+      <ElectricianClient animationStyle={animationStyle} />
+    </>
+  );
 }

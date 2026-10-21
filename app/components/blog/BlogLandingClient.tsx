@@ -36,7 +36,7 @@ import {
   useLayoutEffect,
   useRef,
 } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import HomeShell from "../sections/home2/HomeShell";
 import ButtonF from "../ui/ButtonF";

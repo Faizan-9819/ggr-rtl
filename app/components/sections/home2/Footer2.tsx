@@ -283,7 +283,7 @@ export default function Footer2({
             >
               <img
                 src="/figma/icons/logos/logowhite.svg"
-                alt=""
+                alt="Growth Rocket"
                 width={156}
                 height={47}
                 loading="lazy"
@@ -377,6 +377,9 @@ export default function Footer2({
                   className="grid size-[38px] place-items-center rounded-full border border-white/30 text-[15px] text-[#a9a4c2] transition-[color,border-color] duration-200 ease-[ease] hover:border-[#e2f95c] hover:text-[#e2f95c]"
                 >
                   <Icon />
+                  {/* Anchor text for crawlers; the icon alone reads as an
+                      empty link. */}
+                  <span className="sr-only">{label}</span>
                 </a>
               ))}
             </div>

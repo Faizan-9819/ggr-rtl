@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { lenisScrollTo } from "@/app/components/LenisProvider";
 
 type StepStatus = "read" | "ready" | "";
 type TeamMember = { id: string; name: string; role: string; context: string };
@@ -426,10 +427,7 @@ export default function WorkshopSection() {
     setOutlineText(text);
     setShowOutline(true);
     requestAnimationFrame(() => {
-      outlineRef.current?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
+      lenisScrollTo(outlineRef.current);
     });
   }
 

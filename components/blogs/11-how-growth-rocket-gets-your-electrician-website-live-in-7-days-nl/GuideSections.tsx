@@ -1,6 +1,7 @@
 "use client";
 
 import images from "@/content/nl/blogs/11-elektricienwebsite-laten-maken/images";
+import { lenisScrollTo } from "@/app/components/LenisProvider";
 
 function CheckIcon({ size = 18 }: { size?: number }) {
   return (
@@ -864,9 +865,7 @@ export function WhySection() {
           <button
             type="button"
             onClick={() =>
-              document
-                .getElementById("final-cta")
-                ?.scrollIntoView({ behavior: "smooth" })
+              lenisScrollTo(document.getElementById("final-cta"))
             }
             className="cursor-pointer border-0 border-b-[1.5px] border-[#C5B7FB] bg-transparent pb-0.5 font-sans text-sm font-semibold text-[#1F2937]"
           >

@@ -13,7 +13,6 @@ import WorkflowFold from "./WorkflowFold";
 import ManagedFold from "./ManagedFold";
 import FeaturesFaq from "./FeaturesFaq";
 import FeaturesCta from "./FeaturesCta";
-import { useSmoothHashScroll } from "./useSmoothHashScroll";
 import { FEATURES_COPY } from "./data";
 import { useLanguage } from "../i18n/LanguageProvider";
 
@@ -24,8 +23,6 @@ export default function FeaturesClient({
 }) {
   const { locale } = useLanguage();
   const [video, setVideo] = useState<LightboxState | null>(null);
-  // Section links on this page (EN and NL) glide instead of jumping.
-  useSmoothHashScroll();
   const copy = FEATURES_COPY[locale];
 
   return (

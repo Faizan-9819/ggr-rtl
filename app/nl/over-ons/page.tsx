@@ -7,18 +7,6 @@ import AboutClosing from "../../components/sections/about/AboutClosing";
 import JsonLd from "../../components/JsonLd";
 import { buildPageSchema, socialMeta } from "../../lib/seo";
 
-/* ------------------------------------------------------------------ */
-/*  PREVIOUS NL ABOUT PAGE — kept for reference, replaced by the same  */
-/*  folds /about renders. The old folds still live in components/about/. */
-/* ------------------------------------------------------------------ */
-/*
-import AboutPageClient from "@/components/about/AboutPageClient";
-
-export default function AboutPage() {
-  return <AboutPageClient />;
-}
-*/
-
 /* Title and description from GGR Pages.xlsx (see META-TAGS.md). */
 const TITLE = "Over Growth Rocket | Technologie voor zzp en mkb";
 const DESCRIPTION =

@@ -36,6 +36,37 @@ function readStoredConsent(): StoredConsent {
   return { consent: "pending", prefs: DEFAULT_PREFS };
 }
 
+/**
+ * True once the page has loaded and the browser is next idle. The tags (GTM,
+ * and the GA4 / Clarity / Bing tags it pulls in) then load without competing
+ * with hydration and the first paint — on a mid-range phone they were ~1.8s
+ * of main-thread blocking during load. Anything pushed to dataLayer before
+ * then (the Ads config, a conversion) is queued and sent once they arrive.
+ */
+function usePageReady() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let idleId: number | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const markReady = () => setReady(true);
+    const onLoad = () => {
+      if ("requestIdleCallback" in window) {
+        idleId = window.requestIdleCallback(markReady, { timeout: 2000 });
+      } else {
+        timer = setTimeout(markReady, 1);
+      }
+    };
+    if (document.readyState === "complete") onLoad();
+    else window.addEventListener("load", onLoad, { once: true });
+    return () => {
+      window.removeEventListener("load", onLoad);
+      if (idleId !== undefined) window.cancelIdleCallback(idleId);
+      clearTimeout(timer);
+    };
+  }, []);
+  return ready;
+}
+
 export default function Analytics({
   gtmId,
   gaId,
@@ -45,6 +76,7 @@ export default function Analytics({
 }) {
   const [prefs, setPrefs] = useState<ConsentPrefs>(DEFAULT_PREFS);
   const [resolved, setResolved] = useState(false);
+  const pageReady = usePageReady();
 
   useEffect(() => {
     const { prefs: stored } = readStoredConsent();
@@ -68,10 +100,13 @@ export default function Analytics({
 
   return (
     <>
-      {/* GTM loads unconditionally — required for Google verification */}
-      <GoogleTagManager gtmId={gtmId} />
+      {/* GTM loads unconditionally — required for Google verification —
+          once the page is ready (see usePageReady). */}
+      {pageReady && <GoogleTagManager gtmId={gtmId} />}
       {/* GA4 only loads after analytics consent */}
-      {resolved && prefs.analytics && <GoogleAnalytics gaId={gaId} />}
+      {pageReady && resolved && prefs.analytics && (
+        <GoogleAnalytics gaId={gaId} />
+      )}
     </>
   );
 }

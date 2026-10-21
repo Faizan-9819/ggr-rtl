@@ -597,8 +597,8 @@ function Tips({
         dangerouslySetInnerHTML={{ __html: label }}
       />
       <div className="mt-3.5 grid max-w-[720px] gap-x-9 gap-y-2.5 min-[1081px]:grid-cols-2">
-        {items.map((tip) => (
-          <div key={tip.lead} className="flex items-start gap-2.5">
+        {items.map((tip, i) => (
+          <div key={i} className="flex items-start gap-2.5">
             <span
               className="mt-px flex-none"
               style={{ color: tip.dotColor ?? dotColor }}

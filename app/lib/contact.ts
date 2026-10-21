@@ -21,7 +21,10 @@ export const CONTACT_INFO = {
     },
     {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/company/getgrowthrocket/about/?viewAsMember=true",
+      // The public company page. LinkedIn answers crawlers (Semrush, etc.)
+      // with status 999, so audits list it as a broken link; it works for
+      // visitors.
+      href: "https://www.linkedin.com/company/getgrowthrocket/",
     },
     {
       label: "YouTube",

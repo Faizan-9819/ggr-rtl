@@ -60,7 +60,7 @@ export default function DesignHero({
       aria-labelledby="design-hero-heading"
       className="overflow-hidden rounded-[13px] bg-[#0a0516] pt-[24px] pb-[42px] text-white"
     >
-      <RevealGroup className="fix grid grid-cols-1 items-center gap-[22px] min-[701px]:grid-cols-[1.6fr_1fr] min-[701px]:gap-[35px] min-[1001px]:gap-[65px]">
+      <RevealGroup eager className="fix grid grid-cols-1 items-center gap-[22px] min-[701px]:grid-cols-[1.6fr_1fr] min-[701px]:gap-[35px] min-[1001px]:gap-[65px]">
         <RevealItem>
           <p className="mt-0 mb-[14px] font-sans text-[11px] leading-[1.4] font-semibold tracking-[0.13em] text-[#c3bdcc] uppercase min-[701px]:mb-[20px]">
             {label}

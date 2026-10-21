@@ -20,5 +20,5 @@ export const metadata: Metadata = {
 };
 
 export default function NlDesignsPage() {
-  return <DesignsListing locale="nl" />;
+  return <DesignsListing locale="nl" title={TITLE} description={DESCRIPTION} />;
 }

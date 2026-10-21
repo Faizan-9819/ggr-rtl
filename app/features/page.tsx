@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
-import { socialMeta } from "../lib/seo";
+import JsonLd from "../components/JsonLd";
+import {
+  buildFaqJsonLdFromItems,
+  buildPageSchema,
+  socialMeta,
+} from "../lib/seo";
 import FeaturesClient from "./FeaturesClient";
+import { FEATURES_COPY } from "./data";
 import type { AnimationStyle } from "./FeatureReveal";
 //
 /* Scroll-reveal style for this page. See app/features/animationStyle.md.
@@ -26,5 +32,12 @@ export const metadata: Metadata = {
 };
 
 export default function FeaturesPage() {
-  return <FeaturesClient animationStyle={animationStyle} />;
+  const faqSchema = buildFaqJsonLdFromItems(FEATURES_COPY.en.faqItems);
+  return (
+    <>
+      <JsonLd data={buildPageSchema("/features", TITLE, DESCRIPTION)} />
+      {faqSchema && <JsonLd data={faqSchema} />}
+      <FeaturesClient animationStyle={animationStyle} />
+    </>
+  );
 }

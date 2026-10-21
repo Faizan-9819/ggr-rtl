@@ -7,18 +7,6 @@ import AboutClosing from "../components/sections/about/AboutClosing";
 import JsonLd from "../components/JsonLd";
 import { buildPageSchema, socialMeta } from "../lib/seo";
 
-/* ------------------------------------------------------------------ */
-/*  PREVIOUS ABOUT PAGE — kept for reference, replaced by the port of  */
-/*  about.html below. The old folds still live in components/about/.   */
-/* ------------------------------------------------------------------ */
-/*
-import AboutPageClient from "@/components/about/AboutPageClient";
-
-export default function AboutPage() {
-  return <AboutPageClient />;
-}
-*/
-
 const TITLE = "About Growth Rocket | Technology for Small Businesses";
 const DESCRIPTION =
   "Meet Growth Rocket, a product initiative by Parashift Technologies. We exist to make useful technology accessible to small businesses.";

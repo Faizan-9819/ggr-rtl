@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import JsonLd from "../components/JsonLd";
-import { buildFaqJsonLdFromItems, buildPageSchema } from "../lib/seo";
+import {
+  buildFaqJsonLdFromItems,
+  buildPageSchema,
+  socialMeta,
+} from "../lib/seo";
 import HomeShell from "../components/sections/home2/HomeShell";
 import DesignHero from "../components/sections/design/DesignHero";
 import DesignCrumb from "../components/sections/design/DesignCrumb";
@@ -49,24 +53,39 @@ export function buildDesignMetadata(
   locale: Locale,
 ): Metadata {
   const { nouns } = getDesignCopy(template);
-  const seo = getPageCopy(template, locale)?.seo;
   const origin = "https://www.getgrowthrocket.com";
+  const enUrl = `${origin}${templateHref(template, "en")}`;
+  const nlUrl = `${origin}${templateHref(template, "nl")}`;
+  /* A design without Dutch page copy (dentalcare) shows its English page at
+     its /nl URL, so neither page declares a Dutch alternate — that would be a
+     language mismatch — and the /nl URL canonicalises to the English one. */
+  const hasNl = hasDutchPage(template);
+  const metaLocale: Locale = locale === "nl" && hasNl ? "nl" : "en";
+  const seo = getPageCopy(template, metaLocale)?.seo;
+
+  const title =
+    seo?.title ??
+    `${template.title} | ${template.subtitle} Website Design & Business Tools | Growth Rocket`;
+  const description =
+    seo?.description ??
+    `Explore ${template.title}: a professional ${template.subtitle.toLowerCase()} website design with appointments, enquiries, Growth Rocket Hub and ongoing technical support. Built for ${nouns.sector}.`;
 
   return {
-    title:
-      seo?.title ??
-      `${template.title} | ${template.subtitle} Website Design & Business Tools | Growth Rocket`,
-    description:
-      seo?.description ??
-      `Explore ${template.title}: a professional ${template.subtitle.toLowerCase()} website design with appointments, enquiries, Growth Rocket Hub and ongoing technical support. Built for ${nouns.sector}.`,
-    alternates: {
-      canonical: `${origin}${templateHref(template, locale)}`,
-      languages: {
-        en: `${origin}${templateHref(template, "en")}`,
-        nl: `${origin}${templateHref(template, "nl")}`,
-      },
-    },
+    title,
+    description,
+    ...socialMeta(title, description, templateHref(template, metaLocale)),
+    alternates: hasNl
+      ? {
+          canonical: locale === "nl" ? nlUrl : enUrl,
+          languages: { en: enUrl, nl: nlUrl },
+        }
+      : { canonical: enUrl, languages: { en: enUrl } },
   };
+}
+
+/** Whether a design has approved Dutch page copy, i.e. a real Dutch page. */
+export function hasDutchPage(template: Template): boolean {
+  return Boolean(getPageCopy(template, "nl"));
 }
 
 /**

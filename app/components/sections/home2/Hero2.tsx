@@ -175,7 +175,7 @@ export default function Hero2({ onStartClick }: { onStartClick?: () => void }) {
             className="pointer-events-none absolute -left-[120px] -top-[130px] h-[410px] w-[410px] rounded-full bg-[#5b2dce] opacity-[0.18] blur-[110px]"
           />
 
-          <RevealGroup className="relative w-full max-w-[700px] lg:pr-[24px] [container-type:inline-size]">
+          <RevealGroup eager className="relative w-full max-w-[700px] lg:pr-[24px] [container-type:inline-size]">
             <RevealItem>
               <h1
                 aria-label={`${copy.lead} ${copy.phrasesLabel} ${copy.tail}`}
