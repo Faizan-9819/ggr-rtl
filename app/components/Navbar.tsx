@@ -4,7 +4,11 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLenis } from "lenis/react";
+import type { IconType } from "react-icons";
+import { FaInstagram, FaLinkedin, FaWhatsapp, FaYoutube } from "react-icons/fa6";
+import { RiTwitterXFill } from "react-icons/ri";
 import ButtonF from "./ui/ButtonF";
+import { CONTACT_INFO } from "../lib/contact";
 
 import { useLanguage } from "../i18n/LanguageProvider";
 import { localizedHref } from "../i18n/locale-href";
@@ -199,6 +203,15 @@ const getLinks = (t: any, locale: Locale) => [
   },
 ];
 
+/* The drawer's social row, keyed by CONTACT_INFO.socialLinks labels. */
+const SOCIAL_ICONS: Record<string, IconType> = {
+  Instagram: FaInstagram,
+  LinkedIn: FaLinkedin,
+  YouTube: FaYoutube,
+  "X / Twitter": RiTwitterXFill,
+  WhatsApp: FaWhatsapp,
+};
+
 function openLeadForm() {
   if (typeof window !== "undefined") {
     window.dispatchEvent(new CustomEvent("open-lead-form"));
@@ -292,7 +305,14 @@ function useBackdropTone(
   return { dark, recheck: schedule.current };
 }
 
-function Logo({ locale }: { locale: Locale }) {
+function Logo({
+  locale,
+  height = "h-[38px]",
+}: {
+  locale: Locale;
+  /* The image's height class; the drawer shows the logo larger. */
+  height?: string;
+}) {
   return (
     <Link
       href={localizedHref("/", locale)}
@@ -302,7 +322,7 @@ function Logo({ locale }: { locale: Locale }) {
       <img
         src="/figma/icons/logos/logoblack.svg"
         alt="Growth Rocket"
-        className="block h-[38px] w-auto"
+        className={`block w-auto ${height}`}
       />
     </Link>
   );
@@ -397,8 +417,8 @@ function LangSwitcher() {
   return (
     <div
       ref={ref}
-      // Open, it sits above whatever follows it — in the mobile drawer the
-      // full-width CTA is right under the pill.
+      // Open, it sits above whatever follows it, so the grown pill is never
+      // covered by the bar's other controls.
       className={`group/lang relative shrink-0 transition-transform duration-[180ms] ease-in-out ${
         open ? "z-20" : "hover:-translate-y-px"
       }`}
@@ -538,7 +558,12 @@ export default function Navbar() {
   return (
     <header
       ref={setHeaderEl}
-      className="fixed top-3 left-0 right-0 z-50 px-3.5 pointer-events-none"
+      // The drawer lives in this stacking context, so while it is open the
+      // header rises above the sticky Book / Start bar (z-1000) and the
+      // WhatsApp FAB (z-1400); the cookie banner (z-2000) stays on top.
+      className={`fixed top-3 left-0 right-0 px-3.5 pointer-events-none ${
+        open ? "z-[1500]" : "z-50"
+      }`}
     >
       {liquid && edgeMap && <LiquidGlassFilter map={edgeMap} />}
       {/* The slide lives on this wrapper, not on <header>: a transform there
@@ -722,11 +747,11 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-[12px] shrink-0 justify-self-end"
+          <div className="flex items-center gap-[8px] min-[900px]:gap-[12px] shrink-0 justify-self-end"
           >
-            <div className="hidden min-[900px]:block">
-              <LangSwitcher />
-            </div>
+            {/* In the bar at every width, so phones can switch language
+                without opening the menu. */}
+            <LangSwitcher />
             {/* The violet pill turns lime on hover like home2's other violet
                 CTAs (Hero2, the FAQ); shorter here to sit in the bar. */}
             <ButtonF
@@ -740,7 +765,10 @@ export default function Navbar() {
                 nl: "Start met Growth Rocket",
               })}
             </ButtonF>
-            <ProfileLink />
+            {/* Below xl the hamburger's drawer carries the Hub login. */}
+            <div className="hidden xl:block">
+              <ProfileLink />
+            </div>
 
             {/* Mobile hamburger */}
             <button
@@ -790,15 +818,18 @@ export default function Navbar() {
               className="absolute inset-0 flex flex-col p-6"
             >
               <div className="flex items-center justify-between h-[74px]">
-                <Logo locale={locale} />
+                <Logo locale={locale} height="h-[50px]" />
+                {/* The Hub login is left out of the drawer for now. The
+                    negative margin lines the larger ✕ up with the content
+                    edge. */}
                 <button
                   aria-label="Close menu"
-                  className="inline-flex items-center justify-center w-10 h-10 rounded-md"
+                  className="-mr-2 inline-flex items-center justify-center w-12 h-12 rounded-md cursor-pointer"
                   onClick={() => setOpen(false)}
                 >
                   <svg
-                    width="24"
-                    height="24"
+                    width="32"
+                    height="32"
                     viewBox="0 0 24 24"
                     fill="none"
                     aria-hidden
@@ -813,8 +844,14 @@ export default function Navbar() {
                 </button>
               </div>
 
-              <div className="flex-1 flex flex-col justify-between pb-10 pt-6">
-                <ul className="flex flex-col gap-2">
+              {/* Links, social row and CTA in one column. Every vertical gap
+                  and the link size scale with the screen height (dvh), so
+                  the column fits without scrolling from a 360×640 phone up
+                  to a Pro Max. The two big gaps run 13dvh - 40px: ~43px at
+                  640px tall, ~70px at 844px, 80px (the cap) on a Pro Max.
+                  The scroll is only a fallback for landscape. */}
+              <div className="flex-1 min-h-0 flex flex-col overflow-y-auto">
+                <ul className="flex flex-col pt-[clamp(24px,calc(13dvh_-_40px),80px)]">
                   {LINKS.map((l, i) => (
                     <motion.li
                       key={l.label}
@@ -825,7 +862,10 @@ export default function Navbar() {
                       <Link
                         href={l.href}
                         onClick={() => setOpen(false)}
-                        className="block font-jakarta font-semibold text-[28px] leading-[1.2] tracking-[-0.5px] text-[var(--color-haiti)] py-3 border-b border-black/5"
+                        // As large as the drawer allows: capped by the
+                        // width so "Who It’s For" stays on one line, and by
+                        // the height so all five fit on a short phone.
+                        className="block font-jakarta font-semibold text-[length:clamp(28px,min(12vw,5.2dvh),56px)] leading-[1.1] tracking-[-0.03em] text-[var(--color-haiti)] py-[2dvh] border-b border-black/5"
                       >
                         {l.label}
                       </Link>
@@ -833,24 +873,44 @@ export default function Navbar() {
                   ))}
                 </ul>
 
-                <div className="flex flex-col gap-3 pb-12 pt-8">
-                  <div className="flex items-center gap-3">
-                    <LangSwitcher />
-                    <Link
-                      href="https://hub.getgrowthrocket.com/"
-                      onClick={() => setOpen(false)}
-                      className="font-sans text-[14px] font-medium text-[var(--color-haiti)]"
-                    >
-                      {t({ en: "Sign in", nl: "Inloggen" })}
-                    </Link>
-                  </div>
+                {/* Violet outlined discs that fill violet on hover.
+                    WhatsApp is here too, since the open drawer covers its
+                    FAB. */}
+                <ul
+                  aria-label={t({ en: "Follow us", nl: "Volg ons" })}
+                  className="mt-[clamp(16px,2.5dvh,28px)] flex items-center gap-3"
+                >
+                  {CONTACT_INFO.socialLinks.map((social) => {
+                    const Icon = SOCIAL_ICONS[social.label];
+                    if (!Icon) return null;
+                    return (
+                      <li key={social.label}>
+                        <a
+                          href={social.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={social.label}
+                          className="grid h-[44px] w-[44px] place-items-center rounded-full border-[1.5px] border-[#5b2dce] text-[#5b2dce] transition-colors duration-200 hover:bg-[#5b2dce] hover:text-white"
+                        >
+                          <Icon size={18} aria-hidden />
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                {/* The bar's violet pill, full width and taller, under the
+                    social row rather than pinned to the bottom. */}
+                <div className="pt-[clamp(24px,calc(13dvh_-_40px),80px)]">
                   <ButtonF
+                    variant="violet"
+                    size="custom"
                     onClick={() => {
                       setOpen(false);
                       openLeadForm();
                     }}
-                    arrow="up-right"
                     fullWidth
+                    className="h-[52px] justify-center gap-[9px] px-[18px] text-[15px] whitespace-nowrap"
                   >
                     {t({
                       en: "Start with Growth Rocket",

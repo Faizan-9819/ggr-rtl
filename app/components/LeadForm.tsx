@@ -48,7 +48,7 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ type: "spring", duration: 0.5, bounce: 0.3 }}
-              className="relative w-full max-w-[640px] bg-white lg:rounded-3xl shadow-2xl overflow-hidden pointer-events-auto flex flex-col max-h-screen lg:max-h-[95vh]"
+              className="relative w-full max-w-[640px] bg-white rounded-2xl lg:rounded-3xl shadow-2xl overflow-hidden pointer-events-auto flex flex-col max-h-[95dvh]"
             >
               {/* Header band in the site violet (#5b2dce, the navbar CTA's
                   fill) with a Bricolage title; the form below stays white. */}
@@ -67,14 +67,15 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
               </div>
 
               <div
-                className="overflow-y-auto px-6 lg:px-10 pt-5 pb-24 lg:pb-6 custom-scrollbar"
+                className="overflow-y-auto px-6 lg:px-10 pt-5 custom-scrollbar"
                 data-lenis-prevent
               >
                 {/* No `onSuccessComplete={onClose}`: the thank-you message
                     stays up until the visitor closes the modal, as in
                     BookingForm. The modal unmounts on close, so the form is
-                    fresh the next time it opens. */}
-                <LeadEnquiryForm idPrefix="lead-modal" />
+                    fresh the next time it opens. Only the fields scroll; the
+                    submit button stays pinned below them. */}
+                <LeadEnquiryForm idPrefix="lead-modal" stickySubmit />
               </div>
             </motion.div>
           </div>
