@@ -429,8 +429,10 @@ export default function CookieConsent() {
             // Flush to the bottom at every width and above everything else —
             // on phones it covers the sticky Book / Start bar until the
             // visitor answers. (The preferences panel only opens once the
-            // banner has closed.)
-            className="fixed inset-x-0 bottom-0 z-[2000]"
+            // banner has closed.) While a form modal is open it steps aside
+            // (html[data-form-open], set by StickyActions) so it doesn't cover
+            // the form's submit button, and returns when the form closes.
+            className="fixed inset-x-0 bottom-0 z-[2000] [html[data-form-open]_&]:hidden"
           >
             <div className="rounded-t-[13px] border-t border-[#ded8e7] bg-white shadow-[0_-10px_34px_rgba(10,5,22,0.10)] lg:rounded-none">
               <div className="flex w-full flex-col gap-2.5 px-3.5 py-3 lg:flex-row lg:items-center lg:gap-6 lg:px-8 lg:py-4">
@@ -552,7 +554,7 @@ export default function CookieConsent() {
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
         style={{ "--cc-bar-h": `${barHeight}px` } as CSSProperties}
-        className="fixed z-[1400] bottom-[max(64px,calc(var(--cc-bar-h,0px)_+_12px))] right-0 lg:bottom-[var(--cc-bar-h,0px)] top-auto lg:right-4 group w-12 h-12 rounded-l-full lg:rounded-bl-none lg:rounded-tr-full flex items-center justify-center shadow-lg border border-r-0 lg:border-r lg:border-b-0 border-[var(--color-mist)] bg-white origin-right lg:origin-bottom transition-[bottom,transform] duration-300 hover:scale-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-violet-42)]"
+        className="[html[data-form-open]_&]:hidden fixed z-[1400] bottom-[max(64px,calc(var(--cc-bar-h,0px)_+_12px))] right-0 lg:bottom-[var(--cc-bar-h,0px)] top-auto lg:right-4 group w-12 h-12 rounded-l-full lg:rounded-bl-none lg:rounded-tr-full flex items-center justify-center shadow-lg border border-r-0 lg:border-r lg:border-b-0 border-[var(--color-mist)] bg-white origin-right lg:origin-bottom transition-[bottom,transform] duration-300 hover:scale-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-violet-42)]"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"

@@ -1,10 +1,48 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import BookingForm from "./BookingForm";
 import LeadForm from "./LeadForm";
 import PartnerForm from "./PartnerForm";
 import { useLanguage } from "../i18n/LanguageProvider";
+
+/* A link can open a form straight away with `?form=` — on any page, in
+   either language, e.g. /pricing?form=lead-enquiry or /nl?form=appointment
+   (for ads, emails, QR codes):
+     lead-enquiry → the lead enquiry form
+     appointment  → the appointment (booking) form */
+const FORM_QUERY = "form";
+
+/**
+ * Reads `?form=` and opens the matching form, on load and whenever the query
+ * changes. useSearchParams makes this its own small client-rendered piece
+ * (it sits in a Suspense boundary), so every page around it is still
+ * prerendered.
+ */
+function FormFromQuery({
+  onLead,
+  onBooking,
+}: {
+  onLead: () => void;
+  onBooking: () => void;
+}) {
+  const form = useSearchParams().get(FORM_QUERY);
+  useEffect(() => {
+    if (form === "lead-enquiry") onLead();
+    else if (form === "appointment") onBooking();
+  }, [form, onLead, onBooking]);
+  return null;
+}
+
+/** Drops `?form=` from the address bar once its form is closed, so a refresh
+    or the back button doesn't open it again. */
+function clearFormQuery() {
+  const url = new URL(window.location.href);
+  if (!url.searchParams.has(FORM_QUERY)) return;
+  url.searchParams.delete(FORM_QUERY);
+  window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+}
 
 export default function StickyActions() {
   const { t } = useLanguage();
@@ -12,23 +50,23 @@ export default function StickyActions() {
   const [isLeadOpen, setIsLeadOpen] = useState(false);
   const [isPartnerOpen, setIsPartnerOpen] = useState(false);
 
-  const openBooking = () => {
+  const openBooking = useCallback(() => {
     setIsLeadOpen(false);
     setIsPartnerOpen(false);
     setIsBookingOpen(true);
-  };
+  }, []);
 
-  const openLead = () => {
+  const openLead = useCallback(() => {
     setIsBookingOpen(false);
     setIsPartnerOpen(false);
     setIsLeadOpen(true);
-  };
+  }, []);
 
-  const openPartner = () => {
+  const openPartner = useCallback(() => {
     setIsBookingOpen(false);
     setIsLeadOpen(false);
     setIsPartnerOpen(true);
-  };
+  }, []);
 
   // Listen for custom events to trigger modals from other components
   useEffect(() => {
@@ -45,13 +83,22 @@ export default function StickyActions() {
       window.removeEventListener("open-booking-form", handleOpenBooking);
       window.removeEventListener("open-partner-form", handleOpenPartner);
     };
-  }, []);
+  }, [openLead, openBooking, openPartner]);
 
   /* The bars sit above the form modals (z-1000 against their 101), so while a
      form is open they would cover its bottom edge — on a short phone, the
      form's own Back / Continue buttons. They also only open forms, so they
      step aside until it closes. */
   const anyFormOpen = isBookingOpen || isLeadOpen || isPartnerOpen;
+
+  /* The cookie banner and WhatsApp FAB (CookieConsent) sit above the modals
+     too, and would cover a form's submit button; this flag on <html> has them
+     step aside the same way until the form closes. */
+  useEffect(() => {
+    const root = document.documentElement;
+    if (anyFormOpen) root.setAttribute("data-form-open", "");
+    else root.removeAttribute("data-form-open");
+  }, [anyFormOpen]);
 
   return (
     <>
@@ -94,11 +141,24 @@ export default function StickyActions() {
       </div>
       )}
 
+      <Suspense fallback={null}>
+        <FormFromQuery onLead={openLead} onBooking={openBooking} />
+      </Suspense>
+
       <BookingForm
         isOpen={isBookingOpen}
-        onClose={() => setIsBookingOpen(false)}
+        onClose={() => {
+          setIsBookingOpen(false);
+          clearFormQuery();
+        }}
       />
-      <LeadForm isOpen={isLeadOpen} onClose={() => setIsLeadOpen(false)} />
+      <LeadForm
+        isOpen={isLeadOpen}
+        onClose={() => {
+          setIsLeadOpen(false);
+          clearFormQuery();
+        }}
+      />
       <PartnerForm
         isOpen={isPartnerOpen}
         onClose={() => setIsPartnerOpen(false)}
