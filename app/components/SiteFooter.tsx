@@ -39,6 +39,7 @@ const NO_CONTACT_CTA = new Set([
   "/cookiebeleid",
   "/terms-and-conditions",
   "/algemene-voorwaarden",
+  "/data-processing-agreement",
 ]);
 
 /**
