@@ -39,8 +39,8 @@ const HERO_COPY: Record<
     start: "Get Growth Rocket",
     link: "See what’s included",
     audience: "Built for small businesses",
-    price: "€69 per month or €690 per year",
-    fee: "Plus €290 one-time onboarding fee.",
+    price: "€69 per month or €690 per year Plus €290 one-time onboarding fee.",
+    fee: "",
     launch: "Online within 7 working days*",
     footnote:
       "* The timeframe starts once we receive all required information and materials and depends on timely approvals.",
@@ -61,8 +61,8 @@ const HERO_COPY: Record<
     start: "Start met Growth Rocket",
     link: "Bekijk wat je krijgt",
     audience: "Voor kleine bedrijven",
-    price: "€69 per maand of €690 per jaar",
-    fee: "Plus €290 eenmalige opstartkosten.",
+    price: "€69 per maand of €690 per jaar Plus €290 eenmalige opstartkosten.",
+    fee: "",
     launch: "Binnen 7 werkdagen online*",
     footnote:
       "* De termijn begint zodra we alle benodigde informatie en materialen hebben ontvangen en is afhankelijk van tijdige goedkeuring.",
@@ -175,7 +175,10 @@ export default function Hero2({ onStartClick }: { onStartClick?: () => void }) {
             className="pointer-events-none absolute -left-[120px] -top-[130px] h-[410px] w-[410px] rounded-full bg-[#5b2dce] opacity-[0.18] blur-[110px]"
           />
 
-          <RevealGroup eager className="relative w-full max-w-[700px] lg:pr-[24px] [container-type:inline-size]">
+          <RevealGroup
+            eager
+            className="relative w-full max-w-[700px] lg:pr-[24px] [container-type:inline-size]"
+          >
             <RevealItem>
               <h1
                 aria-label={`${copy.lead} ${copy.phrasesLabel} ${copy.tail}`}
@@ -216,33 +219,45 @@ export default function Hero2({ onStartClick }: { onStartClick?: () => void }) {
             </RevealItem>
 
             {/* `p.system-hero-meta` from Growth-Rocket-Homepage-Standalone.html:
-                three short points split by lime ✳ dividers. Each ✳ is bound to
-                the point before it in one nowrap unit, so a divider never
-                lands alone at a line start or end; the row wraps between
-                units and stacks them when there is no room. */}
+                three short points stacked one below another, each led by a
+                lime ✳ bullet. */}
             <RevealItem
-              as="p"
-              className="mt-[22px] flex flex-wrap items-center gap-[12px] min-[1200px]:w-max max-[1599px]:gap-[8px] max-[1599px]:text-[12px] font-sans text-[13px] leading-[1.5] text-[#c9c2d4]"
+              as="div"
+              className="mt-[22px] flex flex-col gap-[8px] max-[1599px]:text-[12px] font-sans text-[13px] leading-[1.5] text-[#c9c2d4]"
             >
-              <span className="inline-flex items-center gap-[12px] whitespace-nowrap">
-                {copy.audience}
-                <span aria-hidden className="text-[22px] text-[#e4fa65]">
+              <div className="flex items-center gap-[10px]">
+                <span
+                  aria-hidden
+                  className="text-[18px] leading-none text-[#e4fa65]"
+                >
                   ✳
                 </span>
-              </span>
+                {copy.audience}
+              </div>
               {/* The source's `.compact-price-summary`: the price, with the
                   one-time fee on its own line beneath it. */}
-              <span className="inline-flex items-center gap-[12px] whitespace-nowrap">
+              <div className="flex items-start gap-[10px]">
+                <span
+                  aria-hidden
+                  className="text-[18px] leading-[1.1] text-[#e4fa65]"
+                >
+                  ✳
+                </span>
                 <span>
                   {copy.price}
                   <br />
                   {copy.fee}
                 </span>
-                <span aria-hidden className="text-[22px] text-[#e4fa65]">
+              </div>
+              <div className="flex items-center gap-[10px]">
+                <span
+                  aria-hidden
+                  className="text-[18px] leading-none text-[#e4fa65]"
+                >
                   ✳
                 </span>
-              </span>
-              <span className="whitespace-nowrap">{copy.launch}</span>
+                {copy.launch}
+              </div>
             </RevealItem>
 
             {/* `.home-system-hero .launch-condition`: margin 12px 0 0,
