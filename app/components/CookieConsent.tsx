@@ -126,10 +126,8 @@ function Toggle({
       id={id}
       disabled={disabled}
       onClick={() => onChange?.(!checked)}
-      className="relative flex-shrink-0 w-[44px] h-[24px] rounded-full transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-violet-42)] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
-      style={{
-        background: checked ? "var(--grad-brand)" : "var(--color-slate-200)",
-      }}
+      className="relative flex-shrink-0 w-[44px] h-[24px] rounded-full transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5b2dce] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+      style={{ background: checked ? "#5b2dce" : "#ded8e7" }}
     >
       <span
         className="absolute top-[3px] left-[3px] w-[18px] h-[18px] rounded-full bg-white shadow-sm transition-transform duration-200"
@@ -158,17 +156,17 @@ function CategoryRow({
   alwaysOnLabel?: string;
 }) {
   return (
-    <div className="flex items-start justify-between gap-4 py-4 border-b border-[var(--color-slate-200)] last:border-b-0">
+    <div className="flex items-start justify-between gap-4 py-4 border-b border-[#ded8e7] last:border-b-0">
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 mb-0.5">
           <label
             htmlFor={id}
-            className="text-[14px] font-semibold text-[var(--color-haiti)] cursor-pointer"
+            className="font-sans text-[14px] font-semibold text-[#0a0516] cursor-pointer"
           >
             {label}
           </label>
           {disabled && (
-            <span className="text-[10px] font-semibold uppercase tracking-wide text-[var(--color-violet-42)] bg-[var(--color-violet-98)] px-2 py-0.5 rounded-full">
+            <span className="font-sans text-[10px] font-semibold uppercase tracking-wide text-[#0a0516] bg-[#e4fa65] px-2 py-0.5 rounded-full">
               {alwaysOnLabel}
             </span>
           )}
@@ -230,9 +228,9 @@ function PreferencesPanel({
         className="relative w-full sm:max-w-[520px] bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]"
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-3 px-6 pt-6 pb-4 border-b border-[var(--color-slate-200)]">
+        <div className="flex items-start justify-between gap-3 px-6 pt-6 pb-4 border-b border-[#ded8e7]">
           <div>
-            <h2 className="text-[18px] font-bold text-[var(--color-haiti)] leading-tight">
+            <h2 className="font-bricolage text-[20px] font-semibold tracking-[-0.03em] text-[#0a0516] leading-tight">
               {t({ en: "Cookie preferences", nl: "Cookievoorkeuren" })}
             </h2>
           </div>
@@ -242,7 +240,7 @@ function PreferencesPanel({
               en: "Close preferences",
               nl: "Voorkeuren sluiten",
             })}
-            className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full hover:bg-[var(--color-violet-98)] text-[var(--color-dolphin)] hover:text-[var(--color-haiti)] transition-colors cursor-pointer"
+            className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#eeeeee] text-[#625a70] hover:text-[#0a0516] transition-colors cursor-pointer"
           >
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
               <path
@@ -289,17 +287,23 @@ function PreferencesPanel({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-[var(--color-slate-200)] flex flex-col sm:flex-row gap-2">
+        <div className="px-6 py-4 border-t border-[#ded8e7] flex flex-col sm:flex-row gap-2">
           <ButtonF
-            variant="secondary"
-            size="sm"
+            variant="pill"
+            size="custom"
             arrow={false}
             onClick={onAcceptAll}
-            className="flex-1"
+            className="min-h-[42px] flex-1 justify-center border border-[#ded8e7] bg-white px-[18px] text-[13px] text-[#0a0516] hover:border-[#0a0516]"
           >
             {t({ en: "Accept all", nl: "Alles accepteren" })}
           </ButtonF>
-          <ButtonF size="sm" arrow={false} onClick={onSave} className="flex-1">
+          <ButtonF
+            variant="violet"
+            size="custom"
+            arrow={false}
+            onClick={onSave}
+            className="min-h-[42px] flex-1 justify-center px-[18px] text-[13px]"
+          >
             {t({ en: "Save preferences", nl: "Voorkeuren opslaan" })}
           </ButtonF>
         </div>
@@ -422,89 +426,99 @@ export default function CookieConsent() {
             role="dialog"
             aria-live="polite"
             aria-label="Cookie consent"
-            // Sits above the 52px mobile sticky bar; flush to the bottom on desktop.
-            className="fixed inset-x-0 bottom-[52px] z-[1500] lg:bottom-0"
+            // Flush to the bottom at every width and above everything else —
+            // on phones it covers the sticky Book / Start bar until the
+            // visitor answers. (The preferences panel only opens once the
+            // banner has closed.)
+            className="fixed inset-x-0 bottom-0 z-[2000]"
           >
-            <div className="border-t border-[var(--color-slate-200)] bg-white shadow-[0_-10px_34px_rgba(10,5,22,0.10)]">
-              <div className="flex w-full flex-col gap-3 px-4 py-3.5 sm:px-6 sm:py-4 lg:flex-row lg:items-center lg:gap-6 lg:px-8">
+            <div className="rounded-t-[13px] border-t border-[#ded8e7] bg-white shadow-[0_-10px_34px_rgba(10,5,22,0.10)] lg:rounded-none">
+              <div className="flex w-full flex-col gap-2.5 px-3.5 py-3 lg:flex-row lg:items-center lg:gap-6 lg:px-8 lg:py-4">
                 {/* Icon + title + description */}
-                <div className="flex min-w-0 items-start gap-3 lg:items-center">
-                  <span className="mt-0.5 grid h-8 w-8 flex-shrink-0 place-items-center rounded-full bg-[var(--color-violet-98)] text-[var(--color-violet-42)] lg:mt-0">
+                <div className="flex min-w-0 items-start gap-2.5 lg:items-center lg:gap-3">
+                  <span className="mt-px grid h-7 w-7 flex-shrink-0 place-items-center rounded-full bg-[#e4fa65] text-[#0a0516] lg:mt-0 lg:h-8 lg:w-8">
                     <CookieIcon />
                   </span>
-                  <p className="min-w-0 text-[13px] leading-[1.6] text-[var(--color-dolphin)]">
-                    <span className="font-bold text-[var(--color-haiti)]">
+                  <p className="min-w-0 font-sans text-[12px] leading-[1.5] text-[#625a70] lg:text-[13px] lg:leading-[1.6]">
+                    <span className="font-bricolage text-[13px] font-semibold tracking-[-0.01em] text-[#0a0516] lg:text-[14px]">
                       {t({
                         en: "We use cookies",
                         nl: "Wij gebruiken cookies",
                       })}
                     </span>
-                    <span
-                      className="mx-1.5 hidden text-[var(--color-slate-300)] sm:inline"
-                      aria-hidden
-                    >
+                    <span className="mx-1.5 text-[#c9c2d4]" aria-hidden>
                       —
                     </span>
-                    <span className="block sm:inline">
-                      {t({
-                        en: "We use cookies to make this website work properly and to understand how it's used. You can accept all, reject non-essential, or choose which ones to allow.",
-                        nl: "We gebruiken cookies om deze website goed te laten werken en om te begrijpen hoe deze wordt gebruikt. Je kunt alle cookies accepteren, niet-essentiële cookies weigeren of zelf kiezen welke cookies je toestaat.",
-                      })}{" "}
-                      <Link
-                        href={t({
-                          en: "/cookie-policy",
-                          nl: "/nl/cookiebeleid",
-                        })}
-                        className="underline text-[var(--color-violet-42)] hover:text-[var(--color-violet-58)] font-medium"
-                      >
-                        {t({ en: "Cookie Policy", nl: "Cookiebeleid" })}
-                      </Link>
+                    {t({
+                      en: "We use cookies to make this website work properly and to understand how it's used. You can accept all, reject non-essential, or choose which ones to allow.",
+                      nl: "We gebruiken cookies om deze website goed te laten werken en om te begrijpen hoe deze wordt gebruikt. Je kunt alle cookies accepteren, niet-essentiële cookies weigeren of zelf kiezen welke cookies je toestaat.",
+                    })}{" "}
+                    <Link
+                      href={t({
+                        en: "/cookie-policy",
+                        nl: "/nl/cookiebeleid",
+                      })}
+                      className="font-medium text-[#5b2dce] underline underline-offset-2 hover:text-[#0a0516]"
+                    >
+                      {t({ en: "Cookie Policy", nl: "Cookiebeleid" })}
+                    </Link>
+                    {" · "}
+                    <Link
+                      href={t({
+                        en: "/privacy-policy",
+                        nl: "/nl/privacybeleid",
+                      })}
+                      className="font-medium text-[#5b2dce] underline underline-offset-2 hover:text-[#0a0516]"
+                    >
+                      {t({ en: "Privacy Policy", nl: "Privacybeleid" })}
+                    </Link>
+                    {/* On phones "Manage preferences" is a link here rather
+                        than a third button, so the actions fit one row. */}
+                    <span className="lg:hidden">
                       {" · "}
-                      <Link
-                        href={t({
-                          en: "/privacy-policy",
-                          nl: "/nl/privacybeleid",
-                        })}
-                        className="underline text-[var(--color-violet-42)] hover:text-[var(--color-violet-58)] font-medium"
+                      <button
+                        type="button"
+                        onClick={openPanel}
+                        className="cursor-pointer font-semibold text-[#0a0516] underline underline-offset-2 hover:text-[#5b2dce]"
                       >
-                        {t({ en: "Privacy Policy", nl: "Privacybeleid" })}
-                      </Link>
+                        {t({
+                          en: "Manage preferences",
+                          nl: "Voorkeuren beheren",
+                        })}
+                      </button>
                     </span>
                   </p>
                 </div>
 
-                {/* Actions */}
-                <div className="flex flex-shrink-0 flex-col gap-2 sm:flex-row sm:items-center lg:ml-auto">
-                  <div className="flex gap-2">
-                    <ButtonF
-                      variant="secondary"
-                      size="sm"
-                      arrow={false}
-                      onClick={rejectAll}
-                      className="flex-1 sm:flex-none"
-                      style={{ whiteSpace: "normal" }}
-                    >
-                      {t({
-                        en: "Reject non-essential",
-                        nl: "Niet-essentiële cookies weigeren",
-                      })}
-                    </ButtonF>
-                    <ButtonF
-                      variant="secondary"
-                      size="sm"
-                      arrow={false}
-                      onClick={openPanel}
-                      className="flex-1 sm:flex-none"
-                      style={{ whiteSpace: "normal" }}
-                    >
-                      {t({ en: "Manage preferences", nl: "Voorkeuren beheren" })}
-                    </ButtonF>
-                  </div>
+                {/* Actions — home2 pills: outlined secondary, violet primary. */}
+                <div className="flex flex-shrink-0 items-center gap-2 lg:ml-auto">
                   <ButtonF
-                    size="sm"
+                    variant="pill"
+                    size="custom"
+                    arrow={false}
+                    onClick={rejectAll}
+                    className="min-h-[34px] flex-1 justify-center border border-[#ded8e7] bg-white px-[14px] py-[6px] text-center text-[12px] leading-[1.2] whitespace-normal text-[#0a0516] hover:border-[#0a0516] lg:min-h-[40px] lg:flex-none lg:px-[18px] lg:text-[13px] lg:whitespace-nowrap"
+                  >
+                    {t({
+                      en: "Reject non-essential",
+                      nl: "Niet-essentiële cookies weigeren",
+                    })}
+                  </ButtonF>
+                  <ButtonF
+                    variant="pill"
+                    size="custom"
+                    arrow={false}
+                    onClick={openPanel}
+                    className="hidden min-h-[40px] justify-center border border-[#ded8e7] bg-white px-[18px] text-[13px] whitespace-nowrap text-[#0a0516] hover:border-[#0a0516] lg:inline-flex"
+                  >
+                    {t({ en: "Manage preferences", nl: "Voorkeuren beheren" })}
+                  </ButtonF>
+                  <ButtonF
+                    variant="violet"
+                    size="custom"
                     arrow={false}
                     onClick={acceptAll}
-                    className="w-full sm:w-auto"
+                    className="min-h-[34px] flex-1 justify-center px-[14px] py-[6px] text-[12px] whitespace-nowrap lg:min-h-[40px] lg:flex-none lg:px-[20px] lg:text-[13px]"
                   >
                     {t({ en: "Accept all", nl: "Alles accepteren" })}
                   </ButtonF>
@@ -529,15 +543,16 @@ export default function CookieConsent() {
       </AnimatePresence>
 
       {/* WhatsApp FAB — always visible. Below lg it is a tab on the right
-          edge, 12px above the mobile action bar, rounded and bordered on its
-          left; from lg it stands on the bottom edge, rounded on top. */}
+          edge, 12px above the mobile action bar (or above the cookie banner
+          while that covers the bar), rounded and bordered on its left; from
+          lg it stands on the bottom edge, rounded on top. */}
       <a
         href="https://wa.me/31857444176"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
         style={{ "--cc-bar-h": `${barHeight}px` } as CSSProperties}
-        className="fixed z-[1400] bottom-[calc(64px+var(--cc-bar-h,0px))] right-0 lg:bottom-[var(--cc-bar-h,0px)] top-auto lg:right-4 group w-12 h-12 rounded-l-full lg:rounded-bl-none lg:rounded-tr-full flex items-center justify-center shadow-lg border border-r-0 lg:border-r lg:border-b-0 border-[var(--color-mist)] bg-white origin-right lg:origin-bottom transition-[bottom,transform] duration-300 hover:scale-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-violet-42)]"
+        className="fixed z-[1400] bottom-[max(64px,calc(var(--cc-bar-h,0px)_+_12px))] right-0 lg:bottom-[var(--cc-bar-h,0px)] top-auto lg:right-4 group w-12 h-12 rounded-l-full lg:rounded-bl-none lg:rounded-tr-full flex items-center justify-center shadow-lg border border-r-0 lg:border-r lg:border-b-0 border-[var(--color-mist)] bg-white origin-right lg:origin-bottom transition-[bottom,transform] duration-300 hover:scale-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-violet-42)]"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"

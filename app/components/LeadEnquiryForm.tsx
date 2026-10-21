@@ -1,7 +1,13 @@
 "use client";
 
 import { Check, ChevronDown, Loader2 } from "lucide-react";
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
 import { useLanguage } from "../i18n/LanguageProvider";
 import type { Translation } from "../i18n/config";
 import ButtonF from "./ui/ButtonF";
@@ -11,6 +17,9 @@ type LeadEnquiryFormProps = {
   onSuccessComplete?: () => void;
   className?: string;
   submitLabel?: Translation;
+  /* Inside a scrolling modal: pin the submit button to the bottom of the
+     scroll area, with a fade above it while more fields sit below. */
+  stickySubmit?: boolean;
 };
 
 const INDUSTRIES: { value: string; label: Translation }[] = [
@@ -88,6 +97,7 @@ export default function LeadEnquiryForm({
   onSuccessComplete,
   className,
   submitLabel,
+  stickySubmit = false,
 }: LeadEnquiryFormProps) {
   const { t } = useLanguage();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -95,6 +105,21 @@ export default function LeadEnquiryForm({
   const [error, setError] = useState<string | null>(null);
   const [formData, setFormData] = useState(INITIAL_FORM_DATA);
   const [fieldErrors, setFieldErrors] = useState(INITIAL_FIELD_ERRORS);
+
+  /* The marker after the last field is clipped by the modal's scroll area
+     until the visitor reaches the end, so while it is out of view there are
+     more fields below the pinned button and the fade shows. */
+  const fieldsEndRef = useRef<HTMLDivElement>(null);
+  const [atFieldsEnd, setAtFieldsEnd] = useState(true);
+  useEffect(() => {
+    const el = fieldsEndRef.current;
+    if (!stickySubmit || !el) return;
+    const io = new IntersectionObserver(([entry]) =>
+      setAtFieldsEnd(entry.isIntersecting),
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [stickySubmit, isSuccess]);
 
   const fieldId = (name: string) => `${idPrefix}-${name}`;
 
@@ -493,34 +518,56 @@ export default function LeadEnquiryForm({
         </div>
       </div>
 
-      {error && <p className="text-red-500 text-[13px] font-medium">{error}</p>}
+      {stickySubmit && <div ref={fieldsEndRef} aria-hidden className="h-px" />}
 
-      {/* The navbar's "Start with Growth Rocket" pill: violet, fully rounded,
-          lime on hover, with its arrow. Taller here as the form's one action.
-          label={false}: the spinner and its text are two flex items. */}
-      <ButtonF
-        variant="violet"
-        size="custom"
-        disabled={isSubmitting}
-        type="submit"
-        fullWidth
-        arrow={isSubmitting ? false : "up-right"}
-        label={false}
-        className="mt-4 flex h-[52px] justify-center gap-[9px] px-[18px] text-[15px] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[#5b2dce] disabled:hover:text-white"
+      <div
+        className={
+          stickySubmit ? "sticky bottom-0 z-10 bg-white pt-4 pb-6" : undefined
+        }
       >
-        {isSubmitting ? (
-          <>
-            <Loader2 className="animate-spin h-5 w-5 shrink-0" />
-            <span>{t({ en: "Submitting...", nl: "Versturen..." })}</span>
-          </>
-        ) : (
-          <span>
-            {t(
-              submitLabel ?? { en: "Submit Enquiry", nl: "Aanvraag versturen" },
-            )}
-          </span>
+        {stickySubmit && (
+          <div
+            aria-hidden
+            className={`pointer-events-none absolute inset-x-0 bottom-full h-10 bg-gradient-to-t from-white to-transparent transition-opacity duration-200 ${
+              atFieldsEnd ? "opacity-0" : "opacity-100"
+            }`}
+          />
         )}
-      </ButtonF>
+
+        {error && (
+          <p className="mb-2 text-red-500 text-[13px] font-medium">{error}</p>
+        )}
+
+        {/* The navbar's "Start with Growth Rocket" pill: violet, fully rounded,
+            lime on hover, with its arrow. Taller here as the form's one action.
+            label={false}: the spinner and its text are two flex items. */}
+        <ButtonF
+          variant="violet"
+          size="custom"
+          disabled={isSubmitting}
+          type="submit"
+          fullWidth
+          arrow={isSubmitting ? false : "up-right"}
+          label={false}
+          className={`${stickySubmit ? "" : "mt-4"} flex h-[52px] justify-center gap-[9px] px-[18px] text-[15px] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[#5b2dce] disabled:hover:text-white`}
+        >
+          {isSubmitting ? (
+            <>
+              <Loader2 className="animate-spin h-5 w-5 shrink-0" />
+              <span>{t({ en: "Submitting...", nl: "Versturen..." })}</span>
+            </>
+          ) : (
+            <span>
+              {t(
+                submitLabel ?? {
+                  en: "Submit Enquiry",
+                  nl: "Aanvraag versturen",
+                },
+              )}
+            </span>
+          )}
+        </ButtonF>
+      </div>
     </form>
   );
 }

@@ -131,7 +131,7 @@ const LEGAL: FooterLink[] = [
 
 /** `.row` — the one 4-column grid every row sits on. */
 const ROW =
-  "grid grid-cols-[repeat(3,minmax(0,1.4fr))_minmax(0,1.2fr)] items-start gap-x-[clamp(32px,4vw,72px)] gap-y-[48px] max-lg:grid-cols-2 max-lg:gap-y-[40px] max-[640px]:gap-x-[24px]";
+  "grid grid-cols-[repeat(3,minmax(0,1.4fr))_minmax(0,1.2fr)] items-start gap-x-[clamp(32px,4vw,72px)] gap-y-[48px] max-lg:grid-cols-2 max-lg:gap-y-[40px] max-[640px]:gap-x-[12px]";
 
 /** Faint separators (white at 7%). Rows 2–4 each draw the rule above them in
     the middle of the row gap; below 1024px the columns reflow, so the vertical
@@ -183,13 +183,27 @@ function ColumnLines({
 /** `.wideCol` — the last, wide column; full width on tablet and below. */
 const WIDE_COL = "col-start-4 max-lg:col-span-full";
 
-/** `.colTitle`. */
-const COL_TITLE =
-  "mb-[22px] text-[12px] font-bold uppercase tracking-[0.14em] text-[#e2f95c]";
+/* Below 1024px the footer's type and gaps scale with the screen width (vw),
+   so a 360px phone gets 11px links / 9px headings / 10px chips and larger
+   phones grow towards the caps (13px / 11px / 11px). The tight 12px column
+   gap below 640px is what leaves room for those sizes while "Built for your
+   trade" stays on one line and the chips still pair up. Desktop keeps its
+   fixed sizes. */
 
-/** `.colList a`. */
+/** `.colTitle`. Below 1024px a title sits closer to what it labels than to
+    the block above it (the 40px row gap), so it reads as that block's
+    heading rather than floating between two. */
+const COL_TITLE =
+  "mb-[22px] max-lg:mb-[clamp(8px,2.8vw,12px)] text-[12px] max-lg:text-[clamp(9px,2.5vw,11px)] font-bold uppercase tracking-[0.14em] text-[#e2f95c]";
+
+/** COL_TITLE in the contact blocks, whose 6px flex gap adds to the margin. */
+const CONTACT_TITLE =
+  "mb-[22px] max-lg:mb-[clamp(3px,1.1vw,6px)] text-[12px] max-lg:text-[clamp(9px,2.5vw,11px)] font-bold uppercase tracking-[0.14em] text-[#e2f95c]";
+
+/** `.colList a`. Block below 1024px so each row is as tall as the link's
+    own text, not the 16px line box its list item would otherwise keep. */
 const COL_LINK =
-  "text-[15px] font-medium text-[#a9a4c2] transition-[color] duration-150 ease-[ease] hover:text-[#f4f2fb]";
+  "text-[15px] max-lg:block max-lg:text-[clamp(11px,3.05vw,13px)] max-lg:leading-[1.4] font-medium text-[#a9a4c2] transition-[color] duration-150 ease-[ease] hover:text-[#f4f2fb]";
 
 /** `.contactBlock a`. */
 const CONTACT_LINK =
@@ -211,7 +225,7 @@ function LinkColumn({
   return (
     <div>
       <h3 className={`m-0 ${COL_TITLE}`}>{title}</h3>
-      <ul className="m-0 grid list-none gap-[14px] p-0">
+      <ul className="m-0 grid list-none gap-[14px] p-0 max-lg:gap-[clamp(4px,1.4vw,8px)]">
         {links.map((l) => (
           <li key={l.href}>
             <Link href={localizedHref(l.href, locale)} className={COL_LINK}>
@@ -301,14 +315,18 @@ export default function Footer2({
           {COLUMNS.map((c) => (
             <LinkColumn key={c.title} {...c} locale={locale} />
           ))}
-          <div className={WIDE_COL}>
+          {/* Below 1024px this sits beside Company (auto-placed into the
+              second column) instead of spanning the row, so its chips shrink
+              to 11px there — small enough for most to pair up in the ~145px
+              column on a phone — and a long trade wraps inside its pill. */}
+          <div className="col-start-4 max-lg:col-start-auto">
             <h3 className={`m-0 ${COL_TITLE}`}>Built for your trade</h3>
-            <ul className="m-0 flex list-none flex-wrap gap-[8px] p-0">
+            <ul className="m-0 flex list-none flex-wrap gap-[8px] p-0 max-lg:gap-[clamp(2px,0.6vw,3px)]">
               {TRADES.map((t) => (
                 <li key={t.href}>
                   <Link
                     href={localizedHref(t.href, locale)}
-                    className="inline-flex items-center justify-center rounded-full border border-white/30 px-[16px] py-[9px] text-[13px] leading-none font-medium whitespace-nowrap text-white transition-[border-color,color] duration-150 ease-[ease] hover:border-[#e2f95c] hover:text-[#e2f95c]"
+                    className="inline-flex items-center justify-center rounded-full border border-white/30 px-[16px] py-[9px] text-[13px] leading-none font-medium whitespace-nowrap text-white transition-[border-color,color] duration-150 ease-[ease] hover:border-[#e2f95c] hover:text-[#e2f95c] max-lg:px-[clamp(6px,2vw,9px)] max-lg:py-[clamp(4px,1.4vw,6px)] max-lg:text-center max-lg:text-[clamp(10px,2.78vw,11px)] max-lg:leading-[1.25] max-lg:whitespace-normal"
                   >
                     {t.label}
                   </Link>
@@ -321,8 +339,8 @@ export default function Footer2({
         {/* Row 3 — Visit | Email | Call | Follow us */}
         <div className={`${RULE_TOP} ${ROW}`}>
           <ColumnLines count={3} />
-          <address className="flex flex-col gap-[6px] text-[14px] leading-[1.55] text-[#a9a4c2] not-italic max-[640px]:col-span-full">
-            <h3 className={`m-0 ${COL_TITLE}`}>Visit</h3>
+          <address className="flex flex-col gap-[6px] text-[14px] max-lg:text-[clamp(11px,3.05vw,13px)] leading-[1.55] text-[#a9a4c2] not-italic max-[640px]:col-span-full">
+            <h3 className={`m-0 ${CONTACT_TITLE}`}>Visit</h3>
             <strong className="font-bold text-[#f4f2fb]">
               {CONTACT_INFO.company}
             </strong>
@@ -330,24 +348,24 @@ export default function Footer2({
               <span key={line}>{line}</span>
             ))}
           </address>
-          <div className="flex flex-col gap-[6px] text-[14px] leading-[1.55] text-[#a9a4c2] max-lg:[overflow-wrap:anywhere] max-[640px]:col-span-full">
-            <h3 className={`m-0 ${COL_TITLE}`}>Email</h3>
+          <div className="flex flex-col gap-[6px] text-[14px] max-lg:text-[clamp(11px,3.05vw,13px)] leading-[1.55] text-[#a9a4c2] max-lg:[overflow-wrap:anywhere] max-[640px]:col-span-full">
+            <h3 className={`m-0 ${CONTACT_TITLE}`}>Email</h3>
             {EMAILS.map((e) => (
               <a key={e.href} href={e.href} className={CONTACT_LINK}>
                 {e.label}
               </a>
             ))}
           </div>
-          <div className="flex flex-col gap-[6px] text-[14px] leading-[1.55] text-[#a9a4c2]">
-            <h3 className={`m-0 ${COL_TITLE}`}>Call</h3>
+          <div className="flex flex-col gap-[6px] text-[14px] max-lg:text-[clamp(11px,3.05vw,13px)] leading-[1.55] text-[#a9a4c2]">
+            <h3 className={`m-0 ${CONTACT_TITLE}`}>Call</h3>
             <a href={phoneHref(CONTACT_INFO.phone)} className={CONTACT_LINK}>
               {CONTACT_INFO.phone}
             </a>
           </div>
           <div
-            className={`flex flex-col gap-[6px] text-[14px] leading-[1.55] text-[#a9a4c2] ${WIDE_COL}`}
+            className={`flex flex-col gap-[6px] text-[14px] max-lg:text-[clamp(11px,3.05vw,13px)] leading-[1.55] text-[#a9a4c2] ${WIDE_COL}`}
           >
-            <h3 className={`m-0 ${COL_TITLE}`}>Follow us</h3>
+            <h3 className={`m-0 ${CONTACT_TITLE}`}>Follow us</h3>
             <div className="flex items-center gap-[8px]">
               {SOCIALS.map(({ label, href, Icon }) => (
                 <a
@@ -367,7 +385,7 @@ export default function Footer2({
 
         {/* Row 4 — copyright | legal */}
         <div className={`${RULE_TOP} ${ROW} items-center! max-lg:gap-y-[14px]`}>
-          <p className="m-0 col-[1/3] text-[13px] leading-[1.5] text-[#a9a4c2] max-lg:col-span-full">
+          <p className="m-0 col-[1/3] text-[13px] leading-[1.5] text-[#a9a4c2] max-lg:col-span-full max-lg:text-[clamp(10px,2.78vw,12px)]">
             © {new Date().getFullYear()} Growth Rocket by{" "}
             <a
               href="https://www.parashifttech.com/"
@@ -379,7 +397,7 @@ export default function Footer2({
             </a>
           </p>
           <nav
-            className="col-[3/-1] flex flex-wrap gap-[24px] justify-self-end text-[13px] text-[#a9a4c2] max-lg:col-span-full max-lg:justify-self-start"
+            className="col-[3/-1] flex flex-wrap gap-[24px] justify-self-end text-[13px] text-[#a9a4c2] max-lg:col-span-full max-lg:justify-self-start max-lg:gap-x-[18px] max-lg:gap-y-[8px] max-lg:text-[clamp(10px,2.78vw,12px)]"
             aria-label="Legal"
           >
             {LEGAL.map((l) => (
