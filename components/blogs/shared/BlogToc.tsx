@@ -5,7 +5,14 @@ import type { BlogTocEntry } from "@/app/lib/blog-content-types";
 
 export type TocEntry = BlogTocEntry;
 
-export default function BlogToc({ entries }: { entries: TocEntry[] }) {
+export default function BlogToc({
+  entries,
+  heading = "In this article",
+}: {
+  entries: TocEntry[];
+  /** The label above the links (the legal pages use their own). */
+  heading?: string;
+}) {
   const [activeId, setActiveId] = useState("");
   const entriesRef = useRef(entries);
   entriesRef.current = entries;
@@ -45,7 +52,7 @@ export default function BlogToc({ entries }: { entries: TocEntry[] }) {
     <aside className="hidden lg:block lg:w-[196px] lg:flex-none">
       <nav className="sticky top-[104px] flex max-h-[calc(100vh-128px)] flex-col overflow-y-auto">
         <div className="mb-3.5 font-poppins text-[11px] font-semibold uppercase tracking-[1.2px] text-[var(--color-dolphin)]">
-          In this article
+          {heading}
         </div>
         {entries.map(({ id, label }) => (
           <a

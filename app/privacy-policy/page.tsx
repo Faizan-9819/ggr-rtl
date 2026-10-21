@@ -366,15 +366,16 @@ import JsonLd from "../components/JsonLd";
 import { buildPageSchema } from "../lib/seo";
 import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
 
+import LegalDocument, { legalSectionId } from "../components/legal/LegalDocument";
 export const metadata: Metadata = {
   title: "Privacy Policy — Growth Rocket",
   description:
     "Read the Growth Rocket privacy policy to understand how we collect, use, and protect your personal data.",
   alternates: {
-    canonical: "https://www.getgrowthrocket.com/privacy-policy",
+    canonical: "https://legal.getgrowthrocket.com/privacy-policy",
     languages: {
-      en: "https://www.getgrowthrocket.com/privacy-policy",
-      nl: "https://www.getgrowthrocket.com/nl/privacybeleid",
+      en: "https://legal.getgrowthrocket.com/privacy-policy",
+      nl: "https://legal.getgrowthrocket.com/nl/privacybeleid",
     },
   },
 };
@@ -391,7 +392,7 @@ type SectionProps = {
 function Section({ title, children }: SectionProps) {
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="pt-2 font-bricolage text-[26px] leading-[1.2] font-semibold tracking-[-0.03em] text-[#0a0516]">
+      <h2 id={legalSectionId(title)} className="pt-2 font-bricolage text-[26px] leading-[1.2] font-semibold tracking-[-0.03em] text-[#0a0516]">
         {title}
       </h2>
       <div className="flex flex-col gap-3 font-sans text-[16px] leading-[1.7] text-[#625a70]">
@@ -441,8 +442,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       {/* Content */}
-      <div className="fix py-[56px] md:py-[80px]">
-        <div className="mx-auto max-w-[780px] flex flex-col gap-10">
+      <LegalDocument tocHeading="Contents">
           <Section title="1. Introduction">
             <p>
               Growth Rocket (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;)
@@ -708,8 +708,7 @@ export default function PrivacyPolicyPage() {
               </li>
             </ul>
           </Section>
-        </div>
-      </div>
+      </LegalDocument>
     </main>
   );
 }

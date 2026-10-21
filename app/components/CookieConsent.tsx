@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { lenisStop, lenisStart } from "./LenisProvider";
 import ButtonF from "./ui/ButtonF";
 import { useLanguage } from "../i18n/LanguageProvider";
+import { legalHref } from "../lib/legal";
 
 export const COOKIE_CONSENT_NAME = "gr_cookie_consent";
 export const COOKIE_CONSENT_EVENT = "gr-cookie-consent-changed";
@@ -457,8 +458,8 @@ export default function CookieConsent() {
                     })}{" "}
                     <Link
                       href={t({
-                        en: "/cookie-policy",
-                        nl: "/nl/cookiebeleid",
+                        en: legalHref("/cookie-policy", "en"),
+                        nl: legalHref("/cookie-policy", "nl"),
                       })}
                       className="font-medium text-[#5b2dce] underline underline-offset-2 hover:text-[#0a0516]"
                     >
@@ -467,8 +468,8 @@ export default function CookieConsent() {
                     {" · "}
                     <Link
                       href={t({
-                        en: "/privacy-policy",
-                        nl: "/nl/privacybeleid",
+                        en: legalHref("/privacy-policy", "en"),
+                        nl: legalHref("/privacy-policy", "nl"),
                       })}
                       className="font-medium text-[#5b2dce] underline underline-offset-2 hover:text-[#0a0516]"
                     >

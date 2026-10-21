@@ -27,7 +27,7 @@ function persistLocaleCookie(locale: Locale) {
 /* /nl URLs that proxy.ts serves from an EN page (its NL_FALLBACK_TO_EN lists).
    Their server render ran under the EN path, so they must hydrate on the
    initial locale and only switch once mounted, or the two renders disagree. */
-const NL_REWRITES = new Set(["/nl/blog"]);
+const NL_REWRITES = new Set(["/nl/blog", "/nl/data-processing-agreement"]);
 
 function pathLocale(pathname: string | null): Locale {
   return pathname === "/nl" || pathname?.startsWith("/nl/") ? "nl" : "en";

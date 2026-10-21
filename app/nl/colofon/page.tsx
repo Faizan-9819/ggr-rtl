@@ -3,15 +3,16 @@ import JsonLd from "../../components/JsonLd";
 import { buildPageSchema } from "../../lib/seo";
 import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
 
+import LegalDocument, { legalSectionId } from "../../components/legal/LegalDocument";
 export const metadata: Metadata = {
   title: "Impressum — Growth Rocket",
   description:
     "Bedrijfsinformatie en wettelijk impressum voor Growth Rocket door Parashift Technologies B.V.",
   alternates: {
-    canonical: "https://www.getgrowthrocket.com/nl/colofon",
+    canonical: "https://legal.getgrowthrocket.com/nl/colofon",
     languages: {
-      en: "https://www.getgrowthrocket.com/imprint",
-      nl: "https://www.getgrowthrocket.com/nl/colofon",
+      en: "https://legal.getgrowthrocket.com/imprint",
+      nl: "https://legal.getgrowthrocket.com/nl/colofon",
     },
   },
 };
@@ -29,7 +30,7 @@ type SectionProps = { title: string; children: React.ReactNode };
 function Section({ title, children }: SectionProps) {
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="font-poppins font-bold text-[22px] leading-[1.25] tracking-[-0.3px] text-[var(--color-haiti)] pt-2">
+      <h2 id={legalSectionId(title)} className="font-poppins font-bold text-[22px] leading-[1.25] tracking-[-0.3px] text-[var(--color-haiti)] pt-2">
         {title}
       </h2>
       <div className="flex flex-col gap-3 font-poppins text-[15px] leading-[1.75] text-[var(--color-dolphin)]">
@@ -119,8 +120,7 @@ export default function NlImprintPage() {
         </div>
       </section>
 
-      <div className="md:max-w-[1400px] md:mx-auto fix py-[72px]">
-        <div className="mx-auto max-w-[780px] flex flex-col gap-10">
+      <LegalDocument tocHeading="Inhoudsopgave" className="md:max-w-[1400px] md:mx-auto fix py-[72px]">
           <Section title="1. Bedrijfsgegevens">
             <p>Growth Rocket is een product beheerd door:</p>
             <ul className="list-none flex flex-col gap-1.5 pl-0">
@@ -245,8 +245,7 @@ export default function NlImprintPage() {
               />
             </ul>
           </Section>
-        </div>
-      </div>
+      </LegalDocument>
     </main>
   );
 }

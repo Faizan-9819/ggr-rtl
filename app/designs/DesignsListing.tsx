@@ -5,7 +5,6 @@ import DesignsCta from "./DesignsCta";
 import DesignsHero from "./DesignsHero";
 import TemplatesPageClient from "./TemplatesPageClient";
 import { designsHref, templateHref } from "./design-routes";
-import { getIndustryCopy } from "./industry-copy";
 import { templates } from "./templates-data";
 import {
   AnimationStyleProvider,
@@ -59,16 +58,7 @@ export default function DesignsListing({
         id="main"
         className="relative flex min-h-screen flex-col gap-[14px] bg-white pt-[14px] pb-[14px] text-[16px] leading-[1.65] text-[#0a0516]"
       >
-        {/* An industry's view opens with its own intro, so the nine filtered
-            listings don't read as copies of each other. */}
-        <DesignsHero
-          locale={locale}
-          intro={
-            category === "all"
-              ? undefined
-              : getIndustryCopy(category, locale)?.intro
-          }
-        />
+        <DesignsHero locale={locale} />
         <TemplatesPageClient locale={locale} initialCategory={category} />
         <DesignsCta locale={locale} />
       </main>

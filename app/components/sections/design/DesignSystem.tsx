@@ -363,6 +363,8 @@ import ArrowIcon from "../../ui/ArrowIcon";
 import VideoPreview from "../../../features/VideoPreview";
 import { RevealGroup, RevealItem } from "../../../features/FeatureReveal";
 import { FEATURE_FOLDS, WEBSITE_FOLD } from "../../../features/data";
+import { useLanguage } from "../../../i18n/LanguageProvider";
+import type { Locale } from "../../../i18n/config";
 import type { SystemCopy, VideoTabCopy } from "./page-copy";
 
 /**
@@ -471,17 +473,16 @@ const TAB_LABELS: Record<string, VideoTabCopy> = {
   },
 };
 
-/* The English videos in both languages: the page-copy documents keep "the six
-   existing video destinations" (data.ts also holds Dutch-language versions). */
-const videosWith = (tabs: Record<string, VideoTabCopy>) =>
+/* Each language plays its own videos: the Dutch versions on /nl, the English
+   ones everywhere else — the same pairs /features and /nl/functies play
+   (data.ts). A video without a Dutch version falls back to English. */
+const videosWith = (tabs: Record<string, VideoTabCopy>, locale: Locale) =>
   [WEBSITE_FOLD, ...FEATURE_FOLDS].map((fold) => ({
     id: fold.id,
-    youtubeId: fold.youtubeId.en,
+    youtubeId: fold.youtubeId[locale] ?? fold.youtubeId.en,
     thumb: fold.videoThumb,
     ...tabs[fold.id],
   }));
-
-const DEFAULT_VIDEOS = videosWith(TAB_LABELS);
 
 /* Opacity-only, so it stays gentle under reduced motion too. */
 const FADE = { duration: 0.45, ease: [0.22, 1, 0.36, 1] } as const;
@@ -496,11 +497,16 @@ export default function DesignSystem({
   /** Approved copy (the shared master copy for sections 6–8). */
   copy?: SystemCopy;
 }) {
+  const { locale } = useLanguage();
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(false);
+  /* The videos follow the tab copy's language: a design without approved
+     copy (dentalcare) shows the English tab labels on /nl too, so it keeps
+     the English videos with them. */
   const videos = useMemo(
-    () => (copy ? videosWith(copy.tabs) : DEFAULT_VIDEOS),
-    [copy],
+    () =>
+      copy ? videosWith(copy.tabs, locale) : videosWith(TAB_LABELS, "en"),
+    [copy, locale],
   );
   const video = videos[active];
 

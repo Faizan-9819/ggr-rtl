@@ -1,5 +1,6 @@
 import { RevealGroup, RevealItem } from "../features/FeatureReveal";
 import DesignsFold from "./DesignsFold";
+import DesignsHeroIntro from "./DesignsHeroIntro";
 import type { Locale } from "../i18n/config";
 
 /**
@@ -38,14 +39,7 @@ const COPY: Record<Locale, { line1: string; line2: string; intro: string }> = {
   },
 };
 
-export default function DesignsHero({
-  locale,
-  intro,
-}: {
-  locale: Locale;
-  /** Replaces the opening paragraph — an industry listing's own intro. */
-  intro?: string;
-}) {
+export default function DesignsHero({ locale }: { locale: Locale }) {
   const copy = COPY[locale];
 
   return (
@@ -62,7 +56,9 @@ export default function DesignsHero({
           as="p"
           className="mt-[26px] max-w-[780px] text-[clamp(18px,1.5vw,22px)] leading-[1.55] text-[#c9c2d4]"
         >
-          {intro ?? copy.intro}
+          {/* An industry's view opens with its own intro (and follows the
+              filter), so the nine filtered listings don't read as copies. */}
+          <DesignsHeroIntro locale={locale} generalIntro={copy.intro} />
         </RevealItem>
       </RevealGroup>
     </DesignsFold>

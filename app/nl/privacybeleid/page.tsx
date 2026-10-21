@@ -4,15 +4,16 @@ import JsonLd from "../../components/JsonLd";
 import { buildPageSchema } from "../../lib/seo";
 import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
 
+import LegalDocument, { legalSectionId } from "../../components/legal/LegalDocument";
 export const metadata: Metadata = {
   title: "Privacybeleid — Growth Rocket",
   description:
     "Lees het privacybeleid van Growth Rocket om te begrijpen hoe wij uw persoonsgegevens verzamelen, gebruiken en beschermen.",
   alternates: {
-    canonical: "https://www.getgrowthrocket.com/nl/privacybeleid",
+    canonical: "https://legal.getgrowthrocket.com/nl/privacybeleid",
     languages: {
-      en: "https://www.getgrowthrocket.com/privacy-policy",
-      nl: "https://www.getgrowthrocket.com/nl/privacybeleid",
+      en: "https://legal.getgrowthrocket.com/privacy-policy",
+      nl: "https://legal.getgrowthrocket.com/nl/privacybeleid",
     },
   },
 };
@@ -28,7 +29,7 @@ type SectionProps = {
 function Section({ title, children }: SectionProps) {
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="pt-2 font-bricolage text-[26px] leading-[1.2] font-semibold tracking-[-0.03em] text-[#0a0516]">
+      <h2 id={legalSectionId(title)} className="pt-2 font-bricolage text-[26px] leading-[1.2] font-semibold tracking-[-0.03em] text-[#0a0516]">
         {title}
       </h2>
       <div className="flex flex-col gap-3 font-sans text-[16px] leading-[1.7] text-[#625a70]">
@@ -70,8 +71,7 @@ export default function NlPrivacyPolicyPage() {
         </div>
       </section>
 
-      <div className="fix py-[56px] md:py-[80px]">
-        <div className="mx-auto max-w-[780px] flex flex-col gap-10">
+      <LegalDocument tocHeading="Inhoudsopgave">
           <Section title="1. Inleiding">
             <p>
               Growth Rocket (&quot;wij&quot;, &quot;ons&quot;, &quot;onze&quot;)
@@ -342,8 +342,7 @@ export default function NlPrivacyPolicyPage() {
               </li>
             </ul>
           </Section>
-        </div>
-      </div>
+      </LegalDocument>
     </main>
   );
 }

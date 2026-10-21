@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { socialMeta } from "../../lib/seo";
 import DesignsListing from "../../designs/DesignsListing";
+import { LISTING_COPY } from "../../designs/industry-copy";
 
-const TITLE = "Websitevoorbeelden per branche | Growth Rocket";
-const DESCRIPTION =
-  "Bekijk websiteontwerpen voor het mkb en zzp’ers. Kies een stijl en wij stemmen je website af op jouw huisstijl, diensten en klanten en bouwen hem voor je.";
+const { title: TITLE, description: DESCRIPTION } = LISTING_COPY.nl;
 
 export const metadata: Metadata = {
   title: TITLE,

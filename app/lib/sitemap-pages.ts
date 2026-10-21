@@ -36,10 +36,8 @@ const STATIC_PAGES: Array<[path: string, priority: string, changefreq: string]> 
   ["/partner-network", "0.7", "monthly"],
   ["/blog", "0.8", "daily"],
   ["/contact", "0.7", "monthly"],
-  ["/privacy-policy", "0.3", "yearly"],
-  ["/terms-and-conditions", "0.3", "yearly"],
-  ["/cookie-policy", "0.3", "yearly"],
-  ["/imprint", "0.3", "yearly"],
+  // The legal pages are on legal.getgrowthrocket.com, with their own sitemap
+  // (app/legal-sitemap.xml); www only redirects them there.
 ];
 
 async function getSitemapPages(): Promise<SitemapPage[]> {

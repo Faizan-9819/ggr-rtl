@@ -3,15 +3,16 @@ import JsonLd from "../components/JsonLd";
 import { buildPageSchema } from "../lib/seo";
 import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
 
+import LegalDocument, { legalSectionId } from "../components/legal/LegalDocument";
 export const metadata: Metadata = {
   title: "Imprint — Growth Rocket",
   description:
     "Company information and legal imprint for Growth Rocket by Parashift Technologies B.V.",
   alternates: {
-    canonical: "https://www.getgrowthrocket.com/imprint",
+    canonical: "https://legal.getgrowthrocket.com/imprint",
     languages: {
-      en: "https://www.getgrowthrocket.com/imprint",
-      nl: "https://www.getgrowthrocket.com/nl/colofon",
+      en: "https://legal.getgrowthrocket.com/imprint",
+      nl: "https://legal.getgrowthrocket.com/nl/colofon",
     },
   },
 };
@@ -30,7 +31,7 @@ type SectionProps = { title: string; children: React.ReactNode };
 function Section({ title, children }: SectionProps) {
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="font-poppins font-bold text-[22px] leading-[1.25] tracking-[-0.3px] text-[var(--color-haiti)] pt-2">
+      <h2 id={legalSectionId(title)} className="font-poppins font-bold text-[22px] leading-[1.25] tracking-[-0.3px] text-[var(--color-haiti)] pt-2">
         {title}
       </h2>
       <div className="flex flex-col gap-3 font-poppins text-[15px] leading-[1.75] text-[var(--color-dolphin)]">
@@ -131,8 +132,7 @@ export default function ImprintPage() {
       </section>
 
       {/* Content */}
-      <div className="md:max-w-[1400px] md:mx-auto fix py-[72px]">
-        <div className="mx-auto max-w-[780px] flex flex-col gap-10">
+      <LegalDocument tocHeading="Contents" className="md:max-w-[1400px] md:mx-auto fix py-[72px]">
           {/* <p className="font-poppins text-[15px] leading-[1.75] text-[var(--color-dolphin)]">
             In accordance with applicable legal requirements, the following
             information is provided about the operator of this website.
@@ -270,8 +270,7 @@ export default function ImprintPage() {
             © {new Date().getFullYear()} Growth Rocket by Parashift Technologies
             · All rights reserved
           </p> */}
-        </div>
-      </div>
+      </LegalDocument>
     </main>
   );
 }
