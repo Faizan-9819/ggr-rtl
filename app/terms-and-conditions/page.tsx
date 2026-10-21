@@ -125,15 +125,6 @@ export default function TermsAndConditionsPage() {
       {/* Content */}
       <div className="fix py-[56px] md:py-[80px]">
         <div className="mx-auto max-w-[780px] flex flex-col gap-10">
-          {/* Preamble */}
-          {/* <section className="flex flex-col gap-3 font-sans text-[16px] leading-[1.7] text-[#625a70]">
-            <p>
-              <span className="font-semibold text-[#0a0516]">
-                Version: {VERSION} | Version date: {VERSION_DATE}
-              </span>
-            </p>
-          </section> */}
-
           <Section title="1. About these Terms">
             <p>
               These Terms cover the Growth Rocket website and business Hub
@@ -607,10 +598,12 @@ export default function TermsAndConditionsPage() {
               independently or already lawfully known, or information that the
               law requires to be disclosed.
             </p>
-            {/* TODO: link the DPA once its URL is published ([DPA_URL] in
-                the source document). */}
             <p>
-              The DPA, including Annexes I&ndash;III, forms part of your
+              The{" "}
+              <Link href="/data-processing-agreement" className={LINK_CLASS}>
+                DPA
+              </Link>
+              , including Annexes I&ndash;III, forms part of your
               agreement as Annexure A. Your signed Contract identifies the
               accepted version. It must be accepted before processing starts,
               including onboarding, and takes priority on data-protection
