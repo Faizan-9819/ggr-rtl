@@ -25,13 +25,22 @@ export function toAbsoluteUrl(url: string) {
  * and description so link previews and SEO tools see the right copy.
  *
  * Setting `openGraph` also drops the image inherited from app/opengraph-image,
- * so it is listed again here (same route, size and alt as that file).
+ * so it is listed again here (same route, size and alt as that file). NL
+ * pages get the Dutch card, app/nl/opengraph-image.
  */
 const SHARE_IMAGE = {
-  url: "/opengraph-image",
-  width: 1200,
-  height: 630,
-  alt: "Growth Rocket - Not just a website. A complete business system.",
+  en: {
+    url: "/opengraph-image",
+    width: 1200,
+    height: 630,
+    alt: "Growth Rocket - Not just a website. A complete business system.",
+  },
+  nl: {
+    url: "/nl/opengraph-image",
+    width: 1200,
+    height: 630,
+    alt: "Growth Rocket - Meer dan een website. Een compleet systeem voor jouw bedrijf.",
+  },
 };
 
 export function socialMeta(
@@ -39,21 +48,23 @@ export function socialMeta(
   description: string,
   path: string,
 ): Pick<Metadata, "openGraph" | "twitter"> {
+  const nl = path === "/nl" || path.startsWith("/nl/");
+  const image = SHARE_IMAGE[nl ? "nl" : "en"];
   return {
     openGraph: {
       type: "website",
       url: pageUrl(path),
       siteName: "Growth Rocket",
-      locale: path === "/nl" || path.startsWith("/nl/") ? "nl_NL" : "en_US",
+      locale: nl ? "nl_NL" : "en_US",
       title,
       description,
-      images: [SHARE_IMAGE],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [SHARE_IMAGE],
+      images: [image],
     },
   };
 }

@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { lenisStop, lenisStart } from "../components/LenisProvider";
 import { useLanguage } from "../i18n/LanguageProvider";
+import YouTubeEmbed from "../components/ui/YouTubeEmbed";
 
 export type LightboxState = {
   youtubeId: string;
@@ -132,17 +133,7 @@ export default function VideoLightbox({ video, onClose }: Props) {
             </motion.button>
 
             <div className="relative aspect-video w-full overflow-hidden rounded-[13px] bg-black">
-              <iframe
-                // Default controls are kept so viewers can scrub and pause.
-                // youtube-nocookie still trims the share / watch-later overlay,
-                // rel=0 keeps end cards to this channel and iv_load_policy=3
-                // drops annotations.
-                src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1`}
-                title={video.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="absolute inset-0 h-full w-full border-0"
-              />
+              <YouTubeEmbed youtubeId={video.youtubeId} title={video.title} />
             </div>
           </motion.div>
         </motion.div>

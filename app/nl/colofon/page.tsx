@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import JsonLd from "../../components/JsonLd";
-import { buildPageSchema } from "../../lib/seo";
+import { buildPageSchema, socialMeta } from "../../lib/seo";
 import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
 
 import LegalDocument, { legalSectionId } from "../../components/legal/LegalDocument";
@@ -8,6 +8,11 @@ export const metadata: Metadata = {
   title: "Impressum — Growth Rocket",
   description:
     "Bedrijfsinformatie en wettelijk impressum voor Growth Rocket door Parashift Technologies B.V.",
+  ...socialMeta(
+    "Impressum — Growth Rocket",
+    "Bedrijfsinformatie en wettelijk impressum voor Growth Rocket door Parashift Technologies B.V.",
+    "/nl/colofon",
+  ),
   alternates: {
     canonical: "https://legal.getgrowthrocket.com/nl/colofon",
     languages: {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "../../components/JsonLd";
-import { buildPageSchema } from "../../lib/seo";
+import { buildPageSchema, socialMeta } from "../../lib/seo";
 import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
 
 import LegalDocument, { legalSectionId } from "../../components/legal/LegalDocument";
@@ -9,6 +9,11 @@ export const metadata: Metadata = {
   title: "Cookiebeleid — Growth Rocket",
   description:
     "Ontdek hoe Growth Rocket cookies en vergelijkbare trackingtechnologieën gebruikt op onze website.",
+  ...socialMeta(
+    "Cookiebeleid — Growth Rocket",
+    "Ontdek hoe Growth Rocket cookies en vergelijkbare trackingtechnologieën gebruikt op onze website.",
+    "/nl/cookiebeleid",
+  ),
   alternates: {
     canonical: "https://legal.getgrowthrocket.com/nl/cookiebeleid",
     languages: {

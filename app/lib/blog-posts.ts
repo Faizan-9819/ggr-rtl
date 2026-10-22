@@ -1,7 +1,6 @@
 import {
-  getAllBlogEntries,
   getBlogEntryBySlug,
-  getRelatedBlogEntries,
+  getListedBlogEntries,
   urlSlugFor,
 } from "./blog-content";
 import type { BlogEntry } from "./blog-registry";
@@ -82,10 +81,11 @@ export function buildBlogPostingJsonLd(
   };
 }
 
+/** The posts a listing shows — on NL, Dutch translations only. */
 export async function getAllBlogPosts(
   locale: "en" | "nl" = "en",
 ): Promise<BlogPost[]> {
-  const entries = await getAllBlogEntries(locale);
+  const entries = await getListedBlogEntries(locale);
   return entries.map(toBlogPost);
 }
 
@@ -120,7 +120,7 @@ export async function getRelatedBlogPosts(
   slug: string,
   locale: "en" | "nl" = "en",
 ): Promise<BlogPost[]> {
-  const entries = await getAllBlogEntries(locale);
+  const entries = await getListedBlogEntries(locale);
 
   return entries.filter((entry) => urlSlugFor(entry) !== slug).map(toBlogPost);
 }

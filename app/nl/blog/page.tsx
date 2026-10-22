@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { getEnBlogPosts } from "../../lib/blog-posts-en";
+import { getAllBlogPosts } from "../../lib/blog-posts";
 import BlogLandingClient from "../../components/blog/BlogLandingClient";
 import JsonLd from "../../components/JsonLd";
 import { buildPageSchema, socialMeta } from "../../lib/seo";
 
-/* Same listing as app/blog/page.tsx (BlogLandingClient translates its UI by
-   locale); this page only exists so /nl/blog gets Dutch metadata. */
+/* The same landing as app/blog/page.tsx (BlogLandingClient translates its UI
+   by locale), listing the Dutch translations only. */
 export const revalidate = 3600;
 
 const BLOG_TITLE = "Tips voor je bedrijfswebsite | Growth Rocket Blog";
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 export default async function NlBlogLandingPage() {
-  const posts = await getEnBlogPosts();
+  const posts = await getAllBlogPosts("nl");
   return (
     <>
       <JsonLd data={buildPageSchema("/nl/blog", BLOG_TITLE, BLOG_DESCRIPTION)} />

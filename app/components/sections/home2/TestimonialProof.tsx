@@ -13,8 +13,9 @@ import type { Locale } from "../../../i18n/config";
  * quiet FAQ"), which is also where that page's script moves it: right after
  * the examples fold.
  *
- * The cards carry what the source markup carries and nothing else: the opening
- * mark, the quote, and a one-line footer naming who said it.
+ * The cards carry what the source markup carries: the opening mark, the
+ * quote, and a one-line footer naming who said it. On NL, a quote we
+ * translated also gets a small grey "Vertaald uit het Engels" over it.
  *
  * The right column is a continuous upward marquee rather than the source's
  * crossfading stack: the track renders the quote list twice and scrolls by
@@ -48,7 +49,13 @@ import type { Locale } from "../../../i18n/config";
 type Quote = {
   text: string;
   source: string;
+  /** Our translation of what the customer wrote, labelled as such on the card. */
+  translated?: boolean;
 };
+
+/* The label over a translated quote — small and grey, so it informs without
+   competing with the quote itself. */
+const TRANSLATED_LABEL = "Vertaald uit het Engels";
 
 /* Real customer testimonials only — the placeholder quotes from
    Growth-Rocket-Homepage(-NL)-Standalone.html are gone. Author and company
@@ -62,6 +69,7 @@ const MARIE: Record<Locale, Quote> = {
   nl: {
     text: "We zijn erg blij met onze website. Het hele proces verliep soepel en professioneel, en het eindresultaat paste perfect bij ons bedrijf.",
     source: "Marie Jovin, RIENTEC GmbH",
+    translated: true,
   },
 };
 
@@ -73,16 +81,27 @@ const MINA: Record<Locale, Quote> = {
   nl: {
     text: "De samenwerking met het team verloopt prettig en professioneel. Verzoeken worden goed opgepakt en de communicatie is helder en efficiënt.",
     source: "Mina Bierbaum, TCM Mina",
+    translated: true,
   },
 };
 
-/* Four cards. The marquee needs about four quotes' worth of height to loop
-   without a gap (it was designed around four), so until the next two
-   testimonials arrive, slots 3 and 4 repeat the two real ones.
-   TODO: replace slots 3 and 4 with the two new testimonials (EN + NL). */
+const KALUBA: Record<Locale, Quote> = {
+  en: {
+    text: "The team has always been responsive, helpful, and reliable whenever we’ve needed technical support, updates, or assistance.",
+    source: "Kaluba Chitumbo",
+  },
+  nl: {
+    text: "Het team is altijd snel bereikbaar, behulpzaam en betrouwbaar geweest wanneer we technische ondersteuning, updates of hulp nodig hadden.",
+    source: "Kaluba Chitumbo",
+    translated: true,
+  },
+};
+
+/* Three real quotes, no repeats. Three cards are already taller than the
+   marquee window at every width it runs at, so the loop stays seamless. */
 const QUOTES: Record<Locale, Quote[]> = {
-  en: [MARIE.en, MINA.en, MARIE.en, MINA.en],
-  nl: [MARIE.nl, MINA.nl, MARIE.nl, MINA.nl],
+  en: [MARIE.en, MINA.en, KALUBA.en],
+  nl: [MARIE.nl, MINA.nl, KALUBA.nl],
 };
 
 const HEADING_LINES: Record<Locale, string[]> = {
@@ -99,6 +118,12 @@ function QuoteCard({ quote }: { quote: Quote }) {
       >
         “
       </span>
+
+      {quote.translated && (
+        <span className="mb-[8px] block font-sans text-[11px] leading-[1.4] text-[#7a7386]">
+          {TRANSLATED_LABEL}
+        </span>
+      )}
 
       <p className="m-0 font-bricolage text-[25px] font-semibold leading-[1.2] tracking-[-0.035em] text-[#0a0516] md:text-[clamp(22px,1.75vw,28px)]">
         {quote.text}
@@ -268,14 +293,14 @@ export default function TestimonialProof() {
             `height - 160px` and the cards span the full fold.
 
             One loop scrolls one full set of quotes, so the duration scales with
-            the set: 26s for four, the pace the original four had (39s for
-            six). */}
+            the set: 19.5s for three, the pace the original four had at 26s
+            (39s for six). */}
         <div
           aria-label={t({
             en: "Customer testimonials",
             nl: "Ervaringen van klanten",
           })}
-          className="relative hidden h-[720px] max-w-[560px] overflow-hidden [--marquee-duration:26s] [--marquee-gap:20px] md:h-[660px] lg:-my-[80px] lg:block lg:max-w-none"
+          className="relative hidden h-[720px] max-w-[560px] overflow-hidden [--marquee-duration:19.5s] [--marquee-gap:20px] md:h-[660px] lg:-my-[80px] lg:block lg:max-w-none"
         >
           {/* Two identical groups, spaced by the same gap they use inside, so
               the keyframe's half-height lift loops without a visible seam. */}
