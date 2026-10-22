@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "../../components/JsonLd";
-import { buildPageSchema } from "../../lib/seo";
+import { buildPageSchema, socialMeta } from "../../lib/seo";
 import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
 
 import LegalDocument, { legalSectionId } from "../../components/legal/LegalDocument";
@@ -9,6 +9,11 @@ export const metadata: Metadata = {
   title: "Privacybeleid — Growth Rocket",
   description:
     "Lees het privacybeleid van Growth Rocket om te begrijpen hoe wij uw persoonsgegevens verzamelen, gebruiken en beschermen.",
+  ...socialMeta(
+    "Privacybeleid — Growth Rocket",
+    "Lees het privacybeleid van Growth Rocket om te begrijpen hoe wij uw persoonsgegevens verzamelen, gebruiken en beschermen.",
+    "/nl/privacybeleid",
+  ),
   alternates: {
     canonical: "https://legal.getgrowthrocket.com/nl/privacybeleid",
     languages: {

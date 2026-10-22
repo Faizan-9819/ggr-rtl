@@ -62,6 +62,22 @@ export async function getNlTranslations(): Promise<BlogEntry[]> {
 }
 
 /**
+ * What a card grid or carousel lists in this locale. NL lists only the real
+ * Dutch translations, never the English fallback getAllBlogEntries("nl")
+ * substitutes, so no English post shows up on a Dutch page. They keep the
+ * English catalogue's order.
+ */
+export async function getListedBlogEntries(
+  locale: "en" | "nl" = "en",
+): Promise<BlogEntry[]> {
+  if (locale === "en") return getAllBlogEntries("en");
+  const [en, nl] = await Promise.all([loadEn(), getNlTranslations()]);
+  const order = new Map(en.map((entry, i) => [entry.blog.slug, i]));
+  const rank = (entry: BlogEntry) => order.get(entry.blog.slug) ?? en.length;
+  return [...nl].sort((a, b) => rank(a) - rank(b));
+}
+
+/**
  * The EN and NL URL slugs for a given post, resolved by its shared pairing
  * slug — for hreflang alternates. `nl` is null when the post has no Dutch
  * translation: its /nl URL then only shows the English article, so it must
@@ -84,7 +100,7 @@ export async function getRelatedBlogEntries(
   locale: "en" | "nl" = "en",
   limit = 6,
 ): Promise<BlogEntry[]> {
-  const entries = await getAllBlogEntries(locale);
+  const entries = await getListedBlogEntries(locale);
   const current = entries.find((entry) => entry.blog.slug === slug);
 
   if (current && current.related.slugs.length > 0) {

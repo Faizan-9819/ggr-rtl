@@ -16,7 +16,7 @@ import { openCookiePreferences } from "../../CookieConsent";
 import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
 import { localizedHref } from "@/app/i18n/locale-href";
 import { legalHref } from "@/app/lib/legal";
-import type { Locale } from "@/app/i18n/config";
+import type { Locale, Translation } from "@/app/i18n/config";
 
 /**
  * Site footer — ported from `finalfooter/Footer.jsx` + `Footer.module.css`,
@@ -47,57 +47,154 @@ import type { Locale } from "@/app/i18n/config";
    /designs/cleaning → /nl/ontwerpen/schoonmaak, …). The one route with no NL
    page of its own yet — the /blog index — is served the EN page under the /nl
    URL by proxy.ts, so NL visitors still land on it without being switched to
-   EN. */
+   EN.
 
-type FooterLink = { label: string; href: string };
+   The NL labels are the names those pages already use: the navbar
+   (Functies, Prijzen, Over ons, Ontwerpen, Volg ons), the /nl/functies jump
+   links, the /nl/ontwerpen industry filter, the contact page's labels and the
+   NL legal page titles. */
+
+type FooterLink = { label: Translation; href: string };
 
 /** Every features hash is a `SectionCard` id from app/features/data.ts. */
-const COLUMNS: { title: string; links: FooterLink[] }[] = [
+const COLUMNS: { title: Translation; links: FooterLink[] }[] = [
   {
-    title: "Features",
+    title: { en: "Features", nl: "Functies" },
     links: [
-      { label: "Website", href: "/features#website" },
-      { label: "Appointments", href: "/features#appointments" },
-      { label: "Enquiries", href: "/features#enquiries" },
-      { label: "Quotes & invoices", href: "/features#quotes" },
-      { label: "Contact book", href: "/features#contacts" },
-      { label: "Support", href: "/features#support" },
+      { label: { en: "Website", nl: "Website" }, href: "/features#website" },
+      {
+        label: { en: "Appointments", nl: "Afspraken" },
+        href: "/features#appointments",
+      },
+      {
+        label: { en: "Enquiries", nl: "Aanvragen" },
+        href: "/features#enquiries",
+      },
+      {
+        label: { en: "Quotes & invoices", nl: "Offertes en facturen" },
+        href: "/features#quotes",
+      },
+      {
+        label: { en: "Contact book", nl: "Contacten" },
+        href: "/features#contacts",
+      },
+      {
+        label: { en: "Support", nl: "Ondersteuning" },
+        href: "/features#support",
+      },
     ],
   },
   {
-    title: "Pricing",
+    title: { en: "Pricing", nl: "Prijzen" },
     links: [
-      { label: "Plans & pricing", href: "/pricing" },
-      { label: "What's included", href: "/pricing#pricing" },
-      { label: "Pricing FAQs", href: "/pricing#pricing-faq" },
+      {
+        label: { en: "Plans & pricing", nl: "Abonnementen en prijzen" },
+        href: "/pricing",
+      },
+      {
+        label: { en: "What's included", nl: "Wat je krijgt" },
+        href: "/pricing#pricing",
+      },
+      {
+        label: { en: "Pricing FAQs", nl: "Veelgestelde vragen" },
+        href: "/pricing#pricing-faq",
+      },
     ],
   },
   {
-    title: "Company",
+    title: { en: "Company", nl: "Bedrijf" },
     links: [
-      { label: "About us", href: "/about" },
-      { label: "Blog", href: "/blog" },
-      { label: "Contact", href: "/contact" },
-      { label: "Affiliate program", href: "/partner-network" },
-      { label: "Design", href: "/designs" },
+      { label: { en: "About us", nl: "Over ons" }, href: "/about" },
+      { label: { en: "Blog", nl: "Blog" }, href: "/blog" },
+      { label: { en: "Contact", nl: "Contact" }, href: "/contact" },
+      {
+        label: { en: "Affiliate program", nl: "Partnernetwerk" },
+        href: "/partner-network",
+      },
+      { label: { en: "Design", nl: "Ontwerpen" }, href: "/designs" },
     ],
   },
 ];
 
 /** Each trade opens its designs listing (INDUSTRY_SLUGS in design-routes). */
 const TRADES: FooterLink[] = [
-  { label: "Cleaning", href: "/designs/cleaning" },
-  { label: "Dentist", href: "/designs/dentist" },
-  { label: "Electrician", href: "/designs/electrician" },
-  { label: "Logistics", href: "/designs/logistics" },
-  { label: "Physiotherapy", href: "/designs/physiotherapy" },
-  { label: "Plumber", href: "/designs/plumber" },
-  { label: "Real Estate Consultant", href: "/designs/real-estate" },
-  { label: "Saloon", href: "/designs/salon" },
-  { label: "Solar Installation", href: "/designs/solar" },
+  { label: { en: "Cleaning", nl: "Schoonmaak" }, href: "/designs/cleaning" },
+  { label: { en: "Dentist", nl: "Tandarts" }, href: "/designs/dentist" },
+  {
+    label: { en: "Electrician", nl: "Elektricien" },
+    href: "/designs/electrician",
+  },
+  { label: { en: "Logistics", nl: "Logistiek" }, href: "/designs/logistics" },
+  {
+    label: { en: "Physiotherapy", nl: "Fysiotherapie" },
+    href: "/designs/physiotherapy",
+  },
+  { label: { en: "Plumber", nl: "Loodgieter" }, href: "/designs/plumber" },
+  {
+    label: { en: "Real Estate Consultant", nl: "Makelaar" },
+    href: "/designs/real-estate",
+  },
+  { label: { en: "Saloon", nl: "Kapsalon" }, href: "/designs/salon" },
+  {
+    label: { en: "Solar Installation", nl: "Zonnepanelen" },
+    href: "/designs/solar",
+  },
 ];
 
-const EMAILS: FooterLink[] = CONTACT_INFO.emails.map((email) => ({
+/** Every other line of footer copy. */
+const COPY: Record<
+  Locale,
+  {
+    homeLabel: string;
+    intro: string;
+    headline: [string, string];
+    cta: string;
+    navLabel: string;
+    trades: string;
+    visit: string;
+    email: string;
+    call: string;
+    followUs: string;
+    by: string;
+    legalLabel: string;
+    cookieSettings: string;
+  }
+> = {
+  en: {
+    homeLabel: "Growth Rocket home",
+    intro:
+      "A complete business system for small businesses — website, booking, and a simple Hub to manage it all.",
+    headline: ["Your website and everyday", "business tools."],
+    cta: "Start with Growth Rocket",
+    navLabel: "Footer",
+    trades: "Built for your trade",
+    visit: "Visit",
+    email: "Email",
+    call: "Call",
+    followUs: "Follow us",
+    by: "by",
+    legalLabel: "Legal",
+    cookieSettings: "Cookie settings",
+  },
+  nl: {
+    homeLabel: "Growth Rocket startpagina",
+    intro:
+      "Een compleet bedrijfssysteem voor kleine bedrijven — website, afspraken en een eenvoudige Hub om alles te beheren.",
+    headline: ["Je website en alles voor", "je dagelijkse werk."],
+    cta: "Start met Growth Rocket",
+    navLabel: "Footer",
+    trades: "Voor jouw vak",
+    visit: "Adres",
+    email: "E-mail",
+    call: "Bellen",
+    followUs: "Volg ons",
+    by: "door",
+    legalLabel: "Juridisch",
+    cookieSettings: "Cookievoorkeuren",
+  },
+};
+
+const EMAILS = CONTACT_INFO.emails.map((email) => ({
   label: email,
   href: `mailto:${email}`,
 }));
@@ -124,11 +221,10 @@ const SOCIALS: { label: string; href: string; Icon: ComponentType }[] = [
 /** EN paths of the legal pages; they link to legal.getgrowthrocket.com in the
     visitor's language (legalHref). */
 const LEGAL: FooterLink[] = [
-  { label: "Privacy", href: "/privacy-policy" },
-  { label: "Imprint", href: "/imprint" },
-  { label: "Cookies", href: "/cookie-policy" },
-  { label: "Terms", href: "/terms-and-conditions" },
-  { label: "DPA", href: "/data-processing-agreement" },
+  { label: { en: "Privacy", nl: "Privacy" }, href: "/privacy-policy" },
+  { label: { en: "Imprint", nl: "Impressum" }, href: "/imprint" },
+  { label: { en: "Cookies", nl: "Cookies" }, href: "/cookie-policy" },
+  { label: { en: "Terms", nl: "Voorwaarden" }, href: "/terms-and-conditions" },
 ];
 
 /* ---------- Shared classes ---------- */
@@ -222,18 +318,18 @@ function LinkColumn({
   links,
   locale,
 }: {
-  title: string;
+  title: Translation;
   links: FooterLink[];
   locale: Locale;
 }) {
   return (
     <div>
-      <h3 className={`m-0 ${COL_TITLE}`}>{title}</h3>
+      <h3 className={`m-0 ${COL_TITLE}`}>{title[locale]}</h3>
       <ul className="m-0 grid list-none gap-[14px] p-0 max-lg:gap-[clamp(4px,1.4vw,8px)]">
         {links.map((l) => (
           <li key={l.href}>
             <Link href={localizedHref(l.href, locale)} className={COL_LINK}>
-              {l.label}
+              {l.label[locale]}
             </Link>
           </li>
         ))}
@@ -259,6 +355,7 @@ export default function Footer2({
   const pathname = usePathname() || "/";
   const locale: Locale =
     pathname === "/nl" || pathname.startsWith("/nl/") ? "nl" : "en";
+  const copy = COPY[locale];
 
   return (
     <>
@@ -283,7 +380,7 @@ export default function Footer2({
             <Link
               href={localizedHref("/", locale)}
               className="inline-flex items-center"
-              aria-label="Growth Rocket home"
+              aria-label={copy.homeLabel}
             >
               <img
                 src="/figma/icons/logos/logowhite.svg"
@@ -295,13 +392,12 @@ export default function Footer2({
               />
             </Link>
             <p className="m-0 mt-[20px] max-w-[44ch] text-[14px] leading-[1.65] text-[#a9a4c2]">
-              A complete business system for small businesses — website,
-              booking, and a simple Hub to manage it all.
+              {copy.intro}
             </p>
           </div>
           <p className="m-0 col-[2/4] font-bricolage text-[clamp(28px,3.2vw,40px)] leading-[1.05] font-semibold tracking-[-0.035em] max-lg:col-span-full max-lg:pt-[8px] lg:row-start-1 lg:max-[85.375rem]:text-[31px]">
-            Your website and everyday
-            <br className="max-lg:hidden" /> business tools.
+            {copy.headline[0]}
+            <br className="max-lg:hidden" /> {copy.headline[1]}
           </p>
           <ButtonF
             variant="lime"
@@ -309,22 +405,22 @@ export default function Footer2({
             onClick={openLeadForm}
             className="shrink-0 justify-self-start whitespace-nowrap max-lg:col-span-full max-lg:mt-[-21px] lg:col-[4/5] lg:row-start-1 lg:self-center lg:max-[90rem]:px-[15px] lg:max-[85.375rem]:justify-self-end"
           >
-            Start with Growth Rocket
+            {copy.cta}
           </ButtonF>
         </div>
 
         {/* Row 2 — Features | Pricing | Company | Built for your trade */}
-        <nav className={`${RULE_TOP} ${ROW}`} aria-label="Footer">
+        <nav className={`${RULE_TOP} ${ROW}`} aria-label={copy.navLabel}>
           <ColumnLines count={3} />
           {COLUMNS.map((c) => (
-            <LinkColumn key={c.title} {...c} locale={locale} />
+            <LinkColumn key={c.title.en} {...c} locale={locale} />
           ))}
           {/* Below 1024px this sits beside Company (auto-placed into the
               second column) instead of spanning the row, so its chips shrink
               to 11px there — small enough for most to pair up in the ~145px
               column on a phone — and a long trade wraps inside its pill. */}
           <div className="col-start-4 max-lg:col-start-auto">
-            <h3 className={`m-0 ${COL_TITLE}`}>Built for your trade</h3>
+            <h3 className={`m-0 ${COL_TITLE}`}>{copy.trades}</h3>
             <ul className="m-0 flex list-none flex-wrap gap-[8px] p-0 max-lg:gap-[clamp(2px,0.6vw,3px)]">
               {TRADES.map((t) => (
                 <li key={t.href}>
@@ -332,7 +428,7 @@ export default function Footer2({
                     href={localizedHref(t.href, locale)}
                     className="inline-flex items-center justify-center rounded-full border border-white/30 px-[16px] py-[9px] text-[13px] leading-none font-medium whitespace-nowrap text-white transition-[border-color,color] duration-150 ease-[ease] hover:border-[#e2f95c] hover:text-[#e2f95c] max-lg:px-[clamp(6px,2vw,9px)] max-lg:py-[clamp(4px,1.4vw,6px)] max-lg:text-center max-lg:text-[clamp(10px,2.78vw,11px)] max-lg:leading-[1.25] max-lg:whitespace-normal"
                   >
-                    {t.label}
+                    {t.label[locale]}
                   </Link>
                 </li>
               ))}
@@ -344,16 +440,20 @@ export default function Footer2({
         <div className={`${RULE_TOP} ${ROW}`}>
           <ColumnLines count={3} />
           <address className="flex flex-col gap-[6px] text-[14px] max-lg:text-[clamp(11px,3.05vw,13px)] leading-[1.55] text-[#a9a4c2] not-italic max-[640px]:col-span-full">
-            <h3 className={`m-0 ${CONTACT_TITLE}`}>Visit</h3>
+            <h3 className={`m-0 ${CONTACT_TITLE}`}>{copy.visit}</h3>
             <strong className="font-bold text-[#f4f2fb]">
               {CONTACT_INFO.company}
             </strong>
             {CONTACT_INFO.addressLines.map((line) => (
-              <span key={line}>{line}</span>
+              <span key={line}>
+                {locale === "nl"
+                  ? line.replace(/Netherlands$/, "Nederland")
+                  : line}
+              </span>
             ))}
           </address>
           <div className="flex flex-col gap-[6px] text-[14px] max-lg:text-[clamp(11px,3.05vw,13px)] leading-[1.55] text-[#a9a4c2] max-lg:[overflow-wrap:anywhere] max-[640px]:col-span-full">
-            <h3 className={`m-0 ${CONTACT_TITLE}`}>Email</h3>
+            <h3 className={`m-0 ${CONTACT_TITLE}`}>{copy.email}</h3>
             {EMAILS.map((e) => (
               <a key={e.href} href={e.href} className={CONTACT_LINK}>
                 {e.label}
@@ -361,7 +461,7 @@ export default function Footer2({
             ))}
           </div>
           <div className="flex flex-col gap-[6px] text-[14px] max-lg:text-[clamp(11px,3.05vw,13px)] leading-[1.55] text-[#a9a4c2]">
-            <h3 className={`m-0 ${CONTACT_TITLE}`}>Call</h3>
+            <h3 className={`m-0 ${CONTACT_TITLE}`}>{copy.call}</h3>
             <a href={phoneHref(CONTACT_INFO.phone)} className={CONTACT_LINK}>
               {CONTACT_INFO.phone}
             </a>
@@ -369,7 +469,7 @@ export default function Footer2({
           <div
             className={`flex flex-col gap-[6px] text-[14px] max-lg:text-[clamp(11px,3.05vw,13px)] leading-[1.55] text-[#a9a4c2] ${WIDE_COL}`}
           >
-            <h3 className={`m-0 ${CONTACT_TITLE}`}>Follow us</h3>
+            <h3 className={`m-0 ${CONTACT_TITLE}`}>{copy.followUs}</h3>
             <div className="flex items-center gap-[8px]">
               {SOCIALS.map(({ label, href, Icon }) => (
                 <a
@@ -393,7 +493,7 @@ export default function Footer2({
         {/* Row 4 — copyright | legal */}
         <div className={`${RULE_TOP} ${ROW} items-center! max-lg:gap-y-[14px]`}>
           <p className="m-0 col-[1/3] text-[13px] leading-[1.5] text-[#a9a4c2] max-lg:col-span-full max-lg:text-[clamp(10px,2.78vw,12px)]">
-            © {new Date().getFullYear()} Growth Rocket by{" "}
+            © {new Date().getFullYear()} Growth Rocket {copy.by}{" "}
             <a
               href="https://www.parashifttech.com/"
               target="_blank"
@@ -405,7 +505,7 @@ export default function Footer2({
           </p>
           <nav
             className="col-[3/-1] flex flex-wrap gap-[24px] justify-self-end text-[13px] text-[#a9a4c2] max-lg:col-span-full max-lg:justify-self-start max-lg:gap-x-[18px] max-lg:gap-y-[8px] max-lg:text-[clamp(10px,2.78vw,12px)]"
-            aria-label="Legal"
+            aria-label={copy.legalLabel}
           >
             {LEGAL.map((l) => (
               <Link
@@ -413,7 +513,7 @@ export default function Footer2({
                 href={legalHref(l.href, locale)}
                 className="transition-[color] duration-150 ease-[ease] hover:text-[#f4f2fb]"
               >
-                {l.label}
+                {l.label[locale]}
               </Link>
             ))}
             <button
@@ -421,7 +521,7 @@ export default function Footer2({
               onClick={openCookiePreferences}
               className="cursor-pointer transition-[color] duration-150 ease-[ease] hover:text-[#f4f2fb]"
             >
-              Cookie settings
+              {copy.cookieSettings}
             </button>
           </nav>
         </div>

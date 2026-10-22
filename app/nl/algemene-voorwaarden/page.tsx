@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "../../components/JsonLd";
-import { buildPageSchema } from "../../lib/seo";
+import { buildPageSchema, socialMeta } from "../../lib/seo";
 import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
 
 import LegalDocument, { legalSectionId } from "../../components/legal/LegalDocument";
@@ -9,6 +9,11 @@ export const metadata: Metadata = {
   title: "Algemene Voorwaarden — Growth Rocket",
   description:
     "Lees de algemene voorwaarden van Growth Rocket die het gebruik van ons Website-as-a-Service platform regelen.",
+  ...socialMeta(
+    "Algemene Voorwaarden — Growth Rocket",
+    "Lees de algemene voorwaarden van Growth Rocket die het gebruik van ons Website-as-a-Service platform regelen.",
+    "/nl/algemene-voorwaarden",
+  ),
   alternates: {
     canonical: "https://legal.getgrowthrocket.com/nl/algemene-voorwaarden",
     languages: {
