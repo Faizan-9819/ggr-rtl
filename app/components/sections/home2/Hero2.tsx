@@ -18,9 +18,12 @@ const HERO_COPY: Record<
     link: string;
     audience: string;
     price: string;
+    /** Follows the price on the same line, muted: "+ €290 one-time setup". */
     fee: string;
+    /** Without its asterisk — that is drawn as a lime superscript. */
     launch: string;
-    footnote: string;
+    /** One entry per line, broken where the design breaks it. */
+    footnote: string[];
     imageAlt: string;
   }
 > = {
@@ -39,11 +42,13 @@ const HERO_COPY: Record<
     start: "Get Growth Rocket",
     link: "See what’s included",
     audience: "Built for small businesses",
-    price: "€69 per month or €690 per year Plus €290 one-time onboarding fee.",
-    fee: "",
-    launch: "Online within 7 working days*",
-    footnote:
-      "* The timeframe starts once we receive all required information and materials and depends on timely approvals.",
+    price: "€69/month or €690/year",
+    fee: "+ €290 one-time setup",
+    launch: "Online within 7 working days",
+    footnote: [
+      "* Starts when we receive all required information and materials.",
+      "Timely approvals are needed to meet the timeframe.",
+    ],
     imageAlt: "Electrician using his phone beside a work van",
   },
   nl: {
@@ -61,11 +66,13 @@ const HERO_COPY: Record<
     start: "Start met Growth Rocket",
     link: "Bekijk wat je krijgt",
     audience: "Voor kleine bedrijven",
-    price: "€69 per maand of €690 per jaar Plus €290 eenmalige opstartkosten.",
-    fee: "",
-    launch: "Binnen 7 werkdagen online*",
-    footnote:
-      "* De termijn begint zodra we alle benodigde informatie en materialen hebben ontvangen en is afhankelijk van tijdige goedkeuring.",
+    price: "€69/maand of €690/jaar",
+    fee: "+ €290 eenmalige opstartkosten",
+    launch: "Binnen 7 werkdagen online",
+    footnote: [
+      "* De termijn start na ontvangst van alle benodigde informatie en materialen.",
+      "Tijdige goedkeuring is nodig om de planning te halen.",
+    ],
     imageAlt: "Elektricien met zijn telefoon naast een bedrijfswagen",
   },
 };
@@ -221,9 +228,12 @@ export default function Hero2({ onStartClick }: { onStartClick?: () => void }) {
             {/* `p.system-hero-meta` from Growth-Rocket-Homepage-Standalone.html:
                 three short points stacked one below another, each led by a
                 lime ✳ bullet. */}
+            {/* The three points: one size, white at 600, the price's one-time
+                fee muted on the same line and the launch point's asterisk a
+                lime superscript. Each keeps its lime ✳ bullet. */}
             <RevealItem
               as="div"
-              className="mt-[22px] flex flex-col gap-[8px] max-[1599px]:text-[12px] font-sans text-[13px] leading-[1.5] text-[#c9c2d4]"
+              className="mt-[22px] flex flex-col gap-[12px] font-sans text-[15px] leading-[1.5] font-semibold text-white min-[1600px]:text-[16px]"
             >
               <div className="flex items-center gap-[10px]">
                 <span
@@ -234,19 +244,18 @@ export default function Hero2({ onStartClick }: { onStartClick?: () => void }) {
                 </span>
                 {copy.audience}
               </div>
-              {/* The source's `.compact-price-summary`: the price, with the
-                  one-time fee on its own line beneath it. */}
               <div className="flex items-start gap-[10px]">
                 <span
                   aria-hidden
-                  className="text-[18px] leading-[1.1] text-[#e4fa65]"
+                  className="text-[18px] leading-[1.35] text-[#e4fa65]"
                 >
                   ✳
                 </span>
                 <span>
-                  {copy.price}
-                  <br />
-                  {copy.fee}
+                  {copy.price}{" "}
+                  <span className="font-normal text-[#c9c2d4]">
+                    {copy.fee}
+                  </span>
                 </span>
               </div>
               <div className="flex items-center gap-[10px]">
@@ -256,17 +265,27 @@ export default function Hero2({ onStartClick }: { onStartClick?: () => void }) {
                 >
                   ✳
                 </span>
-                {copy.launch}
+                <span>
+                  {copy.launch}
+                  <sup className="ml-[1px] align-super text-[0.75em] leading-none text-[#e4fa65]">
+                    *
+                  </sup>
+                </span>
               </div>
             </RevealItem>
 
-            {/* `.home-system-hero .launch-condition`: margin 12px 0 0,
-                max-width 620px, 12px/1.5, --gr-text-inverse-muted. */}
+            {/* The launch condition, under a hairline: two lines, broken
+                where the design breaks them. */}
             <RevealItem
               as="p"
-              className="mt-[12px] max-w-[620px] font-sans text-[12px] leading-[1.5] text-[#c9c2d4]"
+              className="mt-[22px] max-w-[620px] border-t border-white/10 pt-[18px] font-sans text-[13px] leading-[1.6] text-[#c9c2d4]"
             >
-              {copy.footnote}
+              {copy.footnote.map((line, i) => (
+                <span key={line} className="block">
+                  {line}
+                  {i < copy.footnote.length - 1 ? " " : null}
+                </span>
+              ))}
             </RevealItem>
           </RevealGroup>
         </div>
