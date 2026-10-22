@@ -149,6 +149,10 @@ body {
 }
 body {
   font-family: var(--font-inter), system-ui, sans-serif;
+  /* No widows: a block never ends on a lone word — the browser brings the
+     word before it down too. It inherits, so it reaches every paragraph,
+     heading, list item and label; WidowGuard covers browsers without it. */
+  text-wrap-style: pretty;
 }
 
 /* Brand-coloured text selection — browsers only support solid colors here, no gradients */

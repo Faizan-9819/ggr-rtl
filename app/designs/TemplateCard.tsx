@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Locale } from "../i18n/config";
 import { templateHref } from "./design-routes";
-import type { Template } from "./templates-data";
+import { templateSubtitle, type Template } from "./templates-data";
 
 /* ------------------------------------------------------------------ */
 /*  PREVIOUS CARD — kept for reference, replaced by the                */
@@ -136,7 +136,7 @@ type TemplateCardProps = {
 export default function TemplateCard({
   template,
   locale = "en",
-  subtitle = template.subtitle,
+  subtitle = templateSubtitle(template, locale),
 }: TemplateCardProps) {
   return (
     <article className="translate-y-0 overflow-hidden border border-[rgb(10_5_22_/_11%)] bg-[#eeeeee] [transition:translate_.25s_ease,box-shadow_.25s_ease] hover:-translate-y-[5px] hover:shadow-[0_0_0_1px_rgb(228_250_101_/_45%),0_0_28px_rgb(228_250_101_/_25%)]">

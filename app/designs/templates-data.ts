@@ -19,6 +19,31 @@ export type Template = {
   pagePreviews?: { label: string; anchor: string; img: string }[];
 };
 
+/* Dutch card subtitles, keyed by the English `subtitle`. They reuse the
+   sector names the NL design pages and the /nl/ontwerpen filter already use. */
+const SUBTITLE_NL: Record<string, string> = {
+  Dentistry: "Tandarts",
+  Cleaning: "Schoonmaak",
+  "Health & Wellness": "Zorg en welzijn",
+  "Real Estate": "Makelaardij",
+  "Hair Salon": "Kapsalon",
+  Logistics: "Logistiek",
+  "Commercial Cleaning": "Zakelijke schoonmaak",
+  "Solar Installation": "Zonnepanelen",
+  Plumbing: "Loodgieter",
+  Electrical: "Elektricien",
+};
+
+/** The card subtitle in the visitor's language. */
+export function templateSubtitle(
+  template: Template,
+  locale: "en" | "nl",
+): string {
+  return locale === "nl"
+    ? (SUBTITLE_NL[template.subtitle] ?? template.subtitle)
+    : template.subtitle;
+}
+
 export const ACTIVITY_LOGO =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%236b2cc9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2'/%3E%3C/svg%3E";
 

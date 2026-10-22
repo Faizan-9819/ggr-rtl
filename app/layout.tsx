@@ -13,6 +13,7 @@ import CookieConsent from "./components/CookieConsent";
 import JsonLd from "./components/JsonLd";
 import LenisProvider from "./components/LenisProvider";
 import StickyActions from "./components/StickyActions";
+import WidowGuard from "./components/WidowGuard";
 import Navbar from "./components/Navbar";
 import SiteFooter from "./components/SiteFooter";
 import { LanguageProvider } from "./i18n/LanguageProvider";
@@ -130,6 +131,7 @@ export default function RootLayout({
           </LenisProvider>
         </LanguageProvider>
         <Analytics gtmId={GTM_ID} gaId={GA_ID} />
+        <WidowGuard />
       </body>
     </html>
   );
