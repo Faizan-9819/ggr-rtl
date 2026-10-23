@@ -62,7 +62,7 @@ ${posts
 - [Dutch sitemap](${url("/nlsitemap.xml")})
 - [Privacy policy](${legalHref("/privacy-policy")})
 - [Terms and conditions](${legalHref("/terms-and-conditions")})
-- [Data processing agreement](${legalHref("/data-processing-agreement")})
+- [Data processing agreement](${legalHref("/dpa")})
 - [Cookie policy](${legalHref("/cookie-policy")})
 `;
 

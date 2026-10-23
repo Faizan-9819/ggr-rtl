@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: {
-    canonical: "https://legal.getgrowthrocket.com/data-processing-agreement",
+    canonical: "https://legal.getgrowthrocket.com/dpa",
   },
 };
 
@@ -35,7 +35,7 @@ export default function DataProcessingAgreementPage() {
     <main className="min-h-screen bg-white pt-22">
       <JsonLd
         data={buildPageSchema(
-          "/data-processing-agreement",
+          "/dpa",
           "Data Processing Agreement - Growth Rocket",
           DESCRIPTION,
         )}

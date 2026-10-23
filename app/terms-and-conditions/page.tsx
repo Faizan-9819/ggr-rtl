@@ -600,7 +600,7 @@ export default function TermsAndConditionsPage() {
             </p>
             <p>
               The{" "}
-              <Link href="/data-processing-agreement" className={LINK_CLASS}>
+              <Link href="/dpa" className={LINK_CLASS}>
                 DPA
               </Link>
               , including Annexes I&ndash;III, forms part of your

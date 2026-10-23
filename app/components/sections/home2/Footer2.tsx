@@ -182,7 +182,7 @@ const COPY: Record<
       "Een compleet bedrijfssysteem voor kleine bedrijven — website, afspraken en een eenvoudige Hub om alles te beheren.",
     headline: ["Je website en alles voor", "je dagelijkse werk."],
     cta: "Start met Growth Rocket",
-    navLabel: "Footer",
+    navLabel: "Voettekst",
     trades: "Voor jouw vak",
     visit: "Adres",
     email: "E-mail",

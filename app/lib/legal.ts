@@ -18,19 +18,20 @@ export const MAIN_ORIGIN = "https://www.getgrowthrocket.com";
 export const MAIN_HOSTS = ["www.getgrowthrocket.com", "getgrowthrocket.com"];
 
 /** The legal pages by their EN path. Each one's NL path is its localizedHref
-    (/privacy-policy → /nl/privacybeleid); the DPA has no Dutch translation
-    yet, so /nl/data-processing-agreement serves the English page. */
+    (/privacy-policy → /nl/privacybeleid, /dpa → /nl/dpa). */
 export const LEGAL_PAGES = [
   "/terms-and-conditions",
-  "/data-processing-agreement",
+  "/dpa",
   "/privacy-policy",
   "/cookie-policy",
   "/imprint",
 ] as const;
 
-/** Legal pages without a Dutch version: links in Dutch go to the English
-    page rather than its English-content /nl URL. */
-const EN_ONLY = new Set<string>(["/data-processing-agreement"]);
+/** Legal pages whose Dutch URL still shows the English text (proxy.ts serves
+    /nl/dpa from /dpa until a Dutch DPA exists). Dutch links use the /nl URL
+    all the same, but the sitemap lists only the English page, which is the
+    canonical one. */
+const NO_DUTCH_TEXT = new Set<string>(["/dpa"]);
 
 const LEGAL_PATHS = new Set<string>(
   LEGAL_PAGES.flatMap((path) => [path, localizedHref(path, "nl")]),
@@ -45,13 +46,12 @@ export function isLegalPath(pathname: string): boolean {
 /** The absolute URL of a legal page in a locale, e.g.
     legalHref("/privacy-policy", "nl") → https://legal…/nl/privacybeleid. */
 export function legalHref(enPath: string, locale: "en" | "nl" = "en"): string {
-  const lang = EN_ONLY.has(enPath) ? "en" : locale;
-  return `${LEGAL_ORIGIN}${localizedHref(enPath, lang)}`;
+  return `${LEGAL_ORIGIN}${localizedHref(enPath, locale)}`;
 }
 
 /** Every legal URL that has its own content, for the legal sitemap. */
 export function legalSitemapPaths(): string[] {
   return LEGAL_PAGES.flatMap((path) =>
-    EN_ONLY.has(path) ? [path] : [path, localizedHref(path, "nl")],
+    NO_DUTCH_TEXT.has(path) ? [path] : [path, localizedHref(path, "nl")],
   );
 }
