@@ -30,7 +30,8 @@ export function Section({
     <section className="flex flex-col gap-4">
       <h2
         id={legalSectionId(title)}
-        className="pt-2 font-bricolage text-[26px] leading-[1.2] font-semibold tracking-[-0.03em] text-[#0a0516]">
+        className="pt-2 font-bricolage text-[26px] leading-[1.2] font-semibold tracking-[-0.03em] text-[#0a0516]"
+      >
         {title}
       </h2>
       <div className="flex flex-col gap-3 font-sans text-[16px] leading-[1.7] text-[#625a70]">
@@ -58,6 +59,13 @@ export function B({ children }: { children: ReactNode }) {
   return <strong className="font-semibold text-[#0a0516]">{children}</strong>;
 }
 
+/** The legal text column's width (LegalDocument). A table set at least this
+    wide never fits beside the text, so it always scrolls sideways. */
+const TEXT_COLUMN = 780;
+/** Room per column once a table scrolls anyway: wide enough that a long cell
+    wraps over a few lines rather than a dozen. */
+const SCROLLING_COLUMN = 280;
+
 export function Table({
   head,
   rows,
@@ -68,10 +76,24 @@ export function Table({
   /** Below this width the table scrolls sideways instead of squashing. */
   minWidth?: number;
 }) {
+  // A table that scrolls on every screen (the DPA's sub-processors) gets a
+  // comfortable width per column instead of its minimum split evenly; one
+  // that fits beside the text keeps its width and doesn't start scrolling.
+  const width =
+    minWidth >= TEXT_COLUMN
+      ? Math.max(minWidth, head.length * SCROLLING_COLUMN)
+      : minWidth;
+
   return (
-    <div className="overflow-x-auto rounded-[10px] border border-[#e6e1ee]">
+    // data-lenis-prevent-horizontal: a sideways trackpad swipe scrolls the
+    // table rather than being taken for a page scroll (Shift + wheel is
+    // handled in LenisProvider).
+    <div
+      data-lenis-prevent-horizontal
+      className="toc-scroll overflow-x-auto rounded-[10px] border border-[#e6e1ee]"
+    >
       <table
-        style={{ minWidth }}
+        style={{ minWidth: width }}
         className="w-full border-collapse text-left text-[15px] leading-[1.6]"
       >
         <thead className="bg-[#f5f2fa] text-[#0a0516]">
