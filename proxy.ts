@@ -24,7 +24,7 @@ const ONE_YEAR = 60 * 60 * 24 * 365;
 const NL_FALLBACK_TO_EN: string[] = [];
 // The DPA has no Dutch translation yet; this keeps the language switch on it
 // from landing on a 404.
-const NL_FALLBACK_TO_EN_EXACT: string[] = ["/data-processing-agreement"];
+const NL_FALLBACK_TO_EN_EXACT: string[] = ["/dpa"];
 
 /* Files served at fixed paths: the language handling below never applies to
    them. On the legal host, /sitemap.xml and /robots.txt are its own. */

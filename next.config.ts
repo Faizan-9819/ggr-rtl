@@ -26,6 +26,18 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The DPA moved to /dpa (and /nl/dpa). These run before proxy.ts, so
+      // the old URL is renamed on whichever host it was asked for.
+      {
+        source: "/data-processing-agreement",
+        destination: "/dpa",
+        permanent: true,
+      },
+      {
+        source: "/nl/data-processing-agreement",
+        destination: "/nl/dpa",
+        permanent: true,
+      },
       {
         source: "/blogs",
         destination: "/blog",
