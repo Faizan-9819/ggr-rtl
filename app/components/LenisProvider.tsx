@@ -40,8 +40,22 @@ let _wheelHeld = false;
 let _gestureHeld = false;
 let _lastWheelAt = -Infinity;
 
+/* Shift + wheel scrolls sideways, but Windows reports it as a vertical wheel
+ * with Shift held, so Lenis would take it for a page scroll. Over something
+ * that can scroll sideways (a wide legal or blog table) Lenis stands aside and
+ * the browser scrolls it natively. */
+function scrollsSideways(event: Event) {
+  return event.composedPath().some((node) => {
+    if (!(node instanceof HTMLElement) || node.scrollWidth <= node.clientWidth)
+      return false;
+    const { overflowX } = getComputedStyle(node);
+    return overflowX === "auto" || overflowX === "scroll";
+  });
+}
+
 function holdVirtualScroll({ event }: { event: WheelEvent | TouchEvent }) {
   if (event.type !== "wheel") return true;
+  if ((event as WheelEvent).shiftKey && scrollsSideways(event)) return false;
   if (event.timeStamp - _lastWheelAt > GESTURE_GAP) _gestureHeld = _wheelHeld;
   _lastWheelAt = event.timeStamp;
   if (!_gestureHeld) return true;

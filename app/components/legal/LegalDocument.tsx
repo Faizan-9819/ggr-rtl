@@ -1,5 +1,5 @@
 import { Children, isValidElement, type ReactNode } from "react";
-import BlogToc, { type TocEntry } from "@/components/blogs/shared/BlogToc";
+import BlogToc, { type TocEntry } from "@/components/blogs/shared/LegalToc";
 
 /** The id a legal section's <h2> carries, from its title — what the table of
     contents links to, and a stable #anchor to share. */
@@ -46,9 +46,16 @@ export default function LegalDocument({
 
   return (
     <div className={className}>
-      <div className="mx-auto flex max-w-[780px] gap-14 lg:max-w-[1032px]">
-        <BlogToc entries={entries} heading={tocHeading} />
-        <div className="flex min-w-0 max-w-[780px] flex-1 flex-col gap-10">
+      {/* Legal section titles run long ("4. Signup onboarding and
+          delivery"), so the contents column is wider than the blog's and sits
+          closer to the text: 264 + 32 + 780 = 1076. */}
+      <div className="mx-auto flex max-w-[780px] gap-8 lg:max-w-[1076px]">
+        <BlogToc
+          entries={entries}
+          heading={tocHeading}
+          widthClassName="lg:w-[264px]"
+        />
+        <div className="flex min-w-0 max-w-[780px] flex-1 flex-col gap-10 px-5 py-8 bg-[#F5F2FA] rounded-3xl">
           {children}
         </div>
       </div>

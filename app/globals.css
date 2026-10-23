@@ -1167,6 +1167,38 @@ html.lenis body {
   background: #5b2dce;
 }
 
+/* ── Table of contents (blog posts, legal pages) ──
+   A quiet 4px bar: a faint grey thumb on no track, so it doesn't compete
+   with the list. The page's scrollbar-color (on <html>) is inherited, and
+   while it is set Chrome ignores the ::-webkit-scrollbar rules — hence the
+   reset to auto. Firefox has no ::-webkit-scrollbar, so it gets the
+   standard properties instead. */
+/* The legal pages' wide tables use the same class, so their sideways bar
+   matches — `height` sizes it there. */
+.toc-scroll {
+  scrollbar-color: auto;
+}
+.toc-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.toc-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.toc-scroll::-webkit-scrollbar-thumb {
+  background: rgb(10 5 22 / 0.14);
+  border-radius: 999px;
+}
+.toc-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgb(10 5 22 / 0.28);
+}
+@supports not selector(::-webkit-scrollbar) {
+  .toc-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(10 5 22 / 0.18) transparent;
+  }
+}
+
 /* Blog tables scroll sideways instead of wrapping: no cell or heading breaks. */
 .blog-theme table :is(th, td) {
   white-space: nowrap;
