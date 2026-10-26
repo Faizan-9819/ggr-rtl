@@ -15,7 +15,8 @@ import type { Locale } from "../../../i18n/config";
  *
  * The cards carry what the source markup carries: the opening mark, the
  * quote, and a one-line footer naming who said it. On NL, a quote we
- * translated also gets a small grey "Vertaald uit het Engels" over it.
+ * translated also gets a small grey "Vertaald uit het Engels" across from the
+ * name.
  *
  * The right column is a continuous upward marquee rather than the source's
  * crossfading stack: the track renders the quote list twice and scrolls by
@@ -119,18 +120,19 @@ function QuoteCard({ quote }: { quote: Quote }) {
         “
       </span>
 
-      {quote.translated && (
-        <span className="mb-[8px] block font-sans text-[11px] leading-[1.4] text-[#7a7386]">
-          {TRANSLATED_LABEL}
-        </span>
-      )}
-
       <p className="m-0 font-bricolage text-[25px] font-semibold leading-[1.2] tracking-[-0.035em] text-[#0a0516] md:text-[clamp(22px,1.75vw,28px)]">
         {quote.text}
       </p>
 
-      <footer className="mt-[22px] font-sans text-[13px] font-semibold leading-normal text-[#625a70]">
-        {quote.source}
+      {/* Name on the left, the translation note on the right; on a narrow
+          card the note drops below the name instead of squeezing it. */}
+      <footer className="mt-[22px] flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-sans text-[13px] font-semibold leading-normal text-[#625a70]">
+        <span>{quote.source}</span>
+        {quote.translated && (
+          <span className="text-[11px] leading-[1.4] font-normal text-[#7a7386]">
+            {TRANSLATED_LABEL}
+          </span>
+        )}
       </footer>
     </blockquote>
   );
