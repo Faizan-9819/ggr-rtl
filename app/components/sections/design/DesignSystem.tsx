@@ -360,6 +360,7 @@ import { Fragment, useMemo, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import ArrowIcon from "../../ui/ArrowIcon";
+import YouTubeGate from "../../ui/YouTubeGate";
 import VideoPreview from "../../../features/VideoPreview";
 import { RevealGroup, RevealItem } from "../../../features/FeatureReveal";
 import { FEATURE_FOLDS, WEBSITE_FOLD } from "../../../features/data";
@@ -679,7 +680,8 @@ export default function DesignSystem({
             {/* #dc-video-panel — the same card /features uses for its video
                 folds (VideoPreview): a 16:10 still, lime play disc top-right,
                 title and caption bottom-left. Unlike /features it plays inline:
-                clicking swaps the still for the iframe in the same 16:10 box
+                clicking swaps the still for the YouTube notice (YouTubeGate),
+                and "Load video" for the iframe, in the same 16:10 box
                 (letterboxed on black, so nothing beside it shifts), and
                 switching tabs resets to the still. */}
             <div
@@ -696,13 +698,15 @@ export default function DesignSystem({
               >
                 {playing ? (
                   <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[13px] bg-black">
-                    <iframe
-                      src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1`}
-                      title={video.title}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      className="absolute inset-0 h-full w-full border-0"
-                    />
+                    <YouTubeGate>
+                      <iframe
+                        src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1`}
+                        title={video.title}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        className="absolute inset-0 h-full w-full border-0"
+                      />
+                    </YouTubeGate>
                   </div>
                 ) : (
                   <VideoPreview

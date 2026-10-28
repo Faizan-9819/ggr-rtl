@@ -12,10 +12,11 @@ export const COOKIE_CONSENT_NAME = "gr_cookie_consent";
 export const COOKIE_CONSENT_EVENT = "gr-cookie-consent-changed";
 export const OPEN_COOKIE_PREFERENCES_EVENT = "gr-open-cookie-preferences";
 export type ConsentValue = "granted" | "denied" | "pending";
+/** The two optional categories the Cookie Policy names; "strictly
+    necessary" is always on and needs no choice. */
 export type ConsentPrefs = {
   analytics: boolean;
   marketing: boolean;
-  functional: boolean;
 };
 
 export function openCookiePreferences() {
@@ -23,62 +24,118 @@ export function openCookiePreferences() {
   window.dispatchEvent(new CustomEvent(OPEN_COOKIE_PREFERENCES_EVENT));
 }
 
-const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+/** The Cookie Policy version a choice is made under. A choice made under an
+    older version counts as no choice, so the banner asks again. */
+export const CONSENT_POLICY_VERSION = "1.0";
+/** A choice is remembered for 6 months, then the banner asks again
+    (Cookie Policy §2). */
+const CONSENT_MAX_AGE_S = 60 * 60 * 24 * 183;
+/** Where each choice is recorded for 5 years (Cookie Policy §7). The store
+    doesn't exist yet: until NEXT_PUBLIC_CONSENT_LOG_URL is set, nothing is
+    sent. */
+const CONSENT_LOG_URL = process.env.NEXT_PUBLIC_CONSENT_LOG_URL;
 
 type Prefs = ConsentPrefs;
 
-const DEFAULT_PREFS: Prefs = {
-  analytics: false,
-  marketing: false,
-  functional: false,
-};
-const ALL_ON: Prefs = { analytics: true, marketing: true, functional: true };
+const DEFAULT_PREFS: Prefs = { analytics: false, marketing: false };
+const ALL_ON: Prefs = { analytics: true, marketing: true };
 
-function readStored(): { consent: ConsentValue; prefs: Prefs } {
+type StoredConsent = {
+  consent: ConsentValue;
+  prefs: Prefs;
+  /** Pseudonymous ID that links a visitor's choices in the consent records. */
+  consentId?: string;
+};
+
+/**
+ * The visitor's current choice. Anything older than 6 months, made under an
+ * older policy version, or stored in an earlier format counts as no choice
+ * ("pending"), so the banner shows again and nothing optional loads.
+ */
+export function readStoredConsent(): StoredConsent {
   if (typeof document === "undefined")
     return { consent: "pending", prefs: DEFAULT_PREFS };
   try {
     const raw = localStorage.getItem(COOKIE_CONSENT_NAME);
-    if (raw) {
-      // Handle both new JSON format and legacy plain string format
-      try {
-        const parsed = JSON.parse(raw);
-        return {
-          consent: parsed.consent ?? "pending",
-          prefs: parsed.prefs ?? DEFAULT_PREFS,
-        };
-      } catch {
-        // Legacy: value was "granted" or "denied" plain string
-        const legacy = raw.trim().replace(/"/g, "");
-        if (legacy === "granted" || legacy === "denied") {
-          return {
-            consent: legacy,
-            prefs: legacy === "granted" ? ALL_ON : DEFAULT_PREFS,
-          };
-        }
-      }
-    }
-    // Also check the cookie directly as fallback
-    const cookieMatch = document.cookie.match(
-      new RegExp(`(?:^|; )${COOKIE_CONSENT_NAME}=([^;]+)`),
+    if (!raw) return { consent: "pending", prefs: DEFAULT_PREFS };
+    const parsed = JSON.parse(raw);
+    const current =
+      (parsed.consent === "granted" || parsed.consent === "denied") &&
+      parsed.policyVersion === CONSENT_POLICY_VERSION &&
+      typeof parsed.timestamp === "number" &&
+      Date.now() - parsed.timestamp < CONSENT_MAX_AGE_S * 1000;
+    if (!current)
+      return {
+        consent: "pending",
+        prefs: DEFAULT_PREFS,
+        consentId: parsed.consentId,
+      };
+    return {
+      consent: parsed.consent,
+      prefs: {
+        analytics: parsed.prefs?.analytics === true,
+        marketing: parsed.prefs?.marketing === true,
+      },
+      consentId: parsed.consentId,
+    };
+  } catch {
+    // An earlier plain-string format: ask again.
+    return { consent: "pending", prefs: DEFAULT_PREFS };
+  }
+}
+
+function writeStored(
+  consent: "granted" | "denied",
+  prefs: Prefs,
+  consentId: string,
+): number {
+  const timestamp = Date.now();
+  localStorage.setItem(
+    COOKIE_CONSENT_NAME,
+    JSON.stringify({
+      consent,
+      prefs,
+      timestamp,
+      policyVersion: CONSENT_POLICY_VERSION,
+      consentId,
+    }),
+  );
+  document.cookie = `${COOKIE_CONSENT_NAME}=${consent}; path=/; max-age=${CONSENT_MAX_AGE_S}; SameSite=Lax`;
+  return timestamp;
+}
+
+/** Sends the choice to the consent record store, once one is configured. */
+function recordConsent(record: {
+  consentId: string;
+  choice: Prefs;
+  timestamp: string;
+  policyVersion: string;
+}) {
+  if (!CONSENT_LOG_URL) return;
+  const body = JSON.stringify(record);
+  try {
+    const queued = navigator.sendBeacon?.(
+      CONSENT_LOG_URL,
+      new Blob([body], { type: "application/json" }),
     );
-    if (cookieMatch) {
-      const v = decodeURIComponent(cookieMatch[1]);
-      if (v === "granted" || v === "denied") {
-        return { consent: v, prefs: v === "granted" ? ALL_ON : DEFAULT_PREFS };
-      }
-    }
+    if (!queued)
+      fetch(CONSENT_LOG_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body,
+        keepalive: true,
+      }).catch(() => {});
   } catch {}
-  return { consent: "pending", prefs: DEFAULT_PREFS };
 }
 
-function writeStored(consent: "granted" | "denied", prefs: Prefs) {
-  const payload = JSON.stringify({ consent, prefs, timestamp: Date.now() });
-  localStorage.setItem(COOKIE_CONSENT_NAME, payload);
-  document.cookie = `${COOKIE_CONSENT_NAME}=${consent}; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax`;
-}
+/* First-party cookies each category's tools set on our domain: Google
+   Analytics and Microsoft Clarity for analytics, Google Ads for marketing.
+   Cookies on the providers' own domains (Microsoft's MUID…) can't be removed
+   from here; the Cookie Policy says so. */
+const ANALYTICS_COOKIES = /^(_ga|_gid|_gat|_clck|_clsk)/;
+const MARKETING_COOKIES = /^(_gcl|_dc_gtm)/;
 
-function clearTrackingCookies() {
+function clearTrackingCookies(off: { analytics: boolean; marketing: boolean }) {
   if (typeof document === "undefined") return;
   const all = document.cookie.split(";").map((c) => c.trim().split("=")[0]);
   const host = window.location.hostname;
@@ -90,13 +147,20 @@ function clearTrackingCookies() {
       .map((_, i, a) => a.slice(i).join(".")),
   ];
   for (const name of all) {
-    if (/^(_ga|_gat|_gid|_gcl|_dc_gtm)/.test(name)) {
-      for (const d of domains) {
-        document.cookie = `${name}=; path=/; domain=${d}; expires=Thu, 01 Jan 1970 00:00:00 GMT`;
-        document.cookie = `${name}=; path=/; domain=.${d}; expires=Thu, 01 Jan 1970 00:00:00 GMT`;
-      }
-      document.cookie = `${name}=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT`;
+    const clear =
+      (off.analytics && ANALYTICS_COOKIES.test(name)) ||
+      (off.marketing && MARKETING_COOKIES.test(name));
+    if (!clear) continue;
+    for (const d of domains) {
+      document.cookie = `${name}=; path=/; domain=${d}; expires=Thu, 01 Jan 1970 00:00:00 GMT`;
+      document.cookie = `${name}=; path=/; domain=.${d}; expires=Thu, 01 Jan 1970 00:00:00 GMT`;
     }
+    document.cookie = `${name}=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT`;
+  }
+  if (off.marketing) {
+    try {
+      localStorage.removeItem("_gcl_ls");
+    } catch {}
   }
 }
 
@@ -278,13 +342,6 @@ function PreferencesPanel({
             checked={prefs.marketing}
             onChange={set("marketing")}
           />
-          <CategoryRow
-            id="functional"
-            label={t({ en: "Functional", nl: "Functioneel" })}
-            description=""
-            checked={prefs.functional}
-            onChange={set("functional")}
-          />
         </div>
 
         {/* Footer */}
@@ -347,7 +404,7 @@ export default function CookieConsent() {
   const [barHeight, setBarHeight] = useState(0);
 
   useEffect(() => {
-    const { consent, prefs: stored } = readStored();
+    const { consent, prefs: stored } = readStoredConsent();
     if (consent === "pending") {
       setBannerOpen(true);
     } else {
@@ -390,23 +447,33 @@ export default function CookieConsent() {
   }, []);
 
   function commit(consent: "granted" | "denied", p: Prefs) {
-    writeStored(consent, p);
-    if (consent === "denied") clearTrackingCookies();
+    const before = readStoredConsent();
+    const consentId = before.consentId ?? crypto.randomUUID();
+    const timestamp = writeStored(consent, p, consentId);
+    recordConsent({
+      consentId,
+      choice: p,
+      timestamp: new Date(timestamp).toISOString(),
+      policyVersion: CONSENT_POLICY_VERSION,
+    });
+    // Every category that is off loses its cookies on our domain.
+    clearTrackingCookies({ analytics: !p.analytics, marketing: !p.marketing });
     broadcast(consent, p);
     setBannerOpen(false);
     setPanelOpen(false);
     setPrefs(p);
+    // Scripts that already run can't be unloaded, so a withdrawal reloads
+    // the page: the tools stop loading straight away (Cookie Policy §2).
+    const withdrawn =
+      (before.prefs.analytics && !p.analytics) ||
+      (before.prefs.marketing && !p.marketing);
+    if (withdrawn) window.location.reload();
   }
 
   const acceptAll = () => commit("granted", ALL_ON);
   const rejectAll = () => commit("denied", DEFAULT_PREFS);
   const savePrefs = () =>
-    commit(
-      prefs.analytics || prefs.marketing || prefs.functional
-        ? "granted"
-        : "denied",
-      prefs,
-    );
+    commit(prefs.analytics || prefs.marketing ? "granted" : "denied", prefs);
 
   const openPanel = () => {
     setBannerOpen(false);

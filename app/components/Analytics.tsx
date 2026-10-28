@@ -1,47 +1,85 @@
 "use client";
 
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
+import Script from "next/script";
 import { useEffect, useState } from "react";
 import {
   COOKIE_CONSENT_EVENT,
-  COOKIE_CONSENT_NAME,
+  readStoredConsent,
   type ConsentPrefs,
-  type ConsentValue,
 } from "./CookieConsent";
 
-type StoredConsent = { consent: ConsentValue; prefs: ConsentPrefs };
+/**
+ * Every Google and Microsoft tool on the site, loaded only with consent
+ * (Cookie Policy §2: "No Google or Microsoft scripts load and no data is sent
+ * to them before you consent"):
+ *
+ * - Google Tag Manager (which carries the GA4 and Microsoft Clarity tags)
+ *   loads once analytics or marketing is accepted;
+ * - GA4 loads with analytics;
+ * - the Google Ads tag loads with marketing.
+ *
+ * Before any of them, Google Consent Mode gets its defaults (everything
+ * denied) and then the visitor's choice, so the tags inside GTM know what
+ * they may do. Ad personalisation always stays denied: we don't use Google
+ * Ads for remarketing. Withdrawing a category reloads the page
+ * (CookieConsent), so a tool never keeps running after its consent is gone.
+ */
 
-const DEFAULT_PREFS: ConsentPrefs = { analytics: false, marketing: false, functional: false };
+type ConsentState = Record<
+  "analytics_storage" | "ad_storage" | "ad_user_data" | "ad_personalization",
+  "granted" | "denied"
+>;
+
+const DENIED: ConsentState = {
+  analytics_storage: "denied",
+  ad_storage: "denied",
+  ad_user_data: "denied",
+  ad_personalization: "denied",
+};
 
 const GADS_CONVERSION = "AW-18192680995/lhYiCM_hqLQcEKOQ-eJD";
 
-function readStoredConsent(): StoredConsent {
-  if (typeof document === "undefined") return { consent: "pending", prefs: DEFAULT_PREFS };
-  try {
-    const raw = localStorage.getItem(COOKIE_CONSENT_NAME);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed.consent === "granted" || parsed.consent === "denied") {
-        return { consent: parsed.consent, prefs: parsed.prefs ?? DEFAULT_PREFS };
-      }
-    }
-    // Fallback: check the plain cookie value (legacy or SSR-set)
-    const match = document.cookie.match(new RegExp(`(?:^|; )${COOKIE_CONSENT_NAME}=([^;]+)`));
-    if (match) {
-      const v = decodeURIComponent(match[1]);
-      if (v === "granted") return { consent: "granted", prefs: { analytics: true, marketing: true, functional: true } };
-      if (v === "denied") return { consent: "denied", prefs: DEFAULT_PREFS };
-    }
-  } catch {}
-  return { consent: "pending", prefs: DEFAULT_PREFS };
+type Gtag = (...args: unknown[]) => void;
+
+/** `gtag()` as Google defines it: a push of its arguments onto dataLayer,
+    read by whichever Google tag loads later. */
+function gtag(...args: unknown[]) {
+  const w = window as typeof window & { dataLayer?: unknown[]; gtag?: Gtag };
+  w.dataLayer = w.dataLayer || [];
+  if (!w.gtag)
+    w.gtag = function () {
+      // gtag.js only reads the arguments object, not an array.
+      // eslint-disable-next-line prefer-rest-params
+      w.dataLayer!.push(arguments);
+    };
+  w.gtag(...args);
 }
 
+let consentDefaultsSent = false;
+
+/** Tells Consent Mode what the visitor allows; the defaults go first, once. */
+function signalConsent(prefs: ConsentPrefs) {
+  if (!consentDefaultsSent) {
+    gtag("consent", "default", DENIED);
+    consentDefaultsSent = true;
+  }
+  gtag("consent", "update", {
+    ...DENIED,
+    analytics_storage: prefs.analytics ? "granted" : "denied",
+    ad_storage: prefs.marketing ? "granted" : "denied",
+    ad_user_data: prefs.marketing ? "granted" : "denied",
+  } satisfies ConsentState);
+}
+
+const DEFAULT_PREFS: ConsentPrefs = { analytics: false, marketing: false };
+
 /**
- * True once the page has loaded and the browser is next idle. The tags (GTM,
- * and the GA4 / Clarity / Bing tags it pulls in) then load without competing
- * with hydration and the first paint — on a mid-range phone they were ~1.8s
- * of main-thread blocking during load. Anything pushed to dataLayer before
- * then (the Ads config, a conversion) is queued and sent once they arrive.
+ * True once the page has loaded and the browser is next idle. The tags then
+ * load without competing with hydration and the first paint — on a mid-range
+ * phone they were ~1.8s of main-thread blocking during load. Anything pushed
+ * to dataLayer before then (consent, the Ads config, a conversion) is queued
+ * and sent once they arrive.
  */
 function usePageReady() {
   const [ready, setReady] = useState(false);
@@ -67,12 +105,16 @@ function usePageReady() {
   return ready;
 }
 
+let adsConfigured = false;
+
 export default function Analytics({
   gtmId,
   gaId,
+  gadsId,
 }: {
   gtmId: string;
   gaId: string;
+  gadsId: string;
 }) {
   const [prefs, setPrefs] = useState<ConsentPrefs>(DEFAULT_PREFS);
   const [resolved, setResolved] = useState(false);
@@ -80,46 +122,66 @@ export default function Analytics({
 
   useEffect(() => {
     const { prefs: stored } = readStoredConsent();
+    if (stored.analytics || stored.marketing) signalConsent(stored);
     setPrefs(stored);
-    setResolved(true); // gate GA4 until client-side consent is read
+    setResolved(true); // nothing optional loads until the choice is read
 
     const handler = (event: Event) => {
-      const detail = (event as CustomEvent<{ consent?: ConsentValue; prefs?: ConsentPrefs }>).detail;
-      if (detail?.prefs) {
-        setPrefs(detail.prefs);
-      } else if (detail?.consent === "granted") {
-        setPrefs({ analytics: true, marketing: true, functional: true });
-      } else if (detail?.consent === "denied") {
-        setPrefs(DEFAULT_PREFS);
-      }
+      const detail = (event as CustomEvent<{ prefs?: ConsentPrefs }>).detail;
+      if (!detail?.prefs) return;
+      if (detail.prefs.analytics || detail.prefs.marketing)
+        signalConsent(detail.prefs);
+      setPrefs(detail.prefs);
     };
-
     window.addEventListener(COOKIE_CONSENT_EVENT, handler);
     return () => window.removeEventListener(COOKIE_CONSENT_EVENT, handler);
   }, []);
 
+  // A tap on any phone link is an Ads conversion — with marketing consent
+  // only (fireLeadConversion checks it).
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const link = (event.target as Element | null)?.closest?.('a[href^="tel:"]');
+      if (link) fireLeadConversion();
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
+
+  const ready = pageReady && resolved;
+
+  // The Ads tag's setup, queued for gtag.js (rendered below) to pick up.
+  useEffect(() => {
+    if (!ready || !prefs.marketing || adsConfigured) return;
+    gtag("js", new Date());
+    gtag("config", gadsId, { allow_ad_personalization_signals: false });
+    adsConfigured = true;
+  }, [ready, prefs.marketing, gadsId]);
+
   return (
     <>
-      {/* GTM loads unconditionally — required for Google verification —
-          once the page is ready (see usePageReady). */}
-      {pageReady && <GoogleTagManager gtmId={gtmId} />}
-      {/* GA4 only loads after analytics consent */}
-      {pageReady && resolved && prefs.analytics && (
-        <GoogleAnalytics gaId={gaId} />
+      {ready && (prefs.analytics || prefs.marketing) && (
+        <GoogleTagManager gtmId={gtmId} />
+      )}
+      {ready && prefs.analytics && <GoogleAnalytics gaId={gaId} />}
+      {ready && prefs.marketing && (
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${gadsId}`}
+          strategy="afterInteractive"
+        />
       )}
     </>
   );
 }
 
-/** Call this after a successful lead form submission to fire the Google Ads conversion event. */
+/** Google Ads conversion for a lead (a sent enquiry or booking, a phone
+    tap). Sent only with marketing consent; never any form content. */
 export function fireLeadConversion() {
   if (typeof window === "undefined") return;
-  const w = window as typeof window & { gtag?: (...args: unknown[]) => void };
-  if (typeof w.gtag === "function") {
-    w.gtag("event", "conversion", {
-      send_to: GADS_CONVERSION,
-      value: 1.0,
-      currency: "INR",
-    });
-  }
+  if (!readStoredConsent().prefs.marketing) return;
+  gtag("event", "conversion", {
+    send_to: GADS_CONVERSION,
+    value: 1.0,
+    currency: "INR",
+  });
 }

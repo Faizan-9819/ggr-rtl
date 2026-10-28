@@ -31,14 +31,11 @@ const NO_CONTACT_CTA = new Set([
   "/functies",
   "/website-for-electricians",
   "/website-voor-elektriciens",
+  // The legal pages: their Dutch URLs use the same slugs under /nl.
   "/privacy-policy",
-  "/privacybeleid",
   "/imprint",
-  "/colofon",
   "/cookie-policy",
-  "/cookiebeleid",
   "/terms-and-conditions",
-  "/algemene-voorwaarden",
   "/dpa",
 ]);
 

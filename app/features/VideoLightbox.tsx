@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { lenisStop, lenisStart } from "../components/LenisProvider";
 import { useLanguage } from "../i18n/LanguageProvider";
 import YouTubeEmbed from "../components/ui/YouTubeEmbed";
+import YouTubeGate from "../components/ui/YouTubeGate";
 
 export type LightboxState = {
   youtubeId: string;
@@ -133,7 +134,9 @@ export default function VideoLightbox({ video, onClose }: Props) {
             </motion.button>
 
             <div className="relative aspect-video w-full overflow-hidden rounded-[13px] bg-black">
-              <YouTubeEmbed youtubeId={video.youtubeId} title={video.title} />
+              <YouTubeGate key={video.youtubeId}>
+                <YouTubeEmbed youtubeId={video.youtubeId} title={video.title} />
+              </YouTubeGate>
             </div>
           </motion.div>
         </motion.div>

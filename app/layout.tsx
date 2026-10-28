@@ -5,7 +5,6 @@ import {
   Bricolage_Grotesque,
   Poppins,
 } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import "lenis/dist/lenis.css";
 import Analytics from "./components/Analytics";
@@ -95,30 +94,9 @@ export default function RootLayout({
       className={`${inter.variable} ${jakarta.variable} ${bricolage.variable} ${poppins.variable} suppressHydrationWarning`}
     >
       <body className="antialiased" suppressHydrationWarning>
-        {/* GTM noscript fallback — must be first in body for Google verification */}
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
-        {/* Google Ads base tag — unconditional so Google can verify it.
-            gtag.js itself loads once the page is idle (lazyOnload), so it
-            doesn't block hydration; the inline snippet below defines gtag()
-            right away, so its config and any conversion are queued in
-            dataLayer until then. */}
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GADS_ID}`}
-          strategy="lazyOnload"
-        />
-        <Script id="gads-base" strategy="afterInteractive">{`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', '${GADS_ID}');
-        `}</Script>
+        {/* No Google tag loads here: Google Tag Manager, GA4 and the Google
+            Ads tag load from <Analytics> only after the visitor consents
+            (Cookie Policy §2). */}
         <JsonLd data={buildWebsiteSchema()} />
         <JsonLd data={buildOrganizationSchema()} />
         <LanguageProvider initialLocale={initialLocale}>
@@ -130,7 +108,7 @@ export default function RootLayout({
             <CookieConsent />
           </LenisProvider>
         </LanguageProvider>
-        <Analytics gtmId={GTM_ID} gaId={GA_ID} />
+        <Analytics gtmId={GTM_ID} gaId={GA_ID} gadsId={GADS_ID} />
         <WidowGuard />
       </body>
     </html>

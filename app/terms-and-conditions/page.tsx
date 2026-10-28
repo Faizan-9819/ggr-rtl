@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     canonical: "https://legal.getgrowthrocket.com/terms-and-conditions",
     languages: {
       en: "https://legal.getgrowthrocket.com/terms-and-conditions",
-      nl: "https://legal.getgrowthrocket.com/nl/algemene-voorwaarden",
+      nl: "https://legal.getgrowthrocket.com/nl/terms-and-conditions",
     },
   },
 };

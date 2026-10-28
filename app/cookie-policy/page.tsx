@@ -2,68 +2,39 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "../components/JsonLd";
 import { buildPageSchema } from "../lib/seo";
-import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
+import {
+  ExternalLink,
+  LegalHero,
+  LINK_CLASS,
+  Mail,
+  Section,
+  Sub,
+  Table,
+  Ul,
+} from "../components/legal/LegalContent";
+import LegalDocument from "../components/legal/LegalDocument";
+import CookieSettingsButton from "../components/legal/CookieSettingsButton";
 
-import LegalDocument, { legalSectionId } from "../components/legal/LegalDocument";
+const TITLE = "Cookie Policy — Growth Rocket";
+const DESCRIPTION =
+  "Learn how Growth Rocket uses cookies and similar tracking technologies on our website.";
+
 export const metadata: Metadata = {
-  title: "Cookie Policy — Growth Rocket",
-  description:
-    "Learn how Growth Rocket uses cookies and similar tracking technologies on our website.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
     canonical: "https://legal.getgrowthrocket.com/cookie-policy",
     languages: {
       en: "https://legal.getgrowthrocket.com/cookie-policy",
-      nl: "https://legal.getgrowthrocket.com/nl/cookiebeleid",
+      nl: "https://legal.getgrowthrocket.com/nl/cookie-policy",
     },
   },
 };
 
-const LAST_UPDATED = "02/05/2026";
+const SUPPORT_EMAIL = "support@getgrowthrocket.com";
 
-type SectionProps = { title: string; children: React.ReactNode };
-
-function Section({ title, children }: SectionProps) {
-  return (
-    <section className="flex flex-col gap-4">
-      <h2 id={legalSectionId(title)} className="pt-2 font-bricolage text-[26px] leading-[1.2] font-semibold tracking-[-0.03em] text-[#0a0516]">
-        {title}
-      </h2>
-      <div className="flex flex-col gap-3 font-sans text-[16px] leading-[1.7] text-[#625a70]">
-        {children}
-      </div>
-    </section>
-  );
-}
-
-function Ul({ items }: { items: string[] }) {
-  return (
-    <ul className="flex list-disc flex-col gap-1.5 pl-5 marker:text-[#5b2dce]">
-      {items.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
-  );
-}
-
-function CookieType({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="flex flex-col gap-2 rounded-[13px] border border-[#ded8e7] bg-[#f5f3ff] px-5 py-4">
-      <p className="font-sans text-[15px] font-semibold text-[#5b2dce]">
-        {title}
-      </p>
-      <div className="flex flex-col gap-2 font-sans text-[15px] leading-[1.7] text-[#625a70]">
-        {children}
-      </div>
-    </div>
-  );
-}
-
+/* Text: ggr-legal-pages-content/final-doc-for-cookie-policy.docx, word for
+   word (see ggr-legal-pages-content/legal-pages-plan.md). */
 export default function CookiePolicyPage() {
   return (
     // pt-22 clears the fixed Navbar, as HomeShell does, so the dark hero
@@ -73,264 +44,211 @@ export default function CookiePolicyPage() {
         data={buildPageSchema(
           "/cookie-policy",
           "Cookie Policy - Growth Rocket",
-          "Learn how Growth Rocket uses cookies and similar tracking technologies on our website.",
+          DESCRIPTION,
         )}
       />
-      {/* Hero */}
-      <section
-        className="relative mx-3.5 overflow-hidden rounded-[13px] bg-[#0a0516] pt-[72px] pb-[56px] md:pt-[96px] md:pb-[80px]"
-      >
-        <div className="fix relative flex flex-col items-center gap-3 text-center">
-          {/* <p className="font-sans text-[11px] font-semibold tracking-[0.12em] text-[#e4fa65] uppercase">
-            Growth Rocket
-          </p> */}
-          <h1 className="font-bricolage text-[clamp(40px,5vw,64px)] leading-[1.05] font-semibold tracking-[-0.045em] text-white">
-            Cookie Policy — Growth Rocket
-          </h1>
-          {/* <p className="mt-1 font-sans text-[13px] text-[#c9c2d4]">
-            Last updated: {LAST_UPDATED}
-          </p> */}
-        </div>
-      </section>
+      <LegalHero
+        title="Cookie Policy"
+        meta="Last updated: 28-10-2026 · Version 1.0"
+      />
 
       {/* Content */}
       <LegalDocument tocHeading="Contents">
-          <Section title="1. Introduction">
-            <p>
-              This Cookie Policy explains how Growth Rocket (&quot;we&quot;,
-              &quot;us&quot;, &quot;our&quot;) uses cookies and similar tracking
-              technologies when you visit our website.
-            </p>
-            <p>
-              By continuing to use our website, you agree to the use of cookies
-              as described in this policy, unless you disable them in your
-              browser or via our cookie settings.
-            </p>
-          </Section>
+        <p className="font-sans text-[16px] leading-[1.7] text-[#625a70]">
+          {`This policy explains the cookies and similar technologies used by Parashift Technologies B.V., operating under the Growth Rocket brand ("Growth Rocket", "we"), on getgrowthrocket.com and in the Growth Rocket Hub (hub.getgrowthrocket.com), and how you control them. Our Privacy Policy explains the related uses of personal data. Customer websites are addressed separately in section 5.`}
+        </p>
 
-          <Section title="2. What Are Cookies">
-            <p>
-              Cookies are small text files stored on your device when you visit
-              a website. They help websites function properly and improve user
-              experience.
-            </p>
-            <p>Cookies can be:</p>
-            <Ul
-              items={[
-                "Session cookies (deleted when you close your browser)",
-                "Persistent cookies (stored for a set period of time)",
-              ]}
-            />
-          </Section>
+        <Section title="1. What cookies are">
+          <p>
+            {`Cookies are small files a website stores in your browser. Similar technologies, such as local storage and tracking scripts, work in comparable ways. In this policy, "cookies" covers all of them.`}
+          </p>
+        </Section>
 
-          <Section title="3. Why We Use Cookies">
-            <p>We use cookies to:</p>
-            <Ul
-              items={[
-                "Ensure the website functions properly",
-                "Improve website performance and user experience",
-                "Understand how visitors interact with our website",
-                "Measure traffic and usage patterns",
-                "Support marketing and advertising (if enabled)",
-              ]}
-            />
-          </Section>
+        <Section title="2. Your choice">
+          <Ul
+            items={[
+              `When you first visit getgrowthrocket.com, our banner lets you accept all optional cookies, reject them all, or choose by category. Optional categories are off until you choose them. Rejecting is as easy as accepting, and you can use the website without agreeing to analytics or advertising.`,
+              `Before you consent, and if you reject, we use only technologies needed to provide the requested service or transmit communications. Our analytics and advertising tools remain blocked. No Google or Microsoft scripts load and no data is sent to them before you consent.`,
+              <>
+                {`You can change or withdraw your consent at any time through "`}
+                <CookieSettingsButton>Cookie settings</CookieSettingsButton>
+                {`", as easily as you gave it. Withdrawal stops further consent-based use but does not affect processing that was lawful before withdrawal. Where relevant, we also communicate withdrawal to the providers concerned. Your choice is remembered for 6 months; after that we ask again. The '`}
+                <CookieSettingsButton>Cookie settings</CookieSettingsButton>
+                {`' link is available at the bottom of every page. When you withdraw consent, the affected analytics or advertising tools stop loading immediately, and we delete their cookies that are set on our domain (such as _ga, _clck and _gcl_au). Cookies set on the providers' own domains (such as Microsoft's MUID) can only be removed through your browser settings.`}
+              </>,
+              `Consent is not required for storage or access strictly necessary to provide a service you request, or solely to transmit a communication, under Article 11.7a of the Dutch Telecommunicatiewet and any applicable equivalent rules. Calling a cookie "functional" does not itself make it exempt. We ask for consent for the analytics and marketing tools described below. Signing the Customer Contract, accepting the Terms or DPA, or acknowledging the Privacy Policy does not give cookie consent.`,
+            ]}
+          />
+        </Section>
 
-          <Section title="4. Types of Cookies We Use">
-            <div className="flex flex-col gap-3">
-              <CookieType title="Strictly Necessary Cookies">
-                <p>
-                  These cookies are essential for the website to function. They
-                  enable:
-                </p>
-                <Ul
-                  items={[
-                    "Page navigation",
-                    "Secure access to forms and features",
-                    "Basic website functionality",
-                  ]}
-                />
-                <p className="font-medium text-[#0a0516]">
-                  You cannot disable these cookies.
-                </p>
-              </CookieType>
+        <Section title="3. Cookies on getgrowthrocket.com">
+          <Sub>Strictly necessary (always on)</Sub>
+          <Table
+            head={["Name", "Provider", "Purpose", "Expires"]}
+            rows={[
+              [
+                "Consent cookie set by our cookie banner",
+                "Growth Rocket (cookie banner)",
+                "Remembers your cookie choice",
+                "6 months",
+              ],
+              [
+                "NEXT_LOCALE",
+                "Growth Rocket",
+                "Remembers your language preference, so the website is shown in the language you chose",
+                "1 year",
+              ],
+            ]}
+          />
 
-              <CookieType title="Performance & Analytics Cookies">
-                <p>
-                  These cookies help us understand how visitors use our website.
-                  We may use tools such as:
-                </p>
-                <Ul items={["Google Analytics (or similar analytics tools)"]} />
-                <p>They help us track:</p>
-                <Ul
-                  items={[
-                    "Pages visited",
-                    "Time spent on site",
-                    "User interactions",
-                  ]}
-                />
-                <p>
-                  All data is used in aggregated and anonymised form where
-                  possible.
-                </p>
-              </CookieType>
+          <Sub>Analytics (only if you accept)</Sub>
+          <Table
+            head={["Name", "Provider", "Purpose", "Expires"]}
+            rows={[
+              [
+                "_ga",
+                "Google Analytics (Google Ireland Ltd.)",
+                "Distinguishes visitors, so we can count visits and see which pages are used",
+                "Up to 2 years",
+              ],
+              [
+                "_ga_12W07KV2LM",
+                "Google Analytics (Google Ireland Ltd.)",
+                "Keeps track of the current visit",
+                "Up to 2 years",
+              ],
+              [
+                "_clck",
+                "Microsoft Clarity (Microsoft Ireland Operations Ltd.)",
+                "Recognises a returning visitor in Clarity",
+                "1 year",
+              ],
+              [
+                "_clsk",
+                "Microsoft Clarity",
+                "Links the pages of one visit into one recording",
+                "1 day",
+              ],
+              [
+                "CLID, MUID (set on Microsoft's domains)",
+                "Microsoft Clarity",
+                "Recognise a visitor across websites that use Clarity",
+                "About 1 year",
+              ],
+            ]}
+          />
+          <p>
+            {`Microsoft Clarity can record clicks, scrolling and page interactions to help us understand website use. Clarity is set to mask form fields and other sensitive content, so recordings do not capture what you type into forms. Microsoft may also use Clarity data for its own purposes, as described in our Privacy Policy. Google Analytics data is retained for 14 months; Clarity recordings and other data for 30 days (up to 9 months for recordings we mark to keep for review, and for heatmaps and summary statistics). These provider-side retention periods are separate from cookie expiry on your device. Google Analytics and Microsoft Clarity are the only analytics tools on our website.`}
+          </p>
 
-              <CookieType title="Functional Cookies">
-                <p>These cookies enable enhanced functionality, such as:</p>
-                <Ul
-                  items={[
-                    "Remembering user preferences",
-                    "Improving form interactions",
-                  ]}
-                />
-              </CookieType>
+          <Sub>Marketing (only if you accept)</Sub>
+          <Table
+            head={["Name", "Provider", "Purpose", "Expires"]}
+            rows={[
+              [
+                "_gcl_au",
+                "Google Ads (Google Ireland Ltd.)",
+                "Measures whether our ads lead to enquiries",
+                "90 days",
+              ],
+              [
+                "_gcl_aw",
+                "Google Ads (Google Ireland Ltd.)",
+                "Stores the ad-click ID when you arrive from one of our ads",
+                "90 days",
+              ],
+            ]}
+          />
+          <p>
+            {`With your consent, Google Ads measures events such as contact-form submissions or phone-number clicks to help us understand which ads lead to enquiries. We do not use Google Ads for remarketing, and we do not send the content of our forms or hashed identifiers to Google (no enhanced conversions). Google keeps conversion data under its own retention policies as a separate controller. Google states that it anonymises advertising log data by removing part of the IP address after 9 months and cookie information after 18 months. In our Google Ads account, we only see aggregated conversion reports, not information that identifies individual visitors.`}
+          </p>
 
-              <CookieType title="Marketing & Tracking Cookies (Optional)">
-                <p>These cookies may be used for:</p>
-                <Ul
-                  items={[
-                    "Retargeting ads",
-                    "Measuring campaign performance",
-                    "Understanding user behaviour across platforms",
-                  ]}
-                />
-                <p>Examples include:</p>
-                <Ul
-                  items={[
-                    "Meta Pixel (Facebook/Instagram ads)",
-                    "Google Ads tracking",
-                  ]}
-                />
-                <p className="font-medium text-[#0a0516]">
-                  These are only activated with user consent.
-                </p>
-              </CookieType>
-            </div>
-          </Section>
+          <Sub>External media</Sub>
+          <p>
+            {`Our feature videos use YouTube. Where playback involves non-essential storage, access or tracking, we obtain informed consent before that processing starts. A play button counts as consent only if it clearly explains the relevant processing and provides a genuine choice. YouTube's privacy-enhanced domain does not by itself mean no personal data is processed or that consent is unnecessary. Before a video loads, we show a notice explaining that it is provided by YouTube (Google Ireland Limited), which may set cookies and collect viewing data. The video only loads, from youtube-nocookie.com, when you choose to load it. Until then, no data is sent to YouTube. After a video loads, YouTube's own privacy policy applies to the cookies and data it uses.`}
+          </p>
 
-          <Section title="5. Third-Party Cookies">
-            <p>
-              Some cookies may be set by third-party services we use, including:
-            </p>
-            <Ul
-              items={[
-                "Hosting providers",
-                "Analytics tools",
-                "Advertising platforms",
-                "Embedded content (e.g., videos or external widgets)",
-              ]}
-            />
-            <p>
-              We do not control these cookies directly. Please refer to their
-              respective privacy policies.
-            </p>
-          </Section>
+          <Sub>Links to other services</Sub>
+          <p>
+            {`Our WhatsApp, Instagram, LinkedIn, YouTube and X buttons are plain links. They load nothing from those services on our website and set no cookies. Those services apply their own privacy and cookie policies once you open them.`}
+          </p>
+        </Section>
 
-          <Section title="6. Cookie Consent">
-            <p>
-              When you first visit our website, you will see a cookie banner
-              allowing you to:
-            </p>
-            <Ul
-              items={[
-                "Accept all cookies",
-                "Reject non-essential cookies",
-                "Manage preferences",
-              ]}
-            />
-            <p>You can change your preferences at any time.</p>
-          </Section>
+        <Section title="4. Cookies in the Growth Rocket Hub">
+          <p>
+            {`The DPA confirms that Hub access tokens expire after 15 minutes and sessions expire after seven days of inactivity. Logging out immediately invalidates that session and its issued tokens; changing or resetting a password invalidates all sessions and their issued tokens. These are authentication rules, not confirmation of the lifetime or name of a browser cookie. The Hub uses no analytics, advertising or tracking technologies, so it shows no cookie banner. Our fonts are served from our own server, so your browser does not connect to Google Fonts.`}
+          </p>
+          <Table
+            head={["Name", "Type", "Purpose", "Expires"]}
+            rows={[
+              [
+                "__Secure-next-auth.session-token",
+                "Authentication cookie, strictly necessary",
+                "Keeps you logged in",
+                "7 days",
+              ],
+              [
+                "__Host-next-auth.csrf-token",
+                "Login-security cookie, strictly necessary",
+                "Protects the login form against cross-site request forgery",
+                "End of browser session",
+              ],
+              [
+                "__Secure-next-auth.callback-url",
+                "Login-return cookie, strictly necessary",
+                "Returns you to the right page after logging in",
+                "End of browser session",
+              ],
+              [
+                "sidebar_state",
+                "Cookie, set only when you open or close the sidebar, to provide the layout you chose",
+                "Remembers the sidebar setting you chose",
+                "7 days",
+              ],
+              [
+                "blog_draft_<id>",
+                "Local storage on your device, set only while you write a blog post, to keep your unsaved work",
+                "Keeps an unsaved blog draft if the page closes",
+                "Until you save or discard the draft",
+              ],
+            ]}
+          />
+          <p>
+            {`The Growth Rocket API (api.getgrowthrocket.com) sets no cookies.`}
+          </p>
+        </Section>
 
-          <Section title="7. Managing or Disabling Cookies">
-            <p>You can control cookies through your browser settings:</p>
-            <Ul
-              items={[
-                "Block all cookies",
-                "Delete existing cookies",
-                "Receive alerts before cookies are stored",
-              ]}
-            />
-            <p>
-              Please note: disabling cookies may affect website functionality.
-            </p>
-          </Section>
+        <Section title="5. Websites of businesses that use Growth Rocket">
+          <p>
+            {`Each business determines the use of its website and provides the relevant privacy and cookie information, including information about any optional tools it chooses. Growth Rocket processes Customer Data on that business's behalf under the DPA and remains responsible for its own agreed implementation and processor duties. Customer responsibility for notices does not remove those duties. The agreed review-form first-opening record uses no email pixel, cookies or other storage on the visitor's device, and records no IP address or device details in that record. Separate server request logs may contain IP addresses. We do not track email opens or quote and invoice views. This does not establish that every customer website is cookie-free; its actual features and third-party tools must be assessed separately.`}
+          </p>
+        </Section>
 
-          <Section title="8. Data Protection (GDPR / AVG)">
-            <p>
-              Any personal data collected via cookies is handled in accordance
-              with our{" "}
-              <Link
-                href="/privacy-policy"
-                className="font-medium text-[#5b2dce] underline underline-offset-[4px] transition-colors hover:text-[#0a0516]"
-              >
-                Privacy Policy
-              </Link>
-              . We ensure:
-            </p>
-            <Ul
-              items={[
-                "Minimal data collection",
-                "Secure processing",
-                "Compliance with EU GDPR / Dutch AVG regulations",
-              ]}
-            />
-          </Section>
+        <Section title="6. Deleting and blocking cookies">
+          <p>
+            {`You can delete cookies and local storage or block cookies through your browser settings. Blocking necessary authentication cookies may prevent Hub login or normal operation. Clearing local storage may remove an unsaved draft. Deleting browser cookies does not itself delete personal data already held by Growth Rocket or a provider, and it does not necessarily communicate withdrawal to us. Use `}
+            <CookieSettingsButton>Cookie settings</CookieSettingsButton>
+            {` to withdraw optional consent; the Privacy Policy explains how to request deletion of personal data.`}
+          </p>
+        </Section>
 
-          <Section title="9. Updates to This Policy">
-            <p>
-              We may update this Cookie Policy from time to time to reflect:
-            </p>
-            <Ul
-              items={[
-                "Changes in technology",
-                "Legal requirements",
-                "Updates to our services",
-              ]}
-            />
-            <p>The latest version will always be available on this page.</p>
-          </Section>
-
-          <Section title="10. Contact">
-            <p>
-              If you have any questions about this Cookie Policy, contact us:
-            </p>
-            <ul className="list-none flex flex-col gap-1.5 pl-0">
-              <li className="font-semibold text-[#0a0516]">
-                Growth Rocket / Parashift Technologies B.V.
-              </li>
-              {CONTACT_INFO.emails.map((email) => (
-                <li key={email} className="flex gap-2">
-                  <span className="min-w-[80px] font-semibold text-[#0a0516]">
-                    Email:
-                  </span>
-                  <a
-                    href={`mailto:${email}`}
-                    className="font-medium text-[#5b2dce] underline underline-offset-[4px] transition-colors hover:text-[#0a0516]"
-                  >
-                    {email}
-                  </a>
-                </li>
-              ))}
-              <li className="flex gap-2">
-                <span className="min-w-[80px] font-semibold text-[#0a0516]">
-                  Phone:
-                </span>
-                <a
-                  href={phoneHref(CONTACT_INFO.phone)}
-                  className="font-medium text-[#5b2dce] underline underline-offset-[4px] transition-colors hover:text-[#0a0516]"
-                >
-                  {CONTACT_INFO.phone}
-                </a>
-              </li>
-            </ul>
-          </Section>
-
-          {/* <div className="h-px w-full bg-[#ded8e7]" />
-
-          <p className="text-center font-sans text-[13px] text-[#625a70]">
-            © {new Date().getFullYear()} Growth Rocket by Parashift Technologies
-            · All rights reserved
-          </p> */}
+        <Section title="7. More information">
+          <p>
+            {`Our Privacy Policy at `}
+            <Link href="/privacy-policy" className={LINK_CLASS}>
+              https://legal.getgrowthrocket.com/privacy-policy
+            </Link>
+            {` explains related personal-data processing, recipients, international transfers, retention, your rights and how to complain. Questions: `}
+            <Mail email={SUPPORT_EMAIL} />
+            {`. Provider information: Google (Analytics, Ads and YouTube): `}
+            <ExternalLink href="https://policies.google.com/privacy" />
+            {` and `}
+            <ExternalLink href="https://policies.google.com/technologies/partner-sites" />
+            {`. Microsoft (Clarity): `}
+            <ExternalLink href="https://privacy.microsoft.com/privacystatement" />
+            {`. Our Privacy Policy describes these recipients and the safeguards for international transfers. We update this policy when our use of cookies changes. Any new purpose requiring consent will not begin until that consent is obtained; publishing an update or changing the Contract, Terms or DPA does not itself provide consent. We keep a record of your cookie choices (your choice, the date and time, the policy version, and a pseudonymous consent ID) while your consent is active and for five years after you withdraw it or it expires, so we can show what you agreed to. This is separate from the cookie that remembers your choice in your browser.`}
+          </p>
+        </Section>
       </LegalDocument>
     </main>
   );

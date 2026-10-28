@@ -2,20 +2,62 @@ import type { ReactNode } from "react";
 import { legalSectionId } from "./LegalDocument";
 
 /* Building blocks shared by the long-form legal pages (Terms and Conditions,
-   Data Processing Agreement): the same headings, lists, tables and links. */
+   Data Processing Agreement, Privacy Policy, Cookie Policy, Imprint): the
+   same headings, lists, tables and links. */
 
 export const LINK_CLASS =
   "font-medium text-[#5b2dce] underline underline-offset-[4px] transition-colors hover:text-[#0a0516]";
 
-export function LegalHero({ title }: { title: string }) {
+export function LegalHero({
+  title,
+  meta,
+}: {
+  title: string;
+  /** A small line under the title, e.g. "Last updated: 28-10-2026 · Version 1.0". */
+  meta?: string;
+}) {
   return (
     <section className="relative mx-3.5 overflow-hidden rounded-[13px] bg-[#0a0516] pt-[72px] pb-[56px] md:pt-[96px] md:pb-[80px]">
       <div className="fix relative flex flex-col items-center gap-3 text-center">
         <h1 className="font-bricolage text-[clamp(40px,5vw,64px)] leading-[1.05] font-semibold tracking-[-0.045em] text-white">
           {title}
         </h1>
+        {meta && (
+          <p className="font-sans text-[14px] leading-[1.5] text-white/60">
+            {meta}
+          </p>
+        )}
       </div>
     </section>
+  );
+}
+
+/** A link to a page outside the legal site, opened in a new tab. */
+export function ExternalLink({
+  href,
+  children,
+}: {
+  href: string;
+  children?: ReactNode;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={LINK_CLASS}
+    >
+      {children ?? href}
+    </a>
+  );
+}
+
+/** The phone number, as a tap-to-call link. */
+export function Phone({ number }: { number: string }) {
+  return (
+    <a href={`tel:${number.replace(/\s+/g, "")}`} className={LINK_CLASS}>
+      {number}
+    </a>
   );
 }
 
