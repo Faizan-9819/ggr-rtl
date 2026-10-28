@@ -222,7 +222,7 @@ const SOCIALS: { label: string; href: string; Icon: ComponentType }[] = [
     visitor's language (legalHref). */
 const LEGAL: FooterLink[] = [
   { label: { en: "Privacy", nl: "Privacy" }, href: "/privacy-policy" },
-  { label: { en: "Imprint", nl: "Impressum" }, href: "/imprint" },
+  { label: { en: "Imprint", nl: "Colofon" }, href: "/imprint" },
   { label: { en: "Cookies", nl: "Cookies" }, href: "/cookie-policy" },
   { label: { en: "Terms", nl: "Voorwaarden" }, href: "/terms-and-conditions" },
 ];

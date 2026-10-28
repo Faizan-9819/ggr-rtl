@@ -125,13 +125,16 @@ const nextConfig: NextConfig = {
       // their old URL in app/nl/ontwerpen/[industry]/[slug] instead.
       // No trailing-slash variants: Next strips the slash (308) before custom
       // redirects run, so `/nl/features/` reaches this rule as `/nl/features`.
+      // The legal pages went the other way: their Dutch URLs use the English
+      // slug, as the legal documents link to them, and the Dutch slugs they
+      // had before redirect there.
       ...[
         ["/nl/features", "/nl/functies"],
         ["/nl/pricing", "/nl/prijzen"],
-        ["/nl/privacy-policy", "/nl/privacybeleid"],
-        ["/nl/terms-and-conditions", "/nl/algemene-voorwaarden"],
-        ["/nl/cookie-policy", "/nl/cookiebeleid"],
-        ["/nl/imprint", "/nl/colofon"],
+        ["/nl/privacybeleid", "/nl/privacy-policy"],
+        ["/nl/cookiebeleid", "/nl/cookie-policy"],
+        ["/nl/algemene-voorwaarden", "/nl/terms-and-conditions"],
+        ["/nl/colofon", "/nl/imprint"],
       ].map(([from, to]) => ({ source: from, destination: to, permanent: true })),
     ];
   },

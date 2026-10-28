@@ -11,6 +11,7 @@ import {
 import { useLanguage } from "../i18n/LanguageProvider";
 import type { Translation } from "../i18n/config";
 import ButtonF from "./ui/ButtonF";
+import { fireLeadConversion } from "./Analytics";
 
 type LeadEnquiryFormProps = {
   idPrefix?: string;
@@ -221,6 +222,8 @@ export default function LeadEnquiryForm({
         );
       }
 
+      // Google Ads conversion — sent only with marketing consent.
+      fireLeadConversion();
       setIsSuccess(true);
       onSuccessComplete?.();
     } catch (err: unknown) {

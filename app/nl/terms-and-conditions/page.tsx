@@ -12,13 +12,13 @@ export const metadata: Metadata = {
   ...socialMeta(
     "Algemene Voorwaarden — Growth Rocket",
     "Lees de algemene voorwaarden van Growth Rocket die het gebruik van ons Website-as-a-Service platform regelen.",
-    "/nl/algemene-voorwaarden",
+    "/nl/terms-and-conditions",
   ),
   alternates: {
-    canonical: "https://legal.getgrowthrocket.com/nl/algemene-voorwaarden",
+    canonical: "https://legal.getgrowthrocket.com/nl/terms-and-conditions",
     languages: {
       en: "https://legal.getgrowthrocket.com/terms-and-conditions",
-      nl: "https://legal.getgrowthrocket.com/nl/algemene-voorwaarden",
+      nl: "https://legal.getgrowthrocket.com/nl/terms-and-conditions",
     },
   },
 };
@@ -60,7 +60,7 @@ export default function NlTermsAndConditionsPage() {
     <main className="min-h-screen bg-white pt-22">
       <JsonLd
         data={buildPageSchema(
-          "/nl/algemene-voorwaarden",
+          "/nl/terms-and-conditions",
           "Algemene Voorwaarden - Growth Rocket",
           "Lees de algemene voorwaarden van Growth Rocket die het gebruik van ons Website-as-a-Service platform regelen.",
         )}
@@ -271,7 +271,7 @@ export default function NlTermsAndConditionsPage() {
             <p>
               Wij verwerken persoonsgegevens in overeenstemming met ons{" "}
               <Link
-                href="/nl/privacybeleid"
+                href="/nl/privacy-policy"
                 className="font-medium text-[#5b2dce] underline underline-offset-[4px] transition-colors hover:text-[#0a0516]"
               >
                 Privacybeleid

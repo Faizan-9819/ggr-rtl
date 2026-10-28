@@ -18,7 +18,7 @@ export const MAIN_ORIGIN = "https://www.getgrowthrocket.com";
 export const MAIN_HOSTS = ["www.getgrowthrocket.com", "getgrowthrocket.com"];
 
 /** The legal pages by their EN path. Each one's NL path is its localizedHref
-    (/privacy-policy → /nl/privacybeleid, /dpa → /nl/dpa). */
+    (/privacy-policy → /nl/privacy-policy, /dpa → /nl/dpa). */
 export const LEGAL_PAGES = [
   "/terms-and-conditions",
   "/dpa",
@@ -44,7 +44,7 @@ export function isLegalPath(pathname: string): boolean {
 }
 
 /** The absolute URL of a legal page in a locale, e.g.
-    legalHref("/privacy-policy", "nl") → https://legal…/nl/privacybeleid. */
+    legalHref("/privacy-policy", "nl") → https://legal…/nl/privacy-policy. */
 export function legalHref(enPath: string, locale: "en" | "nl" = "en"): string {
   return `${LEGAL_ORIGIN}${localizedHref(enPath, locale)}`;
 }

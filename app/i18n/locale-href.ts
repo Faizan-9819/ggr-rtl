@@ -12,10 +12,8 @@ const NL_SLUG_MAP: Record<string, string> = {
   "/about": "/over-ons",
   "/features": "/functies",
   "/pricing": "/prijzen",
-  "/privacy-policy": "/privacybeleid",
-  "/terms-and-conditions": "/algemene-voorwaarden",
-  "/cookie-policy": "/cookiebeleid",
-  "/imprint": "/colofon",
+  // The legal pages keep their English slug under /nl (/nl/privacy-policy),
+  // as the legal documents link to them, so they aren't listed here.
 };
 
 const EN_SLUG_MAP: Record<string, string> = Object.fromEntries(
