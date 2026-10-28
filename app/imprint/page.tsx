@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "../components/JsonLd";
 import { buildPageSchema } from "../lib/seo";
+
 import {
   ExternalLink,
   LegalHero,
@@ -83,7 +84,8 @@ export default function ImprintPage() {
                 Phone: <Phone number="+31 85 744 4176" />
               </>,
               <>
-                Website: <ExternalLink href="https://www.getgrowthrocket.com/" />
+                Website:{" "}
+                <ExternalLink href="https://www.getgrowthrocket.com/" />
               </>,
             ]}
           />
