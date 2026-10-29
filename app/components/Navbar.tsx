@@ -190,7 +190,7 @@ const getLinks = (t: any, locale: Locale) => [
   },
   {
     label: t({ en: "Designs", nl: "Ontwerpen" }),
-    href: localizedHref("/designs", locale),
+    href: localizedHref("/design", locale),
   },
   {
     // Its own route, not a home2 anchor: the #prijzen fold (FinalCta) is no

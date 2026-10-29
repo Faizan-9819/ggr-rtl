@@ -1,7 +1,23 @@
-import { permanentRedirect } from "next/navigation";
-import { DESIGNS_BASE } from "../designs/design-routes";
+import type { Metadata } from "next";
+import { socialMeta } from "../lib/seo";
+import DesignsListing from "../designs/DesignsListing";
+import { LISTING_COPY } from "../designs/industry-copy";
 
-/** /design has no page of its own — send it to the listing. */
-export default function DesignRedirect() {
-  permanentRedirect(DESIGNS_BASE.en);
+const { title: TITLE, description: DESCRIPTION } = LISTING_COPY.en;
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  ...socialMeta(TITLE, DESCRIPTION, "/design"),
+  alternates: {
+    canonical: "https://www.getgrowthrocket.com/design",
+    languages: {
+      en: "https://www.getgrowthrocket.com/design",
+      nl: "https://www.getgrowthrocket.com/nl/ontwerpen",
+    },
+  },
+};
+
+export default function TemplatesPage() {
+  return <DesignsListing locale="en" title={TITLE} description={DESCRIPTION} />;
 }

@@ -28,7 +28,7 @@ Growth Rocket is run by ${CONTACT_INFO.company}, ${CONTACT_INFO.addressLines.joi
 - [Home](${url("/")}): What Growth Rocket is and who it is for.
 - [Features](${url("/features")}): The website, appointments, enquiries, quotes and invoices, the contact book and support.
 - [Pricing](${url("/pricing")}): €690 per year or €69 per month, plus €290 onboarding, excl. VAT.
-- [Website designs](${url("/designs")}): Website designs by industry, each adapted to the customer's business.
+- [Website designs](${url("/design")}): Website designs by industry, each adapted to the customer's business.
 - [Website for electricians](${url("/website-for-electricians")}): The package for electrical businesses.
 - [About](${url("/about")}): The company behind Growth Rocket.
 - [Partner network](${url("/partner-network")}): Refer small businesses and earn a €200 one-time commission per website that goes live.
