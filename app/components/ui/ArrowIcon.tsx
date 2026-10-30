@@ -51,8 +51,9 @@ export default function dArrowIcon({
 }: {
   direction?: ArrowDirection;
   /** Overrides the size `.btn--sm/md/lg` would set — for pills and links,
-   *  where there is no size class to inherit from (ButtonF's `arrowSize`). */
-  size?: number;
+   *  where there is no size class to inherit from (ButtonF's `arrowSize`).
+   *  A number is px; a string is any CSS length (e.g. "0.47cap"). */
+  size?: number | string;
   className?: string;
 }) {
   const rot = ROTATION[direction];
@@ -61,7 +62,11 @@ export default function dArrowIcon({
       className={className ? `btn-arrow ${className}` : "btn-arrow"}
       data-direction={direction}
       style={
-        size ? ({ "--arrow-size": `${size}px` } as CSSProperties) : undefined
+        size
+          ? ({
+              "--arrow-size": typeof size === "number" ? `${size}px` : size,
+            } as CSSProperties)
+          : undefined
       }
     >
       <span className="btn-arrow__slot btn-arrow__slot--first">

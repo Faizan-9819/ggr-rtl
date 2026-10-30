@@ -31,7 +31,7 @@ const STATIC_PAGES: Array<[path: string, priority: string, changefreq: string]> 
   ["/website-for-electricians", "0.9", "weekly"],
   ["/features", "0.9", "monthly"],
   ["/pricing", "0.9", "monthly"],
-  ["/designs", "0.8", "monthly"],
+  ["/design", "0.8", "monthly"],
   ["/about", "0.7", "monthly"],
   ["/partner-network", "0.7", "monthly"],
   ["/blog", "0.8", "daily"],

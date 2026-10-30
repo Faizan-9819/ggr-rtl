@@ -9,11 +9,27 @@ import type { Locale } from "../i18n/config";
  *
  * Keyed by `Template.category`, like INDUSTRY_SLUGS. Kept free of
  * templates-data so the hero (a client bundle) can import it.
+ *
+ * The EN `intro` and `headings` come from GGR Pages (1).xlsx → Design Filter;
+ * see design-filter-copy.md.
  */
 export type IndustryCopy = {
   title: string;
   description: string;
   intro: string;
+  headings?: IndustryHeadings;
+};
+
+/** The industry's headings on the designs listing: the eyebrow over the hero
+    H1, the H1's two lines (white, then lime) and the gallery heading that
+    replaces "Latest designs". EN only so far; without them the view keeps
+    the listing's general headings. */
+export type IndustryHeadings = {
+  eyebrow: string;
+  line1: string;
+  line2: string;
+  /** The sheet's "↓" is drawn by TemplatesPageClient, so it is left off. */
+  latest: string;
 };
 
 export const INDUSTRY_COPY: Record<string, Record<Locale, IndustryCopy>> = {
@@ -23,7 +39,13 @@ export const INDUSTRY_COPY: Record<string, Record<Locale, IndustryCopy>> = {
       description:
         "Browse website designs for cleaning companies, built to win home and commercial cleaning jobs. Mobile-first, SEO-ready and live in 7 days with Growth Rocket.",
       intro:
-        "Explore our website designs for cleaning companies. Show homeowners and businesses what you clean and where, and let them request a quote or book online, with every request landing in your Hub.",
+        "Show clients what’s included, where you work and why they can trust you. Every cleaning request lands in your Growth Rocket Hub, ready to quote.",
+      headings: {
+        eyebrow: "Website design for cleaning companies",
+        line1: "Show your standards.",
+        line2: "Before you walk in.",
+        latest: "See cleaning designs",
+      },
     },
     nl: {
       title: "Websiteontwerpen voor schoonmaakbedrijven in Nederland",
@@ -39,7 +61,13 @@ export const INDUSTRY_COPY: Record<string, Record<Locale, IndustryCopy>> = {
       description:
         "Explore website designs for dentists and dental practices. Clear treatment pages, easy appointment requests and a mobile-first build, live in just 7 days.",
       intro:
-        "Explore our website designs for dental practices. Introduce your treatments and your team, reassure new patients, and let them request an appointment online, managed from your Growth Rocket Hub.",
+        "Explain treatments in plain language and make booking easy on any phone. Appointment requests arrive in your Growth Rocket Hub, ready for your team to review.",
+      headings: {
+        eyebrow: "Dentist website design",
+        line1: "Put nervous patients.",
+        line2: "At ease online.",
+        latest: "Explore DentalCare",
+      },
     },
     nl: {
       title: "Websiteontwerpen tandartspraktijk Nederland | Growth Rocket",
@@ -55,7 +83,13 @@ export const INDUSTRY_COPY: Record<string, Record<Locale, IndustryCopy>> = {
       description:
         "See website designs made for electricians and electrical contractors. Built to turn local searches into quote requests, mobile-friendly and live in 7 days.",
       intro:
-        "Explore our website designs for electricians. Show the work you take on and the area you cover, collect job enquiries online, and send quotes and invoices from your Growth Rocket Hub.",
+        "Put your certifications and past work front and centre, with a quick request form for planned jobs. Every request goes straight to your Growth Rocket Hub for quoting.",
+      headings: {
+        eyebrow: "Electrician website design",
+        line1: "Show you’re qualified.",
+        line2: "Before they call.",
+        latest: "See electrician designs",
+      },
     },
     nl: {
       title: "Websiteontwerpen elektriciens Nederland | Growth Rocket",
@@ -71,7 +105,13 @@ export const INDUSTRY_COPY: Record<string, Record<Locale, IndustryCopy>> = {
       description:
         "Browse website designs for logistics, transport and freight companies. Showcase your services and coverage with a fast, SEO-ready site that is live in 7 days.",
       intro:
-        "Explore our website designs for logistics and transport companies. Explain what you move and where, give clients a clear way to request a quote, and keep every contact together in your Hub.",
+        "Show what you move, where and how, with a clear way to request a rate. Quote requests are logged in your Growth Rocket Hub, ready for your team to follow up.",
+      headings: {
+        eyebrow: "Logistics company website design",
+        line1: "Make your capabilities.",
+        line2: "Clear to new clients.",
+        latest: "See logistics designs",
+      },
     },
     nl: {
       title: "Websiteontwerpen voor logistiek in Nederland | Growth Rocket",
@@ -87,7 +127,13 @@ export const INDUSTRY_COPY: Record<string, Record<Locale, IndustryCopy>> = {
       description:
         "Explore website designs for physiotherapists and physio clinics. Present your treatments, build patient trust and take more bookings with a site live in 7 days.",
       intro:
-        "Explore our website designs for physiotherapy practices. Introduce your treatments and therapists, answer patients’ first questions, and let them book an appointment online, managed from your Hub.",
+        "Explain your treatments and let patients book an available time online. Each new appointment arrives in your Growth Rocket Hub, with the patient’s details saved automatically.",
+      headings: {
+        eyebrow: "Physiotherapy website design",
+        line1: "Make the first appointment.",
+        line2: "The easy part.",
+        latest: "See physiotherapy designs",
+      },
     },
     nl: {
       title: "Websiteontwerpen fysiotherapeuten Nederland | Growth Rocket",
@@ -103,7 +149,13 @@ export const INDUSTRY_COPY: Record<string, Record<Locale, IndustryCopy>> = {
       description:
         "Browse website designs for plumbers, heating engineers and drainage firms. Built for emergency calls and quote requests, mobile-first and live in just 7 days.",
       intro:
-        "Explore our website designs for plumbers and heating engineers. Show your services and the area you cover, make it easy to report a leak or book a repair, and quote the job from your Hub.",
+        "Give every service, from repairs to new bathrooms, its own clear section and show the areas you cover. Enquiries arrive in your Growth Rocket Hub, where accepted quotes become invoices.",
+      headings: {
+        eyebrow: "Plumber website design",
+        line1: "From a dripping tap.",
+        line2: "To a full bathroom.",
+        latest: "See plumber designs",
+      },
     },
     nl: {
       title: "Websiteontwerpen loodgieters Nederland | Growth Rocket",
@@ -119,7 +171,13 @@ export const INDUSTRY_COPY: Record<string, Record<Locale, IndustryCopy>> = {
       description:
         "See website designs for real estate agents and brokers. Showcase listings, build local trust and win more seller leads with a site that goes live in 7 days.",
       intro:
-        "Explore our website designs for real estate agents. Showcase your services and local knowledge, capture viewing and valuation enquiries, and follow up with every buyer and seller from your Hub.",
+        "Present your services, local expertise and track record, with an easy way to book a consultation. Every enquiry is kept in your Growth Rocket Hub with the client’s details.",
+      headings: {
+        eyebrow: "Real estate consultant website design",
+        line1: "Put your market knowledge.",
+        line2: "On display.",
+        latest: "See real estate designs",
+      },
     },
     nl: {
       title: "Websiteontwerpen voor makelaars in Nederland | Growth Rocket",
@@ -135,7 +193,13 @@ export const INDUSTRY_COPY: Record<string, Record<Locale, IndustryCopy>> = {
       description:
         "Explore website designs for hair salons and barbers. Show off your work, list services and prices, and fill your appointment book with a site live in 7 days.",
       intro:
-        "Explore our website designs for hair salons and barbers. Present your treatments, prices and style, let clients book their next appointment online, and keep their details together in your Hub.",
+        "Show your services, prices and team, and let clients book an available time without calling. New bookings arrive in your Growth Rocket Hub, keeping your diary in one place.",
+      headings: {
+        eyebrow: "Salon website design",
+        line1: "Let clients book.",
+        line2: "While you’re with a client.",
+        latest: "See salon designs",
+      },
     },
     nl: {
       title: "Websiteontwerpen voor kapsalons in Nederland | Growth Rocket",
@@ -151,7 +215,13 @@ export const INDUSTRY_COPY: Record<string, Record<Locale, IndustryCopy>> = {
       description:
         "Browse website designs for solar panel installers. Explain your offer, build trust and turn homeowner interest into quote requests with a site live in 7 days.",
       intro:
-        "Explore our website designs for solar panel installers. Explain how an installation works and what it costs, collect quote requests online, and manage every enquiry, quote and invoice from your Hub.",
+        "Explain your process and products step by step, and let homeowners book a site visit or request a quote. Every request waits in your Growth Rocket Hub, ready for your quote.",
+      headings: {
+        eyebrow: "Solar installer website design",
+        line1: "Answer the big questions.",
+        line2: "Before the site visit.",
+        latest: "See solar designs",
+      },
     },
     nl: {
       title: "Websiteontwerpen zonnepanelen Nederland | Growth Rocket",

@@ -32,7 +32,7 @@ const COLUMNS = [
       { label: "Blog", href: "/blog" },
       { label: "Contact", href: "/contact" },
       { label: "Affiliate program", href: "/affiliate" },
-      { label: "Design", href: "/designs" },
+      { label: "Design", href: "/design" },
     ],
   },
 ];

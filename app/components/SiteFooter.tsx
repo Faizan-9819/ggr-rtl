@@ -25,6 +25,7 @@ const NO_CONTACT_CTA = new Set([
   "/about",
   "/over-ons",
   "/contact",
+  "/design",
   "/designs",
   "/ontwerpen",
   "/features",

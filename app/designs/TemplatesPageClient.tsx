@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import type { Locale } from "../i18n/config";
 import { categoryFromDesignsPath, designsHref } from "./design-routes";
 import { RevealGroup, RevealItem } from "../features/FeatureReveal";
@@ -9,9 +9,37 @@ import CategoryFilter from "./CategoryFilter";
 import DesignsFold from "./DesignsFold";
 import FeaturedTemplatesGrid from "./FeaturedTemplatesGrid";
 import ListingHeadSync from "./ListingHeadSync";
+import { getIndustryCopy } from "./industry-copy";
+import ArrowIcon from "../components/ui/ArrowIcon";
 import { lenisScrollTo } from "../components/LenisProvider";
 
 const GRID_ID = "designs-grid";
+
+/* The industry heading's arrow: the contact CTA's ink circle in miniature.
+   `--disc` is the one knob: the diameter, a little over the heading's cap
+   height, with the arrow at half of it, so both scale with the heading. The
+   arrow sits in an absolutely positioned layer, which leaves the disc with no
+   in-flow content: an inline-block like that rests its bottom edge on the
+   baseline. `vertical-align` then lowers it by half of what it gains over
+   1cap, keeping it centred on the capitals. */
+const ARROW_DISC = {
+  "--disc": "1.15cap",
+  position: "relative",
+  display: "inline-block",
+  width: "var(--disc)",
+  height: "var(--disc)",
+  marginLeft: "0.2em",
+  verticalAlign: "calc((1cap - var(--disc)) / 2)",
+  borderRadius: "9999px",
+  background: "#0a0516",
+  color: "#e4fa65",
+} as CSSProperties;
+const ARROW_DISC_CENTER: CSSProperties = {
+  position: "absolute",
+  inset: 0,
+  display: "grid",
+  placeItems: "center",
+};
 
 /* ------------------------------------------------------------------ */
 /*  PREVIOUS GALLERY — kept for reference, replaced by                 */
@@ -65,6 +93,7 @@ export default function TemplatesPageClient({
   const [fallbackCategory, setFallbackCategory] = useState(initialCategory);
   const selectedCategory =
     categoryFromDesignsPath(pathname ?? "") ?? fallbackCategory;
+  const headings = getIndustryCopy(selectedCategory, locale)?.headings;
 
   function setSelectedCategory(category: string) {
     setFallbackCategory(category);
@@ -115,7 +144,16 @@ export default function TemplatesPageClient({
       <RevealGroup className="mt-[66px] mb-[32px] flex items-end justify-between gap-[30px] max-lg:flex-col max-lg:items-start max-sm:mt-[46px] max-sm:mb-[26px]">
         <RevealItem>
           <h2 className="font-bricolage text-[clamp(36px,4vw,58px)] leading-[0.94] font-semibold tracking-[-0.065em]">
-            {locale === "nl" ? "Nieuwste ontwerpen" : "Latest designs"}
+            {headings
+              ? headings.latest
+              : locale === "nl"
+                ? "Nieuwste ontwerpen"
+                : "Latest designs"}{" "}
+            <span aria-hidden style={ARROW_DISC}>
+              <span style={ARROW_DISC_CENTER}>
+                <ArrowIcon direction="down" size="calc(var(--disc) * 0.5)" />
+              </span>
+            </span>
           </h2>
         </RevealItem>
       </RevealGroup>

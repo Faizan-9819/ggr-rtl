@@ -1,5 +1,6 @@
 import { RevealGroup, RevealItem } from "../features/FeatureReveal";
 import DesignsFold from "./DesignsFold";
+import DesignsHeroHeading from "./DesignsHeroHeading";
 import DesignsHeroIntro from "./DesignsHeroIntro";
 import type { Locale } from "../i18n/config";
 
@@ -46,11 +47,13 @@ export default function DesignsHero({ locale }: { locale: Locale }) {
     <DesignsFold className="mt-20 bg-[#0a0516] text-white">
       <RevealGroup eager>
         <RevealItem>
-          <h1 className="font-bricolage text-[clamp(48px,6.1vw,88px)] leading-[0.94]! font-semibold tracking-[-0.065em]! max-sm:text-[48px]">
-            {copy.line1}
-            <br />
-            <span className="text-[#e4fa65]">{copy.line2}</span>
-          </h1>
+          {/* An industry's view swaps in its own H1 and adds an eyebrow
+              (and follows the filter), like the intro below. */}
+          <DesignsHeroHeading
+            locale={locale}
+            generalLine1={copy.line1}
+            generalLine2={copy.line2}
+          />
         </RevealItem>
         <RevealItem
           as="p"
