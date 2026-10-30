@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import ButtonF from "../../ui/ButtonF";
+import { watchHalfVisible } from "../../../lib/half-visible";
 import { RevealGroup, RevealItem } from "../../../features/FeatureReveal";
 import { useLanguage } from "../../../i18n/LanguageProvider";
 import type { Locale } from "../../../i18n/config";
@@ -49,7 +49,8 @@ const HERO_COPY: Record<
       "* Starts when we receive all required information and materials.",
       "Timely approvals are needed to meet the timeframe.",
     ],
-    imageAlt: "Electrician using his phone beside a work van",
+    imageAlt:
+      "Small business owners at work: an electrician, a doctor, a plumber, a cleaner, a consultant, a hairdresser and a solar installer",
   },
   nl: {
     lead: "Meer dan een website.",
@@ -73,7 +74,8 @@ const HERO_COPY: Record<
       "* De termijn start na ontvangst van alle benodigde informatie en materialen.",
       "Tijdige goedkeuring is nodig om de planning te halen.",
     ],
-    imageAlt: "Elektricien met zijn telefoon naast een bedrijfswagen",
+    imageAlt:
+      "Ondernemers aan het werk: een elektricien, een arts, een loodgieter, een schoonmaker, een consultant, een kapper en een zonnepanelenmonteur",
   },
 };
 
@@ -170,6 +172,19 @@ function HeroPhraseRotator({ phrases }: { phrases: string[] }) {
 export default function Hero2({ onStartClick }: { onStartClick?: () => void }) {
   const { locale } = useLanguage();
   const copy = HERO_COPY[locale];
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  // The video plays only while at least half of it is on screen. Muted is
+  // set here too: browsers only allow muted video to start on its own.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    return watchHalfVisible(video, (visible) => {
+      if (visible) video.play().catch(() => {});
+      else video.pause();
+    });
+  }, []);
 
   return (
     <section id="home" className="">
@@ -290,15 +305,19 @@ export default function Hero2({ onStartClick }: { onStartClick?: () => void }) {
           </RevealGroup>
         </div>
 
-        {/* Right: photo panel */}
+        {/* Right: video panel — a muted loop, played and paused by the
+            effect above; the poster is its first frame, shown until then. */}
         <div className="relative overflow-hidden rounded-b-[13px] lg:rounded-r-[13px] lg:rounded-bl-none bg-[#e7e1f5] min-h-[480px] lg:min-h-[650px]">
-          <Image
-            src="/home2/hero-electrician.png"
-            alt={copy.imageAlt}
-            fill
-            sizes="(min-width: 901px) 50vw, 100vw"
-            className="object-cover object-[38%_50%]"
-            priority
+          <video
+            ref={videoRef}
+            src="/home/ggrhomespotvid.mp4"
+            poster="/home/ggrhomespotvid-poster.jpg"
+            aria-label={copy.imageAlt}
+            muted
+            loop
+            playsInline
+            preload="auto"
+            className="absolute inset-0 h-full w-full object-cover object-[50%_25%]"
           />
         </div>
       </div>
