@@ -144,23 +144,16 @@ export default function TemplatesPageClient({
       <RevealGroup className="mt-[66px] mb-[32px] flex items-end justify-between gap-[30px] max-lg:flex-col max-lg:items-start max-sm:mt-[46px] max-sm:mb-[26px]">
         <RevealItem>
           <h2 className="font-bricolage text-[clamp(36px,4vw,58px)] leading-[0.94] font-semibold tracking-[-0.065em]">
-            {headings ? (
-              <>
-                {headings.latest}{" "}
-                <span aria-hidden style={ARROW_DISC}>
-                  <span style={ARROW_DISC_CENTER}>
-                    <ArrowIcon
-                      direction="down"
-                      size="calc(var(--disc) * 0.5)"
-                    />
-                  </span>
-                </span>
-              </>
-            ) : locale === "nl" ? (
-              "Nieuwste ontwerpen"
-            ) : (
-              "Latest designs"
-            )}
+            {headings
+              ? headings.latest
+              : locale === "nl"
+                ? "Nieuwste ontwerpen"
+                : "Latest designs"}{" "}
+            <span aria-hidden style={ARROW_DISC}>
+              <span style={ARROW_DISC_CENTER}>
+                <ArrowIcon direction="down" size="calc(var(--disc) * 0.5)" />
+              </span>
+            </span>
           </h2>
         </RevealItem>
       </RevealGroup>
