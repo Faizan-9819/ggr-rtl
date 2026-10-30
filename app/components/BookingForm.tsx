@@ -3,6 +3,8 @@ import { useLanguage } from "../i18n/LanguageProvider";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ButtonF from "./ui/ButtonF";
+import HoneypotField from "./ui/HoneypotField";
+import { isLikelyBot } from "../lib/spam-guard";
 import { lenisStop, lenisStart } from "./LenisProvider";
 import { fireLeadConversion } from "./Analytics";
 
@@ -183,6 +185,11 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
   const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState("");
   const [honeypot, setHoneypot] = useState("");
+  // When the form opened, for the spam time trap (lib/spam-guard).
+  const startedAt = useRef(0);
+  useEffect(() => {
+    if (isOpen) startedAt.current = Date.now();
+  }, [isOpen]);
 
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -401,8 +408,8 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
       );
       return;
     }
-    if (honeypot) {
-      // Spam bots fill hidden fields; pretend success so they don't learn to skip it.
+    if (isLikelyBot({ honeypot, startedAt: startedAt.current })) {
+      // Pretend success so the bot doesn't learn to get past the traps.
       goTo("success");
       return;
     }
@@ -1366,16 +1373,7 @@ function DetailsStep({
       }}
       className="flex flex-col gap-4 [@media(max-height:700px)]:gap-3 flex-1"
     >
-      <div aria-hidden="true" style={{ display: "none" }}>
-        <input
-          type="text"
-          name="booking-note-field"
-          tabIndex={-1}
-          autoComplete="off"
-          value={honeypot}
-          onChange={(e) => setHoneypot(e.target.value)}
-        />
-      </div>
+      <HoneypotField value={honeypot} onChange={setHoneypot} />
       {service && slot && (
         <div className="flex items-center gap-2.5 rounded-xl bg-[#f5f3ff]/60 border border-[#ded8e7] px-3 py-2.5">
           <span className="inline-flex items-center justify-center size-[32px] rounded-lg bg-[#5b2dce] text-white shrink-0">

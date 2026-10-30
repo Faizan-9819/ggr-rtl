@@ -11,7 +11,9 @@ import {
 import { useLanguage } from "../i18n/LanguageProvider";
 import type { Translation } from "../i18n/config";
 import ButtonF from "./ui/ButtonF";
+import HoneypotField from "./ui/HoneypotField";
 import { fireLeadConversion } from "./Analytics";
+import { isLikelyBot } from "../lib/spam-guard";
 
 type LeadEnquiryFormProps = {
   idPrefix?: string;
@@ -105,6 +107,11 @@ export default function LeadEnquiryForm({
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [formData, setFormData] = useState(INITIAL_FORM_DATA);
+  // When the form opened, for the spam time trap (lib/spam-guard).
+  const startedAt = useRef(0);
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
   const [fieldErrors, setFieldErrors] = useState(INITIAL_FIELD_ERRORS);
 
   /* The marker after the last field is clipped by the modal's scroll area
@@ -169,7 +176,12 @@ export default function LeadEnquiryForm({
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
-    if (formData._hp) return;
+    // A bot (honeypot filled, or submitted within seconds) sees the normal
+    // success message, but nothing is sent.
+    if (isLikelyBot({ honeypot: formData._hp, startedAt: startedAt.current })) {
+      setIsSuccess(true);
+      return;
+    }
 
     const isPhoneValid = validateField("phone", formData.phone);
     const isEmailValid = validateField("email", formData.email);
@@ -261,16 +273,10 @@ export default function LeadEnquiryForm({
       className={["space-y-2", className].filter(Boolean).join(" ")}
       onSubmit={handleSubmit}
     >
-      <div aria-hidden="true" style={{ display: "none" }}>
-        <input
-          type="text"
-          name="enquiry-note-field"
-          tabIndex={-1}
-          autoComplete="off"
-          value={formData._hp}
-          onChange={handleInputChange}
-        />
-      </div>
+      <HoneypotField
+        value={formData._hp}
+        onChange={(value) => setFormData((prev) => ({ ...prev, _hp: value }))}
+      />
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
         <div className="space-y-1.5">
           <label

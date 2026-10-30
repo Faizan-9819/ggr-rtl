@@ -1,8 +1,16 @@
 "use client";
 
 import { Check, ChevronDown, Loader2 } from "lucide-react";
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
 import ButtonF from "./ui/ButtonF";
+import HoneypotField from "./ui/HoneypotField";
+import { isLikelyBot } from "../lib/spam-guard";
 import { useLanguage } from "../i18n/LanguageProvider";
 import type { Translation } from "../i18n/config";
 
@@ -35,6 +43,11 @@ export default function PartnerNetworkForm({
 }) {
   const { t } = useLanguage();
   const [formData, setFormData] = useState(INITIAL);
+  // When the form opened, for the spam time trap (lib/spam-guard).
+  const startedAt = useRef(0);
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
   const [emailError, setEmailError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -65,7 +78,12 @@ export default function PartnerNetworkForm({
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (formData._hp) return;
+    // A bot (honeypot filled, or submitted within seconds) sees the normal
+    // success message, but nothing is sent.
+    if (isLikelyBot({ honeypot: formData._hp, startedAt: startedAt.current })) {
+      setIsSuccess(true);
+      return;
+    }
     if (!validateEmail(formData.email)) return;
 
     setIsSubmitting(true);
@@ -126,25 +144,10 @@ export default function PartnerNetworkForm({
 
   return (
     <form className="space-y-2" onSubmit={handleSubmit}>
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          left: "-9999px",
-          width: 0,
-          height: 0,
-          overflow: "hidden",
-        }}
-      >
-        <input
-          type="text"
-          name="_hp"
-          tabIndex={-1}
-          autoComplete="off"
-          value={formData._hp}
-          onChange={handleChange}
-        />
-      </div>
+      <HoneypotField
+        value={formData._hp}
+        onChange={(value) => setFormData((prev) => ({ ...prev, _hp: value }))}
+      />
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
         {/* Full name */}
         <div className="space-y-1.5">

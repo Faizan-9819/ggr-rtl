@@ -150,7 +150,7 @@ export default function ImprintPage() {
             law.
           </p>
         </Section>
-
+        {/*  */}
         <Section title="9. Governing Law">
           <p>
             Dutch law applies, subject to mandatory legal rules. The Customer
