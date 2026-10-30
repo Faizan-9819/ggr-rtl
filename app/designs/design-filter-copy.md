@@ -110,7 +110,7 @@ shared lime `ArrowIcon` (`direction="down"`) inside, styled by `ARROW_DISC` in
 `TemplatesPageClient.tsx`. The disc is 1.15× the heading's cap height
 (`--disc`), centred on the capitals, 0.2em from the text, with the arrow at
 half the disc, so both scale with the heading. The default "Latest designs"
-heading has no arrow.
+(and "Nieuwste ontwerpen") heading carries the same arrow.
 
 ## Notes
 
