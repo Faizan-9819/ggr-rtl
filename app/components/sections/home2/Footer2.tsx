@@ -111,33 +111,33 @@ const COLUMNS: { title: Translation; links: FooterLink[] }[] = [
         label: { en: "Affiliate program", nl: "Partnernetwerk" },
         href: "/partner-network",
       },
-      { label: { en: "Design", nl: "Ontwerpen" }, href: "/designs" },
+      { label: { en: "Design", nl: "Ontwerpen" }, href: "/design" },
     ],
   },
 ];
 
 /** Each trade opens its designs listing (INDUSTRY_SLUGS in design-routes). */
 const TRADES: FooterLink[] = [
-  { label: { en: "Cleaning", nl: "Schoonmaak" }, href: "/designs/cleaning" },
-  { label: { en: "Dentist", nl: "Tandarts" }, href: "/designs/dentist" },
+  { label: { en: "Cleaning", nl: "Schoonmaak" }, href: "/design/cleaning" },
+  { label: { en: "Dentist", nl: "Tandarts" }, href: "/design/dentist" },
   {
     label: { en: "Electrician", nl: "Elektricien" },
-    href: "/designs/electrician",
+    href: "/design/electrician",
   },
-  { label: { en: "Logistics", nl: "Logistiek" }, href: "/designs/logistics" },
+  { label: { en: "Logistics", nl: "Logistiek" }, href: "/design/logistics" },
   {
     label: { en: "Physiotherapy", nl: "Fysiotherapie" },
-    href: "/designs/physiotherapy",
+    href: "/design/physiotherapy",
   },
-  { label: { en: "Plumber", nl: "Loodgieter" }, href: "/designs/plumber" },
+  { label: { en: "Plumber", nl: "Loodgieter" }, href: "/design/plumber" },
   {
     label: { en: "Real Estate Consultant", nl: "Makelaar" },
-    href: "/designs/real-estate",
+    href: "/design/real-estate",
   },
-  { label: { en: "Saloon", nl: "Kapsalon" }, href: "/designs/salon" },
+  { label: { en: "Saloon", nl: "Kapsalon" }, href: "/design/salon" },
   {
     label: { en: "Solar Installation", nl: "Zonnepanelen" },
-    href: "/designs/solar",
+    href: "/design/solar",
   },
 ];
 

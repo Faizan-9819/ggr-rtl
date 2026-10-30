@@ -3,12 +3,14 @@ import type { Locale } from "../i18n/config";
 /**
  * URL scheme for the designs section, per locale:
  *
- *   EN  /designs                    NL  /nl/ontwerpen
- *       /designs/<industry>             /nl/ontwerpen/<branche>
+ *   EN  /design                     NL  /nl/ontwerpen
+ *       /design/<industry>              /nl/ontwerpen/<branche>
  *       /design/<industry>/<design>     /nl/ontwerpen/<branche>/<design>
  *
- * EN detail pages live under the singular /design base (app/design/…);
- * the old /designs/<industry>/<design> URLs redirect there.
+ * EN listing and detail pages all live under the singular /design base
+ * (app/design/…); the old /designs, /designs/<industry> and
+ * /designs/<industry>/<design> URLs redirect there. Custom detail paths
+ * (CUSTOM_DETAIL_PATHS) keep their own /designs/<slug> URL.
  *
  * A design can also have its own detail URL in a locale, set by its approved
  * page-copy document — see CUSTOM_DETAIL_PATHS. Its pattern URL then
@@ -21,7 +23,7 @@ import type { Locale } from "../i18n/config";
  * import it without pulling in every template.
  */
 export const DESIGNS_BASE: Record<Locale, string> = {
-  en: "/designs",
+  en: "/design",
   nl: "/nl/ontwerpen",
 };
 
@@ -74,10 +76,11 @@ export function designsHref(locale: Locale, category?: string): string {
  * A custom EN path is served by app/designs/[industry] (one segment under
  * /designs), and the pattern URL 308-redirects to it.
  *
- * A custom NL path keeps the /nl/ontwerpen/<branche>/<segment> shape (the
+ * A custom NL path is /nl/ontwerpen/<segment>, with no industry segment (the
  * segment is the NL slug from allpageurls.xlsx, not the design slug). It is
- * served by app/nl/ontwerpen/[industry]/[slug], which 308-redirects the old
- * /nl/ontwerpen/<branche>/<design> URL to it.
+ * served by app/nl/ontwerpen/[industry], and app/nl/ontwerpen/[industry]/[slug]
+ * 308-redirects the old /nl/ontwerpen/<branche>/<segment> and
+ * /nl/ontwerpen/<branche>/<design> URLs to it.
  */
 export const CUSTOM_DETAIL_PATHS: Record<
   string,
@@ -87,91 +90,91 @@ export const CUSTOM_DETAIL_PATHS: Record<
     category: "Cleaning",
     en: "/designs/shinesquad-home-cleaning-website",
 
-    nl: "/nl/ontwerpen/schoonmaak/shinesquad-website-thuisschoonmaak",
+    nl: "/nl/ontwerpen/shinesquad-website-thuisschoonmaak",
   },
   sunharbor: {
     category: "solar",
     en: "/designs/sunharbor-solar-installer-website",
 
-    nl: "/nl/ontwerpen/zonnepanelen/sunharbor-website-zonnepaneleninstallateur",
+    nl: "/nl/ontwerpen/sunharbor-website-zonnepaneleninstallateur",
   },
   "trim-and-trend": {
     category: "salon",
     en: "/designs/trim-and-trend-hair-salon-website",
 
-    nl: "/nl/ontwerpen/kapsalon/trim-and-trend-website-kapsalon",
+    nl: "/nl/ontwerpen/trim-and-trend-website-kapsalon",
   },
   primeabode: {
     category: "real-estate",
     en: "/designs/primeabode-real-estate-website",
 
-    nl: "/nl/ontwerpen/makelaar/primeabode-website-makelaar",
+    nl: "/nl/ontwerpen/primeabode-website-makelaar",
   },
   circuitpro: {
     category: "electrician",
     en: "/designs/circuitpro-electrical-contractor-website",
 
-    nl: "/nl/ontwerpen/elektricien/circuitpro-website-elektrotechnisch-installateur",
+    nl: "/nl/ontwerpen/circuitpro-website-elektrotechnisch-installateur",
   },
   crystalclean: {
     category: "Cleaning",
     en: "/designs/crystalclean-commercial-cleaning-website",
 
-    nl: "/nl/ontwerpen/schoonmaak/crystalclean-website-bedrijfsschoonmaak",
+    nl: "/nl/ontwerpen/crystalclean-website-bedrijfsschoonmaak",
   },
   flowguard: {
     category: "plumber",
     en: "/designs/flowguard-heating-engineer-website",
 
-    nl: "/nl/ontwerpen/loodgieter/flowguard-website-cv-monteur",
+    nl: "/nl/ontwerpen/flowguard-website-cv-monteur",
   },
   physiotherapy: {
     category: "physiotherapy",
     en: "/designs/physiocare-physiotherapy-website",
 
-    nl: "/nl/ontwerpen/fysiotherapie/physiocare-website-fysiotherapeut",
+    nl: "/nl/ontwerpen/physiocare-website-fysiotherapeut",
   },
   pipeworks: {
     category: "plumber",
     en: "/designs/pipeworks-plumber-website",
 
-    nl: "/nl/ontwerpen/loodgieter/pipeworks-website-loodgieter",
+    nl: "/nl/ontwerpen/pipeworks-website-loodgieter",
   },
   sparkfix: {
     category: "electrician",
     en: "/designs/sparkfix-electrician-website",
 
-    nl: "/nl/ontwerpen/elektricien/sparkfix-website-elektricien",
+    nl: "/nl/ontwerpen/sparkfix-website-elektricien",
   },
   swiftline: {
     category: "logistics",
     en: "/designs/swiftline-logistics-website",
 
-    nl: "/nl/ontwerpen/logistiek/swiftline-website-logistiekbedrijf",
+    nl: "/nl/ontwerpen/swiftline-website-logistiekbedrijf",
   },
   voltguard: {
     category: "electrician",
     en: "/designs/voltguard-electrical-inspection-website",
 
-    nl: "/nl/ontwerpen/elektricien/voltguard-website-elektrakeuring",
+    nl: "/nl/ontwerpen/voltguard-website-elektrakeuring",
   },
   aquafix: {
     category: "plumber",
     en: "/designs/aquafix-emergency-plumber-website",
 
-    nl: "/nl/ontwerpen/loodgieter/aquafix-website-spoedloodgieter",
+    nl: "/nl/ontwerpen/aquafix-website-spoedloodgieter",
   },
   drainpro: {
     category: "plumber",
     en: "/designs/drainpro-drainage-company-website",
 
-    nl: "/nl/ontwerpen/loodgieter/drainpro-website-ontstoppingsbedrijf",
+    nl: "/nl/ontwerpen/drainpro-website-ontstoppingsbedrijf",
   },
   flowmaster: {
     category: "plumber",
     en: "/designs/flowmaster-bathroom-installer-website",
 
-    nl: "/nl/ontwerpen/loodgieter/flowmaster-website-badkamerinstallateur",
+    nl: "/nl/ontwerpen/flowmaster-website-badkamerinstallateur",
   },
 };
 
@@ -200,6 +203,21 @@ export function designFromCustomPath(
 ): { slug: string; category: string } | null {
   for (const [slug, paths] of Object.entries(CUSTOM_DETAIL_PATHS)) {
     if (paths.en === pathname || paths.nl === pathname) {
+      return { slug, category: paths.category };
+    }
+  }
+  return null;
+}
+
+/**
+ * The design whose custom NL segment is `segment`, whatever industry segment
+ * the URL carried (the old /nl/ontwerpen/<branche>/<segment> URLs).
+ */
+export function designFromNlCustomSegment(
+  segment: string,
+): { slug: string; category: string } | null {
+  for (const [slug, paths] of Object.entries(CUSTOM_DETAIL_PATHS)) {
+    if (paths.nl === `${DESIGNS_BASE.nl}/${segment}`) {
       return { slug, category: paths.category };
     }
   }
