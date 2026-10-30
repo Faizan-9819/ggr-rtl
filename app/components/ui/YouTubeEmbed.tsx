@@ -1,23 +1,31 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { watchHalfVisible } from "../../lib/half-visible";
 
 /**
- * The YouTube player in the /features video lightbox.
+ * The YouTube player of the /features video lightbox and the design page's
+ * video panel.
  *
- * It is only mounted after that click, with `autoplay=1`, so the video starts
+ * It is only mounted after a click, with `autoplay=1`, so the video starts
  * with sound where the browser allows it (Chrome, Edge). Safari, iOS, Firefox
  * and Brave refuse unmuted autoplay inside a cross-origin iframe even after a
  * click on the page, which left the player sitting on its own play button. For
  * those, the IFrame Player API (`enablejsapi=1`) restarts it muted — muted
  * playback is allowed everywhere — and YouTube's own unmute control is right
- * there. The API script is fetched on the first play, never before.
+ * there. The design page opts out of that (`mutedFallback={false}`). The API
+ * script is fetched on the first play, never before.
+ *
+ * The API also keeps the site's video rule (lib/half-visible): the player
+ * pauses while less than half of it is on screen, and picks up again when it
+ * is back — only when this paused it, never after the viewer's own pause.
  */
 
 /* Just the corner of the IFrame Player API used here. */
 type Player = {
   mute(): void;
   playVideo(): void;
+  pauseVideo(): void;
   getPlayerState(): number;
 };
 type PlayerEvent = { target: Player };
@@ -38,6 +46,9 @@ declare global {
 /* Player states that mean playback never began. */
 const UNSTARTED = -1;
 const CUED = 5;
+/* Player states that mean it is playing, or about to. */
+const PLAYING = 1;
+const BUFFERING = 3;
 /* `onAutoplayBlocked` is the main signal, but it can fire before the API has
    attached to the iframe. Still not started this long after the player is
    ready counts as blocked too. */
@@ -68,9 +79,12 @@ function loadYouTubeApi() {
 export default function YouTubeEmbed({
   youtubeId,
   title,
+  mutedFallback = true,
 }: {
   youtubeId: string;
   title: string;
+  /** Restart muted when the browser blocks autoplay with sound. */
+  mutedFallback?: boolean;
 }) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
@@ -79,6 +93,9 @@ export default function YouTubeEmbed({
     if (!iframe) return;
     let live = true;
     let timer: number | undefined;
+    let player: Player | null = null;
+    let onScreen = true;
+    let pausedOffscreen = false;
 
     const startMuted = (player: Player) => {
       if (!live) return;
@@ -86,22 +103,45 @@ export default function YouTubeEmbed({
       player.playVideo();
     };
 
+    const pauseIfOffscreen = (player: Player) => {
+      if (onScreen) return;
+      const state = player.getPlayerState();
+      if (state !== PLAYING && state !== BUFFERING) return;
+      player.pauseVideo();
+      pausedOffscreen = true;
+    };
+
+    const stopWatching = watchHalfVisible(iframe, (visible) => {
+      onScreen = visible;
+      if (!player) return;
+      if (!visible) pauseIfOffscreen(player);
+      else if (pausedOffscreen) {
+        pausedOffscreen = false;
+        player.playVideo();
+      }
+    });
+
     loadYouTubeApi()
       .then((YT) => {
         if (!live) return;
+        const events: Record<string, (event: PlayerEvent) => void> = {
+          onReady: ({ target }) => {
+            player = target;
+            pauseIfOffscreen(target);
+            if (!mutedFallback) return;
+            timer = window.setTimeout(() => {
+              const state = target.getPlayerState();
+              if (state === UNSTARTED || state === CUED) startMuted(target);
+            }, START_GRACE_MS);
+          },
+          // Autoplay, or a muted restart, can start it while off screen.
+          onStateChange: ({ target }) => pauseIfOffscreen(target),
+        };
+        if (mutedFallback)
+          events.onAutoplayBlocked = ({ target }) => startMuted(target);
         // Attaches to the iframe below rather than replacing it. Never
         // destroy() it: that removes the iframe React owns.
-        new YT.Player(iframe, {
-          events: {
-            onAutoplayBlocked: ({ target }) => startMuted(target),
-            onReady: ({ target }) => {
-              timer = window.setTimeout(() => {
-                const state = target.getPlayerState();
-                if (state === UNSTARTED || state === CUED) startMuted(target);
-              }, START_GRACE_MS);
-            },
-          },
-        });
+        new YT.Player(iframe, { events });
       })
       // Without the API the plain autoplay attempt still stands.
       .catch(() => {});
@@ -109,8 +149,9 @@ export default function YouTubeEmbed({
     return () => {
       live = false;
       window.clearTimeout(timer);
+      stopWatching();
     };
-  }, [youtubeId]);
+  }, [youtubeId, mutedFallback]);
 
   return (
     <iframe
