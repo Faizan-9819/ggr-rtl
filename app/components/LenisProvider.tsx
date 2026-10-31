@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  ReactNode,
-  useCallback,
-  useEffect,
-  useRef,
-  type PointerEvent,
-} from "react";
+import { ReactNode, useCallback, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { ReactLenis, type LenisRef } from "lenis/react";
 import { useSmoothHashScroll } from "./useSmoothHashScroll";
@@ -21,24 +15,22 @@ export function lenisStart() {
   _lenis?.start();
 }
 
-/* While the mouse is over an embedded page (the live-preview iframes), a new
- * wheel scroll belongs to the embed and the page stays put.
- *
- * A scroll that started outside the frame is the page's, though, and it gets
- * its full distance even when the frame slides under the cursor partway
- * through: the page's momentum is left alone, and the rest of that gesture
- * (which the browser keeps delivering here, latched to where it began) still
- * moves the page. Only a gesture that *begins* over the frame is swallowed.
- * A gesture is a run of wheel events with no gap longer than GESTURE_GAP.
+/* While the cursor is over an embedded page (the live-preview iframes, marked
+ * with WHEEL_HOLD_ATTR), the wheel belongs to the embed and the page stays put.
+ * The check is made on every wheel event against the cursor's position, not
+ * from pointer enter/leave events: those don't fire while the page scrolls the
+ * frame under a still cursor, which left the page scrolling over the embed.
  *
  * `lenisStop()` isn't used for this: it sets overflow:hidden on <html>, which
  * hides the scrollbar and shifts the layout every time the cursor crosses the
  * frame. */
-const GESTURE_GAP = 150; // ms
+const WHEEL_HOLD_ATTR = "data-lenis-wheel-hold";
 
-let _wheelHeld = false;
-let _gestureHeld = false;
-let _lastWheelAt = -Infinity;
+function overHeldEmbed({ clientX, clientY }: WheelEvent) {
+  return Boolean(
+    document.elementFromPoint(clientX, clientY)?.closest(`[${WHEEL_HOLD_ATTR}]`),
+  );
+}
 
 /* Shift + wheel scrolls sideways, but Windows reports it as a vertical wheel
  * with Shift held, so Lenis would take it for a page scroll. Over something
@@ -53,32 +45,39 @@ function scrollsSideways(event: Event) {
   });
 }
 
+/* Set while the embedded page under the cursor can scroll itself from a
+ * forwarded wheel delta (DesignPreview sets it once the embed announces it).
+ *
+ * Chrome sends a wheel gesture to whatever the cursor was over when it began,
+ * until the wheel has been still for a moment. If the page was scrolling when
+ * the embed slid under the cursor, those wheel events still arrive here, never
+ * reaching the embed (a cross-origin page this document can't scroll), and
+ * swallowing them leaves the embed dead until the user pauses. An embed that
+ * takes the delta over postMessage scrolls at once instead. */
+let _wheelForwarder: ((deltaY: number) => void) | null = null;
+
+export function setLenisWheelForwarder(fn: ((deltaY: number) => void) | null) {
+  _wheelForwarder = fn;
+}
+
 function holdVirtualScroll({ event }: { event: WheelEvent | TouchEvent }) {
   if (event.type !== "wheel") return true;
   if ((event as WheelEvent).shiftKey && scrollsSideways(event)) return false;
-  if (event.timeStamp - _lastWheelAt > GESTURE_GAP) _gestureHeld = _wheelHeld;
-  _lastWheelAt = event.timeStamp;
-  if (!_gestureHeld) return true;
+  if (!overHeldEmbed(event as WheelEvent)) return true;
   if (event.cancelable) event.preventDefault();
+  if (_wheelForwarder) {
+    const { deltaY, deltaMode } = event as WheelEvent;
+    _wheelForwarder(deltaMode === 1 ? deltaY * 40 : deltaY);
+  }
   return false;
 }
 
-function setWheelHeld(held: boolean) {
-  _wheelHeld = held;
-  if (!held) _gestureHeld = false;
-}
-
-/** Pointer handlers for a wrapper around an embedded page: while a mouse is
- * over it, wheel scrolling goes to the embed only. Touch is left alone —
- * a finger on an iframe already scrolls the iframe natively. */
+/** Props for an embedded page's iframe: while the cursor is over it, wheel
+ * scrolling goes to the embed only. Over the rest of its browser frame (title
+ * bar, border) the page scrolls. Touch is left alone — a finger on an iframe
+ * already scrolls the iframe natively. */
 export function useLenisWheelHold() {
-  useEffect(() => () => setWheelHeld(false), []);
-  return {
-    onPointerEnter: (e: PointerEvent<HTMLElement>) => {
-      if (e.pointerType === "mouse") setWheelHeld(true);
-    },
-    onPointerLeave: () => setWheelHeld(false),
-  };
+  return { [WHEEL_HOLD_ATTR]: "" };
 }
 
 /** Scroll the page by `delta` px through Lenis — used to hand on a wheel

@@ -2,7 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import ButtonF from "../../ui/ButtonF";
-import { lenisScrollBy, useLenisWheelHold } from "../../LenisProvider";
+import {
+  lenisScrollBy,
+  setLenisWheelForwarder,
+  useLenisWheelHold,
+} from "../../LenisProvider";
 import type { PreviewCopy } from "./page-copy";
 
 /**
@@ -142,6 +146,16 @@ export default function DesignPreview({
       if (e.origin !== origin) return;
       if (e.source !== frameRef.current?.contentWindow) return;
       const data = e.data as { type?: unknown; deltaY?: unknown } | null;
+      // The template announces it can scroll from a forwarded wheel delta.
+      if (data?.type === "gr-preview:wheel-ready") {
+        setLenisWheelForwarder((deltaY) =>
+          frameRef.current?.contentWindow?.postMessage(
+            { type: "gr-preview:wheel", deltaY },
+            origin,
+          ),
+        );
+        return;
+      }
       if (data?.type !== "gr-preview:overscroll") return;
       if (typeof data.deltaY !== "number" || !Number.isFinite(data.deltaY)) {
         return;
@@ -149,7 +163,10 @@ export default function DesignPreview({
       lenisScrollBy(data.deltaY);
     };
     window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
+    return () => {
+      window.removeEventListener("message", onMessage);
+      setLenisWheelForwarder(null);
+    };
   }, [href]);
 
   return (
@@ -235,10 +252,10 @@ export default function DesignPreview({
       <div className="mx-auto w-full xl:w-[1250px] 2xl:w-[1280px]">
         <div className="flex items-start justify-center min-[701px]:min-h-[515px]">
           {/* Browser frame — same chrome as TemplateLivePreview on /designs.
-              While the mouse is over it, the wheel scrolls the preview and
-              the page stays put. */}
+              While the mouse is over the page itself (the iframe), the wheel
+              scrolls the preview and the page stays put; over the frame's
+              chrome (title bar, border) it scrolls the page. */}
           <div
-            {...wheelHold}
             className="mx-auto w-full overflow-hidden rounded-lg border border-[var(--color-slate-200)] bg-[#212122] p-[10px] shadow-sm transition-[max-width] duration-300 ease-in-out"
             style={{ maxWidth: activeWidth }}
           >
@@ -255,6 +272,7 @@ export default function DesignPreview({
             </div>
 
             <iframe
+              {...wheelHold}
               ref={frameRef}
               src={href}
               title={frameTitle}
