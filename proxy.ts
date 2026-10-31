@@ -172,7 +172,8 @@ export const config = {
   matcher: [
     // Sitemaps, robots.txt and llms.txt reach the proxy so the legal host can
     // serve its own; on every other host they pass straight through
-    // (ROOT_FILES above).
-    "/((?!api|_next/static|_next/image|figma|favicon.ico).*)",
+    // (ROOT_FILES above). /_vercel (Web Analytics) never does: the legal
+    // host would redirect its page views away.
+    "/((?!api|_next/static|_next/image|_vercel|figma|favicon.ico).*)",
   ],
 };

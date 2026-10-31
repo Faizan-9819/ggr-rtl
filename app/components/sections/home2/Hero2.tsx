@@ -310,8 +310,8 @@ export default function Hero2({ onStartClick }: { onStartClick?: () => void }) {
         <div className="relative overflow-hidden rounded-b-[13px] lg:rounded-r-[13px] lg:rounded-bl-none bg-[#e7e1f5] min-h-[480px] lg:min-h-[650px]">
           <video
             ref={videoRef}
-            src="/home/ggrhomespotvid.mp4"
-            poster="/home/ggrhomespotvid-poster.jpg"
+            src="/home/gr-banner.mp4"
+            poster="/home/gr-banner-poster.jpg"
             aria-label={copy.imageAlt}
             muted
             loop

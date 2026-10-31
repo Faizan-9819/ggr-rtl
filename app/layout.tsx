@@ -7,6 +7,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import "lenis/dist/lenis.css";
+import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import Analytics from "./components/Analytics";
 import CookieConsent from "./components/CookieConsent";
 import JsonLd from "./components/JsonLd";
@@ -109,6 +110,9 @@ export default function RootLayout({
           </LenisProvider>
         </LanguageProvider>
         <Analytics gtmId={GTM_ID} gaId={GA_ID} gadsId={GADS_ID} />
+        {/* Vercel Web Analytics: cookieless page views, served from
+            /_vercel/insights on our own domain. */}
+        <VercelAnalytics />
         <WidowGuard />
       </body>
     </html>
