@@ -32,10 +32,32 @@ function withIcons(labels: string[], icons: FeatureIconName[]): OfferFeature[] {
   return labels.map((label, index) => ({ label, icon: icons[index] }));
 }
 
-/* Until each industry has its own photography, every page uses the
-   electrician photos. */
+/* Default photos (the electrician page's). Other industries pass their own
+   via `industryImages()`. */
 export const HERO_IMAGE = "/electricians/hero-distribution-board.webp";
 export const LOCAL_IMAGE = "/electricians/placeholder.webp";
+
+/* Crop tuned for the electrician hero photo: keeps the hands, screwdriver
+   and breakers on the right and his head clear of the top edge. */
+const HERO_IMAGE_POSITION = "object-[75%_25%]";
+
+export type IndustryImages = {
+  /** Hero photo (the "-1" image). */
+  hero: string;
+  /** "Your services. … Your website." section photo (the "-2" image). */
+  local: string;
+};
+
+/** Paths to an industry's photos in public/industry-pages-img. */
+export function industryImages(
+  heroFile: string,
+  localFile: string,
+): IndustryImages {
+  return {
+    hero: `/industry-pages-img/${heroFile}`,
+    local: `/industry-pages-img/${localFile}`,
+  };
+}
 
 /** The "Discuss a bespoke setup" mail link, with the industry in its subject. */
 export function bespokeHref(subject: string): string {
@@ -483,11 +505,15 @@ export type IndustrySpecificCopy = {
 export function buildIndustryCopy(
   locale: Locale,
   own: IndustrySpecificCopy,
+  images?: IndustryImages,
 ): IndustryCopy {
   const shared = SHARED[locale];
   const { smallLinkLabel, ...pricing } = shared.PRICING;
+  const heroImage = images
+    ? { image: images.hero, imagePosition: "object-center" }
+    : { imagePosition: HERO_IMAGE_POSITION };
   return {
-    HERO: { ...shared.HERO, ...own.HERO },
+    HERO: { ...shared.HERO, ...own.HERO, ...heroImage },
     JUMP_LINKS: shared.JUMP_LINKS,
     INTRO: own.INTRO,
     OFFER: {
@@ -496,7 +522,11 @@ export function buildIndustryCopy(
       website: { ...shared.OFFER.website, ...own.OFFER.website },
     },
     WORKFLOW: { ...shared.WORKFLOW, ...own.WORKFLOW },
-    LOCAL: { ...shared.LOCAL, ...own.LOCAL },
+    LOCAL: {
+      ...shared.LOCAL,
+      ...own.LOCAL,
+      ...(images ? { image: images.local } : {}),
+    },
     PRICING: {
       ...pricing,
       intro: own.PRICING.intro,

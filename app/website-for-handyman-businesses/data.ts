@@ -1,7 +1,7 @@
 /* Copy from content/seprate-pages/Growth-Rocket-09-Handyman-Businesses-Industry-Page.docx.pdf.
    Shared blocks (prices, Hub card, launch steps…) come from
    app/industry/shared.ts. */
-import { buildIndustryCopy } from "../industry/shared";
+import { buildIndustryCopy, industryImages } from "../industry/shared";
 import type { IndustryPageDef } from "../industry/types";
 
 const BESPOKE_SUBJECT = "Bespoke handyman website";
@@ -9,6 +9,10 @@ const BESPOKE_SUBJECT = "Bespoke handyman website";
 /* No handyman templates exist yet: the doc's proposed designs show as
    unlinked placeholders. */
 const TEMPLATE_CATEGORIES: string[] = [];
+
+/* Photos in public/industry-pages-img: the hero, then the
+   "Your services. … Your website." section. */
+const IMAGES = industryImages("handyman-1.webp", "handyman-2.webp");
 
 /* ---------- EN ---------- */
 
@@ -191,7 +195,7 @@ const en = buildIndustryCopy("en", {
       },
     ],
   },
-});
+}, IMAGES);
 
 /* ---------- NL ---------- */
 
@@ -379,7 +383,7 @@ const nl = buildIndustryCopy("nl", {
       },
     ],
   },
-});
+}, IMAGES);
 
 export const HANDYMAN: IndustryPageDef = {
   paths: {

@@ -138,10 +138,9 @@ export default function IndustryHero() {
               fill
               priority
               sizes="(max-width: 900px) 100vw, 40vw"
-              /* Framed for this photo: the crop keeps the hands, screwdriver
-                 and breakers on the right (the left is dark wall) and his
-                 head clear of the top edge. */
-              className="object-cover object-[75%_25%]"
+              /* Crop comes from the page copy: the electrician photo has a
+                 tuned position, the other industries' photos are centred. */
+              className={`object-cover ${HERO.imagePosition ?? "object-center"}`}
             />
           </figure>
         </div>

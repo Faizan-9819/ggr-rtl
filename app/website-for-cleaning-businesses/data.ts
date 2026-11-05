@@ -2,7 +2,7 @@
    Shared blocks (prices, Hub card, launch steps…) come from
    app/industry/shared.ts. */
 
-import { buildIndustryCopy } from "../industry/shared";
+import { buildIndustryCopy, industryImages } from "../industry/shared";
 import type { IndustryPageDef } from "../industry/types";
 
 const BESPOKE_SUBJECT = "Bespoke cleaning business website";
@@ -10,6 +10,10 @@ const BESPOKE_SUBJECT = "Bespoke cleaning business website";
 /* Every template filed under the Cleaning category on /designs
    (ShineSquad, CrystalClean). */
 const TEMPLATE_CATEGORIES = ["Cleaning"];
+
+/* Photos in public/industry-pages-img: the hero, then the
+   "Your services. … Your website." section. */
+const IMAGES = industryImages("cleaning-1.webp", "cleaning-2.webp");
 
 /* ---------- EN ---------- */
 
@@ -194,7 +198,7 @@ const en = buildIndustryCopy("en", {
       },
     ],
   },
-});
+}, IMAGES);
 
 /* ---------- NL ---------- */
 
@@ -381,7 +385,7 @@ const nl = buildIndustryCopy("nl", {
       },
     ],
   },
-});
+}, IMAGES);
 
 export const CLEANING: IndustryPageDef = {
   paths: {

@@ -2,7 +2,7 @@
    Shared blocks (prices, Hub card, launch steps…) come from
    app/industry/shared.ts. */
 
-import { buildIndustryCopy } from "../industry/shared";
+import { buildIndustryCopy, industryImages } from "../industry/shared";
 import type { IndustryPageDef } from "../industry/types";
 
 const BESPOKE_SUBJECT = "Bespoke coaching website";
@@ -10,6 +10,10 @@ const BESPOKE_SUBJECT = "Bespoke coaching website";
 /* No coaching templates exist yet, so the proposed designs show as
    placeholders. */
 const TEMPLATE_CATEGORIES: string[] = [];
+
+/* Photos in public/industry-pages-img: the hero, then the
+   "Your services. … Your website." section. */
+const IMAGES = industryImages("coach-1.webp", "coach-2.webp");
 
 /* ---------- EN ---------- */
 
@@ -195,7 +199,7 @@ const en = buildIndustryCopy("en", {
       },
     ],
   },
-});
+}, IMAGES);
 
 /* ---------- NL ---------- */
 
@@ -385,7 +389,7 @@ const nl = buildIndustryCopy("nl", {
       },
     ],
   },
-});
+}, IMAGES);
 
 export const COACHES: IndustryPageDef = {
   paths: {
