@@ -51,7 +51,7 @@ export default function WhySection({ locale = "en" }: WhySectionProps) {
       <CtaBridge
         eyebrow="See how it works for electricians"
         body="See how this complete managed system is designed specifically for electrical businesses — your professional website, enquiry management, ongoing support and the Growth Rocket Hub, working together."
-        primaryHref={localizedHref("/website-for-electricians", locale)}
+        primaryHref={localizedHref("/industry/website-for-electricians", locale)}
         primaryLabel="Explore website for electricians"
         secondaryHref="#final-cta"
         secondaryLabel="See what's included"

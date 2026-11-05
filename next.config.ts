@@ -80,12 +80,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/ggr-electrician",
-        destination: "/website-for-electricians",
+        destination: "/industry/website-for-electricians",
         permanent: true,
       },
       {
         source: "/ggr-electrician/",
-        destination: "/website-for-electricians",
+        destination: "/industry/website-for-electricians",
         permanent: true,
       },
       // /home2 is retired in favour of the root home page. Temporary (307)
@@ -135,6 +135,31 @@ const nextConfig: NextConfig = {
         ["/nl/cookiebeleid", "/nl/cookie-policy"],
         ["/nl/algemene-voorwaarden", "/nl/terms-and-conditions"],
         ["/nl/colofon", "/nl/imprint"],
+      ].map(([from, to]) => ({ source: from, destination: to, permanent: true })),
+      // Industry pages moved under /industry (EN) and /nl/branche (NL).
+      ...[
+        ["/website-for-electricians", "/industry/website-for-electricians"],
+        ["/website-for-plumbers", "/industry/website-for-plumbers"],
+        ["/website-for-cleaning-businesses", "/industry/website-for-cleaning-businesses"],
+        ["/website-for-consultants", "/industry/website-for-consultants"],
+        ["/website-for-accountants", "/industry/website-for-accountants"],
+        ["/website-for-hair-salons", "/industry/website-for-hair-salons"],
+        ["/website-for-coaches", "/industry/coaching-website"],
+        ["/website-for-healthcare-professionals", "/industry/website-for-healthcare-professionals"],
+        ["/website-for-handyman-businesses", "/industry/website-for-handyman-businesses"],
+        ["/website-for-professional-services", "/industry/website-for-professional-services"],
+        ["/nl/website-voor-elektriciens", "/nl/branche/website-voor-elektriciens"],
+        ["/nl/website-voor-loodgieters", "/nl/branche/website-voor-loodgieters"],
+        ["/nl/website-voor-schoonmaakbedrijven", "/nl/branche/website-voor-schoonmaakbedrijven"],
+        ["/nl/website-voor-consultants", "/nl/branche/website-voor-consultants"],
+        ["/nl/website-voor-accountants", "/nl/branche/website-voor-accountants"],
+        ["/nl/website-voor-kappers-en-salons", "/nl/branche/website-voor-kapsalons"],
+        ["/nl/website-voor-coaches", "/nl/branche/website-voor-coaches"],
+        ["/nl/website-voor-zorgverleners", "/nl/branche/website-voor-zorgverleners"],
+        ["/nl/website-voor-klusbedrijven", "/nl/branche/website-voor-klusbedrijven"],
+        ["/nl/website-voor-zakelijke-dienstverleners", "/nl/branche/website-voor-zakelijke-dienstverleners"],
+        // EN slugs under /nl (old language-switch targets) go straight to NL.
+        ["/nl/website-for-electricians", "/nl/branche/website-voor-elektriciens"],
       ].map(([from, to]) => ({ source: from, destination: to, permanent: true })),
     ];
   },

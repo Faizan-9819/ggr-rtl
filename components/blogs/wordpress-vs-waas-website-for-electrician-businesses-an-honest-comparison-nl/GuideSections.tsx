@@ -223,7 +223,7 @@ export function WhatEachIsSection() {
             boekings- en afsprakensysteem, en de Growth Rocket Hub met
             contactbeheer — plus hosting, SSL-beveiliging, back-ups en updates,
             zoals{" "}
-            <InlineLink href="/nl/website-voor-elektriciens">
+            <InlineLink href="/nl/branche/website-voor-elektriciens">
               websitepakketten voor elektriciens
             </InlineLink>{" "}
             van Growth Rocket.

@@ -29,16 +29,16 @@ Growth Rocket is run by ${CONTACT_INFO.company}, ${CONTACT_INFO.addressLines.joi
 - [Features](${url("/features")}): The website, appointments, enquiries, quotes and invoices, the contact book and support.
 - [Pricing](${url("/pricing")}): €690 per year or €69 per month, plus €290 onboarding, excl. VAT.
 - [Website designs](${url("/design")}): Website designs by industry, each adapted to the customer's business.
-- [Website for electricians](${url("/website-for-electricians")}): The package for electrical businesses.
-- [Website for plumbers](${url("/website-for-plumbers")}): The package for plumbing businesses.
-- [Website for cleaning businesses](${url("/website-for-cleaning-businesses")}): The package for cleaning companies.
-- [Website for consultants](${url("/website-for-consultants")}): The package for consultants.
-- [Website for accountants](${url("/website-for-accountants")}): The package for accountancy practices.
-- [Website for hair salons](${url("/website-for-hair-salons")}): The package for hairdressers and salons.
-- [Website for coaches](${url("/website-for-coaches")}): The package for coaches.
-- [Website for healthcare professionals](${url("/website-for-healthcare-professionals")}): The package for healthcare practices.
-- [Website for handyman businesses](${url("/website-for-handyman-businesses")}): The package for handyman businesses.
-- [Website for professional services](${url("/website-for-professional-services")}): The package for professional service firms.
+- [Website for electricians](${url("/industry/website-for-electricians")}): The package for electrical businesses.
+- [Website for plumbers](${url("/industry/website-for-plumbers")}): The package for plumbing businesses.
+- [Website for cleaning businesses](${url("/industry/website-for-cleaning-businesses")}): The package for cleaning companies.
+- [Website for consultants](${url("/industry/website-for-consultants")}): The package for consultants.
+- [Website for accountants](${url("/industry/website-for-accountants")}): The package for accountancy practices.
+- [Website for hair salons](${url("/industry/website-for-hair-salons")}): The package for hairdressers and salons.
+- [Website for coaches](${url("/industry/coaching-website")}): The package for coaches.
+- [Website for healthcare professionals](${url("/industry/website-for-healthcare-professionals")}): The package for healthcare practices.
+- [Website for handyman businesses](${url("/industry/website-for-handyman-businesses")}): The package for handyman businesses.
+- [Website for professional services](${url("/industry/website-for-professional-services")}): The package for professional service firms.
 - [About](${url("/about")}): The company behind Growth Rocket.
 - [Partner network](${url("/partner-network")}): Refer small businesses and earn a €200 one-time commission per website that goes live.
 - [Contact](${url("/contact")}): Talk to the team about the package and setup.

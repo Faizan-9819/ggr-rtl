@@ -449,32 +449,32 @@ const TRADES: { name: Translation; image: string; href?: string }[] = [
   {
     name: { en: "Electricians", nl: "Elektriciens" },
     image: "/home2/elec.jpg",
-    href: "/website-for-electricians",
+    href: "/industry/website-for-electricians",
   },
   {
     name: { en: "Plumbers", nl: "Loodgieters" },
     image: "/home2/plumber.jpg",
-    href: "/website-for-plumbers",
+    href: "/industry/website-for-plumbers",
   },
   {
     name: { en: "Cleaning services", nl: "Schoonmaakbedrijven" },
     image: "/home2/cleaning.jpg",
-    href: "/website-for-cleaning-businesses",
+    href: "/industry/website-for-cleaning-businesses",
   },
   {
     name: { en: "Consultants", nl: "Adviseurs" },
     image: "/home2/consultant.jpg",
-    href: "/website-for-consultants",
+    href: "/industry/website-for-consultants",
   },
   {
     name: { en: "Accountants", nl: "Accountants" },
     image: "/home2/accountant.jpg",
-    href: "/website-for-accountants",
+    href: "/industry/website-for-accountants",
   },
   {
     name: { en: "Beauty & wellbeing", nl: "Beauty en welzijn" },
     image: "/home2/hairdresser].jpg",
-    href: "/website-for-hair-salons",
+    href: "/industry/website-for-hair-salons",
   },
 ];
 
