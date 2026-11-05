@@ -1,13 +1,13 @@
 "use client";
 
 import { RevealGroup, RevealItem } from "../features/FeatureReveal";
-import ElecSection from "./ElecSection";
-import { useElecCopy } from "./data";
+import IndustrySection from "./IndustrySection";
+import { useIndustryCopy } from "./copy";
 
-export default function ElecIntro() {
-  const { INTRO } = useElecCopy();
+export default function IndustryIntro() {
+  const { INTRO } = useIndustryCopy();
   return (
-    <ElecSection variant="open" className="bg-white text-[#0a0516]">
+    <IndustrySection variant="open" className="bg-white text-[#0a0516]">
       <div className="flex items-start gap-[70px] max-[900px]:flex-col max-[900px]:gap-[34px]">
         <RevealGroup className="w-[55%] max-[900px]:w-full">
           <RevealItem>
@@ -37,6 +37,6 @@ export default function ElecIntro() {
           ))}
         </RevealGroup>
       </div>
-    </ElecSection>
+    </IndustrySection>
   );
 }

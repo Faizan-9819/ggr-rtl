@@ -5,7 +5,7 @@ import {
   buildPageSchema,
   socialMeta,
 } from "@/app/lib/seo";
-import ElectricianClient from "@/app/website-for-electricians/ElectricianClient";
+import IndustryClient from "@/app/industry/IndustryClient";
 import { ELEC_COPY } from "@/app/website-for-electricians/data";
 import type { AnimationStyle } from "@/app/features/FeatureReveal";
 
@@ -43,7 +43,7 @@ export default function NlElectriciansPage() {
         )}
       />
       {faqSchema && <JsonLd data={faqSchema} />}
-      <ElectricianClient animationStyle={animationStyle} />
+      <IndustryClient copy={ELEC_COPY} animationStyle={animationStyle} />
     </>
   );
 }

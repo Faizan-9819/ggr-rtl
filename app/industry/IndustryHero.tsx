@@ -4,9 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { RevealGroup, RevealItem } from "../features/FeatureReveal";
 import ButtonF from "../components/ui/ButtonF";
-import { useElecCopy } from "./data";
+import { useIndustryCopy } from "./copy";
 import { useLanguage } from "../i18n/LanguageProvider";
 import { localizedHref } from "../i18n/locale-href";
+import { templatesFor } from "./IndustryDesigns";
 
 function openLeadForm() {
   window.dispatchEvent(new CustomEvent("open-lead-form"));
@@ -22,8 +23,14 @@ function Tick({ color }: { color: string }) {
   );
 }
 
-export default function ElecHero() {
-  const { HERO, JUMP_LINKS } = useElecCopy();
+export default function IndustryHero() {
+  const { HERO, JUMP_LINKS, DESIGNS } = useIndustryCopy();
+  /* IndustryDesigns hides itself when the industry has no templates yet, so
+     its jump link goes too. */
+  const hasDesigns = templatesFor(DESIGNS.templateCategories).length > 0;
+  const jumpLinks = hasDesigns
+    ? JUMP_LINKS
+    : JUMP_LINKS.filter((link) => link.href !== "#industry-designs");
   const { locale } = useLanguage();
 
   return (
@@ -126,7 +133,7 @@ export default function ElecHero() {
 
           <figure className="relative m-0 w-[40%] min-w-0 max-[900px]:h-[300px] max-[900px]:w-full">
             <Image
-              src="/electricians/hero-distribution-board.webp"
+              src={HERO.image}
               alt={HERO.photoAlt}
               fill
               priority
@@ -157,7 +164,7 @@ export default function ElecHero() {
         className="fix flex flex-wrap items-center gap-[27px] border-y border-[#dfdce3] py-[16px] font-sans text-[12px]"
       >
         <span className="mr-auto text-[#807888]">{HERO.jumpLabel}</span>
-        {JUMP_LINKS.map((link) => (
+        {jumpLinks.map((link) => (
           <a
             key={link.href}
             href={link.href}

@@ -1,18 +1,18 @@
 "use client";
 
 import { RevealGroup, RevealItem } from "../features/FeatureReveal";
-import ElecSection from "./ElecSection";
+import IndustrySection from "./IndustrySection";
 import ButtonF from "../components/ui/ButtonF";
-import { useElecCopy } from "./data";
+import { useIndustryCopy } from "./copy";
 
 function openLeadForm() {
   window.dispatchEvent(new CustomEvent("open-lead-form"));
 }
 
-export default function ElecClose() {
-  const { CLOSE } = useElecCopy();
+export default function IndustryClose() {
+  const { CLOSE } = useIndustryCopy();
   return (
-    <ElecSection className="bg-[#e4fa65] text-[#0a0516]">
+    <IndustrySection className="bg-[#e4fa65] text-[#0a0516]">
       <div className="flex items-center justify-between gap-[50px] max-[900px]:flex-col max-[900px]:items-start max-[900px]:gap-[25px]">
         <RevealGroup className="w-[62%] max-[900px]:w-full">
           <RevealItem>
@@ -47,6 +47,6 @@ export default function ElecClose() {
           </RevealItem>
         </RevealGroup>
       </div>
-    </ElecSection>
+    </IndustrySection>
   );
 }

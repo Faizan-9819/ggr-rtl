@@ -38,6 +38,10 @@ export const CONTACT_INFO = {
       label: "WhatsApp",
       href: "https://wa.me/31857444176",
     },
+    {
+      label: "TikTok",
+      href: "https://www.tiktok.com/@growthrocketnederland",
+    },
   ],
 } as const;
 

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import ButtonF from "../components/ui/ButtonF";
-import { useElecCopy } from "./data";
+import { useIndustryCopy } from "./copy";
 
 type Billing = "annual" | "monthly";
 
@@ -12,8 +12,8 @@ function openLeadForm() {
 
 /* Design is the pricing page's BillingCard; every string comes from
    electricians.html's `[data-price-*]` / `[data-billing-*]` nodes. */
-export default function ElecBillingCard() {
-  const { BILLING, BILLING_UI, PRICING, SETUP_FEE } = useElecCopy();
+export default function IndustryBillingCard() {
+  const { BILLING, BILLING_UI, PRICING, SETUP_FEE } = useIndustryCopy();
   const [billing, setBilling] = useState<Billing>("annual");
   const plan = BILLING[billing];
   const isAnnual = billing === "annual";

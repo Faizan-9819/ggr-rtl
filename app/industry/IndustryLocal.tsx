@@ -2,19 +2,19 @@
 
 import Image from "next/image";
 import { RevealGroup, RevealItem } from "../features/FeatureReveal";
-import ElecSection from "./ElecSection";
-import { useElecCopy } from "./data";
+import IndustrySection from "./IndustrySection";
+import { useIndustryCopy } from "./copy";
 
-export default function ElecLocal() {
-  const { LOCAL } = useElecCopy();
+export default function IndustryLocal() {
+  const { LOCAL } = useIndustryCopy();
   return (
-    <ElecSection id="industry-local" className="bg-[#eeeef0] text-[#0a0516]">
+    <IndustrySection id="industry-local" className="bg-[#eeeef0] text-[#0a0516]">
       <div className="flex items-center gap-[50px] max-[900px]:flex-col max-[900px]:gap-[30px]">
         <RevealGroup className="w-[42%] max-[900px]:w-full">
           <RevealItem media>
             <figure className="relative m-0 h-[560px] w-full overflow-hidden rounded-[13px] max-[900px]:h-[380px]">
               <Image
-                src="/electricians/placeholder.webp"
+                src={LOCAL.image}
                 alt={LOCAL.photoAlt}
                 fill
                 sizes="(max-width: 900px) 100vw, 42vw"
@@ -66,6 +66,6 @@ export default function ElecLocal() {
           </RevealItem>
         </RevealGroup>
       </div>
-    </ElecSection>
+    </IndustrySection>
   );
 }

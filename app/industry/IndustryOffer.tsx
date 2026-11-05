@@ -7,9 +7,9 @@ import {
   FEATURE_ICON_PATHS,
   type FeatureIconName,
 } from "../components/sections/featureIcons";
-import ElecSection from "./ElecSection";
+import IndustrySection from "./IndustrySection";
 import ButtonF from "../components/ui/ButtonF";
-import { useElecCopy, type OfferFeature } from "./data";
+import { useIndustryCopy, type OfferFeature } from "./copy";
 import { useLanguage } from "../i18n/LanguageProvider";
 import { localizedHref } from "../i18n/locale-href";
 
@@ -109,11 +109,11 @@ function OfferCard({
   );
 }
 
-export default function ElecOffer() {
-  const { OFFER } = useElecCopy();
+export default function IndustryOffer() {
+  const { OFFER } = useIndustryCopy();
   const { locale } = useLanguage();
   return (
-    <ElecSection
+    <IndustrySection
       id="industry-package"
       className="bg-[#e4fa65] text-[#0a0516]"
       labelledBy="offer-heading"
@@ -260,6 +260,6 @@ export default function ElecOffer() {
           </div>
         </RevealItem>
       </RevealGroup>
-    </ElecSection>
+    </IndustrySection>
   );
 }

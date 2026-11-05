@@ -1,18 +1,18 @@
 "use client";
 
 import { RevealGroup, RevealItem } from "../features/FeatureReveal";
-import ElecSection from "./ElecSection";
+import IndustrySection from "./IndustrySection";
 import ButtonF from "../components/ui/ButtonF";
-import { useElecCopy } from "./data";
+import { useIndustryCopy } from "./copy";
 
 function openLeadForm() {
   window.dispatchEvent(new CustomEvent("open-lead-form"));
 }
 
-export default function ElecCall() {
-  const { CALL } = useElecCopy();
+export default function IndustryCall() {
+  const { CALL } = useIndustryCopy();
   return (
-    <ElecSection
+    <IndustrySection
       id="industry-call"
       className="bg-[#0a0516] text-white"
       labelledBy="industry-call-heading"
@@ -76,6 +76,6 @@ export default function ElecCall() {
           </RevealItem>
         </RevealGroup>
       </div>
-    </ElecSection>
+    </IndustrySection>
   );
 }

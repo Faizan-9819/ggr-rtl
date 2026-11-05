@@ -8,6 +8,17 @@ const NL_PREFIX = "/nl";
 // under app/nl; the old NL slugs redirect to these (next.config.ts).
 const NL_SLUG_MAP: Record<string, string> = {
   "/website-for-electricians": "/website-voor-elektriciens",
+  // The industry pages (app/industry): one per Audience card / page-copy doc.
+  "/website-for-plumbers": "/website-voor-loodgieters",
+  "/website-for-cleaning-businesses": "/website-voor-schoonmaakbedrijven",
+  "/website-for-consultants": "/website-voor-consultants",
+  "/website-for-accountants": "/website-voor-accountants",
+  "/website-for-hair-salons": "/website-voor-kappers-en-salons",
+  "/website-for-coaches": "/website-voor-coaches",
+  "/website-for-healthcare-professionals": "/website-voor-zorgverleners",
+  "/website-for-handyman-businesses": "/website-voor-klusbedrijven",
+  "/website-for-professional-services":
+    "/website-voor-zakelijke-dienstverleners",
   "/partner-network": "/partnernetwerk",
   "/about": "/over-ons",
   "/features": "/functies",

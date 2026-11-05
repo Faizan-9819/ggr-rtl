@@ -2,9 +2,9 @@
 
 import type { ReactNode } from "react";
 import { RevealGroup, RevealItem } from "../features/FeatureReveal";
-import ElecSection from "./ElecSection";
+import IndustrySection from "./IndustrySection";
 import { StartArt, Step1Art, Step2Art, Step3Art } from "./ScenarioArt";
-import { useElecCopy } from "./data";
+import { useIndustryCopy } from "./copy";
 
 const ART = [Step1Art, Step2Art, Step3Art];
 
@@ -32,10 +32,10 @@ const CARD =
   "max-[1100px]:w-[calc(50%-8px)] max-[1100px]:px-[12px] " +
   "max-[600px]:w-full max-[600px]:min-h-[280px]";
 
-export default function ElecWorkflow() {
-  const { WORKFLOW } = useElecCopy();
+export default function IndustryWorkflow() {
+  const { WORKFLOW } = useIndustryCopy();
   return (
-    <ElecSection
+    <IndustrySection
       id="industry-workflow"
       variant="open"
       className="bg-white text-[#0a0516]"
@@ -125,6 +125,6 @@ export default function ElecWorkflow() {
           <span>{WORKFLOW.note}</span>
         </RevealItem>
       </RevealGroup>
-    </ElecSection>
+    </IndustrySection>
   );
 }
