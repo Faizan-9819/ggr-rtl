@@ -7,8 +7,8 @@ import {
   type Variants,
 } from "framer-motion";
 import { RevealGroup, RevealItem } from "../features/FeatureReveal";
-import ElecSection from "./ElecSection";
-import { useElecCopy } from "./data";
+import IndustrySection from "./IndustrySection";
+import { useIndustryCopy } from "./copy";
 
 /**
  * Launch steps as a timeline — same treatment as home2's ProcessTimeline:
@@ -29,8 +29,8 @@ const DRAW_LEAD = 0.184;
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const EASE_DRAW: [number, number, number, number] = [0.33, 1, 0.68, 1];
 
-export default function ElecLaunch() {
-  const { LAUNCH } = useElecCopy();
+export default function IndustryLaunch() {
+  const { LAUNCH } = useIndustryCopy();
   const reduced = useReducedMotion();
   const steps = LAUNCH.steps;
 
@@ -70,7 +70,7 @@ export default function ElecLaunch() {
   };
 
   return (
-    <ElecSection
+    <IndustrySection
       id="industry-launch"
       variant="open"
       className="bg-white text-[#0a0516]"
@@ -162,6 +162,6 @@ export default function ElecLaunch() {
           {LAUNCH.small}
         </RevealItem>
       </RevealGroup>
-    </ElecSection>
+    </IndustrySection>
   );
 }

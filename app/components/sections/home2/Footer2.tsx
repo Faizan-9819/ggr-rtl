@@ -8,6 +8,7 @@ import {
   FaLinkedinIn,
   FaYoutube,
   FaWhatsapp,
+  FaTiktok,
 } from "react-icons/fa";
 import ContactCta, { type ContactCtaVariant } from "./ContactCta";
 import FooterLoopStrip from "./FooterLoopStrip";
@@ -216,6 +217,7 @@ const SOCIALS: { label: string; href: string; Icon: ComponentType }[] = [
     href: CONTACT_INFO.socialLinks[4].href,
     Icon: FaWhatsapp,
   },
+  { label: "TikTok", href: CONTACT_INFO.socialLinks[5].href, Icon: FaTiktok },
 ];
 
 /** EN paths of the legal pages; they link to legal.getgrowthrocket.com in the

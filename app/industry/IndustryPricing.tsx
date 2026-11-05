@@ -2,14 +2,14 @@
 
 import { RevealGroup, RevealItem } from "../features/FeatureReveal";
 import ButtonF from "../components/ui/ButtonF";
-import ElecSection from "./ElecSection";
-import ElecBillingCard from "./ElecBillingCard";
-import { useElecCopy } from "./data";
+import IndustrySection from "./IndustrySection";
+import IndustryBillingCard from "./IndustryBillingCard";
+import { useIndustryCopy } from "./copy";
 
-export default function ElecPricing() {
-  const { PRICING } = useElecCopy();
+export default function IndustryPricing() {
+  const { PRICING } = useIndustryCopy();
   return (
-    <ElecSection id="industry-pricing" className="bg-[#e4fa65] text-[#0a0516]">
+    <IndustrySection id="industry-pricing" className="bg-[#e4fa65] text-[#0a0516]">
       <div className="flex items-center gap-[70px] max-[900px]:flex-col max-[900px]:items-start max-[900px]:gap-[34px]">
         <RevealGroup className="w-[56%] max-[900px]:w-full">
           <RevealItem>
@@ -69,10 +69,10 @@ export default function ElecPricing() {
           className="flex w-[44%] justify-end max-[900px]:w-full max-[900px]:justify-start"
         >
           <RevealItem media className="w-full max-w-[450px]">
-            <ElecBillingCard />
+            <IndustryBillingCard />
           </RevealItem>
         </RevealGroup>
       </div>
-    </ElecSection>
+    </IndustrySection>
   );
 }

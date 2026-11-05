@@ -4,18 +4,18 @@ import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { RevealGroup, RevealItem } from "../features/FeatureReveal";
 import { ToggleIcon } from "../components/sections/home2/FaqAccordion";
-import ElecSection from "./ElecSection";
-import { useElecCopy } from "./data";
+import IndustrySection from "./IndustrySection";
+import { useIndustryCopy } from "./copy";
 
 /* Card-per-question styling is home2's FaqAccordion; the questions are the
    eight from Growth-Rocket-Electricians-Standalone.html. */
-export default function ElecFaq() {
-  const { FAQ, FAQ_ITEMS } = useElecCopy();
+export default function IndustryFaq() {
+  const { FAQ, FAQ_ITEMS } = useIndustryCopy();
   const [open, setOpen] = useState(0);
   const reduced = useReducedMotion();
 
   return (
-    <ElecSection
+    <IndustrySection
       id="industry-faq"
       variant="open"
       className="bg-white text-[#0a0516]"
@@ -90,6 +90,6 @@ export default function ElecFaq() {
           </div>
         </RevealGroup>
       </div>
-    </ElecSection>
+    </IndustrySection>
   );
 }

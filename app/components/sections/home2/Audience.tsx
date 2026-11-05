@@ -454,22 +454,27 @@ const TRADES: { name: Translation; image: string; href?: string }[] = [
   {
     name: { en: "Plumbers", nl: "Loodgieters" },
     image: "/home2/plumber.jpg",
+    href: "/website-for-plumbers",
   },
   {
     name: { en: "Cleaning services", nl: "Schoonmaakbedrijven" },
     image: "/home2/cleaning.jpg",
+    href: "/website-for-cleaning-businesses",
   },
   {
     name: { en: "Consultants", nl: "Adviseurs" },
     image: "/home2/consultant.jpg",
+    href: "/website-for-consultants",
   },
   {
     name: { en: "Accountants", nl: "Accountants" },
     image: "/home2/accountant.jpg",
+    href: "/website-for-accountants",
   },
   {
     name: { en: "Beauty & wellbeing", nl: "Beauty en welzijn" },
     image: "/home2/hairdresser].jpg",
+    href: "/website-for-hair-salons",
   },
 ];
 

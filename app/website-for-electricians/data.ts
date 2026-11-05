@@ -1,49 +1,11 @@
 /* Copy from finalcontent/Growth-Rocket-Electricians(-NL)-Standalone.html.
    Only the billing toggle rewrites content at runtime on those pages, so their
-   static markup is the real copy. Both locales carry the same keys; components
-   read the active one through `useElecCopy()`. */
+   static markup is the real copy. The blocks every industry page shares
+   (prices, Hub card, launch steps…) are in app/industry/shared.ts; this file
+   holds the electrician lines. */
 
-import type { FeatureIconName } from "../components/sections/featureIcons";
-import { useLanguage } from "../i18n/LanguageProvider";
-import type { Locale } from "../i18n/config";
-
-export type OfferFeature = { label: string; icon: FeatureIconName };
-
-export type ScenarioStep = {
-  step?: string;
-  lines: string[];
-};
-
-export type DesignCard = {
-  art: "direct" | "local" | "modern";
-  miniHeading: string[];
-  title: string;
-  body: string;
-  tag: string;
-};
-
-/* Same icon per row in both locales, so only the labels are written out. */
-const WEBSITE_ICONS: FeatureIconName[] = [
-  "pages",
-  "mobileSeo",
-  "video",
-  "forms",
-  "domain",
-  "hosting",
-  "maintenance",
-];
-const HUB_ICONS: FeatureIconName[] = [
-  "leads",
-  "booking",
-  "customers",
-  "quotes",
-  "invoices",
-  "support",
-];
-
-function withIcons(labels: string[], icons: FeatureIconName[]): OfferFeature[] {
-  return labels.map((label, index) => ({ label, icon: icons[index] }));
-}
+import { buildIndustryCopy } from "../industry/shared";
+import type { IndustryCopyByLocale } from "../industry/types";
 
 const GUIDE_HREFS = [
   "https://www.getgrowthrocket.com/blog/electrician-website-checklist",
@@ -51,48 +13,30 @@ const GUIDE_HREFS = [
   "https://www.getgrowthrocket.com/blog/10-how-to-write-an-about-us-page-for-an-electrician",
 ];
 
-const PRICING_LINKS = {
-  bespoke:
-    "mailto:sales@getgrowthrocket.com?subject=Bespoke%20electrician%20website",
-  call: "mailto:sales@getgrowthrocket.com?subject=Book%20a%20call%20about%20Growth%20Rocket",
-};
+const BESPOKE_SUBJECT = "Bespoke electrician website";
+
+/* Every template filed under the electrician category on /designs. */
+const TEMPLATE_CATEGORIES = ["electrician"];
 
 /* ---------- EN ---------- */
 
-const en = {
+const en = buildIndustryCopy("en", {
   HERO: {
     kicker: "FOR ELECTRICIANS IN THE NETHERLANDS",
     heading: "A website for electricians.",
-    headingAccent: "With a system for the business behind it.",
     benefits: [
       "A professional website built for electricians.",
       "Book appointments, manage enquiries, send quotes, invoices and more.",
       "Hosting, maintenance and support, all handled for you.",
     ],
-    primaryCta: { label: "Get Growth Rocket", href: "#industry-pricing" },
     textLink: {
       label: "Explore electrician designs",
       href: "/design/electrician",
     },
-    meta: ["Online within 7 working days*", "€69 per month or €690 per year"],
-    fee: "Plus €290 one-time onboarding fee.",
-    footnote:
-      "* The timeframe starts once we receive all required information and materials and depends on timely approvals.",
     photoAlt:
       "Electrician kneeling at a distribution board, working on the circuit breakers with a screwdriver",
-    breadcrumbLabel: "Breadcrumb",
-    breadcrumbHome: "Home",
     breadcrumbCurrent: "Websites for electricians",
-    jumpLabel: "On this page",
   },
-
-  JUMP_LINKS: [
-    { href: "#industry-package", label: "What’s included" },
-    { href: "#industry-local", label: "Your local presence" },
-    { href: "#industry-designs", label: "Website designs" },
-    { href: "#industry-pricing", label: "Pricing" },
-    { href: "#industry-faq", label: "Questions" },
-  ],
 
   INTRO: {
     heading: "Out on a job?",
@@ -104,63 +48,17 @@ const en = {
     ],
   },
 
-  /* ---------- Offer (duo cards) ---------- */
   OFFER: {
-    heading: "Your website, business tools",
-    headingAccent: "and technical care. Included.",
     intro:
       "A professional website for your electrical business, Growth Rocket Hub to manage everyday work, and a team to look after the technical side.",
     website: {
       headingLead: "Your ",
-      headingHighlight: "website",
       headingTail: ", made for your electrical business.",
-      sub: "We design it. We build it. We look after it.",
-      foot: "Built for you. Looked after for you.",
-      features: withIcons(
-        [
-          "8–10 pages, built for your business",
-          "Mobile-friendly & SEO-ready",
-          "30-second business video",
-          "Enquiry & contact forms",
-          "Your own domain name",
-          "Hosting & SSL included",
-          "Maintenance & updates",
-        ],
-        WEBSITE_ICONS,
-      ),
-    },
-    hub: {
-      headingHighlight: "Growth Rocket Hub",
-      headingTail: ", your business tools in one place.",
-      sub: "From your first enquiry to your invoice.",
-      foot: "Your everyday work. All in one place.",
-      features: withIcons(
-        [
-          "Inquiry Management",
-          "Online appointment booking",
-          "Customer & contact records",
-          "Create & send quotes",
-          "Create & send invoices",
-          "Help & support requests",
-        ],
-        HUB_ICONS,
-      ),
-    },
-    package: {
-      eyebrow: "TWO PARTS. ONE COMPLETE PACKAGE.",
-      heading: "Your website + your business tools.",
-      priceLead: "From",
-      price: "€69",
-      pricePeriod: " / month",
-      cta: { label: "Explore the package", href: "/pricing" },
     },
   },
 
-  /* ---------- Workflow scenario ---------- */
   WORKFLOW: {
     headingParts: ["Get the request.", "Manage the job.", "Send the invoice."],
-    listLabel: "Example customer journey",
-    stepLabel: "Step",
     start: "A homeowner needs their consumer unit replaced.",
     steps: [
       {
@@ -187,11 +85,10 @@ const en = {
           "the job is done.",
         ],
       },
-    ] as ScenarioStep[],
+    ],
     note: "For urgent enquiries, keep your phone number easy to find. Online requests can be reviewed when you’re available.",
   },
 
-  /* ---------- Local presence ---------- */
   LOCAL: {
     heading: "Your business. Your expertise.",
     headingAccent: "Your website.",
@@ -213,153 +110,24 @@ const en = {
       "Electrician at work, showing the people behind an electrical business",
   },
 
-  /* ---------- Pricing ---------- */
   PRICING: {
-    headingLines: ["Your website.", "Your business system."],
-    headingAccent: "All looked after.",
     intro:
       "One complete Growth Rocket package for your electrical business, with an annual or monthly subscription and a one-time onboarding fee.",
-    includes: [
-      "A professional website tailored to your business",
-      "Growth Rocket Hub for everyday business tasks",
-      "Hosting, SSL, maintenance and support",
-    ],
-    smallLead: "Need additional pages or custom functionality? ",
-    smallLink: {
-      label: "Discuss a bespoke setup",
-      href: PRICING_LINKS.bespoke,
-    },
-    cta: {
-      label: "Start with Growth Rocket",
-    },
+    bespokeSubject: BESPOKE_SUBJECT,
   },
 
-  /* The two states the [data-billing] switch toggles between. */
-  BILLING: {
-    annual: {
-      old: "€990",
-      current: "€690",
-      period: "/ year",
-      detail: "That’s €57.50 a month, billed annually.",
-      saving: "Save €138 compared with 12 monthly payments.",
-    },
-    monthly: {
-      old: "€99",
-      current: "€69",
-      period: "/ month",
-      detail: "Billed monthly.",
-      saving: "Save €138 a year when you choose annual billing.",
-    },
-  },
-
-  /* The billing switch's own labels. */
-  BILLING_UI: {
-    groupLabel: "Choose billing period",
-    annually: "Annually",
-    saveBadge: "Save 17%",
-    monthly: "Monthly",
-  },
-
-  SETUP_FEE: {
-    amount: "+ €290",
-    label: "one-time onboarding fee",
-  },
-
-  /* ---------- Designs ---------- */
   DESIGNS: {
     heading: "Pick your electrician website.",
-    headingAccent: "Make it your own.",
     intro:
       "Choose a direction, then make it yours with your branding, services and project photographs. Your connected Growth Rocket system comes with it.",
-    miniNavLogo: "YOUR LOGO",
-    miniNavLinks: "Services   Projects   Contact",
-    miniButton: "Request a quote",
-    cards: [
-      {
-        art: "direct",
-        miniHeading: ["Electrical work.", "Done properly."],
-        title: "Clear & dependable",
-        body: "A direct layout for services, coverage and quote requests.",
-        tag: "Design placeholder",
-      },
-      {
-        art: "local",
-        miniHeading: ["Your local", "electrical team."],
-        title: "Local & approachable",
-        body: "A personal introduction with room for your people and projects.",
-        tag: "Design placeholder",
-      },
-      {
-        art: "modern",
-        miniHeading: ["Powering", "what’s next."],
-        title: "Modern & precise",
-        body: "A contemporary direction for installation and specialist work.",
-        tag: "Design placeholder",
-      },
-    ] as DesignCard[],
     small:
       "Illustrative design directions. Final electrician design previews will be added to the collection.",
+    templateCategories: TEMPLATE_CATEGORIES,
   },
 
-  /* ---------- Launch steps ---------- */
-  LAUNCH: {
-    headingLead: "Online within ",
-    headingAccent: "7 working days*.",
-    headingTail: "Without the tech headache.",
-    intro: "Four clear steps. We do the setup, you have the say.",
-    steps: [
-      {
-        num: "01",
-        title: "Tell us your story.",
-        body: "Your services, your customers, your ideas. We get to know what makes your business yours.",
-        owner: "YOU + US",
-      },
-      {
-        num: "02",
-        title: "We bring it to life.",
-        body: "We design and build your website and set up your enquiry forms and appointments.",
-        owner: "WE TAKE IT FROM HERE",
-      },
-      {
-        num: "03",
-        title: "Make it feel right.",
-        body: "Take a look, tell us what you think, and we make the final adjustments together.",
-        owner: "YOUR SIGN-OFF",
-      },
-      {
-        num: "04",
-        title: "You’re open online.",
-        body: "Your website goes live on your own domain, tested and connected to your Growth Rocket Hub.",
-        owner: "READY FOR BUSINESS",
-      },
-    ],
-    small:
-      "* The timeframe starts once we receive all required information and materials and depends on timely approvals.",
-  },
-
-  /* ---------- Call teaser ---------- */
-  CALL: {
-    headingLead: "Start with the complete",
-    headingAccent: "Growth Rocket",
-    headingTail: " package.",
-    introLead:
-      "Your professional website, Growth Rocket Hub, hosting, maintenance and support.",
-    /* The source ends the sentence above; there is no bolded price after it. */
-    introStrong: "",
-    priceLabel: "FROM",
-    price: "€69",
-    pricePeriod: "/ month",
-    cta: {
-      label: "Book a call",
-      href: PRICING_LINKS.call,
-    },
-  },
-
-  /* ---------- FAQ ---------- */
   FAQ: {
     heading: "Questions from",
     headingAccent: "electrical businesses.",
-    intro: "Clear answers before you get started.",
   },
 
   FAQ_ITEMS: [
@@ -403,9 +171,8 @@ const en = {
       answer:
         "Hosting, SSL, maintenance, technical updates and support are included. Raise help and support requests through Growth Rocket Hub. Additional pages or bespoke functionality can be discussed separately.",
     },
-  ] as ReadonlyArray<{ question: string; answer: string }>,
+  ],
 
-  /* ---------- Guide / blog ---------- */
   GUIDE: {
     heading: "Planning your",
     headingAccent: "electrician website?",
@@ -434,57 +201,26 @@ const en = {
         href: GUIDE_HREFS[2],
       },
     ],
-    readLabel: "Read the guide",
   },
-
-  /* ---------- Close ---------- */
-  CLOSE: {
-    heading: "Great at your trade.",
-    headingAccent: "Ready for your next chapter.",
-    bodyLines: [
-      "Your professional website. Your connected business system.",
-      "A team to keep the technical side running.",
-    ],
-    cta: { label: "Get Growth Rocket", href: "#industry-pricing" },
-  },
-};
-
-export type ElecCopy = typeof en;
+});
 
 /* ---------- NL ---------- */
 
-const nl: ElecCopy = {
+const nl = buildIndustryCopy("nl", {
   HERO: {
     /* Sentence case, as the source writes (and renders) it. */
     kicker: "Voor elektriciens in Nederland",
     heading: "Een website voor elektriciens.",
-    headingAccent: "Met een systeem voor het bedrijf erachter.",
     benefits: [
       "Een professionele website voor jouw elektrotechnisch bedrijf.",
       "Plan afspraken, beheer aanvragen, verstuur offertes en facturen, en meer.",
       "Hosting, onderhoud en ondersteuning: wij regelen het voor je.",
     ],
-    primaryCta: { label: "Kies Growth Rocket", href: "#industry-pricing" },
     textLink: { label: "Bekijk de ontwerpen", href: "/design/electrician" },
-    meta: ["Binnen 7 werkdagen online*", "€69 per maand of €690 per jaar"],
-    fee: "Plus €290 eenmalige opstartkosten.",
-    footnote:
-      "* De termijn begint zodra we alle benodigde informatie en materialen hebben ontvangen en is afhankelijk van tijdige goedkeuring.",
     photoAlt:
       "Elektricien geknield bij een verdeelkast, aan het werk aan de installatieautomaten met een schroevendraaier",
-    breadcrumbLabel: "Broodkruimelnavigatie",
-    breadcrumbHome: "Home",
     breadcrumbCurrent: "Websites voor elektriciens",
-    jumpLabel: "Op deze pagina",
   },
-
-  JUMP_LINKS: [
-    { href: "#industry-package", label: "Wat je krijgt" },
-    { href: "#industry-local", label: "Lokaal zichtbaar" },
-    { href: "#industry-designs", label: "Websiteontwerpen" },
-    { href: "#industry-pricing", label: "Prijzen" },
-    { href: "#industry-faq", label: "Vragen" },
-  ],
 
   INTRO: {
     heading: "Aan het werk bij een klant?",
@@ -496,53 +232,11 @@ const nl: ElecCopy = {
   },
 
   OFFER: {
-    heading: "Je website, met alles om je dagelijkse werk te regelen.",
-    headingAccent: "En technisch beheer, voor je geregeld.",
     intro:
       "Een professionele website voor je elektrotechnisch bedrijf, Growth Rocket Hub voor je dagelijkse werk en een team dat de techniek voor je regelt.",
     website: {
       headingLead: "Jouw ",
-      headingHighlight: "website",
       headingTail: ", gemaakt voor jouw elektrotechnisch bedrijf.",
-      sub: "Wij ontwerpen, bouwen en onderhouden je website.",
-      foot: "Voor jou gemaakt. Voor jou onderhouden.",
-      features: withIcons(
-        [
-          "8–10 pagina’s voor jouw bedrijf",
-          "Mobielvriendelijk en klaar voor SEO",
-          "Bedrijfsvideo van 30 seconden",
-          "Aanvraag- en contactformulieren",
-          "Je eigen domeinnaam",
-          "Inclusief hosting en SSL",
-          "Onderhoud en updates",
-        ],
-        WEBSITE_ICONS,
-      ),
-    },
-    hub: {
-      headingHighlight: "Growth Rocket Hub",
-      headingTail: ", alles om je dagelijkse werk te regelen op één plek.",
-      sub: "Van de eerste aanvraag tot de factuur.",
-      foot: "Je dagelijkse werk. Alles op één plek.",
-      features: withIcons(
-        [
-          "Aanvragen beheren",
-          "Online afspraken boeken",
-          "Klanten en contacten beheren",
-          "Offertes maken en versturen",
-          "Facturen maken en versturen",
-          "Supportverzoeken indienen",
-        ],
-        HUB_ICONS,
-      ),
-    },
-    package: {
-      eyebrow: "TWEE ONDERDELEN. ÉÉN PAKKET.",
-      heading: "Je website, met alles om je dagelijkse werk te regelen.",
-      priceLead: "Vanaf",
-      price: "€69",
-      pricePeriod: " / maand",
-      cta: { label: "Bekijk het pakket", href: "/pricing" },
     },
   },
 
@@ -552,8 +246,6 @@ const nl: ElecCopy = {
       "Regel de klus.",
       "Verstuur de factuur.",
     ],
-    listLabel: "Voorbeeld van een klanttraject",
-    stepLabel: "Stap",
     start: "Een huiseigenaar wil de groepenkast laten vervangen.",
     steps: [
       {
@@ -605,144 +297,23 @@ const nl: ElecCopy = {
   },
 
   PRICING: {
-    headingLines: ["Jouw website.", "Jouw complete online businesssysteem."],
-    headingAccent: "Alles voor je geregeld.",
     intro:
       "Eén Growth Rocket-pakket voor je elektrotechnisch bedrijf. Je betaalt per jaar of per maand, plus eenmalige opstartkosten.",
-    includes: [
-      "Een professionele website op maat voor je bedrijf",
-      "Growth Rocket Hub voor je dagelijkse bedrijfsvoering",
-      "Hosting, SSL, onderhoud en ondersteuning",
-    ],
-    smallLead: "Extra pagina’s of specifieke functies nodig? ",
-    smallLink: {
-      label: "Bespreek de mogelijkheden voor maatwerk",
-      href: PRICING_LINKS.bespoke,
-    },
-    cta: {
-      label: "Start met Growth Rocket",
-    },
-  },
-
-  BILLING: {
-    annual: {
-      old: "€990",
-      current: "€690",
-      period: "/ jaar",
-      detail: "Dat is €57,50 per maand, jaarlijks gefactureerd.",
-      saving: "Je bespaart €138 ten opzichte van 12 maandbetalingen.",
-    },
-    monthly: {
-      old: "€99",
-      current: "€69",
-      period: "/ maand",
-      detail: "Maandelijks gefactureerd.",
-      saving: "Bespaar €138 per jaar als je jaarlijks betaalt.",
-    },
-  },
-
-  BILLING_UI: {
-    groupLabel: "Kies je betaalperiode",
-    annually: "Jaarlijks",
-    saveBadge: "Bespaar 17%",
-    monthly: "Maandelijks",
-  },
-
-  SETUP_FEE: {
-    amount: "+ €290",
-    label: "eenmalige opstartkosten",
+    bespokeSubject: BESPOKE_SUBJECT,
   },
 
   DESIGNS: {
     heading: "Kies je websiteontwerp.",
-    headingAccent: "Maak het helemaal van jou.",
     intro:
       "Kies een ontwerp en maak het eigen met je huisstijl, diensten en projectfoto’s. Je krijgt er het gekoppelde Growth Rocket-systeem bij.",
-    miniNavLogo: "Jouw logo",
-    miniNavLinks: "Diensten   Projecten   Contact",
-    miniButton: "Vraag een offerte aan",
-    cards: [
-      {
-        art: "direct",
-        miniHeading: ["Elektrotechniek.", "Vakkundig geregeld."],
-        title: "Helder en betrouwbaar",
-        body: "Een overzichtelijk ontwerp voor je diensten, werkgebied en offerteaanvragen.",
-        tag: "Voorbeeldontwerp",
-      },
-      {
-        art: "local",
-        miniHeading: ["Jouw elektricien", "in de buurt."],
-        title: "Lokaal en persoonlijk",
-        body: "Een persoonlijke kennismaking met ruimte voor je team en projecten.",
-        tag: "Voorbeeldontwerp",
-      },
-      {
-        art: "modern",
-        miniHeading: ["Klaar voor", "de toekomst."],
-        title: "Modern en doordacht",
-        body: "Een eigentijds ontwerp voor installatiewerk en specialistische diensten.",
-        tag: "Voorbeeldontwerp",
-      },
-    ],
     small:
       "Deze ontwerpen geven een indruk van de mogelijkheden. De definitieve voorbeelden voor elektriciens volgen binnenkort.",
-  },
-
-  LAUNCH: {
-    headingLead: "Binnen ",
-    headingAccent: "7 werkdagen online*.",
-    headingTail: "Zonder technisch gedoe.",
-    intro: "Vier heldere stappen. Wij regelen het, jij bepaalt.",
-    steps: [
-      {
-        num: "01",
-        title: "Vertel ons je verhaal.",
-        body: "Je diensten, je klanten, je ideeën. We leren jou en je bedrijf kennen.",
-        owner: "Jij + wij",
-      },
-      {
-        num: "02",
-        title: "Wij bouwen je website.",
-        body: "We ontwerpen en bouwen je website en richten je aanvraagformulieren en afspraken in.",
-        owner: "Wij gaan aan de slag",
-      },
-      {
-        num: "03",
-        title: "Samen de puntjes op de i.",
-        body: "Bekijk het resultaat en laat ons weten wat je ervan vindt. Samen maken we de laatste aanpassingen.",
-        owner: "Jouw akkoord",
-      },
-      {
-        num: "04",
-        title: "Je website gaat live.",
-        body: "Je website gaat live op je eigen domein, getest en gekoppeld aan je Growth Rocket Hub.",
-        owner: "Klaar voor je klanten",
-      },
-    ],
-    small:
-      "* De termijn begint zodra we alle benodigde informatie en materialen hebben ontvangen en is afhankelijk van tijdige goedkeuring.",
-  },
-
-  CALL: {
-    headingLead: "Kies het",
-    headingAccent: "Growth Rocket",
-    headingTail: " pakket.",
-    introLead:
-      "Je professionele website, Growth Rocket Hub, hosting, onderhoud en ondersteuning.",
-    introStrong: "",
-    priceLabel: "VANAF",
-    price: "€69",
-    pricePeriod: "/ maand",
-    cta: {
-      label: "Plan een gesprek",
-      href: PRICING_LINKS.call,
-    },
+    templateCategories: TEMPLATE_CATEGORIES,
   },
 
   FAQ: {
     heading: "Vragen van",
     headingAccent: "elektrotechnische bedrijven.",
-    intro: "Heldere antwoorden op je vragen.",
   },
 
   /* The source NL page still shows these in English, so the Dutch is our own
@@ -818,24 +389,7 @@ const nl: ElecCopy = {
         href: GUIDE_HREFS[2],
       },
     ],
-    readLabel: "Lees de tips",
   },
+});
 
-  CLOSE: {
-    heading: "Sterk in je vak.",
-    headingAccent: "Klaar voor de volgende stap.",
-    bodyLines: [
-      "Je professionele website. Je complete online businesssysteem.",
-      "Een team dat de techniek voor je regelt.",
-    ],
-    cta: { label: "Kies Growth Rocket", href: "#industry-pricing" },
-  },
-};
-
-export const ELEC_COPY: Record<Locale, ElecCopy> = { en, nl };
-
-/** The copy for the page's active locale. */
-export function useElecCopy(): ElecCopy {
-  const { locale } = useLanguage();
-  return ELEC_COPY[locale];
-}
+export const ELEC_COPY: IndustryCopyByLocale = { en, nl };

@@ -16,7 +16,7 @@ type Props = {
    `.fix` owns the horizontal rhythm inside, so only the vertical padding and
    the side gutter are kept here. The gutter is 14px rather than the source's
    8px so the cards sit exactly like HomeShell's (px-3.5) on the home page. */
-export default function ElecSection({
+export default function IndustrySection({
   id,
   variant = "panel",
   className,

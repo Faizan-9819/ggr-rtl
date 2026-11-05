@@ -1,10 +1,11 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { RevealGroup, RevealItem } from "../features/FeatureReveal";
 import ArrowIcon from "../components/ui/ArrowIcon";
 import ButtonF from "../components/ui/ButtonF";
-import ElecSection from "./ElecSection";
-import { useElecCopy } from "./data";
+import IndustrySection from "./IndustrySection";
+import { useIndustryCopy } from "./copy";
 
 /* Each card's art block cycles purple → ink → lime, as the source does. */
 const ART = [
@@ -13,10 +14,38 @@ const ART = [
   "bg-[#e4fa65] text-[#5b2dce]",
 ];
 
-export default function ElecGuide() {
-  const { GUIDE } = useElecCopy();
+/* `.arrow-cta` on the link drives the swap for both arrows. A guide that isn't
+   published yet has no href: for now its card links to "#" (same tab), so
+   every card still shows "Read the guide" until the real guides exist. */
+const GUIDE_PLACEHOLDER_HREF = "#";
+
+function GuideCardShell({
+  href,
+  children,
+}: {
+  href: string;
+  children: ReactNode;
+}) {
+  const external = href !== GUIDE_PLACEHOLDER_HREF;
   return (
-    <ElecSection id="industry-guide" className="bg-[#eeeef0] text-[#0a0516]">
+    <a
+      href={href}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener" : undefined}
+      className="arrow-cta flex h-full cursor-pointer flex-col"
+    >
+      {children}
+    </a>
+  );
+}
+
+export default function IndustryGuide() {
+  const { GUIDE } = useIndustryCopy();
+  return (
+    <IndustrySection
+      id="industry-guide"
+      className="bg-[#eeeef0] text-[#0a0516]"
+    >
       <RevealGroup>
         <div className="mb-[36px] flex items-end gap-[60px] max-[900px]:flex-col max-[900px]:items-start max-[900px]:gap-[20px]">
           <RevealItem className="w-[58%] max-[900px]:w-full">
@@ -45,13 +74,7 @@ export default function ElecGuide() {
               key={card.num}
               className="w-[calc(33.333%-16px)] min-w-0 overflow-hidden rounded-[13px] bg-white max-[900px]:w-full"
             >
-              {/* `.arrow-cta` on the link drives the swap for both arrows. */}
-              <a
-                href={card.href}
-                target="_blank"
-                rel="noopener"
-                className="arrow-cta flex h-full cursor-pointer flex-col"
-              >
+              <GuideCardShell href={card.href ?? GUIDE_PLACEHOLDER_HREF}>
                 {/* `.in-blog-art`: 130px band (110px at 760px and below), the
                     number in Bricolage at 64px, the arrow at 38px. */}
                 <div
@@ -88,11 +111,11 @@ export default function ElecGuide() {
                     </span>
                   </ButtonF>
                 </div>
-              </a>
+              </GuideCardShell>
             </RevealItem>
           ))}
         </div>
       </RevealGroup>
-    </ElecSection>
+    </IndustrySection>
   );
 }
