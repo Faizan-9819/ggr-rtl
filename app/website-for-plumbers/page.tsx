@@ -1,8 +1,0 @@
-import IndustryRoute, { industryMetadata } from "../industry/IndustryRoute";
-import { PLUMBERS } from "./data";
-
-export const metadata = industryMetadata(PLUMBERS, "en");
-
-export default function Page() {
-  return <IndustryRoute page={PLUMBERS} locale="en" />;
-}

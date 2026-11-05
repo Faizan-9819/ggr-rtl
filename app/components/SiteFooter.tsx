@@ -12,7 +12,7 @@ import Footer2 from "./sections/home2/Footer2";
  * (about.css paints `.about-closing` lime, the same lime the contact fold uses)
  * so the two would read as one fold that repeated itself; and the /designs
  * index, which ends on `DesignsCta` — lime again, and already a "start with
- * Growth Rocket" pitch of its own; and /website-for-electricians, which closes
+ * Growth Rocket" pitch of its own; and /industry/website-for-electricians, which closes
  * on its own `ElecClose` and call folds; and /features, which ends on
  * `FeaturesCta` — lime once more, with its own pricing and sales CTAs.
  * Everything else gets it.
@@ -30,27 +30,27 @@ const NO_CONTACT_CTA = new Set([
   "/ontwerpen",
   "/features",
   "/functies",
-  "/website-for-electricians",
-  "/website-voor-elektriciens",
+  "/industry/website-for-electricians",
+  "/branche/website-voor-elektriciens",
   // The other industry pages share its layout, so they close the same way.
-  "/website-for-plumbers",
-  "/website-voor-loodgieters",
-  "/website-for-cleaning-businesses",
-  "/website-voor-schoonmaakbedrijven",
-  "/website-for-consultants",
-  "/website-voor-consultants",
-  "/website-for-accountants",
-  "/website-voor-accountants",
-  "/website-for-hair-salons",
-  "/website-voor-kappers-en-salons",
-  "/website-for-coaches",
-  "/website-voor-coaches",
-  "/website-for-healthcare-professionals",
-  "/website-voor-zorgverleners",
-  "/website-for-handyman-businesses",
-  "/website-voor-klusbedrijven",
-  "/website-for-professional-services",
-  "/website-voor-zakelijke-dienstverleners",
+  "/industry/website-for-plumbers",
+  "/branche/website-voor-loodgieters",
+  "/industry/website-for-cleaning-businesses",
+  "/branche/website-voor-schoonmaakbedrijven",
+  "/industry/website-for-consultants",
+  "/branche/website-voor-consultants",
+  "/industry/website-for-accountants",
+  "/branche/website-voor-accountants",
+  "/industry/website-for-hair-salons",
+  "/branche/website-voor-kapsalons",
+  "/industry/coaching-website",
+  "/branche/website-voor-coaches",
+  "/industry/website-for-healthcare-professionals",
+  "/branche/website-voor-zorgverleners",
+  "/industry/website-for-handyman-businesses",
+  "/branche/website-voor-klusbedrijven",
+  "/industry/website-for-professional-services",
+  "/branche/website-voor-zakelijke-dienstverleners",
   // The legal pages: their Dutch URLs use the same slugs under /nl.
   "/privacy-policy",
   "/imprint",

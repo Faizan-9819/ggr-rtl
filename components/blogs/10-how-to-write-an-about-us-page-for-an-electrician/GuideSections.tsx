@@ -538,7 +538,7 @@ export function SummarySection() {
       <p className="mt-5.5 w-full font-sans text-base leading-[26px] text-[#1F2937] sm:text-[19px] sm:leading-[31px]">
         Then make sure the website around it is fast, mobile-friendly, and easy
         to contact you through. That is where most{" "}
-        <InlineLink href="/website-for-electricians">
+        <InlineLink href="/industry/website-for-electricians">
           electrician websites
         </InlineLink>{" "}
         fall down &mdash; not in the writing, but in the structure.

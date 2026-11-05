@@ -1,5 +1,5 @@
-/* The copy contract for an industry landing page (/website-for-electricians,
-   /website-for-plumbers, …). Every page renders the same IndustryClient
+/* The copy contract for an industry landing page (/industry/website-for-electricians,
+   /industry/website-for-plumbers, …). Every page renders the same IndustryClient
    layout; only the copy passed to it changes. Each industry keeps its EN and
    NL copy in its own route folder's `data.ts`, and the blocks every page
    shares (pricing, launch steps, Hub card…) come from ./shared.
@@ -185,7 +185,7 @@ export type IndustryCopyByLocale = Record<Locale, IndustryCopy>;
 
 /** Everything one industry route needs: its URLs, SEO head and page copy. */
 export type IndustryPageDef = {
-  /** Full paths, e.g. "/website-for-plumbers" and "/nl/website-voor-loodgieters". */
+  /** Full paths, e.g. "/industry/website-for-plumbers" and "/nl/branche/website-voor-loodgieters". */
   paths: Record<Locale, string>;
   seo: Record<Locale, { title: string; description: string }>;
   copy: IndustryCopyByLocale;

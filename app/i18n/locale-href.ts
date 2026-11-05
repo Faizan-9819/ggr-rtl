@@ -7,18 +7,18 @@ const NL_PREFIX = "/nl";
 // Pages whose slug changes between EN and NL. Each NL slug is its page's folder
 // under app/nl; the old NL slugs redirect to these (next.config.ts).
 const NL_SLUG_MAP: Record<string, string> = {
-  "/website-for-electricians": "/website-voor-elektriciens",
+  "/industry/website-for-electricians": "/branche/website-voor-elektriciens",
   // The industry pages (app/industry): one per Audience card / page-copy doc.
-  "/website-for-plumbers": "/website-voor-loodgieters",
-  "/website-for-cleaning-businesses": "/website-voor-schoonmaakbedrijven",
-  "/website-for-consultants": "/website-voor-consultants",
-  "/website-for-accountants": "/website-voor-accountants",
-  "/website-for-hair-salons": "/website-voor-kappers-en-salons",
-  "/website-for-coaches": "/website-voor-coaches",
-  "/website-for-healthcare-professionals": "/website-voor-zorgverleners",
-  "/website-for-handyman-businesses": "/website-voor-klusbedrijven",
-  "/website-for-professional-services":
-    "/website-voor-zakelijke-dienstverleners",
+  "/industry/website-for-plumbers": "/branche/website-voor-loodgieters",
+  "/industry/website-for-cleaning-businesses": "/branche/website-voor-schoonmaakbedrijven",
+  "/industry/website-for-consultants": "/branche/website-voor-consultants",
+  "/industry/website-for-accountants": "/branche/website-voor-accountants",
+  "/industry/website-for-hair-salons": "/branche/website-voor-kapsalons",
+  "/industry/coaching-website": "/branche/website-voor-coaches",
+  "/industry/website-for-healthcare-professionals": "/branche/website-voor-zorgverleners",
+  "/industry/website-for-handyman-businesses": "/branche/website-voor-klusbedrijven",
+  "/industry/website-for-professional-services":
+    "/branche/website-voor-zakelijke-dienstverleners",
   "/partner-network": "/partnernetwerk",
   "/about": "/over-ons",
   "/features": "/functies",

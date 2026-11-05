@@ -570,7 +570,7 @@ const EDGE_CASES: EdgeCase[] = [
         Either option works. The win comes from owning your lead source, not the
         specific platform. If you're weighing your reliance on marketplaces,
         read{" "}
-        <InlineLink href="/website-for-electricians">
+        <InlineLink href="/industry/website-for-electricians">
           Werkspot vs your own website
         </InlineLink>
         .

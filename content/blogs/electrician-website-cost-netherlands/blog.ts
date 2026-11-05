@@ -346,7 +346,7 @@ const blog: BlogContent = {
         paragraphs: [
           "The cheapest website isn't the one with the lowest monthly price — it's the one that quietly does its job without demanding your time, your attention or endless upkeep.",
           "For most electricians, the real cost isn't money. It's the hours you don't have, the updates that never happen and the enquiries you might miss because the site isn't right.",
-          'That\'s why more and more <a href="https://www.getgrowthrocket.com/website-for-electricians" target="_blank" rel="noopener noreferrer">small electrical firms</a>  choose a fixed price and a done-for-you system — something that goes live quickly, stays updated and just does its job in the background while you\'re on the job. Pick the model that fits how you actually run your business — not just what looks cheaper on paper.',
+          'That\'s why more and more <a href="https://www.getgrowthrocket.com/industry/website-for-electricians" target="_blank" rel="noopener noreferrer">small electrical firms</a>  choose a fixed price and a done-for-you system — something that goes live quickly, stays updated and just does its job in the background while you\'re on the job. Pick the model that fits how you actually run your business — not just what looks cheaper on paper.',
         ],
         ctaHeading: "Rather never think about your website again after launch?",
         ctaBody:

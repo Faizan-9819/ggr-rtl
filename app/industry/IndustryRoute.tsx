@@ -12,7 +12,7 @@ import IndustryClient from "./IndustryClient";
 import type { IndustryPageDef } from "./types";
 
 /* Scroll-reveal style for the industry pages, as on
-   /website-for-electricians. See app/features/animationStyle.md. */
+   /industry/website-for-electricians. See app/features/animationStyle.md. */
 const animationStyle: AnimationStyle = "stagger";
 
 /* Each /website-for-<industry> route and its /nl twin is a two-line page.tsx
