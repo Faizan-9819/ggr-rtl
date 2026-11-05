@@ -30,9 +30,11 @@ export type IndustryCopy = {
     meta: string[];
     fee: string;
     footnote: string;
-    /* Hero photo. Every industry uses the electrician photo until its own
-       arrives. */
+    /* Hero photo, from public/industry-pages-img/<industry>-1.webp (the
+       electrician page keeps its own photo). */
     image: string;
+    /** Tailwind object-position class for the hero crop. */
+    imagePosition?: string;
     photoAlt: string;
     breadcrumbLabel: string;
     breadcrumbHome: string;

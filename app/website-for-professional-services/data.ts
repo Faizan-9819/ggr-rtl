@@ -1,7 +1,7 @@
 /* Copy from content/seprate-pages/Growth-Rocket-10-Professional-Services-Industry-Page.docx.pdf.
    Shared blocks (prices, Hub card, launch steps…) come from
    app/industry/shared.ts. */
-import { buildIndustryCopy } from "../industry/shared";
+import { buildIndustryCopy, industryImages } from "../industry/shared";
 import type { IndustryPageDef } from "../industry/types";
 
 const BESPOKE_SUBJECT = "Bespoke professional services website";
@@ -10,6 +10,10 @@ const BESPOKE_SUBJECT = "Bespoke professional services website";
    from other sectors that already exist on /designs, so the grid shows those
    templates, linked. The placeholders stay as the fallback. */
 const TEMPLATE_CATEGORIES = ["logistics", "real-estate", "solar"];
+
+/* Photos in public/industry-pages-img: the hero, then the
+   "Your services. … Your website." section. */
+const IMAGES = industryImages("professional-service-1.webp", "professional-services-2.webp");
 
 /* ---------- EN ---------- */
 
@@ -201,7 +205,7 @@ const en = buildIndustryCopy("en", {
       },
     ],
   },
-});
+}, IMAGES);
 
 /* ---------- NL ---------- */
 
@@ -395,7 +399,7 @@ const nl = buildIndustryCopy("nl", {
       },
     ],
   },
-});
+}, IMAGES);
 
 export const PROFESSIONAL_SERVICES: IndustryPageDef = {
   paths: {

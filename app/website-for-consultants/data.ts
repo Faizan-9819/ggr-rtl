@@ -2,7 +2,7 @@
    Shared blocks (prices, Hub card, launch steps…) come from
    app/industry/shared.ts. */
 
-import { buildIndustryCopy } from "../industry/shared";
+import { buildIndustryCopy, industryImages } from "../industry/shared";
 import type { IndustryPageDef } from "../industry/types";
 
 const BESPOKE_SUBJECT = "Bespoke consultant website";
@@ -10,6 +10,10 @@ const BESPOKE_SUBJECT = "Bespoke consultant website";
 /* No consultant templates exist yet; the grid shows the proposed design
    names (NorthStar, BrandLift, PeopleFirst) as unlinked placeholders. */
 const TEMPLATE_CATEGORIES: string[] = [];
+
+/* Photos in public/industry-pages-img: the hero, then the
+   "Your services. … Your website." section. */
+const IMAGES = industryImages("consultant-1.webp", "consultant-2.webp");
 
 /* ---------- EN ---------- */
 
@@ -197,7 +201,7 @@ const en = buildIndustryCopy("en", {
       },
     ],
   },
-});
+}, IMAGES);
 
 /* ---------- NL ---------- */
 
@@ -385,7 +389,7 @@ const nl = buildIndustryCopy("nl", {
       },
     ],
   },
-});
+}, IMAGES);
 
 export const CONSULTANTS: IndustryPageDef = {
   paths: { en: "/website-for-consultants", nl: "/nl/website-voor-consultants" },

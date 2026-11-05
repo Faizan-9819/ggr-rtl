@@ -2,13 +2,17 @@
    Shared blocks (prices, Hub card, launch steps…) come from
    app/industry/shared.ts. */
 
-import { buildIndustryCopy } from "../industry/shared";
+import { buildIndustryCopy, industryImages } from "../industry/shared";
 import type { IndustryPageDef } from "../industry/types";
 
 const BESPOKE_SUBJECT = "Bespoke salon website";
 
 /* Every template filed under the salon category on /designs. */
 const TEMPLATE_CATEGORIES = ["salon"];
+
+/* Photos in public/industry-pages-img: the hero, then the
+   "Your services. … Your website." section. */
+const IMAGES = industryImages("hair-1.webp", "hair-2.webp");
 
 /* ---------- EN ---------- */
 
@@ -192,7 +196,7 @@ const en = buildIndustryCopy("en", {
       },
     ],
   },
-});
+}, IMAGES);
 
 /* ---------- NL ---------- */
 
@@ -377,7 +381,7 @@ const nl = buildIndustryCopy("nl", {
       },
     ],
   },
-});
+}, IMAGES);
 
 export const HAIR_SALONS: IndustryPageDef = {
   paths: {

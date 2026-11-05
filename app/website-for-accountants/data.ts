@@ -2,7 +2,7 @@
    Shared blocks (prices, Hub card, launch steps…) come from
    app/industry/shared.ts. */
 
-import { buildIndustryCopy } from "../industry/shared";
+import { buildIndustryCopy, industryImages } from "../industry/shared";
 import type { IndustryPageDef } from "../industry/types";
 
 const BESPOKE_SUBJECT = "Bespoke accountant website";
@@ -10,6 +10,10 @@ const BESPOKE_SUBJECT = "Bespoke accountant website";
 /* No accountant templates exist yet, so the proposed designs show as
    placeholders. */
 const TEMPLATE_CATEGORIES: string[] = [];
+
+/* Photos in public/industry-pages-img: the hero, then the
+   "Your services. … Your website." section. */
+const IMAGES = industryImages("accountant-1.webp", "accountant-2.webp");
 
 /* ---------- EN ---------- */
 
@@ -199,7 +203,7 @@ const en = buildIndustryCopy("en", {
       },
     ],
   },
-});
+}, IMAGES);
 
 /* ---------- NL ---------- */
 
@@ -388,7 +392,7 @@ const nl = buildIndustryCopy("nl", {
       },
     ],
   },
-});
+}, IMAGES);
 
 export const ACCOUNTANTS: IndustryPageDef = {
   paths: {
