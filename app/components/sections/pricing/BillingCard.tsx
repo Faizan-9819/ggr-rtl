@@ -29,6 +29,10 @@ type Plan = {
   period: string;
   detail: string;
   saving: string;
+  /** Who the price is for, shown under it. Annual launch price only. */
+  offer?: string;
+  /** Small print under the CTA. Annual launch price only. */
+  terms?: string;
 };
 
 /* Copy from Growth-Rocket-Pricing(-NL)-Standalone.html and its billing
@@ -48,11 +52,14 @@ const COPY: Record<
   en: {
     billing: {
       annual: {
-        old: "€990",
-        current: "€690",
+        old: "€690",
+        current: "€490",
         period: "/ year",
-        detail: "That’s €57.50 a month, billed annually.",
-        saving: "Save €138 compared with 12 monthly payments.",
+        detail: "That’s €40.83 a month, billed annually.",
+        saving: "Save €338 compared with 12 monthly payments.",
+        offer: "First 100 customers only",
+        terms:
+          "€490 per year for your first two years, then €690 per year from year three. Billed annually. All prices exclude VAT.",
       },
       monthly: {
         old: "€99",
@@ -72,11 +79,14 @@ const COPY: Record<
   nl: {
     billing: {
       annual: {
-        old: "€990",
-        current: "€690",
+        old: "€690",
+        current: "€490",
         period: "/ jaar",
-        detail: "Dat is €57,50 per maand, jaarlijks gefactureerd.",
-        saving: "Je bespaart €138 ten opzichte van 12 maandbetalingen.",
+        detail: "Dat is €40,83 per maand, jaarlijks gefactureerd.",
+        saving: "Je bespaart €338 ten opzichte van 12 maandbetalingen.",
+        offer: "Alleen voor de eerste 100 klanten",
+        terms:
+          "€490 per jaar voor je eerste twee jaar, daarna €690 per jaar vanaf het derde jaar. Jaarlijks betaald. Alle prijzen zijn exclusief btw.",
       },
       monthly: {
         old: "€99",
@@ -162,6 +172,12 @@ export default function BillingCard({ locale = "en" }: { locale?: Locale }) {
           </span>
         </div>
 
+        {plan.offer ? (
+          <p className="mt-[12px] mb-0 font-sans text-[15px] leading-[1.3] font-semibold text-[#e4fa65]">
+            {plan.offer}
+          </p>
+        ) : null}
+
         <div className="mt-[18px] flex flex-wrap items-center justify-start gap-x-[9px] gap-y-[6px] text-white">
           <strong className="text-[24px] font-semibold whitespace-nowrap">
             + €290
@@ -188,6 +204,12 @@ export default function BillingCard({ locale = "en" }: { locale?: Locale }) {
       >
         {copy.cta}
       </ButtonF>
+
+      {plan.terms ? (
+        <p className="mt-[16px] mb-0 font-sans text-[13px] leading-[1.55] text-[#c9c2d4]">
+          {plan.terms}
+        </p>
+      ) : null}
     </div>
   );
 }

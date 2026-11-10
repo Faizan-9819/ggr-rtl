@@ -14,7 +14,8 @@ import { localizedHref } from "../../../i18n/locale-href";
  *   `20px` at ≤760px).
  * - A `1.25fr / auto` row, centred, that collapses to one column at ≤900px.
  * - Lime for the accent span, the strong and the price; `#c9c2d4` for the
- *   supporting copy, the "FROM" label and "/ month".
+ *   supporting copy, the "FROM" label, the crossed-out list price and
+ *   "/ year".
  *
  * The one departure is the CTA: instead of the source's `.button` with a text
  * `↗`, it is the shared lime ButtonF so it hovers exactly like every other
@@ -68,19 +69,36 @@ export default function PricingTeaser() {
           </span>
         </RevealItem>
 
+        {/* Yearly list price, crossed out: the launch price below
+            replaces it for the first 100 customers. */}
+        <RevealItem className="col-span-full mt-[6px]">
+          <s className="font-bricolage text-[24px] leading-none font-semibold tracking-[-0.02em] text-[#c9c2d4] decoration-[2px] min-[761px]:text-[28px]">
+            €690
+          </s>
+        </RevealItem>
+
         <RevealItem>
           <strong className="font-bricolage text-[66px] leading-[0.88] font-bold tracking-[-0.025em] text-[#e4fa65] min-[761px]:text-[clamp(58px,5.4vw,86px)]">
-            €69
+            €490
           </strong>
         </RevealItem>
 
         <RevealItem className="self-end">
           <small className="mb-[0.48em] block font-sans text-[14px] leading-none font-semibold text-[#c9c2d4]">
-            {t({ en: "/ month", nl: "/ maand" })}
+            {t({ en: "/ year", nl: "/ jaar" })}
           </small>
         </RevealItem>
 
-        <RevealItem className="col-span-full w-full min-[761px]:w-auto">
+        {/* The offer note and the CTA are not wrapped in RevealItem, so they
+            always render and never wait on the staggered fade-in. */}
+        <p className="col-span-full m-0 mt-[6px] font-sans text-[15px] leading-[1.3] font-semibold text-[#e4fa65]">
+          {t({
+            en: "First 100 customers only",
+            nl: "Alleen voor de eerste 100 klanten",
+          })}
+        </p>
+
+        <div className="col-span-full w-full min-[761px]:w-auto">
           <ButtonF
             href={localizedHref("/pricing", locale)}
             variant="lime"
@@ -89,7 +107,7 @@ export default function PricingTeaser() {
           >
             {t({ en: "View full pricing", nl: "Bekijk de prijzen" })}
           </ButtonF>
-        </RevealItem>
+        </div>
       </RevealGroup>
     </section>
   );

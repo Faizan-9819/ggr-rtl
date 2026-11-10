@@ -17,7 +17,12 @@ const HERO_COPY: Record<
     start: string;
     link: string;
     audience: string;
-    price: string;
+    /** Yearly list price, shown crossed out. */
+    priceWas: string;
+    /** Yearly launch price that replaces it. */
+    priceNow: string;
+    /** Who the launch price is for, shown under the price line. */
+    offer: string;
     /** Follows the price on the same line, muted: "+ €290 one-time setup". */
     fee: string;
     /** Without its asterisk — that is drawn as a lime superscript. */
@@ -42,7 +47,9 @@ const HERO_COPY: Record<
     start: "Get Growth Rocket",
     link: "See what’s included",
     audience: "Built for small businesses",
-    price: "€69/month or €690/year",
+    priceWas: "€690",
+    priceNow: "€490/year",
+    offer: "Launch price for the first 100 customers only",
     fee: "+ €290 one-time setup",
     launch: "Online within 7 working days",
     footnote: [
@@ -67,7 +74,9 @@ const HERO_COPY: Record<
     start: "Start met Growth Rocket",
     link: "Bekijk wat je krijgt",
     audience: "Voor kleine bedrijven",
-    price: "€69/maand of €690/jaar",
+    priceWas: "€690",
+    priceNow: "€490/jaar",
+    offer: "Introductieprijs alleen voor de eerste 100 klanten",
     fee: "+ €290 eenmalige opstartkosten",
     launch: "Binnen 7 werkdagen online",
     footnote: [
@@ -267,9 +276,13 @@ export default function Hero2({ onStartClick }: { onStartClick?: () => void }) {
                   ✳
                 </span>
                 <span>
-                  {copy.price}{" "}
-                  <span className="font-normal text-[#c9c2d4]">
-                    {copy.fee}
+                  <s className="font-normal text-[#c9c2d4] decoration-[#c9c2d4]">
+                    {copy.priceWas}
+                  </s>{" "}
+                  <span className="text-[#e4fa65]">{copy.priceNow}</span>{" "}
+                  <span className="font-normal text-[#c9c2d4]">{copy.fee}</span>
+                  <span className="mt-[2px] block text-[13px] font-medium text-[#e4fa65]">
+                    {copy.offer}
                   </span>
                 </span>
               </div>
