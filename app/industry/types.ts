@@ -27,8 +27,15 @@ export type IndustryCopy = {
     benefits: string[];
     primaryCta: Link;
     textLink: Link;
+    /** The launch timeframe, shown before the price. */
     meta: string[];
+    /** Yearly list price, shown crossed out. */
+    priceWas: string;
+    /** Yearly launch price that replaces it. */
+    priceNow: string;
     fee: string;
+    /** Who the launch price is for, shown under the price. */
+    offer: string;
     footnote: string;
     /* Hero photo, from public/industry-pages-img/<industry>-1.webp (the
        electrician page keeps its own photo). */
@@ -71,8 +78,12 @@ export type IndustryCopy = {
       eyebrow: string;
       heading: string;
       priceLead: string;
+      /** Yearly list price, shown crossed out before `price`. */
+      priceWas: string;
       price: string;
       pricePeriod: string;
+      /** Who the launch price is for, shown under the price. */
+      offer: string;
       cta: Link;
     };
   };
@@ -111,6 +122,10 @@ export type IndustryCopy = {
       period: string;
       detail: string;
       saving: string;
+      /** Who the price is for, shown under it. Annual launch price only. */
+      offer?: string;
+      /** Small print under the CTA. Annual launch price only. */
+      terms?: string;
     }
   >;
   BILLING_UI: {
@@ -151,8 +166,12 @@ export type IndustryCopy = {
     introLead: string;
     introStrong: string;
     priceLabel: string;
+    /** Yearly list price, shown crossed out above `price`. */
+    priceWas: string;
     price: string;
     pricePeriod: string;
+    /** Who the launch price is for, shown under the price. */
+    offer: string;
     cta: Link;
   };
   FAQ: { heading: string; headingAccent: string; intro: string };

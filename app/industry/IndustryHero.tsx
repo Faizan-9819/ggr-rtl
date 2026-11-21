@@ -112,12 +112,22 @@ export default function IndustryHero() {
               >
                 ✳
               </span>
-              {/* The source's `.compact-price-summary`: the price, with the
-                  one-time fee on its own line beneath it. */}
-              <span className="whitespace-nowrap">
-                {HERO.meta[1]}
+              {/* The source's `.compact-price-summary`, with the home page
+                  hero's launch price: the yearly list price crossed out and
+                  the launch price after it, then the one-time fee and who the
+                  launch price is for on their own lines. */}
+              <span>
+                <span className="whitespace-nowrap">
+                  <s className="decoration-[#d2ccdc]">{HERO.priceWas}</s>{" "}
+                  <strong className="font-semibold text-[#e4fa65]">
+                    {HERO.priceNow}
+                  </strong>
+                </span>
                 <br />
-                {HERO.fee}
+                <span className="whitespace-nowrap">{HERO.fee}</span>
+                <span className="mt-[2px] block font-medium text-[#e4fa65]">
+                  {HERO.offer}
+                </span>
               </span>
             </RevealItem>
 

@@ -79,6 +79,12 @@ export default function IndustryBillingCard() {
           </span>
         </div>
 
+        {plan.offer ? (
+          <p className="mt-[8px] mb-0 font-sans text-[14px] leading-[1.3] font-semibold text-[#e4fa65]">
+            {plan.offer}
+          </p>
+        ) : null}
+
         <div className="my-[15px] flex flex-wrap items-center gap-[8px] font-sans text-[13px] text-white">
           <strong className="font-semibold whitespace-nowrap">
             {SETUP_FEE.amount}
@@ -104,6 +110,12 @@ export default function IndustryBillingCard() {
       >
         {PRICING.cta.label}
       </ButtonF>
+
+      {plan.terms ? (
+        <p className="mt-[16px] mb-0 font-sans text-[12px] leading-[1.55] text-[#c9c2d4]">
+          {plan.terms}
+        </p>
+      ) : null}
     </div>
   );
 }

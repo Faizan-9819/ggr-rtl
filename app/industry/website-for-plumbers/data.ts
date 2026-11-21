@@ -136,7 +136,7 @@ const en = buildIndustryCopy("en", {
     {
       question: "How much does a website for plumbers cost with Growth Rocket?",
       answer:
-        "€69 per month or €690 per year, plus a €290 one-time onboarding fee. The package includes a professional website, Growth Rocket Hub, hosting, SSL, maintenance and support. Annual billing saves €138 compared with 12 monthly payments. Extra pages or bespoke functionality are discussed separately.",
+        "€69 per month, or €490 per year (normally €690) at our launch price for the first 100 customers, plus a €290 one-time onboarding fee. The package includes a professional website, Growth Rocket Hub, hosting, SSL, maintenance and support. Annual billing saves €338 compared with 12 monthly payments. The launch price applies for your first two years; from year three it is €690 per year. Extra pages or bespoke functionality are discussed separately.",
     },
     {
       question: "Can customers book plumbing work through my website?",
@@ -326,7 +326,7 @@ const nl = buildIndustryCopy("nl", {
     {
       question: "Wat kost een website voor loodgieters bij Growth Rocket?",
       answer:
-        "€69 per maand of €690 per jaar, plus €290 eenmalige opstartkosten. Het pakket bestaat uit een professionele website, Growth Rocket Hub, hosting, SSL, onderhoud en ondersteuning. Met jaarlijkse betaling bespaar je €138 ten opzichte van 12 maandbetalingen. Extra pagina’s of maatwerkfuncties bespreken we apart.",
+        "€69 per maand, of €490 per jaar (normaal €690) met onze introductieprijs voor de eerste 100 klanten, plus €290 eenmalige opstartkosten. Het pakket bestaat uit een professionele website, Growth Rocket Hub, hosting, SSL, onderhoud en ondersteuning. Met jaarlijkse betaling bespaar je €338 ten opzichte van 12 maandbetalingen. De introductieprijs geldt voor je eerste twee jaar; vanaf het derde jaar betaal je €690 per jaar. Extra pagina’s of maatwerkfuncties bespreken we apart.",
     },
     {
       question: "Kunnen klanten via mijn website een afspraak maken?",
