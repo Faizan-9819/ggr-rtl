@@ -76,7 +76,10 @@ type SharedCopy = Pick<
     | "headingAccent"
     | "primaryCta"
     | "meta"
+    | "priceWas"
+    | "priceNow"
     | "fee"
+    | "offer"
     | "footnote"
     | "image"
     | "breadcrumbLabel"
@@ -109,8 +112,13 @@ const en: SharedCopy = {
   HERO: {
     headingAccent: "With a system for the business behind it.",
     primaryCta: { label: "Get Growth Rocket", href: "#industry-pricing" },
-    meta: ["Online within 7 working days*", "€69 per month or €690 per year"],
+    meta: ["Online within 7 working days*"],
+    /* Launch price, as on the home page hero: €690 crossed out, €490 for
+       the first 100 customers. */
+    priceWas: "€690",
+    priceNow: "€490/year",
     fee: "Plus €290 one-time onboarding fee.",
+    offer: "Launch price for the first 100 customers only",
     footnote:
       "* The timeframe starts once we receive all required information and materials and depends on timely approvals.",
     image: HERO_IMAGE,
@@ -168,8 +176,10 @@ const en: SharedCopy = {
       eyebrow: "TWO PARTS. ONE COMPLETE PACKAGE.",
       heading: "Your website + your business tools.",
       priceLead: "From",
-      price: "€69",
-      pricePeriod: " / month",
+      priceWas: "€690",
+      price: "€490",
+      pricePeriod: " / year",
+      offer: "First 100 customers only",
       cta: { label: "Explore the package", href: "/pricing" },
     },
   },
@@ -197,11 +207,14 @@ const en: SharedCopy = {
   /* The two states the [data-billing] switch toggles between. */
   BILLING: {
     annual: {
-      old: "€990",
-      current: "€690",
+      old: "€690",
+      current: "€490",
       period: "/ year",
-      detail: "That’s €57.50 a month, billed annually.",
-      saving: "Save €138 compared with 12 monthly payments.",
+      detail: "That’s €40.83 a month, billed annually.",
+      saving: "Save €338 compared with 12 monthly payments.",
+      offer: "First 100 customers only",
+      terms:
+        "€490 per year for your first two years, then €690 per year from year three. Billed annually. All prices exclude VAT.",
     },
     monthly: {
       old: "€99",
@@ -271,8 +284,10 @@ const en: SharedCopy = {
     /* The source ends the sentence above; there is no bolded price after it. */
     introStrong: "",
     priceLabel: "FROM",
-    price: "€69",
-    pricePeriod: "/ month",
+    priceWas: "€690",
+    price: "€490",
+    pricePeriod: "/ year",
+    offer: "First 100 customers only",
     cta: { label: "Book a call", href: CALL_HREF },
   },
 
@@ -297,8 +312,11 @@ const nl: SharedCopy = {
   HERO: {
     headingAccent: "Met een systeem voor het bedrijf erachter.",
     primaryCta: { label: "Kies Growth Rocket", href: "#industry-pricing" },
-    meta: ["Binnen 7 werkdagen online*", "€69 per maand of €690 per jaar"],
+    meta: ["Binnen 7 werkdagen online*"],
+    priceWas: "€690",
+    priceNow: "€490/jaar",
     fee: "Plus €290 eenmalige opstartkosten.",
+    offer: "Introductieprijs alleen voor de eerste 100 klanten",
     footnote:
       "* De termijn begint zodra we alle benodigde informatie en materialen hebben ontvangen en is afhankelijk van tijdige goedkeuring.",
     image: HERO_IMAGE,
@@ -356,8 +374,10 @@ const nl: SharedCopy = {
       eyebrow: "TWEE ONDERDELEN. ÉÉN PAKKET.",
       heading: "Je website, met alles om je dagelijkse werk te regelen.",
       priceLead: "Vanaf",
-      price: "€69",
-      pricePeriod: " / maand",
+      priceWas: "€690",
+      price: "€490",
+      pricePeriod: " / jaar",
+      offer: "Alleen voor de eerste 100 klanten",
       cta: { label: "Bekijk het pakket", href: "/pricing" },
     },
   },
@@ -384,11 +404,14 @@ const nl: SharedCopy = {
 
   BILLING: {
     annual: {
-      old: "€990",
-      current: "€690",
+      old: "€690",
+      current: "€490",
       period: "/ jaar",
-      detail: "Dat is €57,50 per maand, jaarlijks gefactureerd.",
-      saving: "Je bespaart €138 ten opzichte van 12 maandbetalingen.",
+      detail: "Dat is €40,83 per maand, jaarlijks gefactureerd.",
+      saving: "Je bespaart €338 ten opzichte van 12 maandbetalingen.",
+      offer: "Alleen voor de eerste 100 klanten",
+      terms:
+        "€490 per jaar voor je eerste twee jaar, daarna €690 per jaar vanaf het derde jaar. Jaarlijks betaald. Alle prijzen zijn exclusief btw.",
     },
     monthly: {
       old: "€99",
@@ -456,8 +479,10 @@ const nl: SharedCopy = {
       "Je professionele website, Growth Rocket Hub, hosting, onderhoud en ondersteuning.",
     introStrong: "",
     priceLabel: "VANAF",
-    price: "€69",
-    pricePeriod: "/ maand",
+    priceWas: "€690",
+    price: "€490",
+    pricePeriod: "/ jaar",
+    offer: "Alleen voor de eerste 100 klanten",
     cta: { label: "Plan een gesprek", href: CALL_HREF },
   },
 

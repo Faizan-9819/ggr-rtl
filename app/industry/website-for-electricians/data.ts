@@ -164,7 +164,7 @@ const en = buildIndustryCopy("en", {
     {
       question: "What will I pay to get started?",
       answer:
-        "Annual billing is €690 per year plus €290 one-time onboarding: €980 for the first year before any separately agreed extras. Monthly billing is €69 per month plus the same onboarding fee. Annual billing saves €138 compared with 12 monthly payments.",
+        "Annual billing is €490 per year (normally €690) at our launch price for the first 100 customers, plus €290 one-time onboarding: €780 for the first year before any separately agreed extras. Monthly billing is €69 per month plus the same onboarding fee. Annual billing saves €338 compared with 12 monthly payments. The launch price applies for your first two years; from year three it is €690 per year.",
     },
     {
       question: "What happens when I need help or a change?",
@@ -352,7 +352,7 @@ const nl = buildIndustryCopy("nl", {
     {
       question: "Wat betaal ik om te starten?",
       answer:
-        "Bij jaarlijkse betaling betaal je €690 per jaar plus €290 eenmalige opstartkosten: €980 voor het eerste jaar, exclusief eventuele apart afgesproken extra’s. Bij maandelijkse betaling betaal je €69 per maand plus dezelfde opstartkosten. Met jaarlijkse betaling bespaar je €138 ten opzichte van 12 maandbetalingen.",
+        "Bij jaarlijkse betaling betaal je €490 per jaar (normaal €690) met onze introductieprijs voor de eerste 100 klanten, plus €290 eenmalige opstartkosten: €780 voor het eerste jaar, exclusief eventuele apart afgesproken extra’s. Bij maandelijkse betaling betaal je €69 per maand plus dezelfde opstartkosten. Met jaarlijkse betaling bespaar je €338 ten opzichte van 12 maandbetalingen. De introductieprijs geldt voor je eerste twee jaar; vanaf het derde jaar betaal je €690 per jaar.",
     },
     {
       question: "Wat gebeurt er als ik hulp of een aanpassing nodig heb?",

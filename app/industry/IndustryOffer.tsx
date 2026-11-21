@@ -241,12 +241,20 @@ export default function IndustryOffer() {
           </div>
 
           <div className="flex shrink-0 items-center gap-[24px] max-[600px]:flex-col max-[600px]:items-start max-[600px]:gap-[14px]">
+            {/* As on the home page's package bar: the yearly list price
+                crossed out, the launch price, and who it is for under it. */}
             <p className="font-sans text-[15px] text-[#45492c]">
               {OFFER.package.priceLead}{" "}
+              <s className="mr-[6px] font-bricolage text-[18px] font-medium text-[#625a70]">
+                {OFFER.package.priceWas}
+              </s>
               <strong className="font-bricolage text-[28px] font-semibold tracking-[-0.03em] text-[#0a0516]">
                 {OFFER.package.price}
               </strong>
               <span>{OFFER.package.pricePeriod}</span>
+              <span className="block text-[14px] font-semibold text-[#5b2dce]">
+                {OFFER.package.offer}
+              </span>
             </p>
             <ButtonF
               href={localizedHref(OFFER.package.cta.href, locale)}
