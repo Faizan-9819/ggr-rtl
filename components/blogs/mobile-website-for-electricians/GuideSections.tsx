@@ -8,6 +8,7 @@ import CostComparisonTable, {
 import AuditChecklist from "./AuditChecklist";
 import Flag from "./Flag";
 import InlineLink from "./InlineLink";
+import { PriceText } from "@/app/components/Regional";
 
 function CheckIcon() {
   return (
@@ -157,9 +158,9 @@ export function CostSection() {
           <InlineLink href="https://www.werkspot.nl/" external>
             Werkspot
           </InlineLink>{" "}
-          costs <Flag>€20–€45</Flag>, and because three to five contractors
+          costs <Flag><PriceText value="€20–€45" /></Flag>, and because three to five contractors
           respond to each request, the average win rate is around 20%. That
-          works out to roughly €100–€225 per actual customer won through a
+          works out to roughly <PriceText value="€100–€225" /> per actual customer won through a
           marketplace — and the customer never belongs to you.
         </p>
       </div>
@@ -172,7 +173,7 @@ export function CostSection() {
           <div className="mt-[22px] flex flex-col">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="font-sans text-[44px] font-light leading-none tracking-[-1px] text-[#1F2937]">
-                <Flag>€20–45</Flag>
+                <Flag><PriceText value="€20–45" /></Flag>
               </span>
               <span className="font-sans text-sm text-[#6B7280]">per lead</span>
             </div>
@@ -216,7 +217,7 @@ export function CostSection() {
             </div>
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="font-sans text-[44px] font-light leading-none tracking-[-1px] text-[#1F2937]">
-                €100–225
+                <PriceText value="€100–225" />
               </span>
               <span className="font-sans text-sm text-[#6B7280]">
                 per customer won
@@ -705,8 +706,8 @@ export function ComparisonSection() {
         </p>
         <p className="mt-6 font-sans text-[19px] leading-[31px] text-[#1F2937]">
           The economics are the part most electricians don&rsquo;t calculate. An
-          average Dutch electrician on Werkspot pays <Flag>€20–€45</Flag> per
-          lead, wins roughly one in five, and ends up spending €100–€225 per
+          average Dutch electrician on Werkspot pays <Flag><PriceText value="€20–€45" /></Flag> per
+          lead, wins roughly one in five, and ends up spending <PriceText value="€100–€225" /> per
           customer won. On top of that, the customer is now a Werkspot customer,
           not your customer. Next time they have work, they will search Werkspot
           again.

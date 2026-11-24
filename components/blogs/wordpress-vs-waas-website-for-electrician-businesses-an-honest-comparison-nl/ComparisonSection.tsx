@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { PriceHtml } from "@/app/components/Regional";
 
 type Category = "kosten" | "tijd" | "beheer" | "flex" | "eigendom";
 
@@ -97,14 +98,12 @@ export default function ComparisonSection() {
                   className="border-t border-[#EEF0F4] px-4.5 py-4 text-left align-top font-sans text-[14.5px] font-semibold text-[#1F2937]"
                   dangerouslySetInnerHTML={{ __html: row.c }}
                 />
-                <td
+                <PriceHtml as="td"
                   className="border-t border-l border-[#EEF0F4] px-4.5 py-4 align-top font-sans text-[14.5px] leading-[1.52] text-[#374151]"
-                  dangerouslySetInnerHTML={{ __html: row.wp }}
-                />
-                <td
+                  html={row.wp} />
+                <PriceHtml as="td"
                   className="border-t border-l border-[#EEF0F4] bg-[#FBFAFF] px-4.5 py-4 align-top font-sans text-[14.5px] leading-[1.52] text-[#374151]"
-                  dangerouslySetInnerHTML={{ __html: row.abo }}
-                />
+                  html={row.abo} />
               </tr>
             ))}
           </tbody>
@@ -127,19 +126,17 @@ export default function ComparisonSection() {
               <div className="mb-1 font-sans text-xs font-semibold uppercase tracking-[0.5px] text-[#6B7280]">
                 WordPress
               </div>
-              <div
+              <PriceHtml as="div"
                 className="font-sans text-[15px] leading-[1.47] text-[#374151]"
-                dangerouslySetInnerHTML={{ __html: row.wp }}
-              />
+                html={row.wp} />
             </div>
             <div className="bg-[#FBFAFF] px-4 py-3.5">
               <div className="mb-1 font-sans text-xs font-semibold uppercase tracking-[0.5px] text-[#6F4CF5]">
                 Website-abonnement
               </div>
-              <div
+              <PriceHtml as="div"
                 className="font-sans text-[15px] leading-[1.47] text-[#374151]"
-                dangerouslySetInnerHTML={{ __html: row.abo }}
-              />
+                html={row.abo} />
             </div>
           </div>
         ))}

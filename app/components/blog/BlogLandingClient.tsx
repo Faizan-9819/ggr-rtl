@@ -45,6 +45,7 @@ import type { BlogPost } from "../../lib/blog-posts";
 import { useLanguage } from "../../i18n/LanguageProvider";
 import { localizedHref } from "../../i18n/locale-href";
 import { lenisScrollTo } from "../LenisProvider";
+import { PriceText } from "@/app/components/Regional";
 
 const ITEMS_PER_PAGE = 9;
 // Matches the sticky navbar's h-[74px] (see app/components/Navbar.tsx) so the
@@ -146,7 +147,7 @@ function FeaturedPost({ post }: { post: BlogPost }) {
             </h2>
 
             <p className="mt-[14px] line-clamp-3 font-sans text-[15px] leading-[1.65] text-[#4b5220] lg:text-[16px]">
-              {post.excerpt}
+              <PriceText value={post.excerpt} />
             </p>
 
             <div className="mt-[22px] flex items-center gap-[12px] border-t border-[#b8ce50] pt-[20px]">
@@ -218,7 +219,7 @@ function PostCard({ post, index }: { post: BlogPost; index: number }) {
           </h3>
 
           <p className="m-0 line-clamp-2 font-sans text-[14px] leading-[1.6] text-[#625a70]">
-            {post.excerpt}
+            <PriceText value={post.excerpt} />
           </p>
 
           <div className="mt-auto flex items-center justify-between gap-[10px] border-t border-[#ded8e7] pt-[14px]">

@@ -1,5 +1,6 @@
 "use client";
 
+import type React from "react";
 import { Fragment, type AnchorHTMLAttributes, type ReactNode } from "react";
 import {
   CURRENCY_CODES,
@@ -90,6 +91,52 @@ export function PriceText({
           : convertText(value, { code: view.currency, rate: rates[view.currency], locale: lang })
       }
     />
+  );
+}
+
+type HtmlTag =
+  | "p" | "span" | "div" | "li" | "td" | "th" | "dd" | "dt" | "strong" | "em" | "b"
+  | "small" | "label" | "a" | "button" | "blockquote" | "figcaption" | "caption"
+  | "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+
+/**
+ * An element whose content is an HTML string (the blog's
+ * `dangerouslySetInnerHTML` copy), with euro amounts shown in the visitor's
+ * currency. Without a € in `html` it renders exactly the element it
+ * replaces; with one, the element holds one converted copy per currency.
+ */
+export function PriceHtml({
+  as: Tag = "span",
+  html,
+  locale,
+  ...props
+}: { as?: HtmlTag; html: string; locale?: PriceLocale } & Omit<
+  React.AllHTMLAttributes<HTMLElement>,
+  "as" | "children" | "dangerouslySetInnerHTML"
+>) {
+  const { locale: pageLocale } = useLanguage();
+  const { rates } = useCurrency();
+  const lang = locale ?? pageLocale;
+  const El = Tag as React.ElementType;
+  if (!html || !html.includes("€")) {
+    return <El {...props} dangerouslySetInnerHTML={{ __html: html }} />;
+  }
+  return (
+    <El {...props}>
+      {CURRENCY_CODES.map((code) => (
+        <span
+          key={code}
+          data-cur={code}
+          data-nosnippet={code === "EUR" ? undefined : ""}
+          dangerouslySetInnerHTML={{
+            __html:
+              code === "EUR"
+                ? html
+                : convertText(html, { code, rate: rates[code], locale: lang }),
+          }}
+        />
+      ))}
+    </El>
   );
 }
 

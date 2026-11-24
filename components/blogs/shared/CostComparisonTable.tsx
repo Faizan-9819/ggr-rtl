@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { PriceHtml } from "@/app/components/Regional";
 
 export type ComparisonCell = string | string[] | ReactNode;
 
@@ -55,21 +56,21 @@ function Cell({ value }: { value: ComparisonCell }) {
             <span className="mt-[3px] flex-none text-[var(--color-violet-42)]">
               –
             </span>
-            <span dangerouslySetInnerHTML={{ __html: item }} />
+            <PriceHtml as="span" html={item} />
           </li>
         ))}
       </ul>
     );
   }
   if (typeof value === "string") {
-    return <span dangerouslySetInnerHTML={{ __html: value }} />;
+    return <PriceHtml as="span" html={value} />;
   }
   return <>{value}</>;
 }
 
 function TextOrNode({ value }: { value: ReactNode }) {
   if (typeof value === "string") {
-    return <span dangerouslySetInnerHTML={{ __html: value }} />;
+    return <PriceHtml as="span" html={value} />;
   }
   return <>{value}</>;
 }

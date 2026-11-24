@@ -1,4 +1,5 @@
 import InlineLink from "./InlineLink";
+import { PriceText } from "@/app/components/Regional";
 
 const FAQS = [
   {
@@ -58,7 +59,7 @@ export default function FaqSection() {
               </span>
             </summary>
             <p className="max-w-[700px] px-7 pb-6 font-sans text-base leading-[1.63] text-[#6B7280]">
-              {item.a}
+              {typeof item.a === "string" ? <PriceText value={item.a} /> : item.a}
             </p>
           </details>
         ))}

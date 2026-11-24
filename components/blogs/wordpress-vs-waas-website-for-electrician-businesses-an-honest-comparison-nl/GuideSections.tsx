@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import InlineLink from "./InlineLink";
+import { PriceText } from "@/app/components/Regional";
 
 function CheckIcon({ color = "#6F4CF5" }: { color?: string }) {
   return (
@@ -193,7 +194,7 @@ export function WhatEachIsSection() {
                 aria-hidden="true"
                 className="mt-2.5 size-1.5 flex-none rounded-full bg-[#6F4CF5]"
               />
-              Een freelancerbouw van €500 tot €2.500, waarna je de updates zelf
+              Een freelancerbouw van <PriceText value="€500 tot €2.500" />, waarna je de updates zelf
               doet.
             </li>
             <li className="flex gap-2.5 font-sans text-[15.5px] leading-[1.48] text-[#374151]">

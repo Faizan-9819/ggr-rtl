@@ -9,6 +9,7 @@ import MoreLinksAccordion from "@/components/blogs/shared/MoreLinksAccordion";
 import AuditChecklist from "./AuditChecklist";
 import Flag from "./Flag";
 import InlineLink from "./InlineLink";
+import { PriceText } from "@/app/components/Regional";
 
 function CheckIcon() {
   return (
@@ -167,9 +168,9 @@ export function CostSection() {
           <InlineLink href="https://www.werkspot.nl/" external>
             Werkspot
           </InlineLink>{" "}
-          kost <Flag>€20 tot €45</Flag>, en omdat drie tot vijf vakmensen op
+          kost <Flag><PriceText value="€20 tot €45" /></Flag>, en omdat drie tot vijf vakmensen op
           dezelfde klus reageren, ligt de gemiddelde winkans rond de 20%. Dat
-          komt neer op grofweg €100 tot €225 per gewonnen klant via een
+          komt neer op grofweg <PriceText value="€100 tot €225" /> per gewonnen klant via een
           marktplaats — en die klant is daarna niet van jou.
         </p>
       </div>
@@ -182,7 +183,7 @@ export function CostSection() {
           <div className="mt-[22px] flex flex-col">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="font-poppins text-[44px] font-light leading-none tracking-[-1px] text-[#1F2937]">
-                <Flag>€20–45</Flag>
+                <Flag><PriceText value="€20–45" /></Flag>
               </span>
               <span className="font-poppins text-sm text-[#6B7280]">
                 per aanvraag
@@ -228,7 +229,7 @@ export function CostSection() {
             </div>
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="font-poppins text-[44px] font-light leading-none tracking-[-1px] text-[#1F2937]">
-                €100–225
+                <PriceText value="€100–225" />
               </span>
               <span className="font-poppins text-sm text-[#6B7280]">
                 per gewonnen klant
@@ -724,9 +725,9 @@ export function ComparisonSection() {
         </p>
         <p className="mt-6 font-poppins text-[19px] leading-[31px] text-[#1F2937]">
           De rekensom is het deel dat de meeste elektriciens nooit maken. Een
-          gemiddelde elektricien op Werkspot betaalt <Flag>€20 tot €45</Flag>{" "}
-          per aanvraag, wint er ongeveer één op de vijf, en komt uit op €100 tot
-          €225 per gewonnen klant. En die klant is daarna een Werkspot-klant,
+          gemiddelde elektricien op Werkspot betaalt <Flag><PriceText value="€20 tot €45" /></Flag>{" "}
+          per aanvraag, wint er ongeveer één op de vijf, en komt uit op{" "}
+          <PriceText value="€100 tot €225" /> per gewonnen klant. En die klant is daarna een Werkspot-klant,
           niet jouw klant — bij de volgende klus zoekt hij weer op Werkspot.
         </p>
         <p className="mt-6 font-poppins text-[19px] leading-[31px] text-[#1F2937]">

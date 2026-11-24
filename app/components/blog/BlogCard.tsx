@@ -6,6 +6,7 @@ import { formatBlogDate } from "../../lib/blog-posts";
 import ButtonF from "../ui/ButtonF";
 import { useLanguage } from "../../i18n/LanguageProvider";
 import { localizedHref } from "../../i18n/locale-href";
+import { PriceText } from "@/app/components/Regional";
 
 type BlogCardProps = {
   post: BlogPost;
@@ -81,7 +82,7 @@ export default function BlogCard({ post, titleOnly = false }: BlogCardProps) {
             </h3>
 
             <p className="m-0 line-clamp-2 font-sans text-[14px] leading-[1.6] text-[#c9c2d4] transition-colors duration-300 ease-out group-hover:text-[#4b5220]">
-              {post.excerpt}
+              <PriceText value={post.excerpt} />
             </p>
 
             <ButtonF

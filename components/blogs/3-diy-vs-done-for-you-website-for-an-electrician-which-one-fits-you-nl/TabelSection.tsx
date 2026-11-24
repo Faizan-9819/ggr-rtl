@@ -1,3 +1,4 @@
+import { PriceText } from "@/app/components/Regional";
 type Row = { label: string; diy: string; freelancer: string; dfy: string };
 
 const ROWS: Row[] = [
@@ -117,7 +118,7 @@ export default function TabelSection() {
                     borderCls
                   }
                 >
-                  {row.diy}
+                  <PriceText value={row.diy} />
                 </div>
                 <div
                   className={
@@ -125,7 +126,7 @@ export default function TabelSection() {
                     borderCls
                   }
                 >
-                  {row.freelancer}
+                  <PriceText value={row.freelancer} />
                 </div>
                 <div
                   className={
@@ -133,7 +134,7 @@ export default function TabelSection() {
                     borderCls
                   }
                 >
-                  {row.dfy}
+                  <PriceText value={row.dfy} />
                 </div>
               </div>
             );

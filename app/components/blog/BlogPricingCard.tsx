@@ -42,19 +42,29 @@ export default function BlogPricingCard({ locale }: { locale: "en" | "nl" }) {
           {copy.from}
         </span>
 
-        <div className="mt-[10px] flex items-baseline gap-[6px]">
+        {/* The card is only 220px wide: a long amount ("₹65,000") is set
+            smaller so it fits on one line with its period, and the period
+            never splits ("/" beside the price, "year" below it). */}
+        <div className="mt-[10px] flex flex-wrap items-baseline gap-x-[6px] gap-y-[4px]">
           <ByCurrency
             locale={locale}
-            render={(view) => (
-              <>
-                <strong className="font-bricolage text-[44px] leading-[0.9] tracking-[-0.035em] text-[#e4fa65]">
-                  {view.monthly ?? view.yearly}
-                </strong>
-                <span className="font-sans text-[14px] font-medium text-[#c9c2d4]">
-                  {view.monthly ? copy.period : copy.periodYearly}
-                </span>
-              </>
-            )}
+            render={(view) => {
+              const amount = view.monthly ?? view.yearly ?? "";
+              return (
+                <>
+                  <strong
+                    className={`font-bricolage leading-[0.9] tracking-[-0.035em] text-[#e4fa65] ${
+                      amount.length > 4 ? "text-[28px]" : "text-[36px]"
+                    }`}
+                  >
+                    {amount}
+                  </strong>
+                  <span className="font-sans text-[14px] font-medium whitespace-nowrap text-[#c9c2d4]">
+                    {view.monthly ? copy.period : copy.periodYearly}
+                  </span>
+                </>
+              );
+            }}
           />
         </div>
 
@@ -62,7 +72,10 @@ export default function BlogPricingCard({ locale }: { locale: "en" | "nl" }) {
           {copy.detail}
         </p>
         <p className="mt-[6px] mb-0 font-sans text-[12px] leading-[1.5] font-semibold text-[#e4fa65]">
-          <ByCurrency locale={locale} render={(view) => fillPrices(copy.onboarding, view)} />
+          <ByCurrency
+            locale={locale}
+            render={(view) => fillPrices(copy.onboarding, view)}
+          />
         </p>
 
         <ButtonF

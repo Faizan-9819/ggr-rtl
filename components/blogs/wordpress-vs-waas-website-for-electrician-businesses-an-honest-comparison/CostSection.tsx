@@ -1,36 +1,39 @@
 "use client";
 
 import { useState } from "react";
+import { ByCurrency } from "@/app/components/Regional";
+import { useCurrency } from "@/app/components/CurrencyProvider";
+import { costModel, type CostModel } from "@/components/blogs/shared/waas-cost-model";
 
-function fmt(n: number) {
-  return "€" + Math.round(n).toLocaleString("en-IE");
-}
+/* Every amount is the visitor's currency (costModel): the money parts render
+   once per currency and CSS shows the visitor's, like the pricing cards. */
 
 const W = 720,
   H = 320,
   PL = 54,
   PB = 34,
   PT = 14,
-  PR = 16,
-  MAX_Y = 5500;
+  PR = 16;
 const PLOT_W = W - PL - PR,
   PLOT_H = H - PT - PB;
 const xPos = (m: number) => PL + (m / 36) * PLOT_W;
-const yPos = (v: number) => PT + PLOT_H - (Math.min(v, MAX_Y) / MAX_Y) * PLOT_H;
 
 function CostChart({
   wpAt,
   aboAt,
+  model,
 }: {
   wpAt: (m: number) => number;
   aboAt: (m: number) => number;
+  model: CostModel;
 }) {
+  const { fmt, maxY, ticks, tick } = model;
+  const yPos = (v: number) => PT + PLOT_H - (Math.min(v, maxY) / maxY) * PLOT_H;
   const months = Array.from({ length: 37 }, (_, m) => m);
   const wpPts = months.map((m) => [xPos(m), yPos(wpAt(m))] as const);
   const aboPts = months.map((m) => [xPos(m), yPos(aboAt(m))] as const);
   const toPoly = (pts: readonly (readonly [number, number])[]) =>
     pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
-  const gridVals = [0, 1000, 2000, 3000, 4000, 5000];
 
   return (
     <svg
@@ -41,7 +44,7 @@ function CostChart({
       aria-label={`Cumulative cost over 36 months. WordPress ends at ${fmt(wpAt(36))}, WaaS at ${fmt(aboAt(36))}.`}
       style={{ display: "block", maxWidth: "100%" }}
     >
-      {gridVals.map((v) => {
+      {ticks.map((v) => {
         const yy = yPos(v);
         return (
           <g key={v}>
@@ -61,7 +64,7 @@ function CostChart({
               fill="#9AA1AC"
               fontFamily="Inter,sans-serif"
             >
-              €{v / 1000}k
+              {tick(v)}
             </text>
           </g>
         );
@@ -105,20 +108,38 @@ export default function CostSection() {
   const [maint, setMaint] = useState<"self" | "outsource">("outsource");
   const [hourly, setHourly] = useState("");
   const [showAssump, setShowAssump] = useState(false);
+  const { rates } = useCurrency();
 
   const zelf = maint === "self";
-  const wpMonthly = 15 + 12.5 + (zelf ? 0 : 75);
-  const wpAt = (m: number) => 1500 + m * wpMonthly;
-  const aboAt = (m: number) => 290 + m * 69;
+  // The hourly value is typed in the visitor's own currency.
   const rate = parseFloat(hourly.replace(",", "."));
   const hasRate = !isNaN(rate) && rate > 0;
-  const wpMoneyZelf = 1500 + 540 + 450;
 
-  const scenarioText = zelf
-    ? hasRate
-      ? `Your scenario: ${fmt(wpMoneyZelf + 180 * rate)} over 3 years — ${fmt(wpMoneyZelf)} in cash plus 180 hours × ${fmt(rate)}.`
-      : `Your scenario: ${fmt(wpMoneyZelf)} in cash, plus 180 hours of your own time over 3 years (~5 hours per month).`
-    : `Outsourced maintenance: roughly ${fmt(wpAt(36))} over 3 years, plus the time you still spend coordinating.`;
+  const modelFor = (code: Parameters<typeof costModel>[0]) => costModel(code, rates, "en");
+  /* WordPress: Dutch market prices in euros, each converted (and rounded)
+     once by the model and then added up, so every total matches the figures
+     shown. In euros this is exactly the original example. */
+  const wpFor = (model: CostModel) => {
+    const { fx } = model;
+    const build = fx(1500);
+    const hosting = fx(15);
+    const plugins = fx(150);
+    const maintenance = fx(75);
+    const monthly = hosting + plugins / 12 + (zelf ? 0 : maintenance);
+    const cash = build + hosting * 36 + plugins * 3;
+    return { build, hosting, plugins, maintenance, cash, total: cash + maintenance * 36, at: (m: number) => build + m * monthly };
+  };
+  const wpAtFor = (model: CostModel) => wpFor(model).at;
+
+  const scenarioText = (model: CostModel) => {
+    const { fmt } = model;
+    const wp = wpFor(model);
+    return zelf
+      ? hasRate
+        ? `Your scenario: ${fmt(wp.cash + 180 * rate)} over 3 years — ${fmt(wp.cash)} in cash plus 180 hours × ${fmt(rate)}.`
+        : `Your scenario: ${fmt(wp.cash)} in cash, plus 180 hours of your own time over 3 years (~5 hours per month).`
+      : `Outsourced maintenance: roughly ${fmt(wp.total)} over 3 years, plus the time you still spend coordinating.`;
+  };
 
   const reset = () => {
     setMaint("outsource");
@@ -145,29 +166,42 @@ export default function CostSection() {
             For a small electrician business, a typical WordPress setup looks
             like this:
           </p>
-          <ul className="m-0 mt-3.5 flex list-none flex-col p-0">
-            {[
-              ["Freelancer build (one-off)", "€1,500"],
-              ["Hosting · €15/mo", "€540 / 3 yrs"],
-              ["Premium plugins · €150/yr", "€450 / 3 yrs"],
-              ["Maintenance · ~5 h/mo, or €75/mo outsourced", "€2,700 / 3 yrs"],
-            ].map(([label, value]) => (
-              <li
-                key={label}
-                className="flex justify-between gap-3 border-t border-[#EEF0F4] py-2.5 font-sans text-[14.5px] text-[#374151]"
-              >
-                <span dangerouslySetInnerHTML={{ __html: label }} />
-                <strong
-                  className="whitespace-nowrap font-semibold text-[#1F2937]"
-                  dangerouslySetInnerHTML={{ __html: value }}
-                />
-              </li>
-            ))}
-            <li className="flex justify-between gap-3 border-t-2 border-[#E6E8EF] pt-3 font-sans text-[15px] font-bold text-[#1F2937]">
-              <span>Three-year total (outsourced)</span>
-              <span className="whitespace-nowrap">≈ €5,200</span>
-            </li>
-          </ul>
+          <ByCurrency
+            as="div"
+            render={(view) => {
+              const model = modelFor(view.currency);
+              const { fmt, approx } = model;
+              const wp = wpFor(model);
+              return (
+                <ul className="m-0 mt-3.5 flex list-none flex-col p-0">
+                  {[
+                    ["Freelancer build (one-off)", fmt(wp.build)],
+                    [`Hosting · ${fmt(wp.hosting)}/mo`, `${fmt(wp.hosting * 36)} / 3 yrs`],
+                    [`Premium plugins · ${fmt(wp.plugins)}/yr`, `${fmt(wp.plugins * 3)} / 3 yrs`],
+                    [
+                      `Maintenance · ~5 h/mo, or ${fmt(wp.maintenance)}/mo outsourced`,
+                      `${fmt(wp.maintenance * 36)} / 3 yrs`,
+                    ],
+                  ].map(([label, value]) => (
+                    <li
+                      key={label}
+                      className="flex justify-between gap-3 border-t border-[#EEF0F4] py-2.5 font-sans text-[14.5px] text-[#374151]"
+                    >
+                      <span dangerouslySetInnerHTML={{ __html: label }} />
+                      <strong
+                        className="whitespace-nowrap font-semibold text-[#1F2937]"
+                        dangerouslySetInnerHTML={{ __html: value }}
+                      />
+                    </li>
+                  ))}
+                  <li className="flex justify-between gap-3 border-t-2 border-[#E6E8EF] pt-3 font-sans text-[15px] font-bold text-[#1F2937]">
+                    <span>Three-year total (outsourced)</span>
+                    <span className="whitespace-nowrap">≈ {approx(wp.total)}</span>
+                  </li>
+                </ul>
+              );
+            }}
+          />
           <p className="mt-2.5 font-sans text-[13px] leading-[1.46] text-[#9AA1AC]">
             Plus the time you still spend coordinating.
           </p>
@@ -179,28 +213,41 @@ export default function CostSection() {
           <p className="mt-2 font-sans text-[14.5px] leading-[1.52] text-[#6B7280]">
             With a fully managed subscription the picture is more fixed:
           </p>
-          <ul className="m-0 mt-3.5 flex list-none flex-col p-0">
-            {[
-              ["Subscription · €69/mo, all-in", "€2,484 / 3 yrs"],
-              ["Onboarding · one-off", "€290"],
-              ["Content changes", "included"],
-            ].map(([label, value]) => (
-              <li
-                key={label}
-                className="flex justify-between gap-3 border-t border-[#EEF0F4] py-2.5 font-sans text-[14.5px] text-[#374151]"
-              >
-                <span dangerouslySetInnerHTML={{ __html: label }} />
-                <strong
-                  className="whitespace-nowrap font-semibold text-[#1F2937]"
-                  dangerouslySetInnerHTML={{ __html: value }}
-                />
-              </li>
-            ))}
-            <li className="flex justify-between gap-3 border-t-2 border-[#E6E8EF] pt-3 font-sans text-[15px] font-bold text-[#1F2937]">
-              <span>Three-year total</span>
-              <span className="whitespace-nowrap">≈ €2,750</span>
-            </li>
-          </ul>
+          <ByCurrency
+            as="div"
+            render={(view) => {
+              const { approx, aboAt } = modelFor(view.currency);
+              return (
+                <ul className="m-0 mt-3.5 flex list-none flex-col p-0">
+                  {[
+                    [
+                      view.monthly
+                        ? `Subscription · ${view.monthly}/mo, all-in`
+                        : `Subscription · ${view.yearly}/yr, all-in`,
+                      `${view.threeYears} / 3 yrs`,
+                    ],
+                    ["Onboarding · one-off", view.onboarding ?? ""],
+                    ["Content changes", "included"],
+                  ].map(([label, value]) => (
+                    <li
+                      key={label}
+                      className="flex justify-between gap-3 border-t border-[#EEF0F4] py-2.5 font-sans text-[14.5px] text-[#374151]"
+                    >
+                      <span dangerouslySetInnerHTML={{ __html: label }} />
+                      <strong
+                        className="whitespace-nowrap font-semibold text-[#1F2937]"
+                        dangerouslySetInnerHTML={{ __html: value }}
+                      />
+                    </li>
+                  ))}
+                  <li className="flex justify-between gap-3 border-t-2 border-[#E6E8EF] pt-3 font-sans text-[15px] font-bold text-[#1F2937]">
+                    <span>Three-year total</span>
+                    <span className="whitespace-nowrap">≈ {approx(aboAt(36))}</span>
+                  </li>
+                </ul>
+              );
+            }}
+          />
           <p className="mt-2.5 font-sans text-[13px] leading-[1.46] text-[#9AA1AC]">
             With no hidden time cost.
           </p>
@@ -281,7 +328,7 @@ export default function CostSection() {
         </fieldset>
 
         <div className="mt-4 rounded-xl bg-[#F4F1FE] px-4.5 py-3.5 font-sans text-[14.5px] leading-[1.52] text-[#4B3B7A]">
-          {scenarioText}
+          <ByCurrency render={(view) => scenarioText(modelFor(view.currency))} />
         </div>
 
         <div className="mt-4.5">
@@ -292,7 +339,9 @@ export default function CostSection() {
             Value of your time per hour (optional — for your own scenario)
           </label>
           <div className="flex items-center gap-2.5">
-            <span className="font-sans text-[15px] text-[#9AA1AC]">€</span>
+            <span className="font-sans text-[15px] text-[#9AA1AC]">
+              <ByCurrency render={(view) => view.symbol} />
+            </span>
             <input
               id="rate"
               type="number"
@@ -327,77 +376,93 @@ export default function CostSection() {
               WaaS
             </span>
           </div>
-          <CostChart wpAt={wpAt} aboAt={aboAt} />
+          <ByCurrency
+            as="div"
+            render={(view) => {
+              const model = modelFor(view.currency);
+              return <CostChart wpAt={wpAtFor(model)} aboAt={model.aboAt} model={model} />;
+            }}
+          />
         </div>
 
         <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[380px] border-collapse">
-            <caption className="mb-2 text-left font-sans text-[13px] text-[#9AA1AC]">
-              Cumulative cost (current setting)
-            </caption>
-            <thead>
-              <tr>
-                <th
-                  scope="col"
-                  className="border-b border-[#EEF0F4] px-2.5 py-2 text-left font-sans text-[12.5px] font-semibold text-[#9AA1AC]"
-                />
-                <th
-                  scope="col"
-                  className="border-b border-[#EEF0F4] px-2.5 py-2 text-right font-sans text-[12.5px] font-semibold text-[#9AA1AC]"
-                >
-                  12 mo
-                </th>
-                <th
-                  scope="col"
-                  className="border-b border-[#EEF0F4] px-2.5 py-2 text-right font-sans text-[12.5px] font-semibold text-[#9AA1AC]"
-                >
-                  24 mo
-                </th>
-                <th
-                  scope="col"
-                  className="border-b border-[#EEF0F4] px-2.5 py-2 text-right font-sans text-[12.5px] font-semibold text-[#9AA1AC]"
-                >
-                  36 mo
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th
-                  scope="row"
-                  className="border-b border-[#EEF0F4] px-2.5 py-2.5 text-left font-sans text-sm font-semibold text-[#1F2937]"
-                >
-                  WordPress
-                </th>
-                <td className="border-b border-[#EEF0F4] px-2.5 py-2.5 text-right font-sans text-sm text-[#374151]">
-                  {fmt(wpAt(12))}
-                </td>
-                <td className="border-b border-[#EEF0F4] px-2.5 py-2.5 text-right font-sans text-sm text-[#374151]">
-                  {fmt(wpAt(24))}
-                </td>
-                <td className="border-b border-[#EEF0F4] px-2.5 py-2.5 text-right font-sans text-sm text-[#374151]">
-                  {fmt(wpAt(36))}
-                </td>
-              </tr>
-              <tr>
-                <th
-                  scope="row"
-                  className="px-2.5 py-2.5 text-left font-sans text-sm font-semibold text-[#6F4CF5]"
-                >
-                  WaaS
-                </th>
-                <td className="px-2.5 py-2.5 text-right font-sans text-sm text-[#374151]">
-                  {fmt(aboAt(12))}
-                </td>
-                <td className="px-2.5 py-2.5 text-right font-sans text-sm text-[#374151]">
-                  {fmt(aboAt(24))}
-                </td>
-                <td className="px-2.5 py-2.5 text-right font-sans text-sm text-[#374151]">
-                  {fmt(aboAt(36))}
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <ByCurrency
+            as="div"
+            render={(view) => {
+              const model = modelFor(view.currency);
+              const { fmt, aboAt } = model;
+              const wpAt = wpAtFor(model);
+              return (
+                <table className="w-full min-w-[380px] border-collapse">
+                  <caption className="mb-2 text-left font-sans text-[13px] text-[#9AA1AC]">
+                    Cumulative cost (current setting)
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th
+                        scope="col"
+                        className="border-b border-[#EEF0F4] px-2.5 py-2 text-left font-sans text-[12.5px] font-semibold text-[#9AA1AC]"
+                      />
+                      <th
+                        scope="col"
+                        className="border-b border-[#EEF0F4] px-2.5 py-2 text-right font-sans text-[12.5px] font-semibold text-[#9AA1AC]"
+                      >
+                        12 mo
+                      </th>
+                      <th
+                        scope="col"
+                        className="border-b border-[#EEF0F4] px-2.5 py-2 text-right font-sans text-[12.5px] font-semibold text-[#9AA1AC]"
+                      >
+                        24 mo
+                      </th>
+                      <th
+                        scope="col"
+                        className="border-b border-[#EEF0F4] px-2.5 py-2 text-right font-sans text-[12.5px] font-semibold text-[#9AA1AC]"
+                      >
+                        36 mo
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th
+                        scope="row"
+                        className="border-b border-[#EEF0F4] px-2.5 py-2.5 text-left font-sans text-sm font-semibold text-[#1F2937]"
+                      >
+                        WordPress
+                      </th>
+                      <td className="border-b border-[#EEF0F4] px-2.5 py-2.5 text-right font-sans text-sm text-[#374151]">
+                        {fmt(wpAt(12))}
+                      </td>
+                      <td className="border-b border-[#EEF0F4] px-2.5 py-2.5 text-right font-sans text-sm text-[#374151]">
+                        {fmt(wpAt(24))}
+                      </td>
+                      <td className="border-b border-[#EEF0F4] px-2.5 py-2.5 text-right font-sans text-sm text-[#374151]">
+                        {fmt(wpAt(36))}
+                      </td>
+                    </tr>
+                    <tr>
+                      <th
+                        scope="row"
+                        className="px-2.5 py-2.5 text-left font-sans text-sm font-semibold text-[#6F4CF5]"
+                      >
+                        WaaS
+                      </th>
+                      <td className="px-2.5 py-2.5 text-right font-sans text-sm text-[#374151]">
+                        {fmt(aboAt(12))}
+                      </td>
+                      <td className="px-2.5 py-2.5 text-right font-sans text-sm text-[#374151]">
+                        {fmt(aboAt(24))}
+                      </td>
+                      <td className="px-2.5 py-2.5 text-right font-sans text-sm text-[#374151]">
+                        {fmt(aboAt(36))}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              );
+            }}
+          />
         </div>
 
         <button
@@ -412,11 +477,24 @@ export default function CostSection() {
           <div className="mt-1.5 rounded-xl border border-[#EEF0F4] bg-[#FBFBFD] px-4.5 py-4 font-sans text-[13.5px] leading-[1.5] text-[#6B7280]">
             <ul className="m-0 flex flex-col gap-1.5 pl-4.5">
               <li>
-                WordPress: €1,500 build (one-off), €15/mo hosting, €150/yr
-                plugins. Maintenance €75/mo if outsourced, or ~5 h/mo if you do
-                it yourself (180 hours over 3 years).
+                <ByCurrency
+                  render={(view) => {
+                    const model = modelFor(view.currency);
+                    const { fmt } = model;
+                    const wp = wpFor(model);
+                    return `WordPress: ${fmt(wp.build)} build (one-off), ${fmt(wp.hosting)}/mo hosting, ${fmt(wp.plugins)}/yr plugins. Maintenance ${fmt(wp.maintenance)}/mo if outsourced, or ~5 h/mo if you do it yourself (180 hours over 3 years).`;
+                  }}
+                />
               </li>
-              <li>WaaS: €69/mo (€690/yr), all-in; €290 one-off onboarding.</li>
+              <li>
+                <ByCurrency
+                  render={(view) =>
+                    view.monthly
+                      ? `WaaS: ${view.monthly}/mo (${view.yearly}/yr), all-in; ${view.onboarding} one-off onboarding.`
+                      : `WaaS: ${view.yearly}/yr, all-in; ${view.onboarding} one-off onboarding.`
+                  }
+                />
+              </li>
               <li>
                 The &ldquo;your scenario&rdquo; figure comes from the hourly
                 value you enter and is separate from the editorial example

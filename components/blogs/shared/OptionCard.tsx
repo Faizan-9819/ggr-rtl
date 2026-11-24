@@ -1,3 +1,4 @@
+import { PriceHtml } from "@/app/components/Regional";
 function CheckIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="mt-0.5 flex-none text-[var(--color-violet-42)]">
@@ -56,16 +57,14 @@ export default function OptionCard({
           className="font-poppins text-[11px] font-semibold uppercase tracking-[1.1px] text-[var(--color-dolphin)]"
           dangerouslySetInnerHTML={{ __html: eyebrow }}
         />
-        <h3
+        <PriceHtml as="h3"
           className="mt-1.5 font-poppins text-[20px] font-bold tracking-[-0.2px] text-[var(--color-haiti)] sm:text-[22px]"
-          dangerouslySetInnerHTML={{ __html: title }}
-        />
+          html={title} />
         {intro.map((p, i) => (
-          <p
+          <PriceHtml as="p"
             key={i}
             className="mt-3.5 font-poppins text-[15.5px] leading-[25px] text-[var(--color-dolphin)] sm:text-base sm:leading-[26px]"
-            dangerouslySetInnerHTML={{ __html: p }}
-          />
+            html={p} />
         ))}
 
         <div className="mt-6 grid gap-6 sm:grid-cols-2">
@@ -78,10 +77,9 @@ export default function OptionCard({
               {included.map((item) => (
                 <div key={item} className="flex items-start gap-2.5">
                   <CheckIcon />
-                  <span
+                  <PriceHtml as="span"
                     className="font-poppins text-[15px] leading-[23px] text-[var(--color-haiti)]"
-                    dangerouslySetInnerHTML={{ __html: item }}
-                  />
+                    html={item} />
                 </div>
               ))}
             </div>
@@ -95,10 +93,9 @@ export default function OptionCard({
               {excluded.map((item) => (
                 <div key={item} className="flex items-start gap-2.5">
                   <span className="flex-none font-poppins leading-[23px] text-[var(--color-dolphin)]">–</span>
-                  <span
+                  <PriceHtml as="span"
                     className="font-poppins text-[15px] leading-[23px] text-[var(--color-dolphin)]"
-                    dangerouslySetInnerHTML={{ __html: item }}
-                  />
+                    html={item} />
                 </div>
               ))}
             </div>
@@ -112,26 +109,23 @@ export default function OptionCard({
           />
           <div className="flex flex-col gap-1.5">
             {pricingLines.map((line) => (
-              <div
+              <PriceHtml as="div"
                 key={line}
                 className="font-poppins text-[15.5px] leading-[24px] text-[var(--color-haiti)]"
-                dangerouslySetInnerHTML={{ __html: line }}
-              />
+                html={line} />
             ))}
           </div>
           {pricingNote && (
-            <div
+            <PriceHtml as="div"
               className="mt-2 font-poppins text-sm leading-[23px] text-[var(--color-dolphin)]"
-              dangerouslySetInnerHTML={{ __html: pricingNote }}
-            />
+              html={pricingNote} />
           )}
         </div>
 
         {extraNote && (
-          <p
+          <PriceHtml as="p"
             className="mt-5 font-poppins text-[15.5px] leading-[25px] text-[var(--color-dolphin)]"
-            dangerouslySetInnerHTML={{ __html: extraNote }}
-          />
+            html={extraNote} />
         )}
 
         <div className="mt-6 flex flex-col gap-4">
