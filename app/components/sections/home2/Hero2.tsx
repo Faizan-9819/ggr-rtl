@@ -5,6 +5,8 @@ import { watchHalfVisible } from "../../../lib/half-visible";
 import { RevealGroup, RevealItem } from "../../../features/FeatureReveal";
 import { useLanguage } from "../../../i18n/LanguageProvider";
 import type { Locale } from "../../../i18n/config";
+import { PHRASES, fillPrices } from "@/pricing";
+import { ByCurrency } from "../../Regional";
 
 /* Copy from Growth-Rocket-Homepage(-NL)-Standalone.html. */
 const HERO_COPY: Record<
@@ -17,6 +19,9 @@ const HERO_COPY: Record<
     start: string;
     link: string;
     audience: string;
+    /* The price line is `{token}` templates (pricing/view.ts), resolved per
+       currency. In EUR: `priceWas` struck, `priceNow`, `fee`, then
+       `offer` beneath. Elsewhere the monthly and yearly price, then `fee`. */
     /** Yearly list price, shown crossed out. */
     priceWas: string;
     /** Yearly launch price that replaces it. */
@@ -47,10 +52,10 @@ const HERO_COPY: Record<
     start: "Get Growth Rocket",
     link: "See what’s included",
     audience: "Built for small businesses",
-    priceWas: "€690",
-    priceNow: "€490/year",
-    offer: "Launch price for the first 100 customers only",
-    fee: "+ €290 one-time setup",
+    priceWas: "{yearly}",
+    priceNow: "{offerYearly}/year",
+    offer: "Launch price for the first {offerCustomers} customers only",
+    fee: "+ {onboarding} one-time setup",
     launch: "Online within 7 working days",
     footnote: [
       "* Starts when we receive all required information and materials.",
@@ -74,10 +79,10 @@ const HERO_COPY: Record<
     start: "Start met Growth Rocket",
     link: "Bekijk wat je krijgt",
     audience: "Voor kleine bedrijven",
-    priceWas: "€690",
-    priceNow: "€490/jaar",
-    offer: "Introductieprijs alleen voor de eerste 100 klanten",
-    fee: "+ €290 eenmalige opstartkosten",
+    priceWas: "{yearly}",
+    priceNow: "{offerYearly}/jaar",
+    offer: "Introductieprijs alleen voor de eerste {offerCustomers} klanten",
+    fee: "+ {onboarding} eenmalige opstartkosten",
     launch: "Binnen 7 werkdagen online",
     footnote: [
       "* De termijn start na ontvangst van alle benodigde informatie en materialen.",
@@ -276,14 +281,35 @@ export default function Hero2({ onStartClick }: { onStartClick?: () => void }) {
                   ✳
                 </span>
                 <span>
-                  <s className="font-normal text-[#c9c2d4] decoration-[#c9c2d4]">
-                    {copy.priceWas}
-                  </s>{" "}
-                  <span className="text-[#e4fa65]">{copy.priceNow}</span>{" "}
-                  <span className="font-normal text-[#c9c2d4]">{copy.fee}</span>
-                  <span className="mt-[2px] block text-[13px] font-medium text-[#e4fa65]">
-                    {copy.offer}
-                  </span>
+                  <ByCurrency
+                    render={(view) => {
+                      const now = fillPrices(copy.priceNow, view);
+                      const fee = (
+                        <span className="font-normal text-[#c9c2d4]">
+                          {fillPrices(copy.fee, view)}
+                        </span>
+                      );
+                      // No launch offer: the monthly and yearly price.
+                      if (!now) {
+                        return (
+                          <>
+                            {PHRASES.monthlyOrYearlySlash[locale](view)} {fee}
+                          </>
+                        );
+                      }
+                      return (
+                        <>
+                          <s className="font-normal text-[#c9c2d4] decoration-[#c9c2d4]">
+                            {fillPrices(copy.priceWas, view)}
+                          </s>{" "}
+                          <span className="text-[#e4fa65]">{now}</span> {fee}
+                          <span className="mt-[2px] block text-[13px] font-medium text-[#e4fa65]">
+                            {fillPrices(copy.offer, view)}
+                          </span>
+                        </>
+                      );
+                    }}
+                  />
                 </span>
               </div>
               <div className="flex items-center gap-[10px]">

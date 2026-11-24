@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { RevealGroup, RevealItem } from "../../../features/FeatureReveal";
 import { ToggleIcon } from "../home2/FaqAccordion";
 import ButtonF from "../../ui/ButtonF";
+import { RegionalText } from "../../Regional";
 import type { Locale } from "../../../i18n/config";
 import type { FaqCopy } from "./page-copy";
 
@@ -152,7 +153,10 @@ function AccordionItem({
             className="overflow-hidden"
           >
             <div className="px-[18px] pb-[18px] font-sans text-[16px] leading-[1.75] text-[#625a70] md:px-[28px] md:pb-[22px]">
-              <p className="m-0">{answer}</p>
+              {/* Prices and the phone number as the visitor's. */}
+              <p className="m-0">
+                <RegionalText value={answer} />
+              </p>
             </div>
           </motion.div>
         )}

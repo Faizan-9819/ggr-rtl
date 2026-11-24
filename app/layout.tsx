@@ -16,13 +16,19 @@ import StickyActions from "./components/StickyActions";
 import WidowGuard from "./components/WidowGuard";
 import Navbar from "./components/Navbar";
 import SiteFooter from "./components/SiteFooter";
+import CurrencyProvider from "./components/CurrencyProvider";
 import { LanguageProvider } from "./i18n/LanguageProvider";
 import { DEFAULT_LOCALE } from "./i18n/config";
+import { EUR_EN } from "@/pricing";
+import { getEurRates } from "./lib/fx-rates";
+import { BOOT_SCRIPT, VARIANT_CSS } from "./lib/visitor-boot";
 import {
   buildOrganizationSchema,
   buildWebsiteSchema,
   SITE_URL,
 } from "./lib/seo";
+
+const HOME_TITLE = `Small Business Website & Business Tools – ${EUR_EN.perPeriodTitle}`;
 
 const GTM_ID = "GTM-NRP9SSXD";
 const GA_ID = "G-12W07KV2LM";
@@ -56,7 +62,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   icons: { icon: "/favicon.ico" },
-  title: "Small Business Website & Business Tools – From €69/Month",
+  title: HOME_TITLE,
   description:
     "A complete online business system for small businesses: your professional website and Growth Rocket Hub, with hosting, maintenance and support handled for you.",
   alternates: {
@@ -70,30 +76,43 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "Growth Rocket",
-    title: "Small Business Website & Business Tools – From €69/Month",
+    title: HOME_TITLE,
     description:
       "A complete online business system for small businesses: your professional website and Growth Rocket Hub, with hosting, maintenance and support handled for you.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Small Business Website & Business Tools – From €69/Month",
+    title: HOME_TITLE,
     description:
       "A complete online business system for small businesses: your professional website and Growth Rocket Hub, with hosting, maintenance and support handled for you.",
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   const initialLocale = DEFAULT_LOCALE;
+  // EUR exchange rates for euro amounts that are not our prices (refreshed
+  // twice a day; pages stay static).
+  const rates = await getEurRates();
 
   return (
+    // suppressHydrationWarning: the boot script below sets data-currency /
+    // data-phone-region / data-no-monthly on <html> before React hydrates.
     <html
       lang="en"
-      className={`${inter.variable} ${jakarta.variable} ${bricolage.variable} ${poppins.variable} suppressHydrationWarning`}
+      className={`${inter.variable} ${jakarta.variable} ${bricolage.variable} ${poppins.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        {/* Shows only the visitor's currency / phone variant, and the boot
+            script marks <html> with them before <body> is painted: no flash
+            of euro prices or the Dutch number. See app/lib/visitor-boot.ts. */}
+        <style dangerouslySetInnerHTML={{ __html: VARIANT_CSS }} />
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
+      </head>
       <body className="antialiased" suppressHydrationWarning>
         {/* No Google tag loads here: Google Tag Manager, GA4 and the Google
             Ads tag load from <Analytics> only after the visitor consents
@@ -101,13 +120,15 @@ export default function RootLayout({
         <JsonLd data={buildWebsiteSchema()} />
         <JsonLd data={buildOrganizationSchema()} />
         <LanguageProvider initialLocale={initialLocale}>
-          <LenisProvider>
-            <Navbar />
-            {children}
-            <SiteFooter />
-            <StickyActions />
-            <CookieConsent />
-          </LenisProvider>
+          <CurrencyProvider rates={rates}>
+            <LenisProvider>
+              <Navbar />
+              {children}
+              <SiteFooter />
+              <StickyActions />
+              <CookieConsent />
+            </LenisProvider>
+          </CurrencyProvider>
         </LanguageProvider>
         <Analytics gtmId={GTM_ID} gaId={GA_ID} gadsId={GADS_ID} />
         {/* Vercel Web Analytics: cookieless page views, served from

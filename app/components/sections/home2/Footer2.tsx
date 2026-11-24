@@ -14,7 +14,8 @@ import ContactCta, { type ContactCtaVariant } from "./ContactCta";
 import FooterLoopStrip from "./FooterLoopStrip";
 import ButtonF from "../../ui/ButtonF";
 import { openCookiePreferences } from "../../CookieConsent";
-import { CONTACT_INFO, phoneHref } from "@/app/lib/contact";
+import { CONTACT_INFO } from "@/app/lib/contact";
+import { PhoneLink, WhatsAppLink } from "../../Regional";
 import { localizedHref } from "@/app/i18n/locale-href";
 import { legalHref } from "@/app/lib/legal";
 import type { Locale, Translation } from "@/app/i18n/config";
@@ -464,30 +465,46 @@ export default function Footer2({
           </div>
           <div className="flex flex-col gap-[6px] text-[14px] max-lg:text-[clamp(11px,3.05vw,13px)] leading-[1.55] text-[#a9a4c2]">
             <h3 className={`m-0 ${CONTACT_TITLE}`}>{copy.call}</h3>
-            <a href={phoneHref(CONTACT_INFO.phone)} className={CONTACT_LINK}>
-              {CONTACT_INFO.phone}
-            </a>
+            {/* The visitor's regional number. */}
+            <PhoneLink className={CONTACT_LINK} />
           </div>
           <div
             className={`flex flex-col gap-[6px] text-[14px] max-lg:text-[clamp(11px,3.05vw,13px)] leading-[1.55] text-[#a9a4c2] ${WIDE_COL}`}
           >
             <h3 className={`m-0 ${CONTACT_TITLE}`}>{copy.followUs}</h3>
             <div className="flex items-center gap-[8px]">
-              {SOCIALS.map(({ label, href, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="grid size-[38px] place-items-center rounded-full border border-white/30 text-[15px] text-[#a9a4c2] transition-[color,border-color] duration-200 ease-[ease] hover:border-[#e2f95c] hover:text-[#e2f95c]"
-                >
-                  <Icon />
-                  {/* Anchor text for crawlers; the icon alone reads as an
-                      empty link. */}
-                  <span className="sr-only">{label}</span>
-                </a>
-              ))}
+              {SOCIALS.map(({ label, href, Icon }) => {
+                const className =
+                  "grid size-[38px] place-items-center rounded-full border border-white/30 text-[15px] text-[#a9a4c2] transition-[color,border-color] duration-200 ease-[ease] hover:border-[#e2f95c] hover:text-[#e2f95c]";
+                const content = (
+                  <>
+                    <Icon />
+                    {/* Anchor text for crawlers; the icon alone reads as an
+                        empty link. */}
+                    <span className="sr-only">{label}</span>
+                  </>
+                );
+                // WhatsApp chats with the visitor's regional number.
+                if (label === "WhatsApp") {
+                  return (
+                    <WhatsAppLink key={label} aria-label={label} className={className}>
+                      {content}
+                    </WhatsAppLink>
+                  );
+                }
+                return (
+                  <a
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={className}
+                  >
+                    {content}
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>

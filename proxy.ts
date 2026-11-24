@@ -2,16 +2,28 @@ import { NextResponse, type NextRequest } from "next/server";
 import { translateDesignsPath } from "./app/designs/design-routes";
 import { localizedHref } from "./app/i18n/locale-href";
 import {
+  COUNTRY_OVERRIDE_COOKIE,
+  CURRENCY_COOKIE,
+  currencyForCountry,
+} from "./app/lib/currency";
+import {
   LEGAL_HOST,
   LEGAL_ORIGIN,
   MAIN_HOSTS,
   MAIN_ORIGIN,
   isLegalPath,
 } from "./app/lib/legal";
+import { PHONE_REGION_COOKIE, phoneRegionForCountry } from "./contact";
 
 const LOCALE_COOKIE = "NEXT_LOCALE";
 const NL_PREFIX = "/nl";
 const ONE_YEAR = 60 * 60 * 24 * 365;
+const ONE_DAY = 60 * 60 * 24;
+
+/* Search engines and link previews always get the EUR copy and the main
+   number, whatever country they crawl from (Google crawls from the US). */
+const BOT_UA =
+  /bot|crawl|spider|slurp|mediapartners|facebookexternalhit|embedly|preview|lighthouse|pagespeed|headlesschrome/i;
 
 /**
  * EN routes that have no page under app/nl yet. Their /nl/… URL is rewritten
@@ -85,7 +97,63 @@ function parseAcceptLanguage(header: string | null): "en" | "nl" | null {
   return null;
 }
 
+/**
+ * Currency and phone region, from the visitor's IP country (or the
+ * `?country=XX` testing override). Stored as cookies on the response — the
+ * HTML response itself on a first visit — so the <head> boot script
+ * (app/lib/visitor-boot.ts) can read them before the first paint.
+ */
+function setVisitorCookies(request: NextRequest, response: NextResponse) {
+  // ?country=GB for testing (sticks for the browser session); ?country=auto clears it.
+  const param = request.nextUrl.searchParams.get("country")?.trim().toUpperCase();
+  let override = request.cookies.get(COUNTRY_OVERRIDE_COOKIE)?.value;
+  if (param === "AUTO") {
+    response.cookies.delete(COUNTRY_OVERRIDE_COOKIE);
+    override = undefined;
+  } else if (param && /^[A-Z]{2}$/.test(param)) {
+    response.cookies.set(COUNTRY_OVERRIDE_COOKIE, param, { path: "/", sameSite: "lax" });
+    override = param;
+  }
+
+  const isBot = BOT_UA.test(request.headers.get("user-agent") ?? "");
+  // Vercel's geo header. On another host use its equivalent (cf-ipcountry, …).
+  const country =
+    override ?? (isBot ? null : request.headers.get("x-vercel-ip-country"));
+
+  const currency = country ? currencyForCountry(country) : "EUR";
+  if (request.cookies.get(CURRENCY_COOKIE)?.value !== currency) {
+    response.cookies.set(CURRENCY_COOKIE, currency, {
+      path: "/",
+      maxAge: ONE_DAY,
+      sameSite: "lax",
+    });
+  }
+
+  const phoneRegion = country ? phoneRegionForCountry(country) : null;
+  const storedRegion = request.cookies.get(PHONE_REGION_COOKIE)?.value;
+  if (phoneRegion && storedRegion !== phoneRegion) {
+    response.cookies.set(PHONE_REGION_COOKIE, phoneRegion, {
+      path: "/",
+      maxAge: ONE_DAY,
+      sameSite: "lax",
+    });
+  } else if (!phoneRegion && storedRegion) {
+    response.cookies.delete(PHONE_REGION_COOKIE);
+  }
+}
+
 export function proxy(request: NextRequest) {
+  const response = route(request);
+  const { pathname } = request.nextUrl;
+  // Pages only (redirects too, so the cookies are ready when the target
+  // loads) — not sitemaps, robots.txt, or images and other files.
+  const isFile = /\.[a-z0-9]+$/i.test(pathname);
+  if (!isFile && !ROOT_FILES.has(pathname)) setVisitorCookies(request, response);
+  return response;
+}
+
+/** Host, language and fallback routing. */
+function route(request: NextRequest): NextResponse {
   const { pathname, search } = request.nextUrl;
 
   const hostRoute = routeByHost(request);

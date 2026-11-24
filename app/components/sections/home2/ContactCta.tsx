@@ -1,6 +1,8 @@
 "use client";
 
+import { phoneHref } from "@/contact";
 import ButtonF from "../../ui/ButtonF";
+import { ByPhoneRegion } from "../../Regional";
 import { RevealGroup, RevealItem } from "../../../features/FeatureReveal";
 import { useLanguage } from "../../../i18n/LanguageProvider";
 
@@ -177,14 +179,19 @@ export default function ContactCta({
             sales@getgrowthrocket.com
           </ButtonF>
 
-          <ButtonF
-            href="tel:+31857444176"
-            variant="link"
-            arrowSize={14}
-            className="gap-[6px] border-b border-current font-sans text-[15px] leading-[1.65] [overflow-wrap:anywhere] md:text-[12px] lg:text-[15px]"
-          >
-            +31 85 744 4176
-          </ButtonF>
+          {/* The visitor's regional number. */}
+          <ByPhoneRegion
+            render={(phone) => (
+              <ButtonF
+                href={phoneHref(phone)}
+                variant="link"
+                arrowSize={14}
+                className="gap-[6px] border-b border-current font-sans text-[15px] leading-[1.65] [overflow-wrap:anywhere] md:text-[12px] lg:text-[15px]"
+              >
+                {phone}
+              </ButtonF>
+            )}
+          />
         </RevealItem>
       </RevealGroup>
     </section>

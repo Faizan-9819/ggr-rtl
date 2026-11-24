@@ -4,6 +4,8 @@ import ButtonF from "../../ui/ButtonF";
 import { RevealGroup, RevealItem } from "../../../features/FeatureReveal";
 import { useLanguage } from "../../../i18n/LanguageProvider";
 import { localizedHref } from "../../../i18n/locale-href";
+import { ByCurrency } from "../../Regional";
+import { headlinePrice } from "../pricing/headline-price";
 
 /**
  * Pricing teaser — a straight port of `section.pricing-teaser-section` from
@@ -69,34 +71,53 @@ export default function PricingTeaser() {
           </span>
         </RevealItem>
 
-        {/* Yearly list price, crossed out: the launch price below
-            replaces it for the first 100 customers. */}
-        <RevealItem className="col-span-full mt-[6px]">
-          <s className="font-bricolage text-[24px] leading-none font-semibold tracking-[-0.02em] text-[#c9c2d4] decoration-[2px] min-[761px]:text-[28px]">
-            €690
-          </s>
-        </RevealItem>
+        {/* Per currency (headlinePrice); the wrappers are `display:
+            contents`, so each piece is still a cell of this grid. In EUR the
+            yearly list price is crossed out and the launch price below
+            replaces it for the first 100 customers; elsewhere the "from"
+            monthly price. */}
+        <ByCurrency
+          as="div"
+          render={(view) => {
+            const price = headlinePrice(view);
+            return (
+              <>
+                {price.was && (
+                  <RevealItem className="col-span-full mt-[6px]">
+                    <s className="font-bricolage text-[24px] leading-none font-semibold tracking-[-0.02em] text-[#c9c2d4] decoration-[2px] min-[761px]:text-[28px]">
+                      {price.was}
+                    </s>
+                  </RevealItem>
+                )}
 
-        <RevealItem>
-          <strong className="font-bricolage text-[66px] leading-[0.88] font-bold tracking-[-0.025em] text-[#e4fa65] min-[761px]:text-[clamp(58px,5.4vw,86px)]">
-            €490
-          </strong>
-        </RevealItem>
+                <RevealItem>
+                  <strong className="font-bricolage text-[66px] leading-[0.88] font-bold tracking-[-0.025em] text-[#e4fa65] min-[761px]:text-[clamp(58px,5.4vw,86px)]">
+                    {price.amount}
+                  </strong>
+                </RevealItem>
 
-        <RevealItem className="self-end">
-          <small className="mb-[0.48em] block font-sans text-[14px] leading-none font-semibold text-[#c9c2d4]">
-            {t({ en: "/ year", nl: "/ jaar" })}
-          </small>
-        </RevealItem>
+                <RevealItem className="self-end">
+                  <small className="mb-[0.48em] block font-sans text-[14px] leading-none font-semibold text-[#c9c2d4]">
+                    {price.period === "year"
+                      ? t({ en: "/ year", nl: "/ jaar" })
+                      : t({ en: "/ month", nl: "/ maand" })}
+                  </small>
+                </RevealItem>
 
-        {/* The offer note and the CTA are not wrapped in RevealItem, so they
-            always render and never wait on the staggered fade-in. */}
-        <p className="col-span-full m-0 mt-[6px] font-sans text-[15px] leading-[1.3] font-semibold text-[#e4fa65]">
-          {t({
-            en: "First 100 customers only",
-            nl: "Alleen voor de eerste 100 klanten",
-          })}
-        </p>
+                {/* The offer note and the CTA are not wrapped in RevealItem, so they
+                    always render and never wait on the staggered fade-in. */}
+                {price.offerCustomers && (
+                  <p className="col-span-full m-0 mt-[6px] font-sans text-[15px] leading-[1.3] font-semibold text-[#e4fa65]">
+                    {t({
+                      en: `First ${price.offerCustomers} customers only`,
+                      nl: `Alleen voor de eerste ${price.offerCustomers} klanten`,
+                    })}
+                  </p>
+                )}
+              </>
+            );
+          }}
+        />
 
         <div className="col-span-full w-full min-[761px]:w-auto">
           <ButtonF

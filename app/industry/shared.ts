@@ -1,9 +1,10 @@
 /* Copy every industry page shares word for word: prices, the Hub card, the
    package bar, launch steps, call band and closing CTA. The approved industry
    page documents (content/seprate-pages/) all repeat these from the
-   electrician page, so they live here once; a price change is made in one
-   place. Each industry's data.ts spreads these blocks in and adds its own
-   lines. */
+   electrician page, so they live here once. Prices are `{token}`
+   templates and EUR_EN / EUR_NL phrases (see pricing/): the figures come
+   from pricing/*.ts and are shown in the visitor's currency. Each
+   industry's data.ts spreads these blocks in and adds its own lines. */
 
 import type { FeatureIconName } from "../components/sections/featureIcons";
 import type { Locale } from "../i18n/config";
@@ -113,12 +114,12 @@ const en: SharedCopy = {
     headingAccent: "With a system for the business behind it.",
     primaryCta: { label: "Get Growth Rocket", href: "#industry-pricing" },
     meta: ["Online within 7 working days*"],
-    /* Launch price, as on the home page hero: €690 crossed out, €490 for
-       the first 100 customers. */
-    priceWas: "€690",
-    priceNow: "€490/year",
-    fee: "Plus €290 one-time onboarding fee.",
-    offer: "Launch price for the first 100 customers only",
+    /* As on the home page hero: in EUR the list price crossed out and the
+       launch price for the first 100 customers. */
+    priceWas: "{yearly}",
+    priceNow: "{offerYearly}/year",
+    fee: "Plus {onboarding} one-time onboarding fee.",
+    offer: "Launch price for the first {offerCustomers} customers only",
     footnote:
       "* The timeframe starts once we receive all required information and materials and depends on timely approvals.",
     image: HERO_IMAGE,
@@ -176,10 +177,9 @@ const en: SharedCopy = {
       eyebrow: "TWO PARTS. ONE COMPLETE PACKAGE.",
       heading: "Your website + your business tools.",
       priceLead: "From",
-      priceWas: "€690",
-      price: "€490",
-      pricePeriod: " / year",
-      offer: "First 100 customers only",
+      perYear: " / year",
+      perMonth: " / month",
+      offer: "First {offerCustomers} customers only",
       cta: { label: "Explore the package", href: "/pricing" },
     },
   },
@@ -204,24 +204,33 @@ const en: SharedCopy = {
     cta: { label: "Start with Growth Rocket" },
   },
 
-  /* The two states the [data-billing] switch toggles between. */
+  /* The states the [data-billing] switch toggles between — the same plans
+     as the pricing page's card. `annualOffer` is the annual plan while the
+     currency has a launch offer (EUR). */
   BILLING: {
-    annual: {
-      old: "€690",
-      current: "€490",
+    annualOffer: {
+      old: "{yearly}",
+      current: "{offerYearly}",
       period: "/ year",
-      detail: "That’s €40.83 a month, billed annually.",
-      saving: "Save €338 compared with 12 monthly payments.",
-      offer: "First 100 customers only",
+      detail: "That’s {offerPerMonth} a month, billed annually.",
+      saving: "Save {offerSaving} compared with 12 monthly payments.",
+      offer: "First {offerCustomers} customers only",
       terms:
-        "€490 per year for your first two years, then €690 per year from year three. Billed annually. All prices exclude VAT.",
+        "{offerYearly} per year for your first {offerYears} years, then {yearly} per year from year {offerFromYear}. Billed annually. All prices exclude VAT.",
+    },
+    annual: {
+      old: "{yearlyWas}",
+      current: "{yearly}",
+      period: "/ year",
+      detail: "That’s {yearlyPerMonth} a month, billed annually.",
+      saving: "Save {annualSaving} compared with 12 monthly payments.",
     },
     monthly: {
-      old: "€99",
-      current: "€69",
+      old: "{monthlyWas}",
+      current: "{monthly}",
       period: "/ month",
       detail: "Billed monthly.",
-      saving: "Save €138 a year when you choose annual billing.",
+      saving: "Save {annualSaving} a year when you choose annual billing.",
     },
   },
 
@@ -229,12 +238,12 @@ const en: SharedCopy = {
   BILLING_UI: {
     groupLabel: "Choose billing period",
     annually: "Annually",
-    saveBadge: "Save 17%",
+    saveBadge: "Save {savingPercent}",
     monthly: "Monthly",
   },
 
   SETUP_FEE: {
-    amount: "+ €290",
+    amount: "+ {onboarding}",
     label: "one-time onboarding fee",
   },
 
@@ -284,10 +293,9 @@ const en: SharedCopy = {
     /* The source ends the sentence above; there is no bolded price after it. */
     introStrong: "",
     priceLabel: "FROM",
-    priceWas: "€690",
-    price: "€490",
-    pricePeriod: "/ year",
-    offer: "First 100 customers only",
+    perYear: "/ year",
+    perMonth: "/ month",
+    offer: "First {offerCustomers} customers only",
     cta: { label: "Book a call", href: CALL_HREF },
   },
 
@@ -313,10 +321,10 @@ const nl: SharedCopy = {
     headingAccent: "Met een systeem voor het bedrijf erachter.",
     primaryCta: { label: "Kies Growth Rocket", href: "#industry-pricing" },
     meta: ["Binnen 7 werkdagen online*"],
-    priceWas: "€690",
-    priceNow: "€490/jaar",
-    fee: "Plus €290 eenmalige opstartkosten.",
-    offer: "Introductieprijs alleen voor de eerste 100 klanten",
+    priceWas: "{yearly}",
+    priceNow: "{offerYearly}/jaar",
+    fee: "Plus {onboarding} eenmalige opstartkosten.",
+    offer: "Introductieprijs alleen voor de eerste {offerCustomers} klanten",
     footnote:
       "* De termijn begint zodra we alle benodigde informatie en materialen hebben ontvangen en is afhankelijk van tijdige goedkeuring.",
     image: HERO_IMAGE,
@@ -374,10 +382,9 @@ const nl: SharedCopy = {
       eyebrow: "TWEE ONDERDELEN. ÉÉN PAKKET.",
       heading: "Je website, met alles om je dagelijkse werk te regelen.",
       priceLead: "Vanaf",
-      priceWas: "€690",
-      price: "€490",
-      pricePeriod: " / jaar",
-      offer: "Alleen voor de eerste 100 klanten",
+      perYear: " / jaar",
+      perMonth: " / maand",
+      offer: "Alleen voor de eerste {offerCustomers} klanten",
       cta: { label: "Bekijk het pakket", href: "/pricing" },
     },
   },
@@ -403,34 +410,41 @@ const nl: SharedCopy = {
   },
 
   BILLING: {
-    annual: {
-      old: "€690",
-      current: "€490",
+    annualOffer: {
+      old: "{yearly}",
+      current: "{offerYearly}",
       period: "/ jaar",
-      detail: "Dat is €40,83 per maand, jaarlijks gefactureerd.",
-      saving: "Je bespaart €338 ten opzichte van 12 maandbetalingen.",
-      offer: "Alleen voor de eerste 100 klanten",
+      detail: "Dat is {offerPerMonth} per maand, jaarlijks gefactureerd.",
+      saving: "Je bespaart {offerSaving} ten opzichte van 12 maandbetalingen.",
+      offer: "Alleen voor de eerste {offerCustomers} klanten",
       terms:
-        "€490 per jaar voor je eerste twee jaar, daarna €690 per jaar vanaf het derde jaar. Jaarlijks betaald. Alle prijzen zijn exclusief btw.",
+        "{offerYearly} per jaar voor je eerste {offerYears} jaar, daarna {yearly} per jaar vanaf het {offerFromYear} jaar. Jaarlijks betaald. Alle prijzen zijn exclusief btw.",
+    },
+    annual: {
+      old: "{yearlyWas}",
+      current: "{yearly}",
+      period: "/ jaar",
+      detail: "Dat is {yearlyPerMonth} per maand, jaarlijks gefactureerd.",
+      saving: "Je bespaart {annualSaving} ten opzichte van 12 maandbetalingen.",
     },
     monthly: {
-      old: "€99",
-      current: "€69",
+      old: "{monthlyWas}",
+      current: "{monthly}",
       period: "/ maand",
       detail: "Maandelijks gefactureerd.",
-      saving: "Bespaar €138 per jaar als je jaarlijks betaalt.",
+      saving: "Bespaar {annualSaving} per jaar als je jaarlijks betaalt.",
     },
   },
 
   BILLING_UI: {
     groupLabel: "Kies je betaalperiode",
     annually: "Jaarlijks",
-    saveBadge: "Bespaar 17%",
+    saveBadge: "Bespaar {savingPercent}",
     monthly: "Maandelijks",
   },
 
   SETUP_FEE: {
-    amount: "+ €290",
+    amount: "+ {onboarding}",
     label: "eenmalige opstartkosten",
   },
 
@@ -479,10 +493,9 @@ const nl: SharedCopy = {
       "Je professionele website, Growth Rocket Hub, hosting, onderhoud en ondersteuning.",
     introStrong: "",
     priceLabel: "VANAF",
-    priceWas: "€690",
-    price: "€490",
-    pricePeriod: "/ jaar",
-    offer: "Alleen voor de eerste 100 klanten",
+    perYear: "/ jaar",
+    perMonth: "/ maand",
+    offer: "Alleen voor de eerste {offerCustomers} klanten",
     cta: { label: "Plan een gesprek", href: CALL_HREF },
   },
 

@@ -45,7 +45,9 @@ export default function LegalDocument({
   });
 
   return (
-    <div className={className}>
+    // data-no-currency: legal text quotes contract amounts, which stay in
+    // euros whatever the visitor's currency (app/lib/currency-dom.ts).
+    <div className={className} data-no-currency>
       {/* Legal section titles run long ("4. Signup onboarding and
           delivery"), so the contents column is wider than the blog's and sits
           closer to the text: 264 + 32 + 780 = 1076. */}

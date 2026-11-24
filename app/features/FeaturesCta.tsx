@@ -5,6 +5,7 @@ import SectionCard from "./SectionCard";
 import ButtonF from "../components/ui/ButtonF";
 import { useLanguage } from "../i18n/LanguageProvider";
 import { localizedHref } from "../i18n/locale-href";
+import { ByCurrency } from "../components/Regional";
 
 export default function FeaturesCta() {
   const { t, locale } = useLanguage();
@@ -44,13 +45,23 @@ export default function FeaturesCta() {
             <span className="font-sans text-[10px] leading-none font-extrabold tracking-[0.12em] uppercase">
               {t({ en: "From", nl: "Vanaf" })}
             </span>
+            {/* The visitor's currency; the yearly price where there is no
+                monthly plan (INR). */}
             <div className="mt-[4px] flex items-end gap-[7px]">
-              <strong className="font-sans text-[clamp(54px,5vw,72px)] leading-[0.78] font-extrabold tracking-[-0.07em] text-[#5b2dce]">
-                €69
-              </strong>
-              <small className="pb-[4px] font-sans text-[14px] leading-none font-bold whitespace-nowrap">
-                {t({ en: "/ month", nl: "/ maand" })}
-              </small>
+              <ByCurrency
+                render={(view) => (
+                  <>
+                    <strong className="font-sans text-[clamp(54px,5vw,72px)] leading-[0.78] font-extrabold tracking-[-0.07em] text-[#5b2dce]">
+                      {view.monthly ?? view.yearly}
+                    </strong>
+                    <small className="pb-[4px] font-sans text-[14px] leading-none font-bold whitespace-nowrap">
+                      {view.monthly
+                        ? t({ en: "/ month", nl: "/ maand" })
+                        : t({ en: "/ year", nl: "/ jaar" })}
+                    </small>
+                  </>
+                )}
+              />
             </div>
             {/* The Features page's `.button`: the `lg` pill at 15px with a
                 12px gap, and a 200ms all-property transition in place of

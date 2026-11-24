@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { RevealGroup, RevealItem } from "../../../features/FeatureReveal";
 import { ToggleIcon } from "../home2/FaqAccordion";
 import ButtonF from "../../ui/ButtonF";
+import { RegionalText } from "../../Regional";
 import { PRICING_FAQS_BY_LOCALE } from "./faqs";
 import type { Locale } from "../../../i18n/config";
 
@@ -167,7 +168,10 @@ function AccordionItem({
             className="overflow-hidden"
           >
             <div className="px-[18px] pb-[18px] font-sans text-[14px] leading-[1.75] text-[#625a70] md:px-[28px] md:pb-[22px]">
-              <p className="m-0">{answer}</p>
+              {/* Prices and the phone number as the visitor's. */}
+              <p className="m-0">
+                <RegionalText value={answer} />
+              </p>
             </div>
           </motion.div>
         )}
@@ -216,16 +220,28 @@ export default function PricingFaq({ locale = "en" }: { locale?: Locale }) {
           amount={0.05}
           className="flex w-full flex-col gap-[16px]"
         >
-          {PRICING_FAQS_BY_LOCALE[locale].map(({ q, a }, i) => (
-            <AccordionItem
-              key={q}
-              question={q}
-              answer={a}
-              index={i}
-              isOpen={open === i}
-              onOpen={() => setOpen(i)}
-            />
-          ))}
+          {PRICING_FAQS_BY_LOCALE[locale].map(({ q, a, monthlyOnly }, i) => {
+            const item = (
+              <AccordionItem
+                key={q}
+                question={q}
+                answer={a}
+                index={i}
+                isOpen={open === i}
+                onOpen={() => setOpen(i)}
+              />
+            );
+            /* A "monthly vs annual" question is hidden for currencies
+               billed yearly only; `contents` keeps the card in the list's
+               flex flow. */
+            return monthlyOnly ? (
+              <div key={q} data-monthly-only className="contents">
+                {item}
+              </div>
+            ) : (
+              item
+            );
+          })}
         </RevealGroup>
       </div>
     </section>
