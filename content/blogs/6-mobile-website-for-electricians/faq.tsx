@@ -1,6 +1,7 @@
 import type { BlogFaqItem } from "@/app/lib/blog-content-types";
 import Flag from "@/components/blogs/mobile-website-for-electricians/Flag";
 import InlineLink from "@/components/blogs/mobile-website-for-electricians/InlineLink";
+import { PriceText } from "@/app/components/Regional";
 
 const faq: BlogFaqItem[] = [
   {
@@ -9,8 +10,8 @@ const faq: BlogFaqItem[] = [
       "Prices vary widely. DIY sitebuilders like Siteklik start around €10–€15 per month but need your time and often lack local SEO. Agencies can charge €1,500–€5,000 upfront plus monthly fees, which is overkill for most small firms. Managed services sit in between — one fixed yearly price, with everything set up and maintained for you.",
     answerNode: (
       <>
-        Prices vary widely. DIY sitebuilders like Siteklik start around <Flag>€10–€15 per month</Flag> but need
-        your time and often lack local SEO. Agencies can charge <Flag>€1,500–€5,000</Flag> upfront plus monthly
+        Prices vary widely. DIY sitebuilders like Siteklik start around <Flag><PriceText value="€10–€15" /> per month</Flag> but need
+        your time and often lack local SEO. Agencies can charge <Flag><PriceText value="€1,500–€5,000" /></Flag> upfront plus monthly
         fees, which is overkill for most small firms. Managed services sit in between — one fixed yearly price,
         with everything set up and maintained for you.
       </>

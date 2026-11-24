@@ -1,3 +1,4 @@
+import { PriceHtml } from "@/app/components/Regional";
 function CheckIcon() {
   return (
     <svg
@@ -78,10 +79,9 @@ function ChecklistBlock({
         {items.map((item) => (
           <div key={item} className="flex items-start gap-3">
             {dim ? <DotIcon /> : <CheckIcon />}
-            <span
+            <PriceHtml as="span"
               className="font-poppins text-base leading-6 text-[var(--color-haiti)]"
-              dangerouslySetInnerHTML={{ __html: item }}
-            />
+              html={item} />
           </div>
         ))}
       </div>

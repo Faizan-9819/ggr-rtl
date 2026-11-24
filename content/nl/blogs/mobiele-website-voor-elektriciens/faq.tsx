@@ -1,6 +1,7 @@
 import type { BlogFaqItem } from "@/app/lib/blog-content-types";
 import Flag from "@/components/blogs/mobile-website-for-electricians-nl/Flag";
 import InlineLink from "@/components/blogs/mobile-website-for-electricians-nl/InlineLink";
+import { PriceText } from "@/app/components/Regional";
 
 const faq: BlogFaqItem[] = [
   {
@@ -10,8 +11,8 @@ const faq: BlogFaqItem[] = [
     answerNode: (
       <>
         De prijzen lopen sterk uiteen. Doe-het-zelf-sitebouwers zoals Siteklik beginnen rond de{" "}
-        <Flag>€10–€15 per maand</Flag>, maar vragen jouw tijd en missen vaak lokale vindbaarheid. Bureaus rekenen{" "}
-        <Flag>€1.500 tot €5.000</Flag> vooraf plus maandelijkse kosten — voor de meeste kleine bedrijven te veel van
+        <Flag><PriceText value="€10–€15" /> per maand</Flag>, maar vragen jouw tijd en missen vaak lokale vindbaarheid. Bureaus rekenen{" "}
+        <Flag><PriceText value="€1.500 tot €5.000" /></Flag> vooraf plus maandelijkse kosten — voor de meeste kleine bedrijven te veel van
         het goede. Volledig ontzorgde diensten zitten ertussenin: één vaste prijs per jaar, met alles opgezet en
         onderhouden.
       </>

@@ -1,3 +1,4 @@
+import { PriceHtml } from "@/app/components/Regional";
 function CheckIcon() {
   return (
     <svg
@@ -38,22 +39,20 @@ export default function QuickAnswerSection({
     <section id="quick-answer" className="scroll-mt-24">
       <div className="w-full">
         {intro.map((p, i) => (
-          <p
+          <PriceHtml as="p"
             key={i}
             className={
               (i === 0 ? "" : "mt-5") +
               " font-poppins text-[16.5px] leading-[26px] text-[var(--color-dolphin)]"
             }
-            dangerouslySetInnerHTML={{ __html: p }}
-          />
+            html={p} />
         ))}
       </div>
 
       <div className="mt-6 w-full rounded-xl border border-[var(--color-violet-92)] bg-[var(--color-violet-98)] px-5 py-4.5 sm:px-6">
-        <p
+        <PriceHtml as="p"
           className="font-poppins text-[15.5px] leading-6 text-[var(--color-haiti)]"
-          dangerouslySetInnerHTML={{ __html: calloutText }}
-        />
+          html={calloutText} />
       </div>
 
       <h2
@@ -69,18 +68,16 @@ export default function QuickAnswerSection({
         {models.map((model) => (
           <div key={model} className="flex items-start gap-3">
             <CheckIcon />
-            <span
+            <PriceHtml as="span"
               className="font-poppins text-base leading-[25px] text-[var(--color-haiti)]"
-              dangerouslySetInnerHTML={{ __html: model }}
-            />
+              html={model} />
           </div>
         ))}
       </div>
 
-      <p
+      <PriceHtml as="p"
         className="mt-6 w-full font-poppins text-[16.5px] leading-[26px] text-[var(--color-dolphin)]"
-        dangerouslySetInnerHTML={{ __html: outro }}
-      />
+        html={outro} />
     </section>
   );
 }

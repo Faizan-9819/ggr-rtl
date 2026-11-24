@@ -2,6 +2,7 @@
 
 import type { BlogFaqItem } from "@/app/lib/blog-content-types";
 import BlogAccordion from "./BlogAccordion";
+import { PriceHtml } from "@/app/components/Regional";
 
 export type { BlogFaqItem };
 
@@ -14,7 +15,7 @@ export default function BlogFAQ({ items }: { items: BlogFaqItem[] }) {
         content: (
           <div className=" px-7 pb-6 font-poppins text-base leading-[26px] text-[var(--color-dolphin)]">
             {item.answerNode ?? (
-              <span dangerouslySetInnerHTML={{ __html: item.answer }} />
+              <PriceHtml as="span" html={item.answer} />
             )}
           </div>
         ),

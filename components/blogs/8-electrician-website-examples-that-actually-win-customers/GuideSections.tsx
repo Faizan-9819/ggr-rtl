@@ -6,6 +6,7 @@ import type { BlogFaqItem } from "@/app/lib/blog-content-types";
 import BlogAccordion from "@/components/blogs/shared/BlogAccordion";
 import MoreLinksAccordion from "@/components/blogs/shared/MoreLinksAccordion";
 import ImagePlaceholder from "./ImagePlaceholder";
+import { PriceHtml } from "@/app/components/Regional";
 
 function CheckIcon() {
   return (
@@ -664,7 +665,7 @@ export function FaqSection({
 
             <div className="max-w-[700px] px-7 pb-6 font-sans text-base leading-[1.63] text-[#6B7280]">
               {item.answerNode ?? (
-                <span dangerouslySetInnerHTML={{ __html: item.answer }} />
+                <PriceHtml as="span" html={item.answer} />
               )}
             </div>
           </details>

@@ -18,7 +18,7 @@ export default function BlogPostLoading() {
       </section>
 
       <section className="fix mt-16 border-t border-[#ece8f5] pt-16 pb-16 lg:mt-20 lg:pt-20">
-        <div className="flex gap-14 lg:items-start">
+        <div className="flex gap-10 lg:items-start">
           <aside className="hidden w-[196px] flex-none lg:block">
             <div className="space-y-3">
               {Array.from({ length: 8 }).map((_, i) => (

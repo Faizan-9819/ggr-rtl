@@ -2,6 +2,7 @@
 
 import ButtonF from "@/app/components/ui/ButtonF";
 import PriceRangeCard, { type PriceRangeItem } from "@/components/blogs/shared/PriceRangeCard";
+import { PriceHtml } from "@/app/components/Regional";
 
 export type HeroSectionProps = {
   eyebrowGuide: string;
@@ -60,10 +61,9 @@ export default function HeroSection({
           dangerouslySetInnerHTML={{ __html: title }}
         />
 
-        <p
+        <PriceHtml as="p"
           className="mt-6 max-w-[520px] text-pretty font-poppins text-lg leading-8 text-[var(--color-dolphin)] sm:text-xl"
-          dangerouslySetInnerHTML={{ __html: subtitle }}
-        />
+          html={subtitle} />
 
         <div className="mt-9 flex flex-wrap items-center gap-4">
           <ButtonF onClick={openLeadForm} variant="primary" arrow="up-right">

@@ -1,3 +1,4 @@
+import { PriceHtml } from "@/app/components/Regional";
 export type PriceRangeItem = {
   label: string;
   price: string;
@@ -32,19 +33,17 @@ export default function PriceRangeCard({
                 className="font-poppins text-[15.5px] font-bold text-[var(--color-haiti)]"
                 dangerouslySetInnerHTML={{ __html: item.label }}
               />
-              <div
+              <PriceHtml as="div"
                 className="mt-0.5 font-poppins text-sm leading-[21px] text-[var(--color-dolphin)]"
-                dangerouslySetInnerHTML={{ __html: item.price }}
-              />
+                html={item.price} />
             </div>
           </div>
         ))}
       </div>
       <div className="my-5 h-px bg-[var(--color-violet-92)]" />
-      <div
+      <PriceHtml as="div"
         className="font-poppins text-[13px] leading-[19px] text-[var(--color-dolphin)]"
-        dangerouslySetInnerHTML={{ __html: footnote }}
-      />
+        html={footnote} />
     </div>
   );
 }

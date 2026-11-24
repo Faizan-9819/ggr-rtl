@@ -1,6 +1,7 @@
 import CostComparisonTable, {
   type ComparisonRow,
 } from "@/components/blogs/shared/CostComparisonTable";
+import { PriceHtml } from "@/app/components/Regional";
 
 function CheckIcon() {
   return (
@@ -63,31 +64,27 @@ export default function ComparisonSection({
           className="mb-2.5  font-poppins text-[11px] font-semibold uppercase tracking-[1.1px] text-[var(--color-dolphin)]"
           dangerouslySetInnerHTML={{ __html: yearOneEyebrow }}
         />
-        <p
+        <PriceHtml as="p"
           className="w-full font-poppins text-[16.5px] leading-[26px] text-[var(--color-dolphin)]"
-          dangerouslySetInnerHTML={{ __html: yearOneLead }}
-        />
+          html={yearOneLead} />
 
         <div className="mt-5 flex flex-col gap-3.5 rounded-2xl border border-[var(--color-violet-92)] bg-[var(--color-blog-panel)] p-6 sm:p-7">
           {yearOneItems.map((item) => (
             <div key={item} className="flex items-start gap-3">
               <CheckIcon />
-              <span
+              <PriceHtml as="span"
                 className="font-poppins text-base leading-[25px] text-[var(--color-haiti)]"
-                dangerouslySetInnerHTML={{ __html: item }}
-              />
+                html={item} />
             </div>
           ))}
         </div>
 
-        <p
+        <PriceHtml as="p"
           className="mt-7 w-full font-poppins text-[16.5px] font-semibold leading-[26px] text-[var(--color-haiti)]"
-          dangerouslySetInnerHTML={{ __html: yearOneEmphasis }}
-        />
-        <p
+          html={yearOneEmphasis} />
+        <PriceHtml as="p"
           className="mt-3.5 w-full font-poppins text-[16.5px] leading-[26px] text-[var(--color-dolphin)]"
-          dangerouslySetInnerHTML={{ __html: yearOneOutro }}
-        />
+          html={yearOneOutro} />
       </div>
     </section>
   );

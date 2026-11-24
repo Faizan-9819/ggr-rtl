@@ -1,4 +1,5 @@
 import ButtonF from "@/app/components/ui/ButtonF";
+import { PriceText } from "@/app/components/Regional";
 
 const BRIEF_ITEMS = [
   {
@@ -101,7 +102,7 @@ export default function HeroSection() {
                   {item.title}
                 </div>
                 <div className="mt-0.5 font-sans text-sm leading-[1.5] text-[#6B7280]">
-                  {item.detail}
+                  <PriceText value={item.detail} />
                 </div>
               </div>
             </div>

@@ -12,7 +12,8 @@
       "₹65,000 per year", and how launch-offer sentences disappear outside EUR.
    2. Our figures: a lone amount equal to one of our EUR figures (€690,
       €57.50, €2,484) becomes the matching figure in the target currency.
-   3. Other amounts: converted at the day's rate, rounded to a whole number.
+   3. Other amounts: converted at the day's rate and rounded to a clean
+      figure (niceRound: ₹1,016 → ₹1,000).
    Then a lone "€" left over just gets the new symbol. */
 
 import {
@@ -85,9 +86,24 @@ function thousands(amountInK: number, target: ConvertTarget, withSymbol: boolean
   return `${withSymbol ? pricing.symbol : ""}${digits}k`;
 }
 
+/**
+ * A market price converted at the day's rate reads as an estimate, so it is
+ * rounded to a clean figure: two significant digits in steps of 5 (steps of
+ * 1 when the number starts with a 1). ₹1,016 → ₹1,000, ₹2,541 → ₹2,500,
+ * ₹3,04,919 → ₹3,00,000, £1,260 → £1,300, £42 → £40. Our own prices never
+ * come through here; they come from pricing/*.ts.
+ */
+export function niceRound(value: number): number {
+  if (!Number.isFinite(value) || value <= 0) return Math.round(value);
+  if (value < 10) return Math.max(1, Math.round(value));
+  const power = 10 ** Math.floor(Math.log10(value));
+  const step = value / power < 2 ? power / 10 : power / 2;
+  return Math.round(value / step) * step;
+}
+
 function atRate(value: number, isK: boolean, target: ConvertTarget, withSymbol: boolean): string {
-  const converted = value * target.rate;
-  return isK ? thousands(converted, target, withSymbol) : money(Math.round(converted), target, withSymbol);
+  if (isK) return thousands(niceRound(value * 1000 * target.rate) / 1000, target, withSymbol);
+  return money(niceRound(value * target.rate), target, withSymbol);
 }
 
 /** One string, EUR → target. Returns the input untouched for EUR. */

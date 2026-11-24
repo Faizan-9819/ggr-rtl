@@ -2,6 +2,7 @@
 
 import { Fragment } from "react";
 import ButtonF from "@/app/components/ui/ButtonF";
+import { PriceText } from "@/app/components/Regional";
 
 function CheckIcon({ size = 18 }: { size?: number }) {
   return (
@@ -40,7 +41,7 @@ export function OverzichtSection() {
           <div key={item} className="flex items-start gap-3">
             <CheckIcon />
             <span className="font-sans text-base leading-[1.56] text-[#1F2937]">
-              {item}
+              <PriceText value={item} />
             </span>
           </div>
         ))}
@@ -124,7 +125,7 @@ function RouteCard({
                 {stat.label}
               </div>
               <div className="mt-1 font-sans text-[15px] font-bold text-[#1F2937]">
-                {stat.value}
+                <PriceText value={stat.value} />
               </div>
             </div>
           ))}
@@ -137,7 +138,7 @@ function RouteCard({
                 {field.label}
               </div>
               <div className="font-sans text-base leading-[1.56] text-[#4B5563]">
-                {field.body}
+                <PriceText value={field.body} />
               </div>
             </div>
           ))}
@@ -152,7 +153,7 @@ function RouteCard({
               <div key={item} className="flex items-start gap-2.5">
                 <CheckIcon size={16} />
                 <span className="font-sans text-[15.5px] leading-[1.48] text-[#1F2937]">
-                  {item}
+                  <PriceText value={item} />
                 </span>
               </div>
             ))}
@@ -365,7 +366,7 @@ export function AdviesSection() {
               {item.q}
             </div>
             <p className="mt-2.5 text-pretty font-sans text-base leading-[1.56] text-[#4B5563]">
-              {item.a}
+              <PriceText value={item.a} />
             </p>
           </div>
         ))}
@@ -519,7 +520,7 @@ export function CtaSection() {
             <div key={item} className="flex items-start gap-3">
               <CheckIcon size={19} />
               <span className="font-sans text-base leading-[1.5] text-[#1F2937]">
-                {item}
+                <PriceText value={item} />
               </span>
             </div>
           ))}

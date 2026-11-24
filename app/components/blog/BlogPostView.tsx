@@ -123,7 +123,7 @@ export default async function BlogPostView({
               </div>
             )}
 
-            <div className="flex gap-14">
+            <div className="flex gap-10">
               <BlogToc entries={blog.toc ?? []} />
               <article className="min-w-0 flex-1">
                 <SectionRenderer sections={blog.sections} />

@@ -1,3 +1,4 @@
+import { PriceText } from "@/app/components/Regional";
 const FAQS = [
   {
     q: "Wat is de goedkoopste manier om een elektricienwebsite te maken?",
@@ -49,7 +50,7 @@ export default function FaqSection() {
               </span>
             </summary>
             <p className="max-w-[700px] px-7 pb-6 font-sans text-base leading-[1.63] text-[#6B7280]">
-              {item.a}
+              <PriceText value={item.a} />
             </p>
           </details>
         ))}
