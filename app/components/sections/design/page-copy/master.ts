@@ -91,19 +91,30 @@ function en(title: string): MasterCopy {
       billing: {
         groupLabel: "Choose billing period",
         annual: "Annually",
-        save: "Save 17%",
+        save: "Save {savingPercent}",
         monthly: "Monthly",
+        // `{token}` templates (pricing/view.ts), resolved per currency.
         plans: {
-          annual: {
-            old: "€990",
-            current: "€690",
+          annualOffer: {
+            old: "{yearly}",
+            current: "{offerYearly}",
             period: "/ year",
-            detail: "That’s €57.50 a month, billed annually.",
-            saving: "Save €138 compared with 12 monthly payments.",
+            detail: "That’s {offerPerMonth} a month, billed annually.",
+            saving: "Save {offerSaving} compared with 12 monthly payments.",
+            offer: "First {offerCustomers} customers only",
+            terms:
+              "{offerYearly} per year for your first {offerYears} years, then {yearly} per year from year {offerFromYear}. Billed annually.",
           },
-          monthly: { old: "€99", current: "€69", period: "/ month" },
+          annual: {
+            old: "{yearlyWas}",
+            current: "{yearly}",
+            period: "/ year",
+            detail: "That’s {yearlyPerMonth} a month, billed annually.",
+            saving: "Save {annualSaving} compared with 12 monthly payments.",
+          },
+          monthly: { old: "{monthlyWas}", current: "{monthly}", period: "/ month" },
         },
-        setupFee: "+ €290",
+        setupFee: "+ {onboarding}",
         setupLabel: "one-time onboarding fee",
         taxNote: "Prices exclude VAT.",
       },
@@ -207,19 +218,29 @@ function nl(title: string): MasterCopy {
       billing: {
         groupLabel: "Betaalkeuze",
         annual: "Jaarlijks",
-        save: "Bespaar 17%",
+        save: "Bespaar {savingPercent}",
         monthly: "Maandelijks",
         plans: {
-          annual: {
-            old: "€990",
-            current: "€690",
+          annualOffer: {
+            old: "{yearly}",
+            current: "{offerYearly}",
             period: "/ jaar",
-            detail: "Dat is €57,50 per maand, jaarlijks betaald.",
-            saving: "Je bespaart €138 ten opzichte van 12 maandbetalingen.",
+            detail: "Dat is {offerPerMonth} per maand, jaarlijks betaald.",
+            saving: "Je bespaart {offerSaving} ten opzichte van 12 maandbetalingen.",
+            offer: "Alleen voor de eerste {offerCustomers} klanten",
+            terms:
+              "{offerYearly} per jaar voor je eerste {offerYears} jaar, daarna {yearly} per jaar vanaf het {offerFromYear} jaar. Jaarlijks betaald.",
           },
-          monthly: { old: "€99", current: "€69", period: "/ maand" },
+          annual: {
+            old: "{yearlyWas}",
+            current: "{yearly}",
+            period: "/ jaar",
+            detail: "Dat is {yearlyPerMonth} per maand, jaarlijks betaald.",
+            saving: "Je bespaart {annualSaving} ten opzichte van 12 maandbetalingen.",
+          },
+          monthly: { old: "{monthlyWas}", current: "{monthly}", period: "/ maand" },
         },
-        setupFee: "+ €290",
+        setupFee: "+ {onboarding}",
         setupLabel: "eenmalige opstartkosten",
         taxNote: "Prijzen zijn exclusief btw.",
       },

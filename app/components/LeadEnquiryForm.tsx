@@ -11,6 +11,7 @@ import {
 import { useLanguage } from "../i18n/LanguageProvider";
 import type { Translation } from "../i18n/config";
 import ButtonF from "./ui/ButtonF";
+import { useContactPhone } from "./useContactPhone";
 import HoneypotField from "./ui/HoneypotField";
 import { fireLeadConversion } from "./Analytics";
 import { isLikelyBot } from "../lib/spam-guard";
@@ -103,6 +104,8 @@ export default function LeadEnquiryForm({
   stickySubmit = false,
 }: LeadEnquiryFormProps) {
   const { t } = useLanguage();
+  // The visitor's regional number, as the phone field's example.
+  const contactPhone = useContactPhone();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -308,7 +311,7 @@ export default function LeadEnquiryForm({
             required
             name="phone"
             type="tel"
-            placeholder="+31 85 744 4176"
+            placeholder={contactPhone}
             value={formData.phone}
             onChange={handleInputChange}
             className={`w-full h-fit p-2 rounded-xl border ${fieldErrors.phone ? "border-red-500" : "border-[#ded8e7]"} focus:border-[#5b2dce] focus:ring-2 focus:ring-[#5b2dce]/20 outline-none transition-all font-sans text-[#0a0516] placeholder:text-[#8b8398]`}

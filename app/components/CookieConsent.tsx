@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { lenisStop, lenisStart } from "./LenisProvider";
 import ButtonF from "./ui/ButtonF";
+import { WhatsAppLink } from "./Regional";
 import { useLanguage } from "../i18n/LanguageProvider";
 import { legalHref } from "../lib/legal";
 
@@ -615,11 +616,9 @@ export default function CookieConsent() {
       {/* WhatsApp FAB — always visible. Below lg it is a tab on the right
           edge, 12px above the mobile action bar (or above the cookie banner
           while that covers the bar), rounded and bordered on its left; from
-          lg it stands on the bottom edge, rounded on top. */}
-      <a
-        href="https://wa.me/31857444176"
-        target="_blank"
-        rel="noopener noreferrer"
+          lg it stands on the bottom edge, rounded on top. It chats with
+          the visitor's regional number. */}
+      <WhatsAppLink
         aria-label="Chat on WhatsApp"
         style={{ "--cc-bar-h": `${barHeight}px` } as CSSProperties}
         className="[html[data-form-open]_&]:hidden fixed z-[1400] bottom-[max(64px,calc(var(--cc-bar-h,0px)_+_12px))] right-0 lg:bottom-[var(--cc-bar-h,0px)] top-auto lg:right-4 group w-12 h-12 rounded-l-full lg:rounded-bl-none lg:rounded-tr-full flex items-center justify-center shadow-lg border border-r-0 lg:border-r lg:border-b-0 border-[var(--color-mist)] bg-white origin-right lg:origin-bottom transition-[bottom,transform] duration-300 hover:scale-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-violet-42)]"
@@ -635,7 +634,7 @@ export default function CookieConsent() {
         <span className="pointer-events-none absolute right-full mr-2 whitespace-nowrap rounded-lg bg-[var(--color-haiti)] px-3 py-1.5 text-[12px] font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity duration-150 shadow-md">
           WhatsApp
         </span>
-      </a>
+      </WhatsAppLink>
     </>
   );
 }

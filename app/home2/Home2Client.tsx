@@ -27,6 +27,7 @@ import {
 } from "../features/FeatureReveal";
 import JsonLd from "../components/JsonLd";
 import { buildFaqJsonLd, HOME_FAQS } from "../lib/faqs";
+import { EUR_EN, EUR_NL } from "@/pricing";
 import { buildPageSchema } from "../lib/seo";
 import LocaleMeta from "../components/LocaleMeta";
 import type { HomeBlogPosts } from "../lib/blog-posts";
@@ -54,7 +55,7 @@ export default function Home2Client({
         <JsonLd
           data={buildPageSchema(
             "/",
-            "Small Business Website & Business Tools – From €69/Month",
+            `Small Business Website & Business Tools – ${EUR_EN.perPeriodTitle}`,
             "A complete online business system for small businesses: your professional website and Growth Rocket Hub, with hosting, maintenance and support handled for you.",
           )}
         />
@@ -63,8 +64,8 @@ export default function Home2Client({
             update never swaps the Dutch title for the English one. */}
         <LocaleMeta
           title={{
-            en: "Small Business Website & Business Tools – From €69/Month",
-            nl: "Website laten maken voor zzp’ers en mkb – vanaf €69 p/m",
+            en: `Small Business Website & Business Tools – ${EUR_EN.perPeriodTitle}`,
+            nl: `Website laten maken voor zzp’ers en mkb – ${EUR_NL.perPeriodTitle}`,
           }}
           description={{
             en: "A complete online business system for small businesses: your professional website and Growth Rocket Hub, with hosting, maintenance and support handled for you.",

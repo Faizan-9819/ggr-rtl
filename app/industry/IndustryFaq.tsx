@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { RevealGroup, RevealItem } from "../features/FeatureReveal";
 import { ToggleIcon } from "../components/sections/home2/FaqAccordion";
+import { RegionalText } from "../components/Regional";
 import IndustrySection from "./IndustrySection";
 import { useIndustryCopy } from "./copy";
 
@@ -79,7 +80,8 @@ export default function IndustryFaq() {
                         className="overflow-hidden"
                       >
                         <div className="px-[18px] pb-[18px] font-sans text-[14px] leading-[1.75] text-[#625a70] md:px-[28px] md:pb-[22px]">
-                          {item.answer}
+                          {/* Prices in the visitor's currency. */}
+                          <RegionalText value={item.answer} />
                         </div>
                       </motion.div>
                     ) : null}

@@ -1,4 +1,5 @@
 import type { DesignBenefit } from "../copy";
+import type { PlanTemplate, PlanTemplates } from "../../pricing/billing-plans";
 
 /**
  * The full copy of one design detail page, in one language — what a template's
@@ -69,21 +70,19 @@ export type SystemCopy = {
   playLabel: string;
 };
 
-export type BillingPlanCopy = {
-  old: string;
-  current: string;
-  period: string;
-  detail?: string;
-  saving?: string;
-};
+/** One plan's lines as `{token}` templates (pricing/view.ts). */
+export type BillingPlanCopy = PlanTemplate;
 
 export type BillingCopy = {
   /** Accessible name of the billing switch. */
   groupLabel: string;
   annual: string;
+  /** `{token}` template: "Save {savingPercent}". */
   save: string;
   monthly: string;
-  plans: { annual: BillingPlanCopy; monthly: BillingPlanCopy };
+  /** `annualOffer` is the annual plan while the currency has a launch offer. */
+  plans: PlanTemplates;
+  /** `{token}` template: "+ {onboarding}". */
   setupFee: string;
   setupLabel: string;
   taxNote?: string;

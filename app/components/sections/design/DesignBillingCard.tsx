@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { fillPrices } from "@/pricing";
 import ButtonF from "../../ui/ButtonF";
+import { ByCurrency } from "../../Regional";
+import { resolvePlan, type Billing } from "../pricing/billing-plans";
 import type { BillingCopy } from "./page-copy";
 
 /**
@@ -52,34 +55,46 @@ import type { BillingCopy } from "./page-copy";
  *                        font-weight:600; line-height:1.35)
  *
  * The copy the source's script assigned imperatively to its six `[data-*]`
- * nodes is the table below, driven by one `useState`.
+ * nodes is the table below, driven by one `useState`. Its figures are
+ * `{token}` templates resolved per currency, like pricing/BillingCard: EUR
+ * shows the launch price, GBP/USD their regular price, INR the yearly price
+ * with the switch hidden. Every currency renders and CSS shows the
+ * visitor's (<ByCurrency>), so the right price is there from the first paint.
  */
-
-type Billing = "annual" | "monthly";
 
 /* The card's own text, for templates without an approved page copy. */
 const DEFAULT_COPY: BillingCopy = {
   groupLabel: "Choose billing period",
   annual: "Annually",
-  save: "Save 17%",
+  save: "Save {savingPercent}",
   monthly: "Monthly",
   plans: {
-    annual: {
-      old: "€990",
-      current: "€690",
+    annualOffer: {
+      old: "{yearly}",
+      current: "{offerYearly}",
       period: "/ year",
-      detail: "That’s €57.50 a month, billed annually.",
-      saving: "Save €138 compared with 12 monthly payments.",
+      detail: "That’s {offerPerMonth} a month, billed annually.",
+      saving: "Save {offerSaving} compared with 12 monthly payments.",
+      offer: "First {offerCustomers} customers only",
+      terms:
+        "{offerYearly} per year for your first {offerYears} years, then {yearly} per year from year {offerFromYear}. Billed annually. All prices exclude VAT.",
+    },
+    annual: {
+      old: "{yearlyWas}",
+      current: "{yearly}",
+      period: "/ year",
+      detail: "That’s {yearlyPerMonth} a month, billed annually.",
+      saving: "Save {annualSaving} compared with 12 monthly payments.",
     },
     monthly: {
-      old: "€99",
-      current: "€69",
+      old: "{monthlyWas}",
+      current: "{monthly}",
       period: "/ month",
       detail: "Billed monthly.",
-      saving: "Save €138 a year when you choose annual billing.",
+      saving: "Save {annualSaving} a year when you choose annual billing.",
     },
   },
-  setupFee: "+ €290",
+  setupFee: "+ {onboarding}",
   setupLabel: "one-time onboarding fee",
 };
 
@@ -94,26 +109,18 @@ export default function DesignBillingCard({
   copy?: BillingCopy;
 }) {
   const [billing, setBilling] = useState<Billing>("annual");
-  const plan = copy.plans[billing];
   const isAnnual = billing === "annual";
-
-  /* The lines under the onboarding fee. The first one carries the divider. */
-  type Note = { text: string; saving: boolean };
-  const notes = [
-    plan.detail && { text: plan.detail, saving: false },
-    plan.saving && { text: plan.saving, saving: true },
-    copy.taxNote && { text: copy.taxNote, saving: false },
-  ].filter((note): note is Note => !!note);
 
   const switchButton =
     "flex-auto cursor-pointer rounded-full px-[12px] py-[10px] font-sans text-[12px] leading-none font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-white";
 
   return (
     <div className="box-border w-full justify-self-end rounded-[13px] bg-[#0a0516] p-[26px] text-white min-[701px]:max-w-[450px] min-[701px]:p-[25px] min-[1001px]:p-[32px]">
-      {/* .billing-switch */}
+      {/* .billing-switch — hidden for yearly-only currencies (INR). */}
       <div
         role="group"
         aria-label={copy.groupLabel}
+        data-monthly-only
         className="mb-[25px] flex w-full flex-wrap items-center gap-[4px] rounded-full bg-white/10 p-[4px]"
       >
         <button
@@ -132,7 +139,7 @@ export default function DesignBillingCard({
                 : "bg-[#e4fa65] text-[#0a0516]"
             }`}
           >
-            {copy.save}
+            <ByCurrency render={(view) => fillPrices(copy.save, view)} />
           </span>
         </button>
 
@@ -154,43 +161,69 @@ export default function DesignBillingCard({
         aria-atomic="true"
         className="min-[701px]:min-h-[245px]"
       >
-        {/* .price-old + its ::after strike */}
-        <div className="relative inline-block font-sans text-[26px] leading-[1.15] font-medium tracking-[0.01em] text-white/75 tabular-nums after:absolute after:inset-x-0 after:top-[48%] after:h-px after:rounded-full after:bg-[#ed6acb] after:content-['']">
-          {plan.old}
-        </div>
+        <ByCurrency
+          as="div"
+          render={(view) => {
+            const plan = resolvePlan(copy.plans, billing, view);
+            /* The lines under the onboarding fee. The first one carries the divider. */
+            type Note = { text: string; saving: boolean };
+            const notes = [
+              plan.detail && { text: plan.detail, saving: false },
+              plan.saving && { text: plan.saving, saving: true },
+              copy.taxNote && { text: copy.taxNote, saving: false },
+            ].filter((note): note is Note => !!note);
 
-        {/* .price-main */}
-        <div className="flex flex-wrap items-baseline justify-start gap-[10px]">
-          <strong className="font-bricolage text-[60px] leading-[1.15] tracking-[-0.04em] text-[#e4fa65] min-[1001px]:text-[76px]">
-            {plan.current}
-          </strong>
-          <span className="font-sans text-[14px] font-medium text-[#c9c2d4]">
-            {plan.period}
-          </span>
-        </div>
+            return (
+              <>
+                {/* .price-old + its ::after strike */}
+                {plan.old && (
+                  <div className="relative inline-block font-sans text-[26px] leading-[1.15] font-medium tracking-[0.01em] text-white/75 tabular-nums after:absolute after:inset-x-0 after:top-[48%] after:h-px after:rounded-full after:bg-[#ed6acb] after:content-['']">
+                    {plan.old}
+                  </div>
+                )}
 
-        {/* .pricing-setup-row.pricing-setup-inline */}
-        <div className="my-[15px] flex flex-wrap items-center gap-[8px] font-sans text-[13px] text-white">
-          <strong className="text-[22px] font-semibold whitespace-nowrap">
-            {copy.setupFee}
-          </strong>
-          <span>{copy.setupLabel}</span>
-        </div>
+                {/* .price-main */}
+                <div className="flex flex-wrap items-baseline justify-start gap-[10px]">
+                  <strong className="font-bricolage text-[60px] leading-[1.15] tracking-[-0.04em] text-[#e4fa65] min-[1001px]:text-[76px]">
+                    {plan.current}
+                  </strong>
+                  <span className="font-sans text-[14px] font-medium text-[#c9c2d4]">
+                    {plan.period}
+                  </span>
+                </div>
 
-        {notes.map((note, i) => (
-          <p
-            key={note.text}
-            className={
-              "mt-[10px] mb-0 font-sans text-[12px] leading-[1.5] " +
-              (i === 0 ? "border-t border-white/[0.18] pt-[16px] " : "") +
-              (note.saving
-                ? "font-semibold text-[#e4fa65]"
-                : "text-[#c9c2d4]")
-            }
-          >
-            {note.text}
-          </p>
-        ))}
+                {plan.offer && (
+                  <p className="mt-[4px] mb-0 font-sans text-[14px] leading-[1.3] font-semibold text-[#e4fa65]">
+                    {plan.offer}
+                  </p>
+                )}
+
+                {/* .pricing-setup-row.pricing-setup-inline */}
+                <div className="my-[15px] flex flex-wrap items-center gap-[8px] font-sans text-[13px] text-white">
+                  <strong className="text-[22px] font-semibold whitespace-nowrap">
+                    {fillPrices(copy.setupFee, view)}
+                  </strong>
+                  <span>{copy.setupLabel}</span>
+                </div>
+
+                {notes.map((note, i) => (
+                  <p
+                    key={note.text}
+                    className={
+                      "mt-[10px] mb-0 font-sans text-[12px] leading-[1.5] " +
+                      (i === 0 ? "border-t border-white/[0.18] pt-[16px] " : "") +
+                      (note.saving
+                        ? "font-semibold text-[#e4fa65]"
+                        : "text-[#c9c2d4]")
+                    }
+                  >
+                    {note.text}
+                  </p>
+                ))}
+              </>
+            );
+          }}
+        />
       </div>
 
       {/* .dc-package .pricing-price-card .button */}
@@ -205,6 +238,18 @@ export default function DesignBillingCard({
       >
         {ctaLabel}
       </ButtonF>
+
+      <ByCurrency
+        as="div"
+        render={(view) => {
+          const { terms } = resolvePlan(copy.plans, billing, view);
+          return terms ? (
+            <p className="mt-[16px] mb-0 font-sans text-[12px] leading-[1.55] text-[#c9c2d4]">
+              {terms}
+            </p>
+          ) : null;
+        }}
+      />
     </div>
   );
 }

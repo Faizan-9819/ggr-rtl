@@ -3,7 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { RevealGroup, RevealItem } from "../features/FeatureReveal";
+import { PHRASES, fillPrices } from "@/pricing";
 import ButtonF from "../components/ui/ButtonF";
+import { ByCurrency } from "../components/Regional";
 import { useIndustryCopy } from "./copy";
 import { useLanguage } from "../i18n/LanguageProvider";
 import { localizedHref } from "../i18n/locale-href";
@@ -112,22 +114,46 @@ export default function IndustryHero() {
               >
                 ✳
               </span>
-              {/* The source's `.compact-price-summary`, with the home page
-                  hero's launch price: the yearly list price crossed out and
-                  the launch price after it, then the one-time fee and who the
-                  launch price is for on their own lines. */}
+              {/* The source's `.compact-price-summary`, per currency. In EUR
+                  the home page hero's launch price: the yearly list price
+                  crossed out and the launch price after it, then the one-time
+                  fee and who the launch price is for on their own lines.
+                  Elsewhere the monthly and yearly price, then the fee. */}
               <span>
-                <span className="whitespace-nowrap">
-                  <s className="decoration-[#d2ccdc]">{HERO.priceWas}</s>{" "}
-                  <strong className="font-semibold text-[#e4fa65]">
-                    {HERO.priceNow}
-                  </strong>
-                </span>
-                <br />
-                <span className="whitespace-nowrap">{HERO.fee}</span>
-                <span className="mt-[2px] block font-medium text-[#e4fa65]">
-                  {HERO.offer}
-                </span>
+                <ByCurrency
+                  render={(view) => {
+                    const now = fillPrices(HERO.priceNow, view);
+                    const fee = fillPrices(HERO.fee, view);
+                    if (!now) {
+                      return (
+                        <>
+                          <span className="whitespace-nowrap">
+                            {PHRASES.monthlyOrYearly[locale](view)}
+                          </span>
+                          <br />
+                          <span className="whitespace-nowrap">{fee}</span>
+                        </>
+                      );
+                    }
+                    return (
+                      <>
+                        <span className="whitespace-nowrap">
+                          <s className="decoration-[#d2ccdc]">
+                            {fillPrices(HERO.priceWas, view)}
+                          </s>{" "}
+                          <strong className="font-semibold text-[#e4fa65]">
+                            {now}
+                          </strong>
+                        </span>
+                        <br />
+                        <span className="whitespace-nowrap">{fee}</span>
+                        <span className="mt-[2px] block font-medium text-[#e4fa65]">
+                          {fillPrices(HERO.offer, view)}
+                        </span>
+                      </>
+                    );
+                  }}
+                />
               </span>
             </RevealItem>
 

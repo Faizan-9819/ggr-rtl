@@ -5,6 +5,8 @@ import Reveal from "../../Reveal";
 import EyebrowLabel from "../../ui/EyebrowLabel";
 import { useLanguage } from "../../../i18n/LanguageProvider";
 import type { Translation } from "../../../i18n/config";
+import { EUR_EN, EUR_NL } from "@/pricing";
+import { PriceText } from "../../Regional";
 
 const STEPS: { title: Translation; body: Translation }[] = [
   {
@@ -103,10 +105,12 @@ export default function HowItWorks() {
         className="order-3 md:order-4 mt-4.5 lg:mt-9 flex items-center gap-4 flex-wrap justify-center rounded-2xl lg:rounded-full bg-[var(--color-haiti)] py-3.5 lg:pl-7 pl-3.5  pr-3.5"
       >
         <span className="font-poppins text-[14px] lg:text-[15px] text-center md:text-start font-semibold text-white">
-          {t({
-            en: "One system. One subscription. From €69 per month.",
-            nl: "Eén systeem. Eén abonnement. Vanaf €69 per maand.",
-          })}
+          <PriceText
+            value={t({
+              en: `One system. One subscription. From ${EUR_EN.perPeriod}.`,
+              nl: `Eén systeem. Eén abonnement. Vanaf ${EUR_NL.perPeriod}.`,
+            })}
+          />
         </span>
         <a
           href="#prijzen"

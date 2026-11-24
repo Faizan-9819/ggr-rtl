@@ -1,18 +1,27 @@
+"use client";
+
+/* A client component: its prices render per currency with <ByCurrency>,
+   whose render function can't cross from a server component. */
+import { fillPrices } from "@/pricing";
 import ButtonF from "../ui/ButtonF";
+import { ByCurrency } from "../Regional";
 
 const COPY = {
   en: {
     from: "From",
     period: "/ month",
+    /* Currencies billed yearly only (INR) show the yearly price. */
+    periodYearly: "/ year",
     detail: "Website, hosting, Hub and support in one package.",
-    onboarding: "+ €290 one-time onboarding",
+    onboarding: "+ {onboarding} one-time onboarding",
     cta: "View pricing",
   },
   nl: {
     from: "Vanaf",
     period: "/ maand",
+    periodYearly: "/ jaar",
     detail: "Website, hosting, Hub en support in één pakket.",
-    onboarding: "+ €290 eenmalige onboarding",
+    onboarding: "+ {onboarding} eenmalige onboarding",
     cta: "Bekijk prijzen",
   },
 };
@@ -20,6 +29,7 @@ const COPY = {
 /**
  * Compact monthly-plan card for the blog's right rail — the black
  * BillingCard from /pricing, shrunk to a sidebar and pinned to monthly.
+ * Prices are the visitor's currency (<ByCurrency>).
  * Sticky at the same offset as the table of contents on the left.
  */
 export default function BlogPricingCard({ locale }: { locale: "en" | "nl" }) {
@@ -33,19 +43,26 @@ export default function BlogPricingCard({ locale }: { locale: "en" | "nl" }) {
         </span>
 
         <div className="mt-[10px] flex items-baseline gap-[6px]">
-          <strong className="font-bricolage text-[44px] leading-[0.9] tracking-[-0.035em] text-[#e4fa65]">
-            €69
-          </strong>
-          <span className="font-sans text-[14px] font-medium text-[#c9c2d4]">
-            {copy.period}
-          </span>
+          <ByCurrency
+            locale={locale}
+            render={(view) => (
+              <>
+                <strong className="font-bricolage text-[44px] leading-[0.9] tracking-[-0.035em] text-[#e4fa65]">
+                  {view.monthly ?? view.yearly}
+                </strong>
+                <span className="font-sans text-[14px] font-medium text-[#c9c2d4]">
+                  {view.monthly ? copy.period : copy.periodYearly}
+                </span>
+              </>
+            )}
+          />
         </div>
 
         <p className="mt-[14px] mb-0 border-t border-white/[0.18] pt-[12px] font-sans text-[13px] leading-[1.5] text-[#c9c2d4]">
           {copy.detail}
         </p>
         <p className="mt-[6px] mb-0 font-sans text-[12px] leading-[1.5] font-semibold text-[#e4fa65]">
-          {copy.onboarding}
+          <ByCurrency locale={locale} render={(view) => fillPrices(copy.onboarding, view)} />
         </p>
 
         <ButtonF

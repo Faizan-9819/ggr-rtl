@@ -14,7 +14,8 @@ import { RevealGroup, RevealItem } from "../../features/FeatureReveal";
 import LeadEnquiryForm from "../LeadEnquiryForm";
 import HomeShell from "../sections/home2/HomeShell";
 import ButtonF from "../ui/ButtonF";
-import { CONTACT_INFO, phoneHref } from "../../lib/contact";
+import { PhoneLink, WhatsAppLink } from "../Regional";
+import { CONTACT_INFO } from "../../lib/contact";
 
 type ContactPageContentProps = {
   locale: "en" | "nl";
@@ -32,8 +33,6 @@ const COPY = {
     addressLabel: "Address",
     emailLabel: "Email",
     phoneLabel: "Phone",
-    whatsappLabel: "WhatsApp",
-    callLabel: "Call",
     followUsLabel: "Follow us",
     bookAppointmentLabel: "Book an Appointment",
     formLabel: "Let's Connect",
@@ -47,8 +46,6 @@ const COPY = {
     addressLabel: "Adres",
     emailLabel: "E-mail",
     phoneLabel: "Telefoon",
-    whatsappLabel: "WhatsApp",
-    callLabel: "Bellen",
     followUsLabel: "Volg ons",
     bookAppointmentLabel: "Maak een afspraak",
     formLabel: "Laten we kennismaken.",
@@ -60,7 +57,11 @@ const socialIcons: Record<string, IconType> = {
   LinkedIn: FaLinkedin,
   YouTube: FaYoutube,
   "X / Twitter": RiTwitterXFill,
+  WhatsApp: FaWhatsapp,
 };
+
+const SOCIAL_LINK =
+  "flex h-[40px] w-[40px] items-center justify-center rounded-full bg-white text-[#0a0516] transition-colors duration-200 hover:bg-[#5b2dce] hover:text-white";
 
 const LINK =
   "break-words text-[#0a0516] underline decoration-[#0a051633] underline-offset-[4px] transition-colors hover:text-[#5b2dce] hover:decoration-current";
@@ -199,28 +200,13 @@ export default function ContactPageContent({
                   </span>
                 </DetailRow>
 
+                {/* Just the number (the visitor's regional one), as a call
+                    link. WhatsApp is an icon under "Follow us". */}
                 <DetailRow
                   icon={<Phone size={18} strokeWidth={2} />}
                   label={copy.phoneLabel}
                 >
-                  <a
-                    href={`https://wa.me/${CONTACT_INFO.phone.replace(/[^\d]/g, "")}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`inline-flex w-fit items-center gap-[8px] ${LINK}`}
-                  >
-                    <FaWhatsapp aria-hidden className="h-4 w-4 shrink-0" />
-                    <span className="sr-only">{copy.whatsappLabel}: </span>
-                    {CONTACT_INFO.phone}
-                  </a>
-                  <a
-                    href={phoneHref(CONTACT_INFO.phone)}
-                    className={`inline-flex w-fit items-center gap-[8px] ${LINK}`}
-                  >
-                    <Phone aria-hidden size={16} className="shrink-0" />
-                    <span className="sr-only">{copy.callLabel}: </span>
-                    {CONTACT_INFO.phone}
-                  </a>
+                  <PhoneLink className={`w-fit ${LINK}`} />
                 </DetailRow>
 
                 <DetailRow
@@ -228,25 +214,40 @@ export default function ContactPageContent({
                   label={copy.followUsLabel}
                 >
                   <div className="mt-[4px] flex flex-wrap items-center gap-[8px]">
-                    {CONTACT_INFO.socialLinks
-                      .filter((s) => s.label !== "WhatsApp")
-                      .map((social) => {
-                        const Icon = socialIcons[social.label];
-                        if (!Icon) return null;
+                    {CONTACT_INFO.socialLinks.map((social) => {
+                      const Icon = socialIcons[social.label];
+                      if (!Icon) return null;
+                      const content = (
+                        <>
+                          <Icon size={18} />
+                          <span className="sr-only">{social.label}</span>
+                        </>
+                      );
+                      // WhatsApp chats with the visitor's regional number.
+                      if (social.label === "WhatsApp") {
                         return (
-                          <a
+                          <WhatsAppLink
                             key={social.label}
-                            href={social.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
                             aria-label={social.label}
-                            className="flex h-[40px] w-[40px] items-center justify-center rounded-full bg-white text-[#0a0516] transition-colors duration-200 hover:bg-[#5b2dce] hover:text-white"
+                            className={SOCIAL_LINK}
                           >
-                            <Icon size={18} />
-                            <span className="sr-only">{social.label}</span>
-                          </a>
+                            {content}
+                          </WhatsAppLink>
                         );
-                      })}
+                      }
+                      return (
+                        <a
+                          key={social.label}
+                          href={social.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={social.label}
+                          className={SOCIAL_LINK}
+                        >
+                          {content}
+                        </a>
+                      );
+                    })}
                   </div>
                 </DetailRow>
               </div>

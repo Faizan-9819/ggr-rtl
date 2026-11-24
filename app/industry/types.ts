@@ -8,6 +8,7 @@
    for metadata and FAQ JSON-LD. */
 
 import type { FeatureIconName } from "../components/sections/featureIcons";
+import type { PlanTemplates } from "../components/sections/pricing/billing-plans";
 import type { Locale } from "../i18n/config";
 
 export type OfferFeature = { label: string; icon: FeatureIconName };
@@ -29,6 +30,10 @@ export type IndustryCopy = {
     textLink: Link;
     /** The launch timeframe, shown before the price. */
     meta: string[];
+    /* The price lines are `{token}` templates (pricing/view.ts), resolved
+       per currency. EUR shows the launch price: `priceWas` struck,
+       `priceNow`, then `offer`. Other currencies show their monthly and
+       yearly price instead. */
     /** Yearly list price, shown crossed out. */
     priceWas: string;
     /** Yearly launch price that replaces it. */
@@ -78,11 +83,10 @@ export type IndustryCopy = {
       eyebrow: string;
       heading: string;
       priceLead: string;
-      /** Yearly list price, shown crossed out before `price`. */
-      priceWas: string;
-      price: string;
-      pricePeriod: string;
-      /** Who the launch price is for, shown under the price. */
+      /* The price itself comes from headlinePrice() per currency. */
+      perYear: string;
+      perMonth: string;
+      /** `{token}` template: who the launch price is for, under the price. */
       offer: string;
       cta: Link;
     };
@@ -114,26 +118,16 @@ export type IndustryCopy = {
     smallLink: Link;
     cta: { label: string };
   };
-  BILLING: Record<
-    "annual" | "monthly",
-    {
-      old: string;
-      current: string;
-      period: string;
-      detail: string;
-      saving: string;
-      /** Who the price is for, shown under it. Annual launch price only. */
-      offer?: string;
-      /** Small print under the CTA. Annual launch price only. */
-      terms?: string;
-    }
-  >;
+  /** The billing card's plans, as `{token}` templates. */
+  BILLING: PlanTemplates;
   BILLING_UI: {
     groupLabel: string;
     annually: string;
+    /** `{token}` template. */
     saveBadge: string;
     monthly: string;
   };
+  /** `amount` is a `{token}` template. */
   SETUP_FEE: { amount: string; label: string };
   DESIGNS: {
     heading: string;
@@ -166,11 +160,10 @@ export type IndustryCopy = {
     introLead: string;
     introStrong: string;
     priceLabel: string;
-    /** Yearly list price, shown crossed out above `price`. */
-    priceWas: string;
-    price: string;
-    pricePeriod: string;
-    /** Who the launch price is for, shown under the price. */
+    /* The price itself comes from headlinePrice() per currency. */
+    perYear: string;
+    perMonth: string;
+    /** `{token}` template: who the launch price is for, under the price. */
     offer: string;
     cta: Link;
   };

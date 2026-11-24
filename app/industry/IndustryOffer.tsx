@@ -7,8 +7,11 @@ import {
   FEATURE_ICON_PATHS,
   type FeatureIconName,
 } from "../components/sections/featureIcons";
+import { fillPrices } from "@/pricing";
 import IndustrySection from "./IndustrySection";
 import ButtonF from "../components/ui/ButtonF";
+import { ByCurrency } from "../components/Regional";
+import { headlinePrice } from "../components/sections/pricing/headline-price";
 import { useIndustryCopy, type OfferFeature } from "./copy";
 import { useLanguage } from "../i18n/LanguageProvider";
 import { localizedHref } from "../i18n/locale-href";
@@ -241,20 +244,38 @@ export default function IndustryOffer() {
           </div>
 
           <div className="flex shrink-0 items-center gap-[24px] max-[600px]:flex-col max-[600px]:items-start max-[600px]:gap-[14px]">
-            {/* As on the home page's package bar: the yearly list price
-                crossed out, the launch price, and who it is for under it. */}
+            {/* As on the home page's package bar, per currency: in EUR the
+                yearly list price crossed out, the launch price, and who it
+                is for under it; elsewhere the "from" monthly price. */}
             <p className="font-sans text-[15px] text-[#45492c]">
               {OFFER.package.priceLead}{" "}
-              <s className="mr-[6px] font-bricolage text-[18px] font-medium text-[#625a70]">
-                {OFFER.package.priceWas}
-              </s>
-              <strong className="font-bricolage text-[28px] font-semibold tracking-[-0.03em] text-[#0a0516]">
-                {OFFER.package.price}
-              </strong>
-              <span>{OFFER.package.pricePeriod}</span>
-              <span className="block text-[14px] font-semibold text-[#5b2dce]">
-                {OFFER.package.offer}
-              </span>
+              <ByCurrency
+                render={(view) => {
+                  const price = headlinePrice(view);
+                  return (
+                    <>
+                      {price.was && (
+                        <s className="mr-[6px] font-bricolage text-[18px] font-medium text-[#625a70]">
+                          {price.was}
+                        </s>
+                      )}
+                      <strong className="font-bricolage text-[28px] font-semibold tracking-[-0.03em] text-[#0a0516]">
+                        {price.amount}
+                      </strong>
+                      <span>
+                        {price.period === "year"
+                          ? OFFER.package.perYear
+                          : OFFER.package.perMonth}
+                      </span>
+                      {price.offerCustomers && (
+                        <span className="block text-[14px] font-semibold text-[#5b2dce]">
+                          {fillPrices(OFFER.package.offer, view)}
+                        </span>
+                      )}
+                    </>
+                  );
+                }}
+              />
             </p>
             <ButtonF
               href={localizedHref(OFFER.package.cta.href, locale)}

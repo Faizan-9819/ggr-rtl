@@ -1,8 +1,11 @@
 "use client";
 
 import { RevealGroup, RevealItem } from "../features/FeatureReveal";
+import { fillPrices } from "@/pricing";
 import IndustrySection from "./IndustrySection";
 import ButtonF from "../components/ui/ButtonF";
+import { ByCurrency } from "../components/Regional";
+import { headlinePrice } from "../components/sections/pricing/headline-price";
 import { useIndustryCopy } from "./copy";
 
 function openLeadForm() {
@@ -52,23 +55,38 @@ export default function IndustryCall() {
             <span className="font-sans text-[11px] leading-none font-bold tracking-[0.12em] text-[#c9c2d4]">
               {CALL.priceLabel}
             </span>
-            {/* Yearly list price, crossed out: the launch price below
-                replaces it for the first 100 customers (as on the home
-                page's pricing section). */}
-            <s className="mt-[10px] font-bricolage text-[24px] leading-none font-semibold tracking-[-0.02em] text-[#c9c2d4] decoration-[2px] min-[901px]:text-[28px]">
-              {CALL.priceWas}
-            </s>
-            <div className="mt-[6px] flex items-end gap-[7px]">
-              <strong className="font-bricolage text-[clamp(58px,5.4vw,86px)] leading-[0.88] font-semibold tracking-[-0.025em] max-[900px]:text-[66px] text-[#e4fa65]">
-                {CALL.price}
-              </strong>
-              <small className="pb-[6px] font-sans text-[14px] leading-none font-semibold text-[#c9c2d4]">
-                {CALL.pricePeriod}
-              </small>
-            </div>
-            <p className="m-0 mt-[10px] font-sans text-[15px] leading-[1.3] font-semibold text-[#e4fa65]">
-              {CALL.offer}
-            </p>
+            {/* Per currency, as on the home page's pricing section. In EUR
+                the yearly list price crossed out, the launch price that
+                replaces it, and who it is for; elsewhere the "from" monthly
+                price. */}
+            <ByCurrency
+              as="div"
+              render={(view) => {
+                const price = headlinePrice(view);
+                return (
+                  <>
+                    {price.was && (
+                      <s className="mt-[10px] font-bricolage text-[24px] leading-none font-semibold tracking-[-0.02em] text-[#c9c2d4] decoration-[2px] min-[901px]:text-[28px]">
+                        {price.was}
+                      </s>
+                    )}
+                    <div className="mt-[6px] flex items-end gap-[7px]">
+                      <strong className="font-bricolage text-[clamp(58px,5.4vw,86px)] leading-[0.88] font-semibold tracking-[-0.025em] max-[900px]:text-[66px] text-[#e4fa65]">
+                        {price.amount}
+                      </strong>
+                      <small className="pb-[6px] font-sans text-[14px] leading-none font-semibold text-[#c9c2d4]">
+                        {price.period === "year" ? CALL.perYear : CALL.perMonth}
+                      </small>
+                    </div>
+                    {price.offerCustomers && (
+                      <p className="m-0 mt-[10px] font-sans text-[15px] leading-[1.3] font-semibold text-[#e4fa65]">
+                        {fillPrices(CALL.offer, view)}
+                      </p>
+                    )}
+                  </>
+                );
+              }}
+            />
           </RevealItem>
 
           <RevealItem className=" gap-[8px]">

@@ -8,6 +8,7 @@ import type { IconType } from "react-icons";
 import { FaInstagram, FaLinkedin, FaWhatsapp, FaYoutube } from "react-icons/fa6";
 import { RiTwitterXFill } from "react-icons/ri";
 import ButtonF from "./ui/ButtonF";
+import { WhatsAppLink } from "./Regional";
 import { AUDIENCE_ANCHOR } from "./sections/home2/anchors";
 import { CONTACT_INFO } from "../lib/contact";
 
@@ -886,18 +887,32 @@ export default function Navbar() {
                   {CONTACT_INFO.socialLinks.map((social) => {
                     const Icon = SOCIAL_ICONS[social.label];
                     if (!Icon) return null;
+                    const className =
+                      "grid h-[44px] w-[44px] place-items-center rounded-full border-[1.5px] border-[#5b2dce] text-[#5b2dce] transition-colors duration-200 hover:bg-[#5b2dce] hover:text-white";
+                    const content = (
+                      <>
+                        <Icon size={18} aria-hidden />
+                        <span className="sr-only">{social.label}</span>
+                      </>
+                    );
                     return (
                       <li key={social.label}>
-                        <a
-                          href={social.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={social.label}
-                          className="grid h-[44px] w-[44px] place-items-center rounded-full border-[1.5px] border-[#5b2dce] text-[#5b2dce] transition-colors duration-200 hover:bg-[#5b2dce] hover:text-white"
-                        >
-                          <Icon size={18} aria-hidden />
-                          <span className="sr-only">{social.label}</span>
-                        </a>
+                        {/* WhatsApp chats with the visitor's regional number. */}
+                        {social.label === "WhatsApp" ? (
+                          <WhatsAppLink aria-label={social.label} className={className}>
+                            {content}
+                          </WhatsAppLink>
+                        ) : (
+                          <a
+                            href={social.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={social.label}
+                            className={className}
+                          >
+                            {content}
+                          </a>
+                        )}
                       </li>
                     );
                   })}
