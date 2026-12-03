@@ -197,12 +197,13 @@ function HelpCard({ onCtaClick }: { onCtaClick?: () => void }) {
     <div className="relative mt-[28px] flex w-full max-w-[378px] flex-col gap-[16px] overflow-hidden rounded-[13px] border border-white/10 bg-[#0a0516] p-[26px] md:mt-[32px] md:p-[30px]">
       <div className="relative flex flex-col gap-[14px]">
         <p className="m-0 font-bricolage text-[24px] font-semibold leading-[1.15] tracking-[-0.03em] text-[#e4fa65]">
-          {t({ en: "Still have questions?", nl: "Heb je nog vragen?" })}
+          {t({ en: "Still have questions?", nl: "Heb je nog vragen?", ar: "هل لديك أسئلة أخرى؟" })}
         </p>
         <p className="m-0 font-sans text-[15px] leading-[1.6] text-[#c9c2d4]">
           {t({
             en: "Still wondering how it fits your business? Let’s talk it through.",
             nl: "Wil je weten of Growth Rocket bij jouw bedrijf past? We denken graag met je mee.",
+            ar: "هل تتساءل إن كان Growth Rocket يناسب نشاطك التجاري؟ لنتحدث عن ذلك معًا.",
           })}
         </p>
 
@@ -219,7 +220,7 @@ function HelpCard({ onCtaClick }: { onCtaClick?: () => void }) {
           }
           className="mt-[4px] self-start"
         >
-          {t({ en: "Ask us anything", nl: "Stel je vraag" })}
+          {t({ en: "Ask us anything", nl: "Stel je vraag", ar: "اسألنا أي شيء" })}
         </ButtonF>
       </div>
     </div>
@@ -266,10 +267,10 @@ export default function FaqAccordion({
               id="faq-heading"
               className="m-0 font-bricolage text-[clamp(40px,4vw,58px)] font-semibold leading-[1.1] tracking-[-0.04em]"
             >
-              {t({ en: "Your questions", nl: "Je vragen" })}
+              {t({ en: "Your questions", nl: "Je vragen", ar: "إجابات" })}
               <br />
               <span className="text-[#5b2dce]">
-                {t({ en: "answered.", nl: "beantwoord." })}
+                {t({ en: "answered.", nl: "beantwoord.", ar: "لكل أسئلتك." })}
               </span>
             </h2>
           </RevealItem>

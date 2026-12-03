@@ -63,7 +63,7 @@ export default function ValueStrip() {
           as="span"
           className="basis-full font-sans text-[10px] font-semibold leading-[1.5] tracking-[0.1em] md:max-w-[120px] md:basis-auto md:text-[11px]"
         >
-          {t({ en: "BUILT FOR YOUR EVERYDAY", nl: "Voor jouw werkdag" })}
+          {t({ en: "BUILT FOR YOUR EVERYDAY", nl: "Voor jouw werkdag", ar: "مصمَّم ليومك" })}
         </RevealItem>
 
         {/* On mobile the five items get their own non-wrapping row under the
@@ -78,7 +78,7 @@ export default function ValueStrip() {
         <div className="flex basis-full flex-nowrap items-center justify-between gap-[6px] md:contents">
           <RevealItem as="span">
             <strong className={strong}>
-              {t({ en: "Get found.", nl: "Word gevonden." })}
+              {t({ en: "Get found.", nl: "Word gevonden.", ar: "كن في الواجهة." })}
             </strong>
           </RevealItem>
           <RevealItem as="span" className={star}>
@@ -86,7 +86,7 @@ export default function ValueStrip() {
           </RevealItem>
           <RevealItem as="span">
             <strong className={strong}>
-              {t({ en: "Get booked.", nl: "Laat klanten boeken." })}
+              {t({ en: "Get booked.", nl: "Laat klanten boeken.", ar: "استقبل الحجوزات." })}
             </strong>
           </RevealItem>
           <RevealItem as="span" className={star}>
@@ -94,7 +94,7 @@ export default function ValueStrip() {
           </RevealItem>
           <RevealItem as="span">
             <strong className={strong}>
-              {t({ en: "Get organised.", nl: "Houd overzicht." })}
+              {t({ en: "Get organised.", nl: "Houd overzicht.", ar: "نظّم عملك." })}
             </strong>
           </RevealItem>
         </div>

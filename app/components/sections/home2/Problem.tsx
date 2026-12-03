@@ -42,7 +42,12 @@ function ScrollFillText({ text }: { text: string }) {
   });
 
   const lines = text.split(/<br\s*\/?>/i);
-  const total = lines.reduce((n, l) => n + l.length, 0);
+  /* Arabic letters join up, and a span per letter would break them apart,
+     so Arabic copy (on /ar) fills word by word instead. */
+  const split = (line: string) =>
+    /[؀-ۿ]/.test(line) ? line.split(/(\s+)/) : Array.from(line);
+  const units = lines.map(split);
+  const total = units.reduce((n, l) => n + l.length, 0);
   // Each letter fades over a few slots so the edge of the fill looks soft.
   const spread = 4 / total;
   let index = 0;
@@ -51,10 +56,10 @@ function ScrollFillText({ text }: { text: string }) {
     <span ref={ref} className="font-bricolage">
       <span className="sr-only">{lines.join(" ")}</span>
       <span aria-hidden="true">
-        {lines.map((line, li) => (
+        {units.map((line, li) => (
           <Fragment key={li}>
             {li > 0 && <br />}
-            {Array.from(line).map((char, ci) => {
+            {line.map((char, ci) => {
               const start = (index++ / total) * (1 - spread);
               return (
                 <FillChar
@@ -86,12 +91,14 @@ export default function Problem() {
               t({
                 en: "Small businesses and solopreneurs need more than a website.",
                 nl: "Het mkb en zzp’ers hebben meer nodig dan een website.",
+                ar: "الشركات الصغيرة وروّاد الأعمال المستقلون يحتاجون إلى أكثر من موقع إلكتروني.",
               }),
             )}{" "}
             <ScrollFillText
               text={t({
                 en: " A system that keeps the day-to-day running smoothly, without everything depending on you.",
                 nl: " Een compleet online businesssysteem dat je dagelijkse werk soepel laat verlopen, zonder dat alles op jou aankomt.",
+                ar: " يحتاجون إلى نظام يُبقي العمل اليومي يسير بسلاسة، دون أن يعتمد كل شيء عليك.",
               })}
             />
           </h2>
@@ -108,6 +115,7 @@ export default function Problem() {
             {t({
               en: "See the complete package",
               nl: "Bekijk het pakket",
+              ar: "اكتشف الباقة الكاملة",
             })}
           </ButtonF>
         </RevealItem>

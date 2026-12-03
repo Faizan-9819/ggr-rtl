@@ -420,8 +420,8 @@ function ArrowButton({
       disabled={disabled}
       aria-label={
         dir === "prev"
-          ? t({ en: "Previous", nl: "Vorige" })
-          : t({ en: "Next", nl: "Volgende" })
+          ? t({ en: "Previous", nl: "Vorige", ar: "السابق" })
+          : t({ en: "Next", nl: "Volgende", ar: "التالي" })
       }
       className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#ded8e7] bg-[#f5f3ff] text-[#0a0516] transition-colors hover:border-[#5b2dce] hover:bg-[#5b2dce] hover:text-white disabled:pointer-events-none disabled:opacity-40"
     >
@@ -448,32 +448,40 @@ const STRIP_LABEL_SIZE = { en: "text-[19px]", nl: "text-[16px]" } as const;
    `.legacy-people`. */
 const TRADES: { name: Translation; image: string; href?: string }[] = [
   {
-    name: { en: "Electricians", nl: "Elektriciens" },
+    name: { en: "Electricians", nl: "Elektriciens", ar: "الكهربائيون" },
     image: "/home2/elec.jpg",
     href: "/industry/website-for-electricians",
   },
   {
-    name: { en: "Plumbers", nl: "Loodgieters" },
+    name: { en: "Plumbers", nl: "Loodgieters", ar: "السبّاكون" },
     image: "/home2/plumber.jpg",
     href: "/industry/website-for-plumbers",
   },
   {
-    name: { en: "Cleaning services", nl: "Schoonmaakbedrijven" },
+    name: {
+      en: "Cleaning services",
+      nl: "Schoonmaakbedrijven",
+      ar: "خدمات التنظيف",
+    },
     image: "/home2/cleaning.jpg",
     href: "/industry/website-for-cleaning-businesses",
   },
   {
-    name: { en: "Consultants", nl: "Adviseurs" },
+    name: { en: "Consultants", nl: "Adviseurs", ar: "المستشارون" },
     image: "/home2/consultant.jpg",
     href: "/industry/website-for-consultants",
   },
   {
-    name: { en: "Accountants", nl: "Accountants" },
+    name: { en: "Accountants", nl: "Accountants", ar: "المحاسبون" },
     image: "/home2/accountant.jpg",
     href: "/industry/website-for-accountants",
   },
   {
-    name: { en: "Beauty & wellbeing", nl: "Beauty en welzijn" },
+    name: {
+      en: "Beauty & wellbeing",
+      nl: "Beauty en welzijn",
+      ar: "التجميل والعناية",
+    },
     image: "/home2/hairdresser].jpg",
     href: "/industry/website-for-hair-salons",
   },
@@ -735,6 +743,7 @@ export default function Audience() {
               t({
                 en: "Built for businesses<br/>like yours.",
                 nl: "Voor bedrijven<br/>zoals dat van jou.",
+                ar: "صُمّم لأنشطة تجارية<br/>مثل نشاطك.",
               }),
             )}
           </h2>
@@ -763,6 +772,7 @@ export default function Audience() {
             {t({
               en: "For small businesses that want to look professional, stay organised and focus on growth, with less time spent on everyday admin.",
               nl: "Voor kleine bedrijven die professioneel voor de dag willen komen, overzicht willen houden en willen groeien. Met minder tijd kwijt aan de dagelijkse administratie.",
+              ar: "للشركات الصغيرة التي تريد أن تظهر بمظهر احترافي، وتبقى منظّمة، وتركّز على النمو، مع وقت أقل للأعمال الإدارية اليومية.",
             })}
           </RevealItem>
         </div>

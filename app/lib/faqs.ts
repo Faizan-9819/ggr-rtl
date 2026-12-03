@@ -529,12 +529,14 @@ export const HOME_FAQS: FaqEntry[] = [
     question: {
       en: "What is Growth Rocket?",
       nl: "Wat is Growth Rocket?",
+      ar: "ما هو Growth Rocket؟",
     },
     answer: {
       paragraphs: [
         {
           en: "Growth Rocket is a complete online business system for small businesses and solopreneurs. It brings together a professional website, Growth Rocket Hub and hosting, maintenance and support. In the Hub, you manage enquiries, appointments, customer records, quotes and invoices. We build and look after the website, so you can focus on your business. Growth Rocket is a product of Parashift Technologies B.V., based in The Hague, Netherlands.",
           nl: "Growth Rocket is een compleet online businesssysteem voor het mkb en zzp’ers. Het brengt een professionele website, Growth Rocket Hub en hosting, onderhoud en ondersteuning samen. In de Hub beheer je aanvragen, afspraken, klantgegevens, offertes en facturen. Wij bouwen je website en zorgen voor het technisch beheer, zodat jij je op je bedrijf kunt richten. Growth Rocket is een product van Parashift Technologies B.V., gevestigd in Den Haag.",
+          ar: "Growth Rocket نظام متكامل لإدارة الأعمال عبر الإنترنت، مصمم للشركات الصغيرة وأصحاب الأعمال المستقلين. يجمع لك في مكان واحد موقعًا إلكترونيًا احترافيًا، ومنصة Growth Rocket Hub، إلى جانب الاستضافة والصيانة والدعم. من خلال Hub تدير الاستفسارات والمواعيد وسجلات العملاء وعروض الأسعار والفواتير. نحن نبني موقعك الإلكتروني ونتولى العناية به، لتتفرغ أنت لنشاطك التجاري. Growth Rocket منتج تابع لشركة Parashift Technologies B.V.، ومقرها لاهاي، هولندا.",
         },
       ],
     },
@@ -543,12 +545,14 @@ export const HOME_FAQS: FaqEntry[] = [
     question: {
       en: "How quickly can my website go live?",
       nl: "Hoe snel kan mijn website online staan?",
+      ar: "متى يمكن أن يصبح موقعي الإلكتروني جاهزًا للعمل؟",
     },
     answer: {
       paragraphs: [
         {
           en: "Growth Rocket aims to get your website online within 7 working days. The timeframe starts once we have received all the information and materials we need, and it depends on timely approvals from you. During that time, we build your website, connect your Growth Rocket Hub and share the site for your review. It goes live on your domain once you approve it.",
           nl: "We streven ernaar je website binnen 7 werkdagen online te zetten. De termijn begint zodra we alle benodigde informatie en materialen hebben ontvangen en is afhankelijk van tijdige goedkeuring door jou. In die tijd bouwen we je website, koppelen we je Growth Rocket Hub en leggen we de website aan je voor. Na jouw goedkeuring gaat de website live op je domein.",
+          ar: "يسعى Growth Rocket إلى إطلاق موقعك الإلكتروني خلال 7 أيام عمل. تبدأ هذه المدة بمجرد استلامنا كل المعلومات والمواد التي نحتاجها، وتعتمد على سرعة موافقتك. خلال هذه الفترة نبني موقعك الإلكتروني، ونربط منصة Growth Rocket Hub الخاصة بك، ثم نشاركك الموقع لمراجعته. وبعد موافقتك يُطلق الموقع على نطاقك.",
         },
       ],
     },
@@ -557,12 +561,14 @@ export const HOME_FAQS: FaqEntry[] = [
     question: {
       en: "Is Growth Rocket a website builder I have to use myself?",
       nl: "Moet ik mijn website zelf bouwen met Growth Rocket?",
+      ar: "هل Growth Rocket أداة لبناء المواقع عليّ استخدامها بنفسي؟",
     },
     answer: {
       paragraphs: [
         {
           en: "No. Our team builds your website and connects your enquiry forms and appointment booking to Growth Rocket Hub. Initial website copywriting is included in one primary language of your choice, such as Dutch, with up to two revisions. You share information about your business, review the website and approve it before launch. We then host and maintain it, so you do not need design or technical skills to have a professional website.",
           nl: "Nee. Ons team bouwt je website en koppelt je aanvraagformulieren en online afspraken aan Growth Rocket Hub. We schrijven de eerste websiteteksten in één hoofdtaal naar keuze, bijvoorbeeld Nederlands. Daarbij zijn maximaal twee correctierondes inbegrepen. Jij deelt informatie over je bedrijf, bekijkt de website en geeft akkoord voordat deze live gaat. Daarna verzorgen wij de hosting en het onderhoud. Je hebt dus geen ontwerpkennis of technische kennis nodig voor een professionele website.",
+          ar: "لا. فريقنا يبني موقعك الإلكتروني ويربط نماذج الاستفسارات وحجز المواعيد بمنصة Growth Rocket Hub. تشمل الخدمة كتابة المحتوى الأولي للموقع بلغة رئيسية واحدة تختارها، مثل العربية، مع ما يصل إلى جولتين من التعديلات. أنت تشاركنا معلومات عن نشاطك التجاري، وتراجع الموقع وتوافق عليه قبل الإطلاق. بعد ذلك نتولى الاستضافة والصيانة، فلا تحتاج إلى أي خبرة في التصميم أو التقنية لتحصل على موقع إلكتروني احترافي.",
         },
       ],
     },
@@ -571,12 +577,14 @@ export const HOME_FAQS: FaqEntry[] = [
     question: {
       en: "Who is Growth Rocket for?",
       nl: "Voor wie is Growth Rocket bedoeld?",
+      ar: "لمن صُمم Growth Rocket؟",
     },
     answer: {
       paragraphs: [
         {
           en: "Growth Rocket is built for small businesses and solopreneurs who want to look professional and keep their day-to-day work organised without handling the technical side themselves. It suits service businesses such as electricians, plumbers, cleaning companies, consultants, accountants, and beauty and wellbeing businesses. Your website helps customers find you and get in touch, while the Hub helps you manage what comes next.",
           nl: "Growth Rocket is er voor het mkb en zzp’ers die professioneel voor de dag willen komen en hun dagelijkse werk overzichtelijk willen houden, zonder zelf de techniek te regelen. Het past bij dienstverleners zoals elektriciens, loodgieters, schoonmaakbedrijven, adviseurs, accountants en ondernemers in beauty en welzijn. Via je website kunnen klanten je vinden en contact opnemen. De Hub helpt je om het vervolg te regelen.",
+          ar: "صُمم Growth Rocket للشركات الصغيرة وأصحاب الأعمال المستقلين الذين يريدون الظهور بمظهر احترافي وتنظيم عملهم اليومي دون الانشغال بالجوانب التقنية بأنفسهم. وهو مناسب لشركات الخدمات مثل الكهربائيين والسباكين وشركات التنظيف والمستشارين والمحاسبين وأنشطة التجميل والعناية الشخصية. يساعد موقعك الإلكتروني العملاء على إيجادك والتواصل معك، بينما تساعدك منصة Hub على إدارة ما يأتي بعد ذلك.",
         },
       ],
     },
@@ -585,12 +593,14 @@ export const HOME_FAQS: FaqEntry[] = [
     question: {
       en: "What are the steps to get started with Growth Rocket?",
       nl: "Hoe ga ik aan de slag met Growth Rocket?",
+      ar: "ما خطوات البدء مع Growth Rocket؟",
     },
     answer: {
       paragraphs: [
         {
           en: "There are four steps. First, tell us your story: share your services, contact details and any photos or branding. Second, we set it all up: we build your website and connect your Growth Rocket Hub. Third, review and approve: you share feedback and approve the final changes. Fourth, you are ready to go: your site goes live and we show you around your Hub.",
           nl: "Dat gaat in vier stappen. Eerst vertel je ons je verhaal: je deelt je diensten, contactgegevens en eventuele foto’s of huisstijl. Daarna regelen wij de inrichting: we bouwen je website en koppelen je Growth Rocket Hub. Vervolgens bekijk je de website, geef je feedback en keur je de laatste aanpassingen goed. Tot slot gaat je website live en laten we je zien hoe je met je Hub werkt.",
+          ar: "هناك أربع خطوات. أولًا، أخبرنا بقصتك: شاركنا خدماتك وبيانات التواصل وأي صور أو هوية بصرية لديك. ثانيًا، نتولى الإعداد بالكامل: نبني موقعك الإلكتروني ونربط منصة Growth Rocket Hub الخاصة بك. ثالثًا، المراجعة والموافقة: تشاركنا ملاحظاتك وتوافق على التعديلات النهائية. رابعًا، أنت جاهز للانطلاق: يُطلق موقعك ونعرّفك على طريقة استخدام Hub.",
         },
       ],
     },
@@ -599,12 +609,14 @@ export const HOME_FAQS: FaqEntry[] = [
     question: {
       en: "Can I use Growth Rocket if I already have a website?",
       nl: "Kan ik Growth Rocket gebruiken als ik al een website heb?",
+      ar: "هل يمكنني استخدام Growth Rocket إذا كان لديّ موقع إلكتروني بالفعل؟",
     },
     answer: {
       paragraphs: [
         {
           en: "Yes. Growth Rocket is for both new and established small businesses. If you already have a website, we can review its content and use it, together with the information you share, to build your new pages. You review the result before launch, and you can keep your existing domain. We discuss what is needed to connect it before making the switch.",
           nl: "Ja. Growth Rocket is er voor zowel startende als bestaande kleine bedrijven. Heb je al een website, dan kunnen we de inhoud bekijken en samen met jouw aanvullende informatie gebruiken voor je nieuwe pagina’s. Je bekijkt het resultaat voordat de website live gaat en kunt je bestaande domein behouden. Voor de overstap bespreken we wat nodig is om het te koppelen.",
+          ar: "نعم. Growth Rocket مناسب للشركات الصغيرة الجديدة والقائمة على حد سواء. إذا كان لديك موقع إلكتروني بالفعل، يمكننا مراجعة محتواه والاستفادة منه، إلى جانب المعلومات التي تشاركها معنا، لبناء صفحاتك الجديدة. تراجع النتيجة قبل الإطلاق، ويمكنك الاحتفاظ بنطاقك الحالي. ونناقش معك ما يلزم لربطه قبل الانتقال.",
         },
       ],
     },

@@ -200,6 +200,7 @@ import ButtonF from "../../ui/ButtonF";
 import { localizedHref } from "../../../i18n/locale-href";
 import { useLanguage } from "../../../i18n/LanguageProvider";
 import type { HomeBlogPosts } from "../../../lib/blog-posts";
+import { BLOG_TITLES_AR } from "../../../lib/blog-titles-ar";
 import { useCarouselAutoplay } from "./useCarouselAutoplay";
 import { useDirection } from "./direction";
 
@@ -222,8 +223,16 @@ function ArrowButton({
       onClick={onClick}
       aria-label={
         dir === "prev"
-          ? t({ en: "Previous articles", nl: "Vorige artikelen" })
-          : t({ en: "Next articles", nl: "Volgende artikelen" })
+          ? t({
+              en: "Previous articles",
+              nl: "Vorige artikelen",
+              ar: "المقالات السابقة",
+            })
+          : t({
+              en: "Next articles",
+              nl: "Volgende artikelen",
+              ar: "المقالات التالية",
+            })
       }
       className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/[0.12] bg-[#151021] text-white transition-colors hover:bg-[#1f1830]"
     >
@@ -249,7 +258,13 @@ export default function BlogTeaser({ posts }: { posts?: HomeBlogPosts }) {
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
 
-  const list = (locale === "nl" ? posts?.nl : posts?.en) ?? [];
+  const { contentLocale } = useLanguage();
+  const source = (locale === "nl" ? posts?.nl : posts?.en) ?? [];
+  // On /ar the cards show Arabic titles (the posts themselves stay English).
+  const list =
+    contentLocale === "ar"
+      ? source.map((p) => ({ ...p, title: BLOG_TITLES_AR[p.title] ?? p.title }))
+      : source;
   if (list.length === 0) return null;
 
   const copies = Math.ceil(MIN_SLIDES / list.length);
@@ -274,6 +289,7 @@ export default function BlogTeaser({ posts }: { posts?: HomeBlogPosts }) {
               {t({
                 en: "Helpful ideas for your next step.",
                 nl: "Praktische tips om verder te komen.",
+                ar: "أفكار مفيدة لخطوتك التالية.",
               })}
             </h2>
           </RevealItem>
@@ -328,7 +344,7 @@ export default function BlogTeaser({ posts }: { posts?: HomeBlogPosts }) {
             arrowSize={18}
             className="px-[18px]"
           >
-            {t({ en: "View all", nl: "Bekijk alles" })}
+            {t({ en: "View all", nl: "Bekijk alles", ar: "عرض الكل" })}
           </ButtonF>
         </div>
       </div>

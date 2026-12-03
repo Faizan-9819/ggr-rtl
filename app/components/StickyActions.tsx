@@ -1,11 +1,12 @@
 "use client";
 
 import { Suspense, useCallback, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import BookingForm from "./BookingForm";
 import LeadForm from "./LeadForm";
 import PartnerForm from "./PartnerForm";
 import { useLanguage } from "../i18n/LanguageProvider";
+import { isArPath } from "../i18n/ar";
 
 /* A link can open a form straight away with `?form=` — on any page, in
    either language, e.g. /pricing?form=lead-enquiry or /nl?form=appointment
@@ -46,6 +47,8 @@ function clearFormQuery() {
 
 export default function StickyActions() {
   const { t } = useLanguage();
+  /* On the RTL (AR) homepage the tabs move to the left edge. */
+  const rtl = isArPath(usePathname());
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [isLeadOpen, setIsLeadOpen] = useState(false);
   const [isPartnerOpen, setIsPartnerOpen] = useState(false);
@@ -107,36 +110,36 @@ export default function StickyActions() {
           "Start Now" deep #0a0516 with lime #e4fa65 text. Colours hold on
           hover; the only hover is the slight grow. */}
       {!anyFormOpen && (
-      <div className="gr-sticky-actions hidden lg:flex flex-col gap-6 fixed right-0 top-1/2 -translate-y-1/2 z-[1000]">
+      <div className={`gr-sticky-actions hidden lg:flex flex-col gap-6 fixed ${rtl ? "left-0" : "right-0"} top-1/2 -translate-y-1/2 z-[1000]`}>
         <button
           onClick={openBooking}
-          className="cursor-pointer rounded-r-[10px] bg-[#5b2dce] px-[12px] py-[10px] font-sans text-[15px] font-semibold tracking-wide text-white shadow-lg transition-all -rotate-180 [writing-mode:vertical-rl] hover:scale-105"
+          className={`cursor-pointer ${rtl ? "rounded-l-[10px]" : "rounded-r-[10px]"} bg-[#5b2dce] px-[12px] py-[10px] font-sans text-[15px] font-semibold tracking-wide text-white shadow-lg transition-all -rotate-180 [writing-mode:vertical-rl] hover:scale-105`}
         >
-          {t({ en: "Book an Appointment", nl: "Maak een afspraak" })}
+          {t({ en: "Book an Appointment", nl: "Maak een afspraak", ar: "احجز موعدًا" })}
         </button>
         <button
           onClick={openLead}
-          className="cursor-pointer rounded-r-[10px] bg-[#0a0516] px-[12px] py-[10px] font-sans text-[15px] font-semibold tracking-wide text-[#e4fa65] shadow-lg transition-all -rotate-180 [writing-mode:vertical-rl] hover:scale-105"
+          className={`cursor-pointer ${rtl ? "rounded-l-[10px]" : "rounded-r-[10px]"} bg-[#0a0516] px-[12px] py-[10px] font-sans text-[15px] font-semibold tracking-wide text-[#e4fa65] shadow-lg transition-all -rotate-180 [writing-mode:vertical-rl] hover:scale-105`}
         >
-          {t({ en: "Start Now", nl: "Start nu" })}
+          {t({ en: "Start Now", nl: "Start nu", ar: "ابدأ الآن" })}
         </button>
       </div>
       )}
 
       {/* Mobile Bottom Bar — same pairing as the desktop tabs. */}
       {!anyFormOpen && (
-      <div className="gr-sticky-actions lg:hidden fixed bottom-0 left-0 right-0 z-[1000] flex bg-white/80 backdrop-blur-md shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+      <div dir={rtl ? "rtl" : undefined} className="gr-sticky-actions lg:hidden fixed bottom-0 left-0 right-0 z-[1000] flex bg-white/80 backdrop-blur-md shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
         <button
           onClick={openBooking}
           className="flex h-[52px] flex-1 items-center justify-center bg-[#5b2dce] font-sans text-[15px] font-semibold text-white"
         >
-          {t({ en: "Book an Appointment", nl: "Maak een afspraak" })}
+          {t({ en: "Book an Appointment", nl: "Maak een afspraak", ar: "احجز موعدًا" })}
         </button>
         <button
           onClick={openLead}
           className="flex h-[52px] flex-1 items-center justify-center bg-[#0a0516] font-sans text-[15px] font-semibold text-[#e4fa65]"
         >
-          {t({ en: "Start Now", nl: "Start nu" })}
+          {t({ en: "Start Now", nl: "Start nu", ar: "ابدأ الآن" })}
         </button>
       </div>
       )}

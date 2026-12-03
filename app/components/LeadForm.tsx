@@ -2,7 +2,9 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { isArPath } from "../i18n/ar";
 import { useLanguage } from "../i18n/LanguageProvider";
 import LeadEnquiryForm from "./LeadEnquiryForm";
 import { lenisStart, lenisStop } from "./LenisProvider";
@@ -14,6 +16,8 @@ interface LeadFormProps {
 
 export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
   const { t } = useLanguage();
+  // The modal renders at body level, outside the /ar page's RTL wrapper.
+  const rtl = isArPath(usePathname());
 
   useEffect(() => {
     if (!isOpen) return;
@@ -41,6 +45,7 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
 
           <div
             key="lead-modal"
+            dir={rtl ? "rtl" : undefined}
             className="fixed inset-0 z-[101] flex items-center justify-center p-4 pointer-events-none"
           >
             <motion.div
@@ -54,12 +59,20 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
                   fill) with a Bricolage title; the form below stays white. */}
               <div className="flex w-full shrink-0 justify-between items-center px-6 lg:px-10 py-5 bg-[#5b2dce] sticky top-0 z-10">
                 <h2 className="m-0 font-bricolage font-semibold text-[clamp(24px,4vw,28px)] leading-[1.15] tracking-[-0.03em] text-white">
-                  {t({ en: "Let's connect", nl: "Laten we kennismaken" })}
+                  {t({
+                    en: "Let's connect",
+                    nl: "Laten we kennismaken",
+                    ar: "لنتواصل",
+                  })}
                 </h2>
                 <button
                   type="button"
                   onClick={onClose}
-                  aria-label={t({ en: "Close form", nl: "Formulier sluiten" })}
+                  aria-label={t({
+                    en: "Close form",
+                    nl: "Formulier sluiten",
+                    ar: "إغلاق النموذج",
+                  })}
                   className="-m-2 p-2 rounded-full text-white/80 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
                 >
                   <X size={24} />

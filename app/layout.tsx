@@ -4,6 +4,7 @@ import {
   Plus_Jakarta_Sans,
   Bricolage_Grotesque,
   Poppins,
+  IBM_Plex_Sans_Arabic,
 } from "next/font/google";
 import "./globals.css";
 import "lenis/dist/lenis.css";
@@ -50,6 +51,16 @@ const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-bricolage",
   display: "swap",
+});
+
+/* Arabic copy on the /ar homepage. Not preloaded: only /ar uses it (through
+   the [dir="rtl"] rule in globals.css), so other pages never download it. */
+const arabic = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic", "latin"],
+  variable: "--font-arabic",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  preload: false,
 });
 
 const poppins = Poppins({
@@ -109,7 +120,7 @@ export default async function RootLayout({
     // data-phone-region / data-no-monthly on <html> before React hydrates.
     <html
       lang="en"
-      className={`${inter.variable} ${jakarta.variable} ${bricolage.variable} ${poppins.variable}`}
+      className={`${inter.variable} ${jakarta.variable} ${bricolage.variable} ${poppins.variable} ${arabic.variable}`}
       suppressHydrationWarning
     >
       <head>

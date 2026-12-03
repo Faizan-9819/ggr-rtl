@@ -15,6 +15,7 @@ import { CONTACT_INFO } from "../lib/contact";
 import { useLanguage } from "../i18n/LanguageProvider";
 import { localizedHref } from "../i18n/locale-href";
 import type { Locale } from "../i18n/config";
+import { AR_HOME, isArPath } from "../i18n/ar";
 
 const LIQUID_GLASS_ID = "nav-liquid-glass";
 
@@ -182,25 +183,25 @@ const home2Anchor = (anchor: string, locale: Locale) =>
    links to Dutch pages (/nl/functies, /nl/ontwerpen, /nl/prijzen, …). */
 const getLinks = (t: any, locale: Locale) => [
   {
-    label: t({ en: "Features", nl: "Functies" }),
+    label: t({ en: "Features", nl: "Functies", ar: "المزايا" }),
     href: localizedHref("/features", locale),
   },
   {
-    label: t({ en: "Who It’s For", nl: "Voor wie" }),
+    label: t({ en: "Who It’s For", nl: "Voor wie", ar: "لمن هذه الخدمة" }),
     href: home2Anchor(AUDIENCE_ANCHOR[locale], locale),
   },
   {
-    label: t({ en: "Designs", nl: "Ontwerpen" }),
+    label: t({ en: "Designs", nl: "Ontwerpen", ar: "التصاميم" }),
     href: localizedHref("/design", locale),
   },
   {
     // Its own route, not a home2 anchor: the #prijzen fold (FinalCta) is no
     // longer mounted on home2, and /pricing is the real page.
-    label: t({ en: "Pricing", nl: "Prijzen" }),
+    label: t({ en: "Pricing", nl: "Prijzen", ar: "الأسعار" }),
     href: localizedHref("/pricing", locale),
   },
   {
-    label: t({ en: "About Us", nl: "Over ons" }),
+    label: t({ en: "About Us", nl: "Over ons", ar: "من نحن" }),
     href: localizedHref("/about", locale),
   },
 ];
@@ -349,15 +350,23 @@ function NavLink({ href, label }: { href: string; label: string }) {
 }
 
 function ProfileLink({ onClick }: { onClick?: () => void }) {
+  // Arabic on /ar; en and nl keep the English they always had.
+  const { t } = useLanguage();
   return (
     <Link
       href="https://hub.getgrowthrocket.com/"
       onClick={onClick}
-      aria-label="Profile"
+      aria-label={t({ en: "Profile", nl: "Profile", ar: "الملف الشخصي" })}
       className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full border border-[#0a0516] bg-[#0a0516] text-[#e4fa65] transition-[background,color,border-color,transform] duration-[180ms] ease-in-out hover:-translate-y-px hover:border-[#e4fa65] hover:bg-[#e4fa65] hover:text-[#0a0516]"
     >
       {/* Anchor text for crawlers; the icon alone reads as an empty link. */}
-      <span className="sr-only">Growth Rocket Hub login</span>
+      <span className="sr-only">
+        {t({
+          en: "Growth Rocket Hub login",
+          nl: "Growth Rocket Hub login",
+          ar: "تسجيل الدخول إلى Growth Rocket Hub",
+        })}
+      </span>
       <svg
         viewBox="0 0 24 24"
         width="20"
@@ -383,9 +392,7 @@ const LANG_PILL_H = 42;
 /* The switcher's codes: the two real locales plus AR (see LangSwitcher). */
 type LangCode = Locale | "ar";
 const LANG_CODES: LangCode[] = ["en", "nl", "ar"];
-const AR_HOME = "/ar";
-const isArPath = (pathname: string) =>
-  pathname === AR_HOME || pathname.startsWith(`${AR_HOME}/`);
+
 const LANG_OPTION_H = 36;
 
 /**
@@ -456,7 +463,7 @@ function LangSwitcher() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        aria-label={t({ en: "Language", nl: "Taal" })}
+        aria-label={t({ en: "Language", nl: "Taal", ar: "اللغة" })}
         aria-expanded={open}
         className="relative inline-flex h-[42px] cursor-pointer items-center justify-center gap-[6px] px-[13px] py-[8px] font-sans text-[14px] font-medium leading-none text-[#0a0516] transition-colors duration-[180ms] ease-in-out hover:text-[#5b2dce]"
       >
@@ -760,7 +767,11 @@ export default function Navbar() {
           <Logo locale={locale} />
 
           <nav
-            aria-label="Main navigation"
+            aria-label={t({
+              en: "Main navigation",
+              nl: "Main navigation",
+              ar: "التنقل الرئيسي",
+            })}
             // From xl only: below 1280px the six links plus both sides no
             // longer fit on one row, so those widths keep the hamburger.
             className="hidden xl:flex items-center justify-self-center gap-[20px] 2xl:gap-[28px] flex-nowrap"
@@ -790,6 +801,7 @@ export default function Navbar() {
               {t({
                 en: "Start With Growth Rocket",
                 nl: "Start met Growth Rocket",
+                ar: "ابدأ مع Growth Rocket",
               })}
             </ButtonF>
             {/* Below xl the hamburger's drawer carries the Hub login. */}
@@ -799,7 +811,11 @@ export default function Navbar() {
 
             {/* Mobile hamburger */}
             <button
-              aria-label="Open navigation"
+              aria-label={t({
+                en: "Open navigation",
+                nl: "Open navigation",
+                ar: "فتح القائمة",
+              })}
               aria-expanded={open}
               aria-controls="mobile-menu"
               className="xl:hidden inline-flex items-center justify-center w-9 h-9 border-0 bg-transparent"
@@ -850,7 +866,11 @@ export default function Navbar() {
                     negative margin lines the larger ✕ up with the content
                     edge. */}
                 <button
-                  aria-label="Close menu"
+                  aria-label={t({
+                    en: "Close menu",
+                    nl: "Close menu",
+                    ar: "إغلاق القائمة",
+                  })}
                   className="-me-2 inline-flex items-center justify-center w-12 h-12 rounded-md cursor-pointer"
                   onClick={() => setOpen(false)}
                 >
@@ -904,7 +924,7 @@ export default function Navbar() {
                     WhatsApp is here too, since the open drawer covers its
                     FAB. */}
                 <ul
-                  aria-label={t({ en: "Follow us", nl: "Volg ons" })}
+                  aria-label={t({ en: "Follow us", nl: "Volg ons", ar: "تابعنا" })}
                   className="mt-[clamp(16px,2.5dvh,28px)] flex items-center gap-3"
                 >
                   {CONTACT_INFO.socialLinks.map((social) => {
@@ -957,6 +977,7 @@ export default function Navbar() {
                     {t({
                       en: "Start with Growth Rocket",
                       nl: "Start met Growth Rocket",
+                      ar: "ابدأ مع Growth Rocket",
                     })}
                   </ButtonF>
                 </div>

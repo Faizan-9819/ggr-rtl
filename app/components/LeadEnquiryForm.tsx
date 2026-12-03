@@ -29,45 +29,101 @@ type LeadEnquiryFormProps = {
 const INDUSTRIES: { value: string; label: Translation }[] = [
   {
     value: "Beauty Salon / Spa",
-    label: { en: "Beauty Salon / Spa", nl: "Schoonheidssalon / Spa" },
+    label: {
+      en: "Beauty Salon / Spa",
+      nl: "Schoonheidssalon / Spa",
+      ar: "صالون تجميل / سبا",
+    },
   },
-  { value: "Carpenter", label: { en: "Carpenter", nl: "Timmerman" } },
+  {
+    value: "Carpenter",
+    label: { en: "Carpenter", nl: "Timmerman", ar: "نجّار" },
+  },
   {
     value: "Construction Contractor",
-    label: { en: "Construction Contractor", nl: "Aannemer" },
+    label: {
+      en: "Construction Contractor",
+      nl: "Aannemer",
+      ar: "مقاول بناء",
+    },
   },
   {
     value: "EV Charging Installer",
-    label: { en: "EV Charging Installer", nl: "Laadpaal-installateur" },
+    label: {
+      en: "EV Charging Installer",
+      nl: "Laadpaal-installateur",
+      ar: "تركيب شواحن السيارات الكهربائية",
+    },
   },
-  { value: "Electrician", label: { en: "Electrician", nl: "Elektricien" } },
+  {
+    value: "Electrician",
+    label: { en: "Electrician", nl: "Elektricien", ar: "كهربائي" },
+  },
   {
     value: "Fitness Trainer / Gym",
-    label: { en: "Fitness Trainer / Gym", nl: "Fitnesstrainer / Sportschool" },
+    label: {
+      en: "Fitness Trainer / Gym",
+      nl: "Fitnesstrainer / Sportschool",
+      ar: "مدرب لياقة / نادٍ رياضي",
+    },
   },
   {
     value: "Hair Salon / Barber",
-    label: { en: "Hair Salon / Barber", nl: "Kapsalon / Barbier" },
+    label: {
+      en: "Hair Salon / Barber",
+      nl: "Kapsalon / Barbier",
+      ar: "صالون شعر / حلّاق",
+    },
   },
-  { value: "Handyman", label: { en: "Handyman", nl: "Klusjesman" } },
+  {
+    value: "Handyman",
+    label: { en: "Handyman", nl: "Klusjesman", ar: "فني صيانة عامة" },
+  },
   {
     value: "HVAC / Heating Technician",
-    label: { en: "HVAC / Heating Technician", nl: "HVAC / Verwarmingsmonteur" },
+    label: {
+      en: "HVAC / Heating Technician",
+      nl: "HVAC / Verwarmingsmonteur",
+      ar: "فني تكييف وتدفئة",
+    },
   },
   {
     value: "Massage Therapist",
-    label: { en: "Massage Therapist", nl: "Massagetherapeut" },
+    label: {
+      en: "Massage Therapist",
+      nl: "Massagetherapeut",
+      ar: "معالج بالتدليك",
+    },
   },
-  { value: "Nail Salon", label: { en: "Nail Salon", nl: "Nagelsalon" } },
-  { value: "Painter", label: { en: "Painter", nl: "Schilder" } },
-  { value: "Plumber", label: { en: "Plumber", nl: "Loodgieter" } },
-  { value: "Roofer", label: { en: "Roofer", nl: "Dakdekker" } },
+  {
+    value: "Nail Salon",
+    label: { en: "Nail Salon", nl: "Nagelsalon", ar: "صالون أظافر" },
+  },
+  {
+    value: "Painter",
+    label: { en: "Painter", nl: "Schilder", ar: "دهّان" },
+  },
+  {
+    value: "Plumber",
+    label: { en: "Plumber", nl: "Loodgieter", ar: "سبّاك" },
+  },
+  {
+    value: "Roofer",
+    label: { en: "Roofer", nl: "Dakdekker", ar: "فني أسقف" },
+  },
   {
     value: "Solar Panel Installer",
-    label: { en: "Solar Panel Installer", nl: "Zonnepaneel-installateur" },
+    label: {
+      en: "Solar Panel Installer",
+      nl: "Zonnepaneel-installateur",
+      ar: "تركيب ألواح الطاقة الشمسية",
+    },
   },
-  { value: "Tiler", label: { en: "Tiler", nl: "Tegelzetter" } },
-  { value: "Other", label: { en: "Other", nl: "Anders" } },
+  {
+    value: "Tiler",
+    label: { en: "Tiler", nl: "Tegelzetter", ar: "مبلّط" },
+  },
+  { value: "Other", label: { en: "Other", nl: "Anders", ar: "أخرى" } },
 ];
 
 const REGEX = {
@@ -142,6 +198,7 @@ export default function LeadEnquiryForm({
         nextError = t({
           en: "Please enter a valid international phone number",
           nl: "Voer een geldig internationaal telefoonnummer in",
+          ar: "يُرجى إدخال رقم هاتف دولي صالح",
         });
       }
     }
@@ -149,12 +206,14 @@ export default function LeadEnquiryForm({
       nextError = t({
         en: "Please enter a valid email address",
         nl: "Voer een geldig e-mailadres in",
+        ar: "يُرجى إدخال بريد إلكتروني صالح",
       });
     }
     if (name === "websiteUrl" && value && !REGEX.url.test(value)) {
       nextError = t({
         en: "Please enter a valid website URL",
         nl: "Voer een geldige website-URL in",
+        ar: "يُرجى إدخال رابط موقع إلكتروني صالح",
       });
     }
     setFieldErrors((prev) => ({ ...prev, [name]: nextError }));
@@ -233,6 +292,7 @@ export default function LeadEnquiryForm({
           t({
             en: "Failed to submit enquiry. Please try again.",
             nl: "Verzenden van de aanvraag is mislukt. Probeer het opnieuw.",
+            ar: "تعذّر إرسال الاستفسار. يُرجى المحاولة مرة أخرى.",
           }),
         );
       }
@@ -245,7 +305,11 @@ export default function LeadEnquiryForm({
       setError(
         err instanceof Error
           ? err.message
-          : t({ en: "Something went wrong.", nl: "Er ging iets mis." }),
+          : t({
+              en: "Something went wrong.",
+              nl: "Er ging iets mis.",
+              ar: "حدث خطأ ما.",
+            }),
       );
     } finally {
       setIsSubmitting(false);
@@ -259,12 +323,17 @@ export default function LeadEnquiryForm({
           <Check className="w-10 h-10 text-[#5b2dce]" />
         </div>
         <p className="font-bricolage text-2xl font-semibold tracking-[-0.03em] text-[#0a0516] mb-2">
-          {t({ en: "Message Sent!", nl: "Bericht verzonden!" })}
+          {t({
+            en: "Message Sent!",
+            nl: "Bericht verzonden!",
+            ar: "تم إرسال رسالتك!",
+          })}
         </p>
         <p className="font-sans text-[#625a70]">
           {t({
             en: "We'll get back to you shortly.",
             nl: "We nemen zo snel mogelijk contact met je op.",
+            ar: "سنتواصل معك قريبًا.",
           })}
         </p>
       </div>
@@ -284,9 +353,9 @@ export default function LeadEnquiryForm({
         <div className="space-y-1.5">
           <label
             htmlFor={fieldId("name")}
-            className="font-sans text-[13px] font-medium text-[#554c64] ml-1"
+            className="font-sans text-[13px] font-medium text-[#554c64] ms-1"
           >
-            {t({ en: "Full Name", nl: "Volledige naam" })}
+            {t({ en: "Full Name", nl: "Volledige naam", ar: "الاسم الكامل" })}
           </label>
           <input
             id={fieldId("name")}
@@ -302,9 +371,9 @@ export default function LeadEnquiryForm({
         <div className="space-y-1.5">
           <label
             htmlFor={fieldId("phone")}
-            className="font-sans text-[13px] font-medium text-[#554c64] ml-1"
+            className="font-sans text-[13px] font-medium text-[#554c64] ms-1"
           >
-            {t({ en: "Phone Number", nl: "Telefoonnummer" })}
+            {t({ en: "Phone Number", nl: "Telefoonnummer", ar: "رقم الهاتف" })}
           </label>
           <input
             id={fieldId("phone")}
@@ -317,7 +386,7 @@ export default function LeadEnquiryForm({
             className={`w-full h-fit p-2 rounded-xl border ${fieldErrors.phone ? "border-red-500" : "border-[#ded8e7]"} focus:border-[#5b2dce] focus:ring-2 focus:ring-[#5b2dce]/20 outline-none transition-all font-sans text-[#0a0516] placeholder:text-[#8b8398]`}
           />
           {fieldErrors.phone && (
-            <p className="text-red-500 text-[11px] font-medium ml-1">
+            <p className="text-red-500 text-[11px] font-medium ms-1">
               {fieldErrors.phone}
             </p>
           )}
@@ -326,9 +395,13 @@ export default function LeadEnquiryForm({
         <div className="space-y-1.5">
           <label
             htmlFor={fieldId("email")}
-            className="font-sans text-[13px] font-medium text-[#554c64] ml-1"
+            className="font-sans text-[13px] font-medium text-[#554c64] ms-1"
           >
-            {t({ en: "Email Address", nl: "E-mailadres" })}
+            {t({
+              en: "Email Address",
+              nl: "E-mailadres",
+              ar: "البريد الإلكتروني",
+            })}
           </label>
           <input
             id={fieldId("email")}
@@ -340,7 +413,7 @@ export default function LeadEnquiryForm({
             className={`w-full h-fit p-2 rounded-xl border ${fieldErrors.email ? "border-red-500" : "border-[#ded8e7]"} focus:border-[#5b2dce] focus:ring-2 focus:ring-[#5b2dce]/20 outline-none transition-all font-sans text-[#0a0516]`}
           />
           {fieldErrors.email && (
-            <p className="text-red-500 text-[11px] font-medium ml-1">
+            <p className="text-red-500 text-[11px] font-medium ms-1">
               {fieldErrors.email}
             </p>
           )}
@@ -349,9 +422,13 @@ export default function LeadEnquiryForm({
         <div className="space-y-1.5">
           <label
             htmlFor={fieldId("businessName")}
-            className="font-sans text-[13px] font-medium text-[#554c64] ml-1"
+            className="font-sans text-[13px] font-medium text-[#554c64] ms-1"
           >
-            {t({ en: "Business Name", nl: "Bedrijfsnaam" })}
+            {t({
+              en: "Business Name",
+              nl: "Bedrijfsnaam",
+              ar: "اسم النشاط التجاري",
+            })}
           </label>
           <input
             id={fieldId("businessName")}
@@ -367,11 +444,12 @@ export default function LeadEnquiryForm({
         <div className="space-y-1.5">
           <label
             htmlFor={fieldId("industry")}
-            className="font-sans text-[13px] font-medium text-[#554c64] ml-1"
+            className="font-sans text-[13px] font-medium text-[#554c64] ms-1"
           >
             {t({
               en: "Type of Work / Industry",
               nl: " Type werk / branche",
+              ar: "مجال النشاط",
             })}
           </label>
           <div className="relative">
@@ -381,10 +459,14 @@ export default function LeadEnquiryForm({
               name="industry"
               value={formData.industry}
               onChange={handleInputChange}
-              className="w-full h-[41.45px] py-1 pl-4 pr-10 rounded-xl border border-[#ded8e7] focus:border-[#5b2dce] focus:ring-2 focus:ring-[#5b2dce]/20 outline-none transition-all font-sans text-[#0a0516] appearance-none cursor-pointer"
+              className="w-full h-[41.45px] py-1 ps-4 pe-10 rounded-xl border border-[#ded8e7] focus:border-[#5b2dce] focus:ring-2 focus:ring-[#5b2dce]/20 outline-none transition-all font-sans text-[#0a0516] appearance-none cursor-pointer"
             >
               <option value="" disabled>
-                {t({ en: "Select Industry", nl: "Kies een branche" })}
+                {t({
+                  en: "Select Industry",
+                  nl: "Kies een branche",
+                  ar: "اختر مجال النشاط",
+                })}
               </option>
               {INDUSTRIES.map((ind) => (
                 <option key={ind.value} value={ind.value}>
@@ -393,7 +475,7 @@ export default function LeadEnquiryForm({
               ))}
             </select>
             <ChevronDown
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8b8398] pointer-events-none"
+              className="absolute end-3 top-1/2 -translate-y-1/2 text-[#8b8398] pointer-events-none"
               size={18}
             />
           </div>
@@ -402,11 +484,12 @@ export default function LeadEnquiryForm({
         <div className="space-y-1.5">
           <label
             htmlFor={fieldId("serviceArea")}
-            className="font-sans text-[13px] font-medium text-[#554c64] ml-1"
+            className="font-sans text-[13px] font-medium text-[#554c64] ms-1"
           >
             {t({
               en: "Service Area / Location",
               nl: "Werkgebied / Locatie",
+              ar: "منطقة الخدمة / الموقع",
             })}
           </label>
           <input
@@ -424,9 +507,9 @@ export default function LeadEnquiryForm({
           <div className="space-y-1.5">
             <label
               htmlFor={fieldId("industryOther")}
-              className="font-sans text-[13px] font-medium text-[#554c64] ml-1"
+              className="font-sans text-[13px] font-medium text-[#554c64] ms-1"
             >
-              {t({ en: "Please specify", nl: "Specificeer" })}
+              {t({ en: "Please specify", nl: "Specificeer", ar: "يُرجى التحديد" })}
             </label>
             <input
               id={fieldId("industryOther")}
@@ -441,16 +524,17 @@ export default function LeadEnquiryForm({
         )}
 
         <fieldset className="space-y-2 lg:space-y-0 lg:col-span-2 lg:flex lg:gap-5 lg:my-1 lg:items-center pt-1">
-          <legend className="font-sans text-[13px] font-medium text-[#554c64] ml-1 mb-0">
+          <legend className="font-sans text-[13px] font-medium text-[#554c64] ms-1 mb-0">
             {t({
               en: "Do you currently have a website?",
               nl: "Heb je op dit moment een website?",
+              ar: "هل لديك موقع إلكتروني حاليًا؟",
             })}
           </legend>
           <div className="flex gap-4 lg:mt-0 mt-2">
             {[
-              { value: "Yes", label: { en: "Yes", nl: "Ja" } },
-              { value: "No", label: { en: "No", nl: "Nee" } },
+              { value: "Yes", label: { en: "Yes", nl: "Ja", ar: "نعم" } },
+              { value: "No", label: { en: "No", nl: "Nee", ar: "لا" } },
             ].map((opt) => (
               <label
                 key={opt.value}
@@ -488,9 +572,13 @@ export default function LeadEnquiryForm({
           <div className="space-y-1.5">
             <label
               htmlFor={fieldId("websiteUrl")}
-              className="font-sans text-[13px] font-medium text-[#554c64] ml-1"
+              className="font-sans text-[13px] font-medium text-[#554c64] ms-1"
             >
-              {t({ en: "Website URL", nl: "Website-URL" })}
+              {t({
+                en: "Website URL",
+                nl: "Website-URL",
+                ar: "رابط الموقع الإلكتروني",
+              })}
             </label>
             <input
               id={fieldId("websiteUrl")}
@@ -502,7 +590,7 @@ export default function LeadEnquiryForm({
               className={`w-full h-fit p-2 rounded-xl border ${fieldErrors.websiteUrl ? "border-red-500" : "border-[#ded8e7]"} focus:border-[#5b2dce] focus:ring-2 focus:ring-[#5b2dce]/20 outline-none transition-all font-sans text-[#0a0516]`}
             />
             {fieldErrors.websiteUrl && (
-              <p className="text-red-500 text-[11px] font-medium ml-1">
+              <p className="text-red-500 text-[11px] font-medium ms-1">
                 {fieldErrors.websiteUrl}
               </p>
             )}
@@ -512,11 +600,12 @@ export default function LeadEnquiryForm({
         <div className="space-y-1.5 lg:col-span-2">
           <label
             htmlFor={fieldId("message")}
-            className="font-sans text-[13px] font-medium text-[#554c64] ml-1"
+            className="font-sans text-[13px] font-medium text-[#554c64] ms-1"
           >
             {t({
               en: "Message (Optional)",
               nl: "Bericht (optioneel)",
+              ar: "الرسالة (اختياري)",
             })}
           </label>
           <textarea
@@ -566,7 +655,13 @@ export default function LeadEnquiryForm({
           {isSubmitting ? (
             <>
               <Loader2 className="animate-spin h-5 w-5 shrink-0" />
-              <span>{t({ en: "Submitting...", nl: "Versturen..." })}</span>
+              <span>
+                {t({
+                  en: "Submitting...",
+                  nl: "Versturen...",
+                  ar: "جارٍ الإرسال...",
+                })}
+              </span>
             </>
           ) : (
             <span>
@@ -574,6 +669,7 @@ export default function LeadEnquiryForm({
                 submitLabel ?? {
                   en: "Submit Enquiry",
                   nl: "Aanvraag versturen",
+                  ar: "إرسال الاستفسار",
                 },
               )}
             </span>

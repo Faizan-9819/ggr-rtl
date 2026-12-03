@@ -7,6 +7,7 @@ import type { Translation } from "../../../i18n/config";
 const PHRASE: Translation = {
   en: "Get started in 7 days",
   nl: "Aan de slag in 7 dagen",
+  ar: "ابدأ خلال 7 أيام",
 };
 
 const PAIRS_PER_HALF = 8;
@@ -40,6 +41,7 @@ export default function FooterLoopStrip() {
       aria-label={t({
         en: "Get started in seven days",
         nl: "Aan de slag in zeven dagen",
+        ar: "ابدأ خلال سبعة أيام",
       })}
       className="full-bleed overflow-hidden bg-white py-[24px] whitespace-nowrap text-[#0a0516]"
     >

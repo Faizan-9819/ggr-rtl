@@ -358,10 +358,15 @@ export default function WhyUs() {
   }[] = [
     {
       icon: <GridIcon />,
-      title: { en: "Everything in one place", nl: "Alles op één plek" },
+      title: {
+        en: "Everything in one place",
+        nl: "Alles op één plek",
+        ar: "كل شيء في مكان واحد",
+      },
       body: {
         en: "Your website and everyday business tools work together, so it’s easier to stay on top of things.",
         nl: "Je website en alles waarmee je je dagelijkse werk regelt, werken samen. Zo houd je makkelijker overzicht over je dagelijkse werk.",
+        ar: "يعمل موقعك الإلكتروني وأدوات عملك اليومية معًا، فيسهل عليك متابعة كل شيء.",
       },
     },
     {
@@ -369,10 +374,12 @@ export default function WhyUs() {
       title: {
         en: "We’ll take care of the technical side",
         nl: "Wij regelen de techniek",
+        ar: "نتولّى الجانب التقني عنك",
       },
       body: {
         en: "We build and maintain your website. Need help with your website or the Hub? We’re here for you.",
         nl: "We maken en onderhouden je website. Heb je hulp nodig met je website of de Hub? Dan staan we voor je klaar.",
+        ar: "نبني موقعك الإلكتروني ونتولّى صيانته. تحتاج مساعدة في موقعك الإلكتروني أو في الـ Hub؟ نحن هنا من أجلك.",
       },
     },
     {
@@ -380,10 +387,12 @@ export default function WhyUs() {
       title: {
         en: "Made for small businesses like yours",
         nl: "Voor kleine bedrijven zoals het jouwe",
+        ar: "مصمّم للشركات الصغيرة مثل شركتك",
       },
       body: {
         en: "You don’t need several complicated tools to run your business. Just one useful system that makes your working day a lot easier.",
         nl: "Je hebt geen verzameling ingewikkelde systemen nodig om je bedrijf te runnen. Wel één handig systeem dat je werkdag een stuk makkelijker maakt.",
+        ar: "لا تحتاج إلى أدوات معقّدة متعددة لإدارة نشاطك التجاري. يكفيك نظام واحد عملي يجعل يوم عملك أسهل بكثير.",
       },
     },
     {
@@ -391,10 +400,12 @@ export default function WhyUs() {
       title: {
         en: "More for one fixed price",
         nl: "Meer voor één vaste prijs",
+        ar: "قيمة أكبر بسعر ثابت واحد",
       },
       body: {
         en: "No separate bills for your website, Growth Rocket Hub, hosting, maintenance and support. Everything comes together in one clear subscription.",
         nl: "Geen losse rekeningen voor je website, Growth Rocket Hub, hosting, onderhoud en ondersteuning. Alles valt onder één overzichtelijk abonnement.",
+        ar: "لا فواتير منفصلة لموقعك الإلكتروني وGrowth Rocket Hub والاستضافة والصيانة والدعم. كل شيء يجتمع في اشتراك واحد واضح.",
       },
     },
   ];
@@ -411,7 +422,11 @@ export default function WhyUs() {
               id="why-heading"
               className="m-0 text-center font-bricolage text-[40px] font-semibold leading-[1.1] tracking-[-0.045em] text-white md:text-[clamp(42px,4vw,60px)]"
             >
-              {t({ en: "Why Growth Rocket?", nl: "Waarom Growth Rocket?" })}
+              {t({
+                en: "Why Growth Rocket?",
+                nl: "Waarom Growth Rocket?",
+                ar: "لماذا Growth Rocket؟",
+              })}
             </h2>
           </RevealItem>
         </RevealGroup>

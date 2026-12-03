@@ -96,6 +96,7 @@ const WEBSITE_FEATURES: FeatureItem[] = [
     label: {
       en: "8–10 pages, built for your business",
       nl: "8–10 pagina’s voor jouw bedrijf",
+      ar: "8–10 صفحات مصمَّمة لنشاطك التجاري",
     },
     icon: "pages",
   },
@@ -103,6 +104,7 @@ const WEBSITE_FEATURES: FeatureItem[] = [
     label: {
       en: "Mobile-friendly & SEO-ready",
       nl: "Mobiel- en zoekmachinevriendelijk",
+      ar: "متوافق مع الجوال وجاهز لـ SEO",
     },
     icon: "mobileSeo",
   },
@@ -110,6 +112,7 @@ const WEBSITE_FEATURES: FeatureItem[] = [
     label: {
       en: "30-second business video",
       nl: "Bedrijfsvideo van 30 seconden",
+      ar: "فيديو تعريفي بنشاطك مدته 30 ثانية",
     },
     icon: "video",
   },
@@ -117,19 +120,20 @@ const WEBSITE_FEATURES: FeatureItem[] = [
     label: {
       en: "Enquiry & contact forms",
       nl: "Aanvraag- en contactformulieren",
+      ar: "نماذج الاستفسارات والتواصل",
     },
     icon: "forms",
   },
   {
-    label: { en: "Your own domain name", nl: "Je eigen domeinnaam" },
+    label: { en: "Your own domain name", nl: "Je eigen domeinnaam", ar: "اسم نطاق خاص بك" },
     icon: "domain",
   },
   {
-    label: { en: "Hosting & SSL included", nl: "Inclusief hosting en SSL" },
+    label: { en: "Hosting & SSL included", nl: "Inclusief hosting en SSL", ar: "الاستضافة وشهادة SSL مشمولة" },
     icon: "hosting",
   },
   {
-    label: { en: "Maintenance & updates", nl: "Onderhoud en updates" },
+    label: { en: "Maintenance & updates", nl: "Onderhoud en updates", ar: "الصيانة والتحديثات" },
     icon: "maintenance",
   },
 ];
@@ -139,30 +143,32 @@ const HUB_FEATURES: FeatureItem[] = [
     label: {
       en: "Inquiry Management",
       nl: "Aanvragen beheren",
+      ar: "إدارة الاستفسارات",
     },
     icon: "leads",
   },
   {
-    label: { en: "Online appointment booking", nl: "Online afspraken boeken" },
+    label: { en: "Online appointment booking", nl: "Online afspraken boeken", ar: "حجز المواعيد عبر الإنترنت" },
     icon: "booking",
   },
   {
     label: {
       en: "Customer & contact records",
       nl: "Klanten en contacten beheren",
+      ar: "سجلات العملاء وجهات الاتصال",
     },
     icon: "customers",
   },
   {
-    label: { en: "Create & send quotes", nl: "Offertes maken en versturen" },
+    label: { en: "Create & send quotes", nl: "Offertes maken en versturen", ar: "إنشاء عروض الأسعار وإرسالها" },
     icon: "quotes",
   },
   {
-    label: { en: "Create & send invoices", nl: "Facturen maken en versturen" },
+    label: { en: "Create & send invoices", nl: "Facturen maken en versturen", ar: "إنشاء الفواتير وإرسالها" },
     icon: "invoices",
   },
   {
-    label: { en: "Help & support requests", nl: "Supportverzoeken indienen" },
+    label: { en: "Help & support requests", nl: "Supportverzoeken indienen", ar: "طلبات المساعدة والدعم" },
     icon: "support",
   },
 ];
@@ -299,12 +305,14 @@ export default function Solution() {
               {t({
                 en: "Good on the outside.",
                 nl: "Een professionele uitstraling.",
+                ar: "مظهر احترافي من الخارج.",
               })}
               <br />
               <span>
                 {t({
                   en: "Connected on the inside.",
                   nl: "Alles daarachter verbonden.",
+                  ar: "وكل شيء مترابط من الداخل.",
                 })}
               </span>
             </h2>
@@ -317,13 +325,15 @@ export default function Solution() {
             {t({
               en: "A professional website ",
               nl: "Een professionele website ",
+              ar: "موقع إلكتروني احترافي ",
             })}
             <strong className="font-semibold text-[#0a0516]">
-              {t({ en: "and", nl: "en" })}
+              {t({ en: "and", nl: "en", ar: "و" })}
             </strong>
             {t({
               en: " a system to run the business behind it. Here’s what comes together in your package.",
               nl: " een systeem voor het dagelijkse werk achter je bedrijf. Dit zit er allemaal in je pakket.",
+              ar: "نظام لإدارة نشاطك التجاري من خلفه. إليك كل ما تتضمنه باقتك.",
             })}
           </RevealItem>
         </RevealGroup>
@@ -346,15 +356,17 @@ export default function Solution() {
                 </BigIcon>
               }
               headerIconClass="rotate-[-7deg] bg-[#e4fa65] text-[#0a0516]"
-              titlePrefix={{ en: "Your ", nl: "Jouw " }}
-              titleHighlight={{ en: "Website", nl: "website" }}
+              titlePrefix={{ en: "Your ", nl: "Jouw ", ar: "" }}
+              titleHighlight={{ en: "Website", nl: "website", ar: "موقعك الإلكتروني" }}
               titleLine2={{
                 en: "Made for your business.",
                 nl: "Gemaakt voor jouw bedrijf.",
+                ar: "مصمَّم لنشاطك التجاري.",
               }}
               tagline={{
                 en: "We design it. We build it. We look after it.",
                 nl: "Wij ontwerpen, bouwen en onderhouden je website.",
+                ar: "نصمّمه، ونبنيه، ونعتني به.",
               }}
               taglineClass="text-[#c9c2d4]"
               features={WEBSITE_FEATURES}
@@ -363,6 +375,7 @@ export default function Solution() {
               footNote={{
                 en: "Built for you. Looked after for you.",
                 nl: "Voor jou gemaakt. Voor jou onderhouden.",
+                ar: "مصمَّم لك. ونعتني به من أجلك.",
               }}
             />
           </RevealItem>
@@ -403,10 +416,12 @@ export default function Solution() {
               titleLine2={{
                 en: "Your work, in one place.",
                 nl: "Al je werk op één plek.",
+                ar: "كل عملك في مكان واحد.",
               }}
               tagline={{
                 en: "Manage customers, bookings, quotes and invoices.",
                 nl: "Beheer klanten, afspraken, offertes en facturen.",
+                ar: "أدِر العملاء والحجوزات وعروض الأسعار والفواتير.",
               }}
               taglineClass="text-white/[0.88]"
               features={HUB_FEATURES}
@@ -414,6 +429,7 @@ export default function Solution() {
               footNote={{
                 en: "Your everyday work. All in one place.",
                 nl: "Je dagelijkse werk. Alles op één plek.",
+                ar: "عملك اليومي. كله في مكان واحد.",
               }}
             />
           </RevealItem>
@@ -433,6 +449,7 @@ export default function Solution() {
               {t({
                 en: "Your website + your business tools.",
                 nl: "Je website, met alles om je dagelijkse werk te regelen.",
+                ar: "موقعك الإلكتروني + أدوات نشاطك التجاري.",
               })}
             </h3>
           </RevealItem>
@@ -442,7 +459,7 @@ export default function Solution() {
                 crossed out and the launch price for the first 100 customers
                 follows, noted under it; elsewhere the "from" monthly price. */}
             <p className="m-0 font-sans text-[14px] leading-[1.3] whitespace-nowrap">
-              <span className="block">{t({ en: "From ", nl: "Vanaf " })}</span>
+              <span className="block">{t({ en: "From ", nl: "Vanaf ", ar: "ابتداءً من " })}</span>
               <ByCurrency
                 render={(view) => {
                   const price = headlinePrice(view);
@@ -458,14 +475,15 @@ export default function Solution() {
                       </strong>
                       <span>
                         {price.period === "year"
-                          ? t({ en: " / year", nl: " / jaar" })
-                          : t({ en: " / month", nl: " / maand" })}
+                          ? t({ en: " / year", nl: " / jaar", ar: " سنويًا" })
+                          : t({ en: " / month", nl: " / maand", ar: " شهريًا" })}
                       </span>
                       {price.offerCustomers && (
                         <span className="block text-[14px] font-semibold text-[#5b2dce] md:text-[15px]">
                           {t({
                             en: `First ${price.offerCustomers} customers only`,
                             nl: `Alleen voor de eerste ${price.offerCustomers} klanten`,
+                            ar: `لأول ${price.offerCustomers} عميل فقط`,
                           })}
                         </span>
                       )}
@@ -490,7 +508,7 @@ export default function Solution() {
               arrowSize={18}
               className="min-h-[51px] justify-center gap-2 border border-transparent px-3 py-1 text-[12px] leading-[1.35] whitespace-nowrap md:min-h-[52px] md:gap-2 md:px-5 md:py-[14px] md:text-[15px] lg:px-[17px] lg:py-[13px]"
             >
-              {t({ en: "Explore the package", nl: "Bekijk het pakket" })}
+              {t({ en: "Explore the package", nl: "Bekijk het pakket", ar: "اكتشف الباقة" })}
             </ButtonF>
           </RevealItem>
         </RevealGroup>

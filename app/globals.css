@@ -377,6 +377,15 @@ html.lenis body {
   }
 }
 
+/* RTL (AR) homepage: Arabic copy. One Arabic face everywhere in the mirrored
+   areas, and no letter-spacing — any tracking breaks up Arabic's joined
+   letters, and the headings here are set tight (-0.04em). */
+[dir="rtl"],
+[dir="rtl"] * {
+  font-family: var(--font-arabic), system-ui, sans-serif !important;
+  letter-spacing: normal !important;
+}
+
 /* RTL homepage: mirror the CTA arrows (and their hover swap) so "forward"
    points to the left, the reading direction. */
 [dir="rtl"] .btn-arrow {

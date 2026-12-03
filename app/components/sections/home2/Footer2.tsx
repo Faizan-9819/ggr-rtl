@@ -18,7 +18,13 @@ import { CONTACT_INFO } from "@/app/lib/contact";
 import { PhoneLink, WhatsAppLink } from "../../Regional";
 import { localizedHref } from "@/app/i18n/locale-href";
 import { legalHref } from "@/app/lib/legal";
-import type { Locale, Translation } from "@/app/i18n/config";
+import {
+  pickCopy,
+  type Locale,
+  type Translation,
+  type WithAr,
+} from "@/app/i18n/config";
+import { useLanguage } from "@/app/i18n/LanguageProvider";
 
 /**
  * Site footer — ported from `finalfooter/Footer.jsx` + `Footer.module.css`,
@@ -61,91 +67,90 @@ type FooterLink = { label: Translation; href: string };
 /** Every features hash is a `SectionCard` id from app/features/data.ts. */
 const COLUMNS: { title: Translation; links: FooterLink[] }[] = [
   {
-    title: { en: "Features", nl: "Functies" },
+    title: { en: "Features", nl: "Functies", ar: "المزايا" },
     links: [
-      { label: { en: "Website", nl: "Website" }, href: "/features#website" },
+      { label: { en: "Website", nl: "Website", ar: "الموقع الإلكتروني" }, href: "/features#website" },
       {
-        label: { en: "Appointments", nl: "Afspraken" },
+        label: { en: "Appointments", nl: "Afspraken", ar: "المواعيد" },
         href: "/features#appointments",
       },
       {
-        label: { en: "Enquiries", nl: "Aanvragen" },
+        label: { en: "Enquiries", nl: "Aanvragen", ar: "الاستفسارات" },
         href: "/features#enquiries",
       },
       {
-        label: { en: "Quotes & invoices", nl: "Offertes en facturen" },
+        label: { en: "Quotes & invoices", nl: "Offertes en facturen", ar: "عروض الأسعار والفواتير" },
         href: "/features#quotes",
       },
       {
-        label: { en: "Contact book", nl: "Contacten" },
+        label: { en: "Contact book", nl: "Contacten", ar: "دفتر جهات الاتصال" },
         href: "/features#contacts",
       },
       {
-        label: { en: "Support", nl: "Ondersteuning" },
+        label: { en: "Support", nl: "Ondersteuning", ar: "الدعم" },
         href: "/features#support",
       },
     ],
   },
   {
-    title: { en: "Pricing", nl: "Prijzen" },
+    title: { en: "Pricing", nl: "Prijzen", ar: "الأسعار" },
     links: [
       {
-        label: { en: "Plans & pricing", nl: "Abonnementen en prijzen" },
+        label: { en: "Plans & pricing", nl: "Abonnementen en prijzen", ar: "الباقات والأسعار" },
         href: "/pricing",
       },
       {
-        label: { en: "What's included", nl: "Wat je krijgt" },
+        label: { en: "What's included", nl: "Wat je krijgt", ar: "ما تشمله الخدمة" },
         href: "/pricing#pricing",
       },
       {
-        label: { en: "Pricing FAQs", nl: "Veelgestelde vragen" },
+        label: { en: "Pricing FAQs", nl: "Veelgestelde vragen", ar: "أسئلة شائعة حول الأسعار" },
         href: "/pricing#pricing-faq",
       },
     ],
   },
   {
-    title: { en: "Company", nl: "Bedrijf" },
+    title: { en: "Company", nl: "Bedrijf", ar: "الشركة" },
     links: [
-      { label: { en: "About us", nl: "Over ons" }, href: "/about" },
-      { label: { en: "Blog", nl: "Blog" }, href: "/blog" },
-      { label: { en: "Contact", nl: "Contact" }, href: "/contact" },
+      { label: { en: "About us", nl: "Over ons", ar: "من نحن" }, href: "/about" },
+      { label: { en: "Blog", nl: "Blog", ar: "المدونة" }, href: "/blog" },
+      { label: { en: "Contact", nl: "Contact", ar: "تواصل معنا" }, href: "/contact" },
       {
-        label: { en: "Affiliate program", nl: "Partnernetwerk" },
+        label: { en: "Affiliate program", nl: "Partnernetwerk", ar: "شبكة الشركاء" },
         href: "/partner-network",
       },
-      { label: { en: "Design", nl: "Ontwerpen" }, href: "/design" },
+      { label: { en: "Design", nl: "Ontwerpen", ar: "التصاميم" }, href: "/design" },
     ],
   },
 ];
 
 /** Each trade opens its designs listing (INDUSTRY_SLUGS in design-routes). */
 const TRADES: FooterLink[] = [
-  { label: { en: "Cleaning", nl: "Schoonmaak" }, href: "/design/cleaning" },
-  { label: { en: "Dentist", nl: "Tandarts" }, href: "/design/dentist" },
+  { label: { en: "Cleaning", nl: "Schoonmaak", ar: "التنظيف" }, href: "/design/cleaning" },
+  { label: { en: "Dentist", nl: "Tandarts", ar: "طب الأسنان" }, href: "/design/dentist" },
   {
-    label: { en: "Electrician", nl: "Elektricien" },
+    label: { en: "Electrician", nl: "Elektricien", ar: "الكهرباء" },
     href: "/design/electrician",
   },
-  { label: { en: "Logistics", nl: "Logistiek" }, href: "/design/logistics" },
+  { label: { en: "Logistics", nl: "Logistiek", ar: "الخدمات اللوجستية" }, href: "/design/logistics" },
   {
-    label: { en: "Physiotherapy", nl: "Fysiotherapie" },
+    label: { en: "Physiotherapy", nl: "Fysiotherapie", ar: "العلاج الطبيعي" },
     href: "/design/physiotherapy",
   },
-  { label: { en: "Plumber", nl: "Loodgieter" }, href: "/design/plumber" },
+  { label: { en: "Plumber", nl: "Loodgieter", ar: "السباكة" }, href: "/design/plumber" },
   {
-    label: { en: "Real Estate Consultant", nl: "Makelaar" },
+    label: { en: "Real Estate Consultant", nl: "Makelaar", ar: "الاستشارات العقارية" },
     href: "/design/real-estate",
   },
-  { label: { en: "Saloon", nl: "Kapsalon" }, href: "/design/salon" },
+  { label: { en: "Saloon", nl: "Kapsalon", ar: "الصالونات" }, href: "/design/salon" },
   {
-    label: { en: "Solar Installation", nl: "Zonnepanelen" },
+    label: { en: "Solar Installation", nl: "Zonnepanelen", ar: "تركيب الألواح الشمسية" },
     href: "/design/solar",
   },
 ];
 
 /** Every other line of footer copy. */
-const COPY: Record<
-  Locale,
+const COPY: WithAr<
   {
     homeLabel: string;
     intro: string;
@@ -194,6 +199,22 @@ const COPY: Record<
     legalLabel: "Juridisch",
     cookieSettings: "Cookievoorkeuren",
   },
+  ar: {
+    homeLabel: "الصفحة الرئيسية لـ Growth Rocket",
+    intro:
+      "نظام أعمال متكامل للشركات الصغيرة — موقع إلكتروني، وحجز المواعيد، ومنصة Hub سهلة لإدارة كل شيء.",
+    headline: ["موقعك الإلكتروني وأدوات", "عملك اليومية."],
+    cta: "ابدأ مع Growth Rocket",
+    navLabel: "تذييل الصفحة",
+    trades: "مصمم لمجال عملك",
+    visit: "زرنا",
+    email: "البريد الإلكتروني",
+    call: "اتصل بنا",
+    followUs: "تابعنا",
+    by: "من",
+    legalLabel: "الشؤون القانونية",
+    cookieSettings: "إعدادات ملفات تعريف الارتباط",
+  },
 };
 
 const EMAILS = CONTACT_INFO.emails.map((email) => ({
@@ -224,10 +245,10 @@ const SOCIALS: { label: string; href: string; Icon: ComponentType }[] = [
 /** EN paths of the legal pages; they link to legal.getgrowthrocket.com in the
     visitor's language (legalHref). */
 const LEGAL: FooterLink[] = [
-  { label: { en: "Privacy", nl: "Privacy" }, href: "/privacy-policy" },
-  { label: { en: "Imprint", nl: "Colofon" }, href: "/imprint" },
-  { label: { en: "Cookies", nl: "Cookies" }, href: "/cookie-policy" },
-  { label: { en: "Terms", nl: "Voorwaarden" }, href: "/terms-and-conditions" },
+  { label: { en: "Privacy", nl: "Privacy", ar: "الخصوصية" }, href: "/privacy-policy" },
+  { label: { en: "Imprint", nl: "Colofon", ar: "بيانات الناشر" }, href: "/imprint" },
+  { label: { en: "Cookies", nl: "Cookies", ar: "ملفات تعريف الارتباط" }, href: "/cookie-policy" },
+  { label: { en: "Terms", nl: "Voorwaarden", ar: "الشروط والأحكام" }, href: "/terms-and-conditions" },
 ];
 
 /* ---------- Shared classes ---------- */
@@ -320,19 +341,21 @@ function LinkColumn({
   title,
   links,
   locale,
+  tr,
 }: {
   title: Translation;
   links: FooterLink[];
   locale: Locale;
+  tr: (x: Translation) => string;
 }) {
   return (
     <div>
-      <h3 className={`m-0 ${COL_TITLE}`}>{title[locale]}</h3>
+      <h3 className={`m-0 ${COL_TITLE}`}>{tr(title)}</h3>
       <ul className="m-0 grid list-none gap-[14px] p-0 max-lg:gap-[clamp(4px,1.4vw,8px)]">
         {links.map((l) => (
           <li key={l.href}>
             <Link href={localizedHref(l.href, locale)} className={COL_LINK}>
-              {l.label[locale]}
+              {tr(l.label)}
             </Link>
           </li>
         ))}
@@ -358,7 +381,11 @@ export default function Footer2({
   const pathname = usePathname() || "/";
   const locale: Locale =
     pathname === "/nl" || pathname.startsWith("/nl/") ? "nl" : "en";
-  const copy = COPY[locale];
+  /* Arabic copy on /ar (the footer keeps its "en" links there). */
+  const { contentLocale } = useLanguage();
+  const copy = pickCopy(COPY, locale, contentLocale);
+  const tr = (x: Translation) =>
+    (contentLocale === "ar" ? x.ar : undefined) ?? x[locale];
 
   return (
     <>
@@ -416,7 +443,7 @@ export default function Footer2({
         <nav className={`${RULE_TOP} ${ROW}`} aria-label={copy.navLabel}>
           <ColumnLines count={3} />
           {COLUMNS.map((c) => (
-            <LinkColumn key={c.title.en} {...c} locale={locale} />
+            <LinkColumn key={c.title.en} {...c} locale={locale} tr={tr} />
           ))}
           {/* Below 1024px this sits beside Company (auto-placed into the
               second column) instead of spanning the row, so its chips shrink
@@ -431,7 +458,7 @@ export default function Footer2({
                     href={localizedHref(t.href, locale)}
                     className="inline-flex items-center justify-center rounded-full border border-white/30 px-[16px] py-[9px] text-[13px] leading-none font-medium whitespace-nowrap text-white transition-[border-color,color] duration-150 ease-[ease] hover:border-[#e2f95c] hover:text-[#e2f95c] max-lg:px-[clamp(6px,2vw,9px)] max-lg:py-[clamp(4px,1.4vw,6px)] max-lg:text-center max-lg:text-[clamp(10px,2.78vw,11px)] max-lg:leading-[1.25] max-lg:whitespace-normal"
                   >
-                    {t.label[locale]}
+                    {tr(t.label)}
                   </Link>
                 </li>
               ))}
@@ -532,7 +559,7 @@ export default function Footer2({
                 href={legalHref(l.href, locale)}
                 className="transition-[color] duration-150 ease-[ease] hover:text-[#f4f2fb]"
               >
-                {l.label[locale]}
+                {tr(l.label)}
               </Link>
             ))}
             <button

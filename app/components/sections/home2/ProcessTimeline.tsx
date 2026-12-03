@@ -8,7 +8,7 @@ import {
 } from "framer-motion";
 import { RevealGroup, RevealItem } from "../../../features/FeatureReveal";
 import { useLanguage } from "../../../i18n/LanguageProvider";
-import type { Locale } from "../../../i18n/config";
+import { pickCopy, type WithAr } from "../../../i18n/config";
 
 /**
  * Process timeline — ported from `section.how-section` in grsolidvariant.html.
@@ -26,8 +26,7 @@ import type { Locale } from "../../../i18n/config";
  */
 
 /* Copy from Growth-Rocket-Homepage(-NL)-Standalone.html's `#how` fold. */
-const COPY: Record<
-  Locale,
+const COPY: WithAr<
   {
     headingLead: string;
     headingAccent: string;
@@ -105,6 +104,40 @@ const COPY: Record<
       },
     ],
   },
+  ar: {
+    headingLead: "جاهز على الإنترنت خلال ",
+    headingAccent: "7 أيام عمل*.",
+    headingTail: "دون أي صداع تقني.",
+    intro: "أربع خطوات واضحة. نحن نتولّى الإعداد، والقرار لك.",
+    footnote:
+      "* تبدأ المدة فور استلامنا جميع المعلومات والمواد المطلوبة، وتعتمد على سرعة الموافقات.",
+    steps: [
+      {
+        num: "01",
+        title: "أخبرنا بقصتك.",
+        body: "شاركنا خدماتك وبيانات التواصل وأي صور أو هوية بصرية لديك. سنرشدك إلى كل ما نحتاجه.",
+        owner: "أنت + نحن",
+      },
+      {
+        num: "02",
+        title: "نجهّز كل شيء.",
+        body: "نبني موقعك الإلكتروني ونربطه بـ Growth Rocket Hub، ليكون جاهزًا لمهام نشاطك التجاري اليومية.",
+        owner: "نتولّى الأمر من هنا",
+      },
+      {
+        num: "03",
+        title: "راجِع ووافِق.",
+        body: "ألقِ نظرة، وشاركنا ملاحظاتك، ووافق على التعديلات النهائية قبل الإطلاق.",
+        owner: "موافقتك",
+      },
+      {
+        num: "04",
+        title: "أنت جاهز للانطلاق.",
+        body: "يُطلق موقعك الإلكتروني على نطاقك الخاص. نعرّفك على الـ Hub ونبقى هنا لمساعدتك.",
+        owner: "جاهز لاستقبال العملاء",
+      },
+    ],
+  },
 };
 
 /**
@@ -125,8 +158,8 @@ const EASE_DRAW: [number, number, number, number] = [0.33, 1, 0.68, 1];
 
 export default function ProcessTimeline() {
   const reduced = useReducedMotion();
-  const { locale } = useLanguage();
-  const copy = COPY[locale];
+  const { locale, contentLocale } = useLanguage();
+  const copy = pickCopy(COPY, locale, contentLocale);
   const steps = copy.steps;
 
   const list: Variants = { hidden: {}, show: {} };

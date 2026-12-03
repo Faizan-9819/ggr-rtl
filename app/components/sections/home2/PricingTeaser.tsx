@@ -24,7 +24,7 @@ import { headlinePrice } from "../pricing/headline-price";
  * call to action on home2 — lime pill, white on hover.
  */
 export default function PricingTeaser() {
-  const { t, locale } = useLanguage();
+  const { t, locale, contentLocale } = useLanguage();
 
   return (
     <section
@@ -38,7 +38,13 @@ export default function PricingTeaser() {
             id="pricing-teaser-heading"
             className="m-0 max-w-[760px] font-bricolage text-[clamp(34px,3.35vw,52px)] font-semibold leading-[1.05] tracking-[-0.04em] text-white"
           >
-            {locale === "en" ? (
+            {contentLocale === "ar" ? (
+              <>
+                موقعك الإلكتروني.
+                <br />
+                أدوات نشاطك التجاري.
+              </>
+            ) : locale === "en" ? (
               <>
                 Your website.
                 <br />
@@ -48,9 +54,9 @@ export default function PricingTeaser() {
               "Je website, met alles om je dagelijkse werk te regelen."
             )}
             <br />
-            {t({ en: "One ", nl: "Eén " })}
+            {t({ en: "One ", nl: "Eén ", ar: "في باقة " })}
             <span className="text-[#e4fa65]">Growth Rocket</span>
-            {t({ en: " package.", nl: " pakket." })}
+            {t({ en: " package.", nl: " pakket.", ar: " واحدة." })}
           </h2>
         </RevealItem>
 
@@ -59,6 +65,7 @@ export default function PricingTeaser() {
             {t({
               en: "Your professional website, Growth Rocket Hub, hosting, maintenance and support.",
               nl: "Je professionele website, Growth Rocket Hub, hosting, onderhoud en ondersteuning.",
+              ar: "موقعك الإلكتروني الاحترافي، وGrowth Rocket Hub، والاستضافة، والصيانة، والدعم.",
             })}
           </p>
         </RevealItem>
@@ -67,7 +74,7 @@ export default function PricingTeaser() {
       <RevealGroup className="grid grid-cols-[max-content_max-content] items-end justify-items-start gap-x-[8px] gap-y-[4px] min-[901px]:min-w-[330px]">
         <RevealItem className="col-span-full">
           <span className="font-sans text-[11px] leading-none font-bold tracking-[0.12em] text-[#c9c2d4]">
-            {t({ en: "FROM", nl: "VANAF" })}
+            {t({ en: "FROM", nl: "VANAF", ar: "ابتداءً من" })}
           </span>
         </RevealItem>
 
@@ -99,8 +106,8 @@ export default function PricingTeaser() {
                 <RevealItem className="self-end">
                   <small className="mb-[0.48em] block font-sans text-[14px] leading-none font-semibold text-[#c9c2d4]">
                     {price.period === "year"
-                      ? t({ en: "/ year", nl: "/ jaar" })
-                      : t({ en: "/ month", nl: "/ maand" })}
+                      ? t({ en: "/ year", nl: "/ jaar", ar: "سنويًا" })
+                      : t({ en: "/ month", nl: "/ maand", ar: "شهريًا" })}
                   </small>
                 </RevealItem>
 
@@ -111,6 +118,7 @@ export default function PricingTeaser() {
                     {t({
                       en: `First ${price.offerCustomers} customers only`,
                       nl: `Alleen voor de eerste ${price.offerCustomers} klanten`,
+                      ar: `لأول ${price.offerCustomers} عميل فقط`,
                     })}
                   </p>
                 )}
@@ -126,7 +134,7 @@ export default function PricingTeaser() {
             arrowSize={18}
             className="mt-[14px] flex w-full justify-center min-[761px]:w-fit"
           >
-            {t({ en: "View full pricing", nl: "Bekijk de prijzen" })}
+            {t({ en: "View full pricing", nl: "Bekijk de prijzen", ar: "عرض الأسعار كاملة" })}
           </ButtonF>
         </div>
       </RevealGroup>

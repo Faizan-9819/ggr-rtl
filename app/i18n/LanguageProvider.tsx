@@ -8,10 +8,18 @@ import {
   type ReactNode,
 } from "react";
 import { usePathname } from "next/navigation";
-import { LOCALE_COOKIE, type Locale, type Translation } from "./config";
+import {
+  LOCALE_COOKIE,
+  type ContentLocale,
+  type Locale,
+  type Translation,
+} from "./config";
+import { isArPath } from "./ar";
 
 type LanguageContextValue = {
   locale: Locale;
+  /** "ar" on the /ar homepage, else the same as `locale`. */
+  contentLocale: ContentLocale;
   setLocale: (locale: Locale) => void;
   t: (entry: Translation) => string;
 };
@@ -49,10 +57,17 @@ export function LanguageProvider({
       : initialLocale,
   );
 
+  /* /ar keeps the "en" locale (links, anchors, prices) but shows Arabic copy
+     wherever a Translation carries one. */
+  const ar = isArPath(pathname);
+  const contentLocale: ContentLocale = ar ? "ar" : locale;
+
   useEffect(() => {
     const next = pathLocale(pathname);
     setLocaleState(next);
-    if (typeof document !== "undefined") document.documentElement.lang = next;
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = isArPath(pathname) ? "ar" : next;
+    }
   }, [pathname]);
 
   const setLocale = useCallback((next: Locale) => {
@@ -64,12 +79,13 @@ export function LanguageProvider({
   }, []);
 
   const t = useCallback(
-    (entry: Translation) => entry[locale] ?? entry.en,
-    [locale]
+    (entry: Translation) =>
+      (ar ? entry.ar : undefined) ?? entry[locale] ?? entry.en,
+    [locale, ar]
   );
 
   return (
-    <LanguageContext.Provider value={{ locale, setLocale, t }}>
+    <LanguageContext.Provider value={{ locale, contentLocale, setLocale, t }}>
       {children}
     </LanguageContext.Provider>
   );

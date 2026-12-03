@@ -1,5 +1,8 @@
 "use client";
 import { useLanguage } from "../i18n/LanguageProvider";
+import { isArPath } from "../i18n/ar";
+import type { ContentLocale } from "../i18n/config";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ButtonF from "./ui/ButtonF";
@@ -72,6 +75,20 @@ const BTN_BASE =
 const PRIMARY_BTN = `${BTN_BASE} disabled:hover:bg-[#5b2dce] disabled:hover:text-white`;
 const SECONDARY_BTN = `${BTN_BASE} border border-[#5b2dce] bg-white text-[#5b2dce] hover:border-[#e4fa65] hover:bg-[#e4fa65] hover:text-[#0a0516] disabled:hover:border-[#5b2dce] disabled:hover:bg-white disabled:hover:text-[#5b2dce]`;
 
+/* Service names and descriptions come from the booking system in English.
+   On the /ar homepage the known ones show in Arabic; anything new or unknown
+   shows as sent. Display only — the service sent back is unchanged. */
+const SERVICE_TEXT_AR: Record<string, string> = {
+  Consultation: "استشارة",
+  "Book a free consultation with our team.": "احجز استشارة مجانية مع فريقنا.",
+};
+
+function useServiceText() {
+  const { contentLocale } = useLanguage();
+  return (text: string) =>
+    contentLocale === "ar" ? (SERVICE_TEXT_AR[text.trim()] ?? text) : text;
+}
+
 function toLocalDateKey(d: Date): string {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, "0");
@@ -90,10 +107,20 @@ function dateFromKey(key: string): Date {
   return new Date(y, (m ?? 1) - 1, d ?? 1);
 }
 
-function formatPrice(priceMinor?: number | null, currency?: string | null) {
+/** Display-only locale for dates, times and prices: Arabic (with Western
+    digits) on /ar; elsewhere `undefined`, the browser's own, as before. */
+function displayLocale(contentLocale: ContentLocale): string | undefined {
+  return contentLocale === "ar" ? "ar-u-nu-latn" : undefined;
+}
+
+function formatPrice(
+  priceMinor?: number | null,
+  currency?: string | null,
+  loc?: string,
+) {
   if (priceMinor == null) return null;
   try {
-    return new Intl.NumberFormat(undefined, {
+    return new Intl.NumberFormat(loc, {
       style: "currency",
       currency: currency ?? "EUR",
       maximumFractionDigits: 0,
@@ -103,29 +130,29 @@ function formatPrice(priceMinor?: number | null, currency?: string | null) {
   }
 }
 
-function formatDateLong(key: string) {
-  return dateFromKey(key).toLocaleDateString(undefined, {
+function formatDateLong(key: string, loc?: string) {
+  return dateFromKey(key).toLocaleDateString(loc, {
     weekday: "long",
     month: "long",
     day: "numeric",
   });
 }
 
-function formatDateShort(key: string) {
-  return dateFromKey(key).toLocaleDateString(undefined, {
+function formatDateShort(key: string, loc?: string) {
+  return dateFromKey(key).toLocaleDateString(loc, {
     month: "short",
     day: "numeric",
   });
 }
 
-function formatSingleTime(iso: string, local?: string) {
+function formatSingleTime(iso: string, local?: string, loc?: string) {
   if (local) {
     const t = local.split("T")[1] ?? "";
     const hhmm = t.slice(0, 5);
-    if (hhmm) return formatHHMM(hhmm);
+    if (hhmm) return formatHHMM(hhmm, loc);
   }
   try {
-    return new Date(iso).toLocaleTimeString(undefined, {
+    return new Date(iso).toLocaleTimeString(loc, {
       hour: "numeric",
       minute: "2-digit",
     });
@@ -134,17 +161,18 @@ function formatSingleTime(iso: string, local?: string) {
   }
 }
 
-function formatTimeFromStartsAt(slot: Slot) {
-  const start = formatSingleTime(slot.startsAt, slot.startsAtLocal);
-  const end = formatSingleTime(slot.endsAt, slot.endsAtLocal);
+function formatTimeFromStartsAt(slot: Slot, loc?: string) {
+  const start = formatSingleTime(slot.startsAt, slot.startsAtLocal, loc);
+  const end = formatSingleTime(slot.endsAt, slot.endsAtLocal, loc);
   return `${start} - ${end}`;
 }
 
-function formatHHMM(hhmm: string) {
+function formatHHMM(hhmm: string, loc?: string) {
   const [hStr, mStr] = hhmm.split(":");
   let h = Number(hStr);
   const m = mStr ?? "00";
-  const ampm = h >= 12 ? "PM" : "AM";
+  const isAr = loc?.startsWith("ar") ?? false;
+  const ampm = h >= 12 ? (isAr ? "م" : "PM") : isAr ? "ص" : "AM";
   h = h % 12;
   if (h === 0) h = 12;
   return `${h}:${m} ${ampm}`;
@@ -163,6 +191,8 @@ function stepIndex(s: Step): number {
 
 export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
   const { t } = useLanguage();
+  // The modal renders at body level, outside the RTL /ar page.
+  const rtl = isArPath(usePathname());
   const [settings, setSettings] = useState<Settings | null>(null);
   const [services, setServices] = useState<Service[]>([]);
   const [serviceId, setServiceId] = useState<number | null>(null);
@@ -233,11 +263,12 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
         const msg =
           err instanceof Error
             ? err.message
-            : t({ en: "Failed to load", nl: "Laden mislukt" });
+            : t({ en: "Failed to load", nl: "Laden mislukt", ar: "تعذّر التحميل" });
         setSettingsError(
           t({
             en: `Couldn't load booking options (${msg}).`,
             nl: `Kon de boekingsopties niet laden (${msg}).`,
+            ar: `تعذّر تحميل خيارات الحجز (${msg}).`,
           }),
         );
       })
@@ -362,11 +393,12 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
         const msg =
           err instanceof Error
             ? err.message
-            : t({ en: "Failed to load", nl: "Laden mislukt" });
+            : t({ en: "Failed to load", nl: "Laden mislukt", ar: "تعذّر التحميل" });
         setSlotsError(
           t({
             en: `Couldn't load available times (${msg}).`,
             nl: `Kon beschikbare tijden niet laden (${msg}).`,
+            ar: `تعذّر تحميل الأوقات المتاحة (${msg}).`,
           }),
         );
       })
@@ -404,6 +436,7 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
         t({
           en: "Please choose a service, a time, and enter your name before submitting.",
           nl: "Kies een dienst, een tijd en vul je naam in voordat je verzendt.",
+          ar: "يُرجى اختيار الخدمة والوقت وكتابة اسمك قبل الإرسال.",
         }),
       );
       return;
@@ -438,6 +471,7 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
         let msg = t({
           en: `Request failed (${res.status}).`,
           nl: `Verzoek mislukt (${res.status}).`,
+          ar: `فشل الطلب (${res.status}).`,
         });
         try {
           const data = (await res.json()) as {
@@ -457,7 +491,11 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
       const msg =
         err instanceof Error
           ? err.message
-          : t({ en: "Something went wrong.", nl: "Er ging iets mis." });
+          : t({
+              en: "Something went wrong.",
+              nl: "Er ging iets mis.",
+              ar: "حدث خطأ ما.",
+            });
       setSubmitError(msg);
     } finally {
       setSubmitting(false);
@@ -484,7 +522,10 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
             className="fixed inset-0 z-[100] bg-[#0a0516]/50 backdrop-blur-sm"
           />
 
-          <div className="fixed inset-0 z-[101] flex items-center justify-center p-3 lg:p-6 pointer-events-none">
+          <div
+            dir={rtl ? "rtl" : undefined}
+            className="fixed inset-0 z-[101] flex items-center justify-center p-3 lg:p-6 pointer-events-none"
+          >
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 24 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -509,6 +550,7 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
               aria-label={t({
                 en: "Book an appointment",
                 nl: "Maak een afspraak",
+                ar: "احجز موعدًا",
               })}
             >
               {/* Header — the same flat site-violet band as the lead form
@@ -519,10 +561,11 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
                   <div className="min-w-0">
                     <p className="font-sans font-semibold text-[11px] uppercase tracking-[2px] text-white/70">
                       {step === "success"
-                        ? t({ en: "All done", nl: "Klaar" })
+                        ? t({ en: "All done", nl: "Klaar", ar: "تم بنجاح" })
                         : t({
                             en: "Book an Appointment",
                             nl: "Maak een afspraak",
+                            ar: "احجز موعدًا",
                           })}
                     </p>
                     {/* One line on every step, so the header — and with it the form —
@@ -532,24 +575,34 @@ export default function BookingForm({ isOpen, onClose }: BookingFormProps) {
                         otherwise wrap. */}
                     <h2 className="m-0 whitespace-nowrap font-bricolage font-semibold text-[28px] @max-[420px]:text-[22px] leading-[1.15] tracking-[-0.03em] mt-1">
                       {step === "service" &&
-                        t({ en: "Pick a service", nl: "Kies een dienst" })}
+                        t({
+                          en: "Pick a service",
+                          nl: "Kies een dienst",
+                          ar: "اختر الخدمة",
+                        })}
                       {step === "slot" &&
                         t({
                           en: "Choose a date & time",
                           nl: "Kies een datum en tijd",
+                          ar: "اختر التاريخ والوقت",
                         })}
                       {step === "details" &&
-                        t({ en: "Your details", nl: "Jouw gegevens" })}
+                        t({
+                          en: "Your details",
+                          nl: "Jouw gegevens",
+                          ar: "بياناتك",
+                        })}
                       {step === "success" &&
                         t({
                           en: "You're booked in 🎉",
                           nl: "Je bent ingepland 🎉",
+                          ar: "تم تأكيد حجزك 🎉",
                         })}
                     </h2>
                   </div>
                   <button
                     onClick={onClose}
-                    aria-label={t({ en: "Close", nl: "Sluiten" })}
+                    aria-label={t({ en: "Close", nl: "Sluiten", ar: "إغلاق" })}
                     className="shrink-0 -m-2 p-2 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                   >
                     <svg
@@ -735,11 +788,13 @@ function Slide({
   children: React.ReactNode;
   direction: number;
 }) {
+  // Steps slide in from the inline end: mirrored on the RTL (AR) page.
+  const sign = isArPath(usePathname()) ? -1 : 1;
   return (
     <motion.div
-      initial={{ opacity: 0, x: direction * 24 }}
+      initial={{ opacity: 0, x: direction * 24 * sign }}
       animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: direction * -24 }}
+      exit={{ opacity: 0, x: direction * -24 * sign }}
       transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
       className="flex-1 flex flex-col"
     >
@@ -765,7 +820,9 @@ function ServiceStep({
   onServiceChange: (id: number) => void;
   onContinue: () => void;
 }) {
-  const { t } = useLanguage();
+  const serviceText = useServiceText();
+  const { t, contentLocale } = useLanguage();
+  const loc = displayLocale(contentLocale);
   const canContinue = !!serviceId;
 
   return (
@@ -788,6 +845,7 @@ function ServiceStep({
             {t({
               en: "Choose what you'd like to book.",
               nl: "Kies welke dienst je wilt boeken.",
+              ar: "اختر ما تودّ حجزه.",
             })}
           </p>
 
@@ -797,6 +855,7 @@ function ServiceStep({
                 {t({
                   en: "No services are available right now.",
                   nl: "Er zijn op dit moment geen diensten beschikbaar.",
+                  ar: "لا توجد خدمات متاحة حاليًا.",
                 })}
               </div>
             )}
@@ -804,14 +863,14 @@ function ServiceStep({
               const active = s.id === serviceId;
               const price = s.isConsultation
                 ? null
-                : formatPrice(s.priceMinor, s.currencyCode);
+                : formatPrice(s.priceMinor, s.currencyCode, loc);
               return (
                 <button
                   type="button"
                   key={s.id}
                   onClick={() => onServiceChange(s.id)}
                   className={
-                    "group relative text-left rounded-xl border px-4 py-3.5 transition-all cursor-pointer " +
+                    "group relative text-start rounded-xl border px-4 py-3.5 transition-all cursor-pointer " +
                     (active
                       ? "border-[#5b2dce] bg-[#f5f3ff] shadow-[0_8px_24px_-12px_rgba(91,45,206,0.35)]"
                       : "border-[#ded8e7] hover:border-[#b9a6f0] hover:bg-[#f5f3ff]/40")
@@ -820,11 +879,11 @@ function ServiceStep({
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="font-bricolage font-semibold text-[16px] tracking-[-0.02em] text-[#0a0516]">
-                        {s.name}
+                        {serviceText(s.name)}
                       </div>
                       {s.description && (
                         <div className="mt-0.5 font-sans text-[12.5px] leading-[1.45] text-[#625a70] line-clamp-2">
-                          {s.description}
+                          {serviceText(s.description)}
                         </div>
                       )}
                       <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[12px] text-[#8b8398]">
@@ -842,7 +901,8 @@ function ServiceStep({
                             <circle cx="12" cy="12" r="10" />
                             <path d="M12 6v6l4 2" />
                           </svg>
-                          {s.durationMinutes} {t({ en: "min", nl: "min" })}
+                          {s.durationMinutes}{" "}
+                          {t({ en: "min", nl: "min", ar: "دقيقة" })}
                         </span>
                         {price && (
                           <span className="inline-flex items-center gap-1 text-[#5b2dce] font-medium">
@@ -892,7 +952,7 @@ function ServiceStep({
               arrow="right"
               className={PRIMARY_BTN}
             >
-              {t({ en: "Continue", nl: "Verder" })}
+              {t({ en: "Continue", nl: "Verder", ar: "التالي" })}
             </ButtonF>
           </div>
         </>
@@ -930,7 +990,8 @@ function SlotStep({
   onBack: () => void;
   onContinue: () => void;
 }) {
-  const { t, locale } = useLanguage();
+  const { t, locale, contentLocale } = useLanguage();
+  const loc = displayLocale(contentLocale);
   const slotsRowRef = useRef<HTMLDivElement | null>(null);
 
   // Scroll selected slot into view horizontally
@@ -958,6 +1019,7 @@ function SlotStep({
             {t({
               en: "Finding available times…",
               nl: "Beschikbare tijden worden gezocht…",
+              ar: "جارٍ البحث عن الأوقات المتاحة…",
             })}
           </p>
         </div>
@@ -982,16 +1044,20 @@ function SlotStep({
             {selectedDate && (
               <p className="mb-1 font-sans font-semibold text-[13px] text-[#0a0516] [@media(max-height:700px)]:hidden">
                 {dateFromKey(selectedDate).toLocaleDateString(
-                  locale === "nl" ? "nl-NL" : "en-US",
+                  loc ?? (locale === "nl" ? "nl-NL" : "en-US"),
                   { month: "long", year: "numeric" },
                 )}
               </p>
             )}
             <p className="mb-2 font-sans text-[11.5px] uppercase tracking-[1.4px] text-[#8b8398] font-semibold">
-              {t({ en: "Available times", nl: "Beschikbare tijden" })}{" "}
+              {t({
+                en: "Available times",
+                nl: "Beschikbare tijden",
+                ar: "الأوقات المتاحة",
+              })}{" "}
               {selectedDate && (
                 <span className="text-[#0a0516] normal-case tracking-normal font-medium">
-                  · {formatDateShort(selectedDate)}
+                  · {formatDateShort(selectedDate, loc)}
                 </span>
               )}
             </p>
@@ -1002,6 +1068,7 @@ function SlotStep({
                   {t({
                     en: "Pick a date above to see available times.",
                     nl: "Kies hierboven een datum om beschikbare tijden te zien.",
+                    ar: "اختر تاريخًا من الأعلى لعرض الأوقات المتاحة.",
                   })}
                 </p>
               </div>
@@ -1011,6 +1078,7 @@ function SlotStep({
                   {t({
                     en: "No times on this day. Try another date.",
                     nl: "Geen tijden op deze dag. Probeer een andere datum.",
+                    ar: "لا توجد أوقات في هذا اليوم. جرّب تاريخًا آخر.",
                   })}
                 </p>
               </div>
@@ -1020,6 +1088,7 @@ function SlotStep({
                   {t({
                     en: "All slots are booked or unavailable on this day.",
                     nl: "Alle tijdvakken zijn geboekt of niet beschikbaar op deze dag.",
+                    ar: "جميع المواعيد محجوزة أو غير متاحة في هذا اليوم.",
                   })}
                 </p>
               </div>
@@ -1049,7 +1118,7 @@ function SlotStep({
                           : "border-[#ded8e7] bg-white text-[#0a0516] hover:border-[#b9a6f0] hover:bg-[#f5f3ff]/40")
                       }
                     >
-                      {formatTimeFromStartsAt(slot)}
+                      {formatTimeFromStartsAt(slot, loc)}
                     </motion.button>
                   );
                 })}
@@ -1065,7 +1134,7 @@ function SlotStep({
               arrow={false}
               className={SECONDARY_BTN}
             >
-              {t({ en: "← Back", nl: "← Terug" })}
+              {t({ en: "← Back", nl: "← Terug", ar: "→ رجوع" })}
             </ButtonF>
             <ButtonF
               variant="violet"
@@ -1075,7 +1144,7 @@ function SlotStep({
               arrow="right"
               className={PRIMARY_BTN}
             >
-              {t({ en: "Continue", nl: "Verder" })}
+              {t({ en: "Continue", nl: "Verder", ar: "التالي" })}
             </ButtonF>
           </div>
         </>
@@ -1103,7 +1172,8 @@ function Calendar({
   selectedDate: string | null;
   onSelectDate: (d: string) => void;
 }) {
-  const { t, locale } = useLanguage();
+  const { t, locale, contentLocale } = useLanguage();
+  const loc = displayLocale(contentLocale);
   const todayKey = toLocalDateKey(new Date());
   const minKey = dateRange[0] ?? todayKey;
   const maxKey = dateRange[dateRange.length - 1] ?? todayKey;
@@ -1147,7 +1217,7 @@ function Calendar({
   }, [view]);
 
   const monthLabel = new Date(view.year, view.month, 1).toLocaleDateString(
-    locale === "nl" ? "nl-NL" : "en-US",
+    loc ?? (locale === "nl" ? "nl-NL" : "en-US"),
     { month: "long", year: "numeric" },
   );
 
@@ -1183,10 +1253,15 @@ function Calendar({
           type="button"
           onClick={prevMonth}
           disabled={!canPrev}
-          aria-label={t({ en: "Previous month", nl: "Vorige maand" })}
+          aria-label={t({
+            en: "Previous month",
+            nl: "Vorige maand",
+            ar: "الشهر السابق",
+          })}
           className="inline-flex items-center justify-center size-[32px] rounded-full border border-[#ded8e7] text-[#0a0516] hover:border-[#b9a6f0] hover:bg-[#f5f3ff]/40 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
         >
           <svg
+            className="rtl:-scale-x-100"
             width="14"
             height="14"
             viewBox="0 0 24 24"
@@ -1206,10 +1281,15 @@ function Calendar({
           type="button"
           onClick={nextMonth}
           disabled={!canNext}
-          aria-label={t({ en: "Next month", nl: "Volgende maand" })}
+          aria-label={t({
+            en: "Next month",
+            nl: "Volgende maand",
+            ar: "الشهر التالي",
+          })}
           className="inline-flex items-center justify-center size-[32px] rounded-full border border-[#ded8e7] text-[#0a0516] hover:border-[#b9a6f0] hover:bg-[#f5f3ff]/40 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
         >
           <svg
+            className="rtl:-scale-x-100"
             width="14"
             height="14"
             viewBox="0 0 24 24"
@@ -1225,9 +1305,11 @@ function Calendar({
       </div>
 
       <div className="grid grid-cols-7 gap-1 mb-1">
-        {(locale === "nl"
-          ? ["Z", "M", "D", "W", "D", "V", "Z"]
-          : ["S", "M", "T", "W", "T", "F", "S"]
+        {(contentLocale === "ar"
+          ? ["ح", "ن", "ث", "ر", "خ", "ج", "س"]
+          : locale === "nl"
+            ? ["Z", "M", "D", "W", "D", "V", "Z"]
+            : ["S", "M", "T", "W", "T", "F", "S"]
         ).map((d, i) => (
           <div
             key={i}
@@ -1322,7 +1404,9 @@ function DetailsStep({
   submitting: boolean;
   error: string | null;
 }) {
-  const { t } = useLanguage();
+  const serviceText = useServiceText();
+  const { t, contentLocale } = useLanguage();
+  const loc = displayLocale(contentLocale);
   const [fieldErrors, setFieldErrors] = useState({ phone: "", email: "" });
 
   const validate = (name: string, value: string) => {
@@ -1333,6 +1417,7 @@ function DetailsStep({
         err = t({
           en: "Please enter a valid international phone number",
           nl: "Voer een geldig internationaal telefoonnummer in",
+          ar: "يُرجى إدخال رقم هاتف دولي صحيح",
         });
       }
     }
@@ -1341,6 +1426,7 @@ function DetailsStep({
         err = t({
           en: "Please enter a valid email address",
           nl: "Voer een geldig e-mailadres in",
+          ar: "يُرجى إدخال بريد إلكتروني صحيح",
         });
       }
     }
@@ -1360,10 +1446,10 @@ function DetailsStep({
         const key =
           (slot.startsAtLocal && slot.startsAtLocal.split("T")[0]) ||
           slot.startsAt.split("T")[0];
-        return formatDateShort(key);
+        return formatDateShort(key, loc);
       })()
     : "";
-  const timeLabel = slot ? formatTimeFromStartsAt(slot) : "";
+  const timeLabel = slot ? formatTimeFromStartsAt(slot, loc) : "";
 
   return (
     <form
@@ -1393,18 +1479,20 @@ function DetailsStep({
           </span>
           <div className="min-w-0 flex-1">
             <div className="font-sans font-semibold text-[13px] text-[#0a0516] truncate">
-              {service.name}
+              {serviceText(service.name)}
             </div>
             <div className="font-sans text-[12px] text-[#625a70] truncate">
               {dateLabel} · {timeLabel} · {service.durationMinutes}{" "}
-              {t({ en: "min", nl: "min" })}
+              {t({ en: "min", nl: "min", ar: "دقيقة" })}
             </div>
           </div>
         </div>
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 [@media(max-height:700px)]:gap-2.5">
-        <Field label={t({ en: "Your name *", nl: "Jouw naam *" })}>
+        <Field
+          label={t({ en: "Your name *", nl: "Jouw naam *", ar: "الاسم *" })}
+        >
           <Input
             required
             value={name}
@@ -1412,10 +1500,16 @@ function DetailsStep({
             autoComplete="name"
           />
         </Field>
-        <Field label={t({ en: "Phone", nl: "Telefoonnummer" })}>
+        <Field
+          label={t({ en: "Phone", nl: "Telefoonnummer", ar: "رقم الهاتف" })}
+        >
           <div className="space-y-1">
+            {/* Numbers read left to right even in the RTL form; `rtl:text-end`
+                keeps them on the form's start (right) side there. */}
             <Input
               type="tel"
+              dir="ltr"
+              className="rtl:text-end"
               placeholder="+31 6 1234 5678"
               value={phone}
               error={!!fieldErrors.phone}
@@ -1426,17 +1520,25 @@ function DetailsStep({
               autoComplete="tel"
             />
             {fieldErrors.phone && (
-              <p className="text-red-500 text-[10px] font-medium ml-1">
+              <p className="text-red-500 text-[10px] font-medium ms-1">
                 {fieldErrors.phone}
               </p>
             )}
           </div>
         </Field>
         <div className="lg:col-span-2">
-          <Field label={t({ en: "Email", nl: "E-mailadres" })}>
+          <Field
+            label={t({
+              en: "Email",
+              nl: "E-mailadres",
+              ar: "البريد الإلكتروني",
+            })}
+          >
             <div className="space-y-1">
               <Input
                 type="email"
+                dir="ltr"
+                className="rtl:text-end"
                 value={email}
                 error={!!fieldErrors.email}
                 onChange={(e) => {
@@ -1446,7 +1548,7 @@ function DetailsStep({
                 autoComplete="email"
               />
               {fieldErrors.email && (
-                <p className="text-red-500 text-[10px] font-medium ml-1">
+                <p className="text-red-500 text-[10px] font-medium ms-1">
                   {fieldErrors.email}
                 </p>
               )}
@@ -1458,6 +1560,7 @@ function DetailsStep({
             label={t({
               en: "Message (optional)",
               nl: "Bericht (optioneel)",
+              ar: "الرسالة (اختياري)",
             })}
           >
             <textarea
@@ -1485,7 +1588,7 @@ function DetailsStep({
           arrow={false}
           className={SECONDARY_BTN}
         >
-          {t({ en: "← Back", nl: "← Terug" })}
+          {t({ en: "← Back", nl: "← Terug", ar: "→ رجوع" })}
         </ButtonF>
         <ButtonF
           variant="violet"
@@ -1498,10 +1601,16 @@ function DetailsStep({
           {submitting ? (
             <span className="inline-flex items-center gap-2">
               <Spinner small light />
-              {t({ en: "Booking…", nl: "Boeken…" })}
+              {t({ en: "Booking…", nl: "Boeken…", ar: "جارٍ الحجز…" })}
             </span>
           ) : (
-            <>{t({ en: "Confirm booking", nl: "Boeking bevestigen" })}</>
+            <>
+              {t({
+                en: "Confirm booking",
+                nl: "Boeking bevestigen",
+                ar: "تأكيد الحجز",
+              })}
+            </>
           )}
         </ButtonF>
       </div>
@@ -1522,16 +1631,19 @@ function SuccessStep({
   name: string;
   onClose: () => void;
 }) {
-  const { t } = useLanguage();
+  const serviceText = useServiceText();
+  const { t, contentLocale } = useLanguage();
+  const loc = displayLocale(contentLocale);
+  const isAr = contentLocale === "ar";
   const dateLabel = slot
     ? (() => {
         const key =
           (slot.startsAtLocal && slot.startsAtLocal.split("T")[0]) ||
           slot.startsAt.split("T")[0];
-        return formatDateLong(key);
+        return formatDateLong(key, loc);
       })()
     : "";
-  const timeLabel = slot ? formatTimeFromStartsAt(slot) : "";
+  const timeLabel = slot ? formatTimeFromStartsAt(slot, loc) : "";
 
   return (
     <div className="flex flex-col items-center justify-center text-center gap-4 py-2 flex-1">
@@ -1565,42 +1677,43 @@ function SuccessStep({
 
       <div className="flex flex-col gap-1.5">
         <h3 className="m-0 font-bricolage font-semibold text-[26px] leading-[1.15] tracking-[-0.03em] text-[#0a0516]">
-          {t({ en: "Thanks", nl: "Bedankt" })}
-          {name ? `, ${name.split(" ")[0]}` : ""}!
+          {t({ en: "Thanks", nl: "Bedankt", ar: name ? "شكرًا" : "شكرًا لك" })}
+          {name ? `${isAr ? "، " : ", "}${name.split(" ")[0]}` : ""}!
         </h3>
         <p className="font-sans text-[14px] leading-[1.5] text-[#625a70] max-w-[420px]">
           {t({
             en: "Your booking is in. We've sent a confirmation and our team will be in touch shortly.",
             nl: "Je boeking is binnen. We hebben een bevestiging gestuurd en ons team neemt zo snel mogelijk contact met je op.",
+            ar: "تم استلام حجزك. أرسلنا إليك تأكيدًا، وسيتواصل معك فريقنا قريبًا.",
           })}
         </p>
       </div>
 
       {(service || slot) && (
-        <div className="w-full max-w-[420px] mt-2 rounded-2xl border border-[#ded8e7] bg-white px-4 py-3 text-left">
+        <div className="w-full max-w-[420px] mt-2 rounded-2xl border border-[#ded8e7] bg-white px-4 py-3 text-start">
           <div className="grid grid-cols-2 gap-2 text-[13px]">
             {service?.name && (
               <SummaryRow
-                label={t({ en: "Service", nl: "Dienst" })}
-                value={service.name}
+                label={t({ en: "Service", nl: "Dienst", ar: "الخدمة" })}
+                value={serviceText(service.name)}
               />
             )}
             {dateLabel && (
               <SummaryRow
-                label={t({ en: "Date", nl: "Datum" })}
+                label={t({ en: "Date", nl: "Datum", ar: "التاريخ" })}
                 value={dateLabel}
               />
             )}
             {timeLabel && (
               <SummaryRow
-                label={t({ en: "Time", nl: "Tijd" })}
+                label={t({ en: "Time", nl: "Tijd", ar: "الوقت" })}
                 value={timeLabel}
               />
             )}
             {service?.durationMinutes && (
               <SummaryRow
-                label={t({ en: "Duration", nl: "Duur" })}
-                value={`${service.durationMinutes} ${t({ en: "min", nl: "min" })}`}
+                label={t({ en: "Duration", nl: "Duur", ar: "المدة" })}
+                value={`${service.durationMinutes} ${t({ en: "min", nl: "min", ar: "دقيقة" })}`}
               />
             )}
           </div>
@@ -1613,7 +1726,7 @@ function SuccessStep({
         onClick={onClose}
         className={`${PRIMARY_BTN} mt-3`}
       >
-        {t({ en: "Done", nl: "Klaar" })}
+        {t({ en: "Done", nl: "Klaar", ar: "تم" })}
       </ButtonF>
     </div>
   );
@@ -1680,6 +1793,7 @@ function Spinner({
   small?: boolean;
   light?: boolean;
 }) {
+  const { t } = useLanguage();
   const size = small ? 16 : 28;
   return (
     <span
@@ -1690,7 +1804,7 @@ function Spinner({
           : "border-[#ded8e7] border-t-[#5b2dce]")
       }
       style={{ width: size, height: size }}
-      aria-label="Loading"
+      aria-label={t({ en: "Loading", nl: "Loading", ar: "جارٍ التحميل" })}
     />
   );
 }

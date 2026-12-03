@@ -4,13 +4,12 @@ import ButtonF from "../../ui/ButtonF";
 import { watchHalfVisible } from "../../../lib/half-visible";
 import { RevealGroup, RevealItem } from "../../../features/FeatureReveal";
 import { useLanguage } from "../../../i18n/LanguageProvider";
-import type { Locale } from "../../../i18n/config";
+import { pickCopy, type WithAr } from "../../../i18n/config";
 import { PHRASES, fillPrices } from "@/pricing";
 import { ByCurrency } from "../../Regional";
 
 /* Copy from Growth-Rocket-Homepage(-NL)-Standalone.html. */
-const HERO_COPY: Record<
-  Locale,
+const HERO_COPY: WithAr<
   {
     lead: string;
     phrases: string[];
@@ -90,6 +89,33 @@ const HERO_COPY: Record<
     ],
     imageAlt:
       "Ondernemers aan het werk: een elektricien, een arts, een loodgieter, een schoonmaker, een consultant, een kapper en een zonnepanelenmonteur",
+  },
+  ar: {
+    lead: "أكثر من مجرد موقع إلكتروني.",
+    phrases: [
+      "نظام لحجز المواعيد",
+      "مكتب لعروض الأسعار",
+      "دفتر للفواتير",
+      "مكتب استقبال",
+      "نظام متكامل",
+    ],
+    phrasesLabel:
+      "نظام لحجز المواعيد، ومكتب لعروض الأسعار، ودفتر للفواتير، ومكتب استقبال، ونظام متكامل",
+    tail: "لنشاطك التجاري.",
+    start: "احصل على Growth Rocket",
+    link: "اكتشف ما تحصل عليه",
+    audience: "مصمَّم للشركات الصغيرة",
+    priceWas: "{yearly}",
+    priceNow: "{offerYearly} سنويًا",
+    offer: "سعر الإطلاق متاح لأول {offerCustomers} عميل فقط",
+    fee: "+ {onboarding} رسوم إعداد لمرة واحدة",
+    launch: "موقعك جاهز خلال 7 أيام عمل",
+    footnote: [
+      "* تبدأ المدة فور استلامنا جميع المعلومات والمواد المطلوبة.",
+      "يلزم اعتماد المراحل في الوقت المحدد للالتزام بالجدول الزمني.",
+    ],
+    imageAlt:
+      "أصحاب أعمال صغيرة أثناء عملهم: كهربائي وطبيب وسبّاك وعامل نظافة ومستشار ومصفف شعر وفني تركيب ألواح شمسية",
   },
 };
 
@@ -184,8 +210,8 @@ function HeroPhraseRotator({ phrases }: { phrases: string[] }) {
 }
 
 export default function Hero2({ onStartClick }: { onStartClick?: () => void }) {
-  const { locale } = useLanguage();
-  const copy = HERO_COPY[locale];
+  const { locale, contentLocale } = useLanguage();
+  const copy = pickCopy(HERO_COPY, locale, contentLocale);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   // The video plays only while at least half of it is on screen. Muted is
@@ -293,7 +319,12 @@ export default function Hero2({ onStartClick }: { onStartClick?: () => void }) {
                       if (!now) {
                         return (
                           <>
-                            {PHRASES.monthlyOrYearlySlash[locale](view)} {fee}
+                            {contentLocale === "ar"
+                              ? view.monthly
+                                ? `${view.monthly} شهريًا أو ${view.yearly} سنويًا`
+                                : `${view.yearly} سنويًا`
+                              : PHRASES.monthlyOrYearlySlash[locale](view)}{" "}
+                            {fee}
                           </>
                         );
                       }

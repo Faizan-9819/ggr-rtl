@@ -6,7 +6,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import { useDirection } from "./direction";
 import { RevealGroup, RevealItem } from "../../../features/FeatureReveal";
 import { useLanguage } from "../../../i18n/LanguageProvider";
-import type { Locale } from "../../../i18n/config";
+import { pickCopy, type WithAr } from "../../../i18n/config";
 
 /**
  * Testimonial proof — ported from `section.testimonial-section` in
@@ -57,13 +57,16 @@ type Quote = {
 
 /* The label over a translated quote — small and grey, so it informs without
    competing with the quote itself. */
-const TRANSLATED_LABEL = "Vertaald uit het Engels";
+const TRANSLATED_LABEL = {
+  nl: "Vertaald uit het Engels",
+  ar: "مترجم من الإنجليزية",
+};
 
 /* Real customer testimonials only — the placeholder quotes from
    Growth-Rocket-Homepage(-NL)-Standalone.html are gone. Author and company
    share the one footer line. The NL quotes are our translations of the
    customers' English. */
-const MARIE: Record<Locale, Quote> = {
+const MARIE: WithAr<Quote> = {
   en: {
     text: "Very happy with our website. The whole process was smooth, professional, and the final result suited our business perfectly.",
     source: "Marie Jovin, RIENTEC GmbH",
@@ -73,9 +76,14 @@ const MARIE: Record<Locale, Quote> = {
     source: "Marie Jovin, RIENTEC GmbH",
     translated: true,
   },
+  ar: {
+    text: "نحن سعداء جدًا بموقعنا الإلكتروني. سارت العملية كلها بسلاسة واحترافية، وجاءت النتيجة النهائية مناسبة تمامًا لنشاطنا التجاري.",
+    source: "Marie Jovin, RIENTEC GmbH",
+    translated: true,
+  },
 };
 
-const MINA: Record<Locale, Quote> = {
+const MINA: WithAr<Quote> = {
   en: {
     text: "Working with the team has been straightforward and professional. Requests are handled reliably, and communication is clear and efficient.",
     source: "Mina Bierbaum, TCM Mina",
@@ -85,9 +93,14 @@ const MINA: Record<Locale, Quote> = {
     source: "Mina Bierbaum, TCM Mina",
     translated: true,
   },
+  ar: {
+    text: "كان العمل مع الفريق سهلًا واحترافيًا. تُنفَّذ الطلبات بموثوقية، والتواصل واضح وفعّال.",
+    source: "Mina Bierbaum, TCM Mina",
+    translated: true,
+  },
 };
 
-const KALUBA: Record<Locale, Quote> = {
+const KALUBA: WithAr<Quote> = {
   en: {
     text: "The team has always been responsive, helpful, and reliable whenever we’ve needed technical support, updates, or assistance.",
     source: "Kaluba Chitumbo",
@@ -97,21 +110,29 @@ const KALUBA: Record<Locale, Quote> = {
     source: "Kaluba Chitumbo",
     translated: true,
   },
+  ar: {
+    text: "كان الفريق دائمًا سريع الاستجابة ومتعاونًا وموثوقًا كلما احتجنا إلى دعم فني أو تحديثات أو مساعدة.",
+    source: "Kaluba Chitumbo",
+    translated: true,
+  },
 };
 
 /* Three real quotes, no repeats. Three cards are already taller than the
    marquee window at every width it runs at, so the loop stays seamless. */
-const QUOTES: Record<Locale, Quote[]> = {
+const QUOTES: WithAr<Quote[]> = {
   en: [MARIE.en, MINA.en, KALUBA.en],
   nl: [MARIE.nl, MINA.nl, KALUBA.nl],
+  ar: [MARIE.ar!, MINA.ar!, KALUBA.ar!],
 };
 
-const HEADING_LINES: Record<Locale, string[]> = {
+const HEADING_LINES: WithAr<string[]> = {
   en: ["What business owners", "say about", "Growth Rocket"],
   nl: ["Wat ondernemers", "zeggen over", "Growth Rocket"],
+  ar: ["ماذا يقول", "أصحاب الأعمال عن", "Growth Rocket"],
 };
 
 function QuoteCard({ quote }: { quote: Quote }) {
+  const { contentLocale } = useLanguage();
   return (
     <blockquote className="m-0 rounded-[13px] bg-white px-[24px] pb-[25px] pt-[28px] transition-colors duration-200  md:px-[34px] md:pb-[28px] md:pt-[30px]">
       <span
@@ -131,7 +152,7 @@ function QuoteCard({ quote }: { quote: Quote }) {
         <span>{quote.source}</span>
         {quote.translated && (
           <span className="text-[11px] leading-[1.4] font-normal text-[#7a7386]">
-            {TRANSLATED_LABEL}
+            {contentLocale === "ar" ? TRANSLATED_LABEL.ar : TRANSLATED_LABEL.nl}
           </span>
         )}
       </footer>
@@ -185,8 +206,8 @@ function ArrowButton({
       disabled={disabled}
       aria-label={
         dir === "prev"
-          ? t({ en: "Previous testimonial", nl: "Vorige ervaring" })
-          : t({ en: "Next testimonial", nl: "Volgende ervaring" })
+          ? t({ en: "Previous testimonial", nl: "Vorige ervaring", ar: "الرأي السابق" })
+          : t({ en: "Next testimonial", nl: "Volgende ervaring", ar: "الرأي التالي" })
       }
       className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-black/[0.12] bg-white/70 text-[#0a0516] transition-[background-color,border-color,box-shadow] duration-200 hover:border-black/20 hover:bg-white hover:shadow-[0_2px_10px_rgba(10,5,22,0.12)] disabled:pointer-events-none disabled:opacity-40 disabled:shadow-none"
     >
@@ -201,8 +222,9 @@ function ArrowButton({
 
 export default function TestimonialProof() {
   const { t, locale } = useLanguage();
-  const quotes = QUOTES[locale];
-  const headingLines = HEADING_LINES[locale];
+  const { contentLocale } = useLanguage();
+  const quotes = pickCopy(QUOTES, locale, contentLocale);
+  const headingLines = pickCopy(HEADING_LINES, locale, contentLocale);
   const direction = useDirection();
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
@@ -274,9 +296,9 @@ export default function TestimonialProof() {
               ✳
             </span>
             <b className="font-sans text-[15px] font-semibold leading-[1.4]">
-              {t({ en: "Their businesses.", nl: "Hun bedrijven." })}
+              {t({ en: "Their businesses.", nl: "Hun bedrijven.", ar: "أعمالهم." })}
               <br />
-              {t({ en: "Their experience.", nl: "Hun ervaringen." })}
+              {t({ en: "Their experience.", nl: "Hun ervaringen.", ar: "تجربتهم." })}
             </b>
           </div>
           </RevealItem>
@@ -304,6 +326,7 @@ export default function TestimonialProof() {
           aria-label={t({
             en: "Customer testimonials",
             nl: "Ervaringen van klanten",
+            ar: "آراء العملاء",
           })}
           className="relative hidden h-[720px] max-w-[560px] overflow-hidden [--marquee-duration:19.5s] [--marquee-gap:20px] md:h-[660px] lg:-my-[80px] lg:block lg:max-w-none"
         >
@@ -322,6 +345,7 @@ export default function TestimonialProof() {
           aria-label={t({
             en: "Customer testimonials",
             nl: "Ervaringen van klanten",
+            ar: "آراء العملاء",
           })}
           className="min-w-0 lg:hidden"
         >

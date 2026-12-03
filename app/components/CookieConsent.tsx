@@ -3,11 +3,13 @@
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { usePathname } from "next/navigation";
 import { lenisStop, lenisStart } from "./LenisProvider";
 import ButtonF from "./ui/ButtonF";
 import { WhatsAppLink } from "./Regional";
 import { useLanguage } from "../i18n/LanguageProvider";
 import { legalHref } from "../lib/legal";
+import { isArPath } from "../i18n/ar";
 
 export const COOKIE_CONSENT_NAME = "gr_cookie_consent";
 export const COOKIE_CONSENT_EVENT = "gr-cookie-consent-changed";
@@ -178,17 +180,22 @@ function Toggle({
   onChange,
   disabled,
   id,
+  label,
 }: {
   checked: boolean;
   onChange?: (v: boolean) => void;
   disabled?: boolean;
   id: string;
+  /** Read out on the AR page; elsewhere the switch keeps reading its id. */
+  label?: string;
 }) {
+  // The knob slides toward the inline end: leftward on the RTL (AR) page.
+  const rtl = isArPath(usePathname());
   return (
     <button
       role="switch"
       aria-checked={checked}
-      aria-label={id}
+      aria-label={rtl && label ? label : id}
       id={id}
       disabled={disabled}
       onClick={() => onChange?.(!checked)}
@@ -196,8 +203,12 @@ function Toggle({
       style={{ background: checked ? "#5b2dce" : "#ded8e7" }}
     >
       <span
-        className="absolute top-[3px] left-[3px] w-[18px] h-[18px] rounded-full bg-white shadow-sm transition-transform duration-200"
-        style={{ transform: checked ? "translateX(20px)" : "translateX(0)" }}
+        className="absolute top-[3px] start-[3px] w-[18px] h-[18px] rounded-full bg-white shadow-sm transition-transform duration-200"
+        style={{
+          transform: checked
+            ? `translateX(${rtl ? -20 : 20}px)`
+            : "translateX(0)",
+        }}
       />
     </button>
   );
@@ -243,6 +254,7 @@ function CategoryRow({
       </div>
       <Toggle
         id={id}
+        label={label}
         checked={checked}
         onChange={onChange}
         disabled={disabled}
@@ -266,14 +278,20 @@ function PreferencesPanel({
   onClose: () => void;
 }) {
   const { t } = useLanguage();
+  const rtl = isArPath(usePathname());
   const set = (key: keyof Prefs) => (v: boolean) =>
     onPrefsChange({ ...prefs, [key]: v });
 
   return (
     <div
+      dir={rtl ? "rtl" : undefined}
       role="dialog"
       aria-modal="true"
-      aria-label={t({ en: "Cookie preferences", nl: "Cookievoorkeuren" })}
+      aria-label={t({
+        en: "Cookie preferences",
+        nl: "Cookievoorkeuren",
+        ar: "تفضيلات ملفات تعريف الارتباط",
+      })}
       className="fixed inset-0 z-[1600] flex items-end sm:items-center justify-center p-0 sm:p-4"
     >
       {/* Backdrop */}
@@ -297,7 +315,11 @@ function PreferencesPanel({
         <div className="flex items-start justify-between gap-3 px-6 pt-6 pb-4 border-b border-[#ded8e7]">
           <div>
             <h2 className="font-bricolage text-[20px] font-semibold tracking-[-0.03em] text-[#0a0516] leading-tight">
-              {t({ en: "Cookie preferences", nl: "Cookievoorkeuren" })}
+              {t({
+                en: "Cookie preferences",
+                nl: "Cookievoorkeuren",
+                ar: "تفضيلات ملفات تعريف الارتباط",
+              })}
             </h2>
           </div>
           <button
@@ -305,6 +327,7 @@ function PreferencesPanel({
             aria-label={t({
               en: "Close preferences",
               nl: "Voorkeuren sluiten",
+              ar: "إغلاق التفضيلات",
             })}
             className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#eeeeee] text-[#625a70] hover:text-[#0a0516] transition-colors cursor-pointer"
           >
@@ -323,22 +346,26 @@ function PreferencesPanel({
         <div className="flex-1 overflow-y-auto px-6 overscroll-contain">
           <CategoryRow
             id="essential"
-            label={t({ en: "Essential", nl: "Essentieel" })}
+            label={t({ en: "Essential", nl: "Essentieel", ar: "ضرورية" })}
             description=""
             checked={true}
             disabled={true}
-            alwaysOnLabel={t({ en: "Always on", nl: "Altijd aan" })}
+            alwaysOnLabel={t({
+              en: "Always on",
+              nl: "Altijd aan",
+              ar: "مفعّلة دائمًا",
+            })}
           />
           <CategoryRow
             id="analytics"
-            label={t({ en: "Analytics", nl: "Analytics" })}
+            label={t({ en: "Analytics", nl: "Analytics", ar: "التحليلات" })}
             description=""
             checked={prefs.analytics}
             onChange={set("analytics")}
           />
           <CategoryRow
             id="marketing"
-            label={t({ en: "Marketing", nl: "Marketing" })}
+            label={t({ en: "Marketing", nl: "Marketing", ar: "التسويق" })}
             description=""
             checked={prefs.marketing}
             onChange={set("marketing")}
@@ -354,7 +381,7 @@ function PreferencesPanel({
             onClick={onAcceptAll}
             className="min-h-[42px] flex-1 justify-center border border-[#ded8e7] bg-white px-[18px] text-[13px] text-[#0a0516] hover:border-[#0a0516]"
           >
-            {t({ en: "Accept all", nl: "Alles accepteren" })}
+            {t({ en: "Accept all", nl: "Alles accepteren", ar: "قبول الكل" })}
           </ButtonF>
           <ButtonF
             variant="violet"
@@ -363,7 +390,11 @@ function PreferencesPanel({
             onClick={onSave}
             className="min-h-[42px] flex-1 justify-center px-[18px] text-[13px]"
           >
-            {t({ en: "Save preferences", nl: "Voorkeuren opslaan" })}
+            {t({
+              en: "Save preferences",
+              nl: "Voorkeuren opslaan",
+              ar: "حفظ التفضيلات",
+            })}
           </ButtonF>
         </div>
       </motion.div>
@@ -398,6 +429,9 @@ function CookieIcon() {
 // ── Main component ────────────────────────────────────────────────────────────
 export default function CookieConsent() {
   const { t } = useLanguage();
+  /* On the RTL (AR) homepage the banner and its panel read right-to-left and
+     the WhatsApp button moves to the left edge. */
+  const rtl = isArPath(usePathname());
   const [bannerOpen, setBannerOpen] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
   const [prefs, setPrefs] = useState<Prefs>(DEFAULT_PREFS);
@@ -488,13 +522,18 @@ export default function CookieConsent() {
         {bannerOpen && (
           <motion.div
             ref={barRef}
+            dir={rtl ? "rtl" : undefined}
             initial={{ y: "100%", opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: "100%", opacity: 0 }}
             transition={{ type: "spring", duration: 0.5, bounce: 0.18 }}
             role="dialog"
             aria-live="polite"
-            aria-label="Cookie consent"
+            aria-label={t({
+              en: "Cookie consent",
+              nl: "Cookie consent",
+              ar: "الموافقة على ملفات تعريف الارتباط",
+            })}
             // Flush to the bottom at every width and above everything else —
             // on phones it covers the sticky Book / Start bar until the
             // visitor answers. (The preferences panel only opens once the
@@ -515,6 +554,7 @@ export default function CookieConsent() {
                       {t({
                         en: "We use cookies",
                         nl: "Wij gebruiken cookies",
+                        ar: "نستخدم ملفات تعريف الارتباط",
                       })}
                     </span>
                     <span className="mx-1.5 text-[#c9c2d4]" aria-hidden>
@@ -523,6 +563,7 @@ export default function CookieConsent() {
                     {t({
                       en: "We use cookies to make this website work properly and to understand how it's used. You can accept all, reject non-essential, or choose which ones to allow.",
                       nl: "We gebruiken cookies om deze website goed te laten werken en om te begrijpen hoe deze wordt gebruikt. Je kunt alle cookies accepteren, niet-essentiële cookies weigeren of zelf kiezen welke cookies je toestaat.",
+                      ar: "نستخدم ملفات تعريف الارتباط لضمان عمل هذا الموقع بشكل صحيح ولفهم كيفية استخدامه. يمكنك قبول الكل، أو رفض غير الضرورية، أو اختيار ما تسمح به منها.",
                     })}{" "}
                     <Link
                       href={t({
@@ -531,7 +572,11 @@ export default function CookieConsent() {
                       })}
                       className="font-medium text-[#5b2dce] underline underline-offset-2 hover:text-[#0a0516]"
                     >
-                      {t({ en: "Cookie Policy", nl: "Cookiebeleid" })}
+                      {t({
+                        en: "Cookie Policy",
+                        nl: "Cookiebeleid",
+                        ar: "سياسة ملفات تعريف الارتباط",
+                      })}
                     </Link>
                     {" · "}
                     <Link
@@ -541,7 +586,11 @@ export default function CookieConsent() {
                       })}
                       className="font-medium text-[#5b2dce] underline underline-offset-2 hover:text-[#0a0516]"
                     >
-                      {t({ en: "Privacy Policy", nl: "Privacybeleid" })}
+                      {t({
+                        en: "Privacy Policy",
+                        nl: "Privacybeleid",
+                        ar: "سياسة الخصوصية",
+                      })}
                     </Link>
                     {/* On phones "Manage preferences" is a link here rather
                         than a third button, so the actions fit one row. */}
@@ -555,6 +604,7 @@ export default function CookieConsent() {
                         {t({
                           en: "Manage preferences",
                           nl: "Voorkeuren beheren",
+                          ar: "إدارة التفضيلات",
                         })}
                       </button>
                     </span>
@@ -562,7 +612,7 @@ export default function CookieConsent() {
                 </div>
 
                 {/* Actions — home2 pills: outlined secondary, violet primary. */}
-                <div className="flex flex-shrink-0 items-center gap-2 lg:ml-auto">
+                <div className="flex flex-shrink-0 items-center gap-2 lg:ms-auto">
                   <ButtonF
                     variant="pill"
                     size="custom"
@@ -573,6 +623,7 @@ export default function CookieConsent() {
                     {t({
                       en: "Reject non-essential",
                       nl: "Niet-essentiële cookies weigeren",
+                      ar: "رفض غير الضرورية",
                     })}
                   </ButtonF>
                   <ButtonF
@@ -582,7 +633,11 @@ export default function CookieConsent() {
                     onClick={openPanel}
                     className="hidden min-h-[40px] justify-center border border-[#ded8e7] bg-white px-[18px] text-[13px] whitespace-nowrap text-[#0a0516] hover:border-[#0a0516] lg:inline-flex"
                   >
-                    {t({ en: "Manage preferences", nl: "Voorkeuren beheren" })}
+                    {t({
+                      en: "Manage preferences",
+                      nl: "Voorkeuren beheren",
+                      ar: "إدارة التفضيلات",
+                    })}
                   </ButtonF>
                   <ButtonF
                     variant="violet"
@@ -591,7 +646,7 @@ export default function CookieConsent() {
                     onClick={acceptAll}
                     className="min-h-[34px] flex-1 justify-center px-[14px] py-[6px] text-[12px] whitespace-nowrap lg:min-h-[40px] lg:flex-none lg:px-[20px] lg:text-[13px]"
                   >
-                    {t({ en: "Accept all", nl: "Alles accepteren" })}
+                    {t({ en: "Accept all", nl: "Alles accepteren", ar: "قبول الكل" })}
                   </ButtonF>
                 </div>
               </div>
@@ -619,9 +674,14 @@ export default function CookieConsent() {
           lg it stands on the bottom edge, rounded on top. It chats with
           the visitor's regional number. */}
       <WhatsAppLink
-        aria-label="Chat on WhatsApp"
+        aria-label={t({
+          en: "Chat on WhatsApp",
+          nl: "Chat on WhatsApp",
+          ar: "تحدث معنا على WhatsApp",
+        })}
+        dir={rtl ? "rtl" : undefined}
         style={{ "--cc-bar-h": `${barHeight}px` } as CSSProperties}
-        className="[html[data-form-open]_&]:hidden fixed z-[1400] bottom-[max(64px,calc(var(--cc-bar-h,0px)_+_12px))] right-0 lg:bottom-[var(--cc-bar-h,0px)] top-auto lg:right-4 group w-12 h-12 rounded-l-full lg:rounded-bl-none lg:rounded-tr-full flex items-center justify-center shadow-lg border border-r-0 lg:border-r lg:border-b-0 border-[var(--color-mist)] bg-white origin-right lg:origin-bottom transition-[bottom,transform] duration-300 hover:scale-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-violet-42)]"
+        className="[html[data-form-open]_&]:hidden fixed z-[1400] bottom-[max(64px,calc(var(--cc-bar-h,0px)_+_12px))] end-0 lg:bottom-[var(--cc-bar-h,0px)] top-auto lg:end-4 group w-12 h-12 rounded-s-full lg:rounded-es-none lg:rounded-se-full flex items-center justify-center shadow-lg border border-e-0 lg:border-e lg:border-b-0 border-[var(--color-mist)] bg-white origin-right rtl:origin-left lg:origin-bottom lg:rtl:origin-bottom transition-[bottom,transform] duration-300 hover:scale-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-violet-42)]"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -631,7 +691,7 @@ export default function CookieConsent() {
         >
           <path d="M16 2C8.268 2 2 8.268 2 16c0 2.52.664 4.882 1.822 6.928L2 30l7.302-1.79A13.9 13.9 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2Zm0 25.4a11.47 11.47 0 0 1-5.852-1.606l-.42-.25-4.332 1.064 1.094-4.21-.273-.432A11.384 11.384 0 0 1 4.6 16C4.6 9.7 9.7 4.6 16 4.6S27.4 9.7 27.4 16 22.3 27.4 16 27.4Zm6.26-8.48c-.342-.172-2.024-1-2.338-1.112-.314-.114-.542-.172-.77.172-.228.342-.884 1.112-1.082 1.342-.2.228-.4.258-.742.086-.342-.172-1.444-.532-2.75-1.696-1.016-.906-1.702-2.026-1.902-2.368-.2-.342-.022-.526.15-.698.156-.154.342-.4.514-.6.17-.2.228-.342.342-.57.114-.228.056-.428-.028-.6-.086-.172-.77-1.856-1.056-2.542-.278-.668-.56-.578-.77-.588l-.656-.012c-.228 0-.6.086-.914.428s-1.2 1.172-1.2 2.856 1.228 3.312 1.4 3.542c.17.228 2.416 3.688 5.854 5.172.818.354 1.456.566 1.954.724.82.262 1.568.226 2.158.138.658-.1 2.024-.828 2.31-1.626.284-.8.284-1.484.2-1.626-.086-.142-.314-.228-.656-.4Z" />
         </svg>
-        <span className="pointer-events-none absolute right-full mr-2 whitespace-nowrap rounded-lg bg-[var(--color-haiti)] px-3 py-1.5 text-[12px] font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity duration-150 shadow-md">
+        <span className="pointer-events-none absolute end-full me-2 whitespace-nowrap rounded-lg bg-[var(--color-haiti)] px-3 py-1.5 text-[12px] font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity duration-150 shadow-md">
           WhatsApp
         </span>
       </WhatsAppLink>

@@ -67,6 +67,7 @@ export default function ContactCta({
             {t({
               en: "YOUR NEXT CHAPTER STARTS HERE",
               nl: "ZET DE VOLGENDE STAP",
+              ar: "فصلك التالي يبدأ من هنا",
             })}
           </RevealItem>
         )}
@@ -86,12 +87,14 @@ export default function ContactCta({
                 {t({
                   en: "Help businesses grow online.",
                   nl: "Help bedrijven online groeien.",
+                  ar: "ساعد الشركات على النمو عبر الإنترنت.",
                 })}
                 <br />
                 <span className="text-[#657221]">
                   {t({
                     en: "Build recurring income.",
                     nl: "Bouw terugkerend inkomen op.",
+                    ar: "وابنِ دخلًا متكررًا.",
                   })}
                 </span>
               </>
@@ -100,23 +103,26 @@ export default function ContactCta({
                 {t({
                   en: "Ready for a simpler working day?",
                   nl: "Toe aan een makkelijkere werkdag?",
+                  ar: "مستعد ليوم عمل أسهل؟",
                 })}
                 <br />
                 <span className="text-[#657221]">
                   {t({
                     en: "Let’s get your business connected.",
                     nl: "Laten we alles voor je verbinden.",
+                    ar: "لنربط نشاطك التجاري بكل ما يحتاجه.",
                   })}
                 </span>
               </>
             ) : (
               <>
-                {t({ en: "Big plans?", nl: "Grote plannen?" })}
+                {t({ en: "Big plans?", nl: "Grote plannen?", ar: "لديك خطط كبيرة؟" })}
                 <br />
                 <span className="text-[#657221]">
                   {t({
                     en: "Let’s make room for them.",
                     nl: "Laten we er ruimte voor maken.",
+                    ar: "لنفسح لها المجال.",
                   })}
                 </span>
               </>
@@ -138,10 +144,11 @@ export default function ContactCta({
             }
             aria-label={
               partner
-                ? t({ en: "Become a Partner", nl: "Word partner" })
+                ? t({ en: "Become a Partner", nl: "Word partner", ar: "كن شريكًا" })
                 : t({
                     en: "Open the enquiry form",
                     nl: "Open het aanvraagformulier",
+                    ar: "افتح نموذج الاستفسار",
                   })
             }
             className="grid h-[54px] w-[54px] flex-shrink-0 place-items-center font-light md:h-[110px] md:w-[110px]"
@@ -154,6 +161,7 @@ export default function ContactCta({
               {t({
                 en: "Become part of the Growth Rocket Partner Network.",
                 nl: "Word onderdeel van het Growth Rocket Partnernetwerk.",
+                ar: "انضم إلى شبكة شركاء Growth Rocket.",
               })}
             </p>
           ) : (
@@ -161,11 +169,13 @@ export default function ContactCta({
               {t({
                 en: "Tell us about your business.",
                 nl: "Vertel ons over je bedrijf.",
+                ar: "أخبرنا عن نشاطك التجاري.",
               })}
               <br />
               {t({
                 en: "We’ll help you find your next step.",
                 nl: "Samen kijken we wat bij je past.",
+                ar: "وسنساعدك على تحديد خطوتك التالية.",
               })}
             </p>
           )}

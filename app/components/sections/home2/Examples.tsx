@@ -49,12 +49,17 @@ const CASES: { name: string; meta: Translation; image: string }[] = [
     meta: {
       en: "Nutrition advice · Austria",
       nl: "Voedingsadvies · Oostenrijk",
+      ar: "استشارات التغذية · النمسا",
     },
     image: "/home/case-tcm-mina.png",
   },
   {
     name: "Motor Expert",
-    meta: { en: "Car service · Vienna", nl: "Autoservice · Wenen" },
+    meta: {
+      en: "Car service · Vienna",
+      nl: "Autoservice · Wenen",
+      ar: "صيانة السيارات · فيينا",
+    },
     image: "/home/case-motorexpert.png",
   },
   {
@@ -62,12 +67,17 @@ const CASES: { name: string; meta: Translation; image: string }[] = [
     meta: {
       en: "Language education · Netherlands",
       nl: "Taalonderwijs · Nederland",
+      ar: "تعليم اللغات · هولندا",
     },
     image: "/home/case-zenwise.jpg",
   },
   {
     name: "Seabulk International",
-    meta: { en: "Trade & logistics · Dubai", nl: "Handel en logistiek · Dubai" },
+    meta: {
+      en: "Trade & logistics · Dubai",
+      nl: "Handel en logistiek · Dubai",
+      ar: "التجارة والخدمات اللوجستية · دبي",
+    },
     image: "/home/case-seabulk.png",
   },
 ];
@@ -96,8 +106,16 @@ function ArrowButton({
       onClick={onClick}
       aria-label={
         dir === "prev"
-          ? t({ en: "Previous examples", nl: "Vorige voorbeelden" })
-          : t({ en: "Next examples", nl: "Volgende voorbeelden" })
+          ? t({
+              en: "Previous examples",
+              nl: "Vorige voorbeelden",
+              ar: "الأمثلة السابقة",
+            })
+          : t({
+              en: "Next examples",
+              nl: "Volgende voorbeelden",
+              ar: "الأمثلة التالية",
+            })
       }
       className="grid h-11 w-11 flex-none cursor-pointer place-items-center rounded-full border border-white/18 bg-white/6 text-white transition-colors hover:bg-white/12"
     >
@@ -147,6 +165,7 @@ export default function Examples() {
                 t({
                   en: "Real businesses.<br/>Beautiful first impressions.",
                   nl: "Echte bedrijven.<br/>Een sterke eerste indruk.",
+                  ar: "أنشطة تجارية حقيقية.<br/>انطباعات أولى رائعة.",
                 }),
               )}
             </h2>
@@ -158,6 +177,7 @@ export default function Examples() {
             {t({
               en: "Built around each business, its people and its purpose.",
               nl: "Afgestemd op het bedrijf, de mensen erachter en wat ze willen bereiken.",
+              ar: "مصمّمة حول كل نشاط تجاري، وأصحابه، ورسالته.",
             })}
           </RevealItem>
         </div>
@@ -226,7 +246,11 @@ export default function Examples() {
                     <div className="relative aspect-[3/2] overflow-hidden rounded-[13px]">
                       <Image
                         src={c.image}
-                        alt={`${c.name} website`}
+                        alt={t({
+                          en: `${c.name} website`,
+                          nl: `${c.name} website`,
+                          ar: `الموقع الإلكتروني لـ ${c.name}`,
+                        })}
                         fill
                         sizes="(min-width: 901px) 380px, (min-width: 641px) 50vw, 100vw"
                         className="object-cover"

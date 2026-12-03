@@ -66,7 +66,7 @@ export default function BlogCard({ post, titleOnly = false }: BlogCardProps) {
               arrowSize={14}
               className="mt-auto gap-[8px] self-start pt-[6px] font-sans text-[14px] font-semibold text-[#e4fa65] transition-colors duration-300 ease-out group-hover:text-[#5b2dce] [&_.btn-arrow]:-top-px"
             >
-              {t({ en: "Read more", nl: "Lees meer" })}
+              {t({ en: "Read more", nl: "Lees meer", ar: "اقرأ المزيد" })}
             </ButtonF>
           </>
         ) : (
@@ -92,7 +92,7 @@ export default function BlogCard({ post, titleOnly = false }: BlogCardProps) {
               arrowSize={14}
               className="mt-auto gap-[8px] self-start pt-[6px] font-sans text-[14px] font-semibold text-[#e4fa65] transition-colors duration-300 ease-out group-hover:text-[#5b2dce] [&_.btn-arrow]:-top-px"
             >
-              {t({ en: "Read more", nl: "Lees meer" })}
+              {t({ en: "Read more", nl: "Lees meer", ar: "اقرأ المزيد" })}
             </ButtonF>
           </>
         )}
