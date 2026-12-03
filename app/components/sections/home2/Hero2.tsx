@@ -174,7 +174,7 @@ function HeroPhraseRotator({ phrases }: { phrases: string[] }) {
         <span
           key={phrase}
           data-phrase-measure
-          className="invisible absolute left-0 top-0 whitespace-nowrap"
+          className="invisible absolute start-0 top-0 whitespace-nowrap"
         >
           {phrase}
         </span>
@@ -205,15 +205,15 @@ export default function Hero2({ onStartClick }: { onStartClick?: () => void }) {
       <div className=" grid grid-cols-1 lg:grid-cols-[minmax(0,max(55%,720px))_minmax(0,1fr)] min-[1600px]:grid-cols-[minmax(0,max(58%,820px))_minmax(0,1fr)] gap-0 overflow-hidden rounded-[13px]">
         {/* Left: copy panel */}
 
-        <div className="fix-left lg:pl-[max(clamp(32px,5vw,86px),calc((100vw-43px)/2-var(--content-width)/2))]! relative flex items-center overflow-hidden rounded-t-[13px] lg:rounded-l-[13px] lg:rounded-tr-none bg-[#0a0516] min-h-[480px] xs:min-h-[510px] lg:min-h-[650px] py-[70px]">
+        <div className="fix-left lg:ps-[max(clamp(32px,5vw,86px),calc((100vw-43px)/2-var(--content-width)/2))]! relative flex items-center overflow-hidden rounded-t-[13px] lg:rounded-s-[13px] lg:rounded-se-none bg-[#0a0516] min-h-[480px] xs:min-h-[510px] lg:min-h-[650px] py-[70px]">
           <div
             aria-hidden
-            className="pointer-events-none absolute -left-[120px] -top-[130px] h-[410px] w-[410px] rounded-full bg-[#5b2dce] opacity-[0.18] blur-[110px]"
+            className="pointer-events-none absolute -start-[120px] -top-[130px] h-[410px] w-[410px] rounded-full bg-[#5b2dce] opacity-[0.18] blur-[110px]"
           />
 
           <RevealGroup
             eager
-            className="relative w-full max-w-[700px] lg:pr-[24px] [container-type:inline-size]"
+            className="relative w-full max-w-[700px] lg:pe-[24px] [container-type:inline-size]"
           >
             <RevealItem>
               <h1
@@ -321,7 +321,7 @@ export default function Hero2({ onStartClick }: { onStartClick?: () => void }) {
                 </span>
                 <span>
                   {copy.launch}
-                  <sup className="ml-[1px] align-super text-[0.75em] leading-none text-[#e4fa65]">
+                  <sup className="ms-[1px] align-super text-[0.75em] leading-none text-[#e4fa65]">
                     *
                   </sup>
                 </span>
@@ -346,7 +346,7 @@ export default function Hero2({ onStartClick }: { onStartClick?: () => void }) {
 
         {/* Right: video panel — a muted loop, played and paused by the
             effect above; the poster is its first frame, shown until then. */}
-        <div className="relative overflow-hidden rounded-b-[13px] lg:rounded-r-[13px] lg:rounded-bl-none bg-[#e7e1f5] min-h-[480px] lg:min-h-[650px]">
+        <div className="relative overflow-hidden rounded-b-[13px] lg:rounded-e-[13px] lg:rounded-es-none bg-[#e7e1f5] min-h-[480px] lg:min-h-[650px]">
           <video
             ref={videoRef}
             src="/home/gr-banner.mp4"

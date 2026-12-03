@@ -379,6 +379,13 @@ function ProfileLink({ onClick }: { onClick?: () => void }) {
 /* The switcher's pill height, and how far it grows to hold the other
    language when open. */
 const LANG_PILL_H = 42;
+
+/* The switcher's codes: the two real locales plus AR (see LangSwitcher). */
+type LangCode = Locale | "ar";
+const LANG_CODES: LangCode[] = ["en", "nl", "ar"];
+const AR_HOME = "/ar";
+const isArPath = (pathname: string) =>
+  pathname === AR_HOME || pathname.startsWith(`${AR_HOME}/`);
 const LANG_OPTION_H = 36;
 
 /**
@@ -393,7 +400,10 @@ function LangSwitcher() {
   const { t, locale } = useLanguage();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const other: Locale = locale === "en" ? "nl" : "en";
+  /* AR is not a translation yet: /ar is the homepage in the right-to-left
+     layout with the English copy (app/ar/page.tsx). */
+  const current: LangCode = isArPath(pathname) ? "ar" : locale;
+  const others = LANG_CODES.filter((code) => code !== current);
 
   useEffect(() => {
     if (!open) return;
@@ -412,10 +422,12 @@ function LangSwitcher() {
     };
   }, [open]);
 
-  function pick(next: Locale) {
+  function pick(next: LangCode) {
     setOpen(false);
-    if (next === locale) return;
-    router.push(localizedHref(pathname, next));
+    if (next === current) return;
+    if (next === "ar") router.push(AR_HOME);
+    else if (current === "ar") router.push(localizedHref("/", next));
+    else router.push(localizedHref(pathname, next));
   }
 
   return (
@@ -433,7 +445,9 @@ function LangSwitcher() {
         aria-hidden
         initial={false}
         animate={{
-          height: open ? LANG_PILL_H + LANG_OPTION_H : LANG_PILL_H,
+          height: open
+            ? LANG_PILL_H + LANG_OPTION_H * others.length
+            : LANG_PILL_H,
         }}
         transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
         className="absolute inset-x-0 top-0 rounded-[21px] border border-[rgb(10_5_22/8%)] bg-[#eeeeee] transition-[background-color,border-color] duration-[180ms] ease-in-out group-hover/lang:border-[#5b2dce] group-hover/lang:bg-white"
@@ -446,7 +460,7 @@ function LangSwitcher() {
         aria-expanded={open}
         className="relative inline-flex h-[42px] cursor-pointer items-center justify-center gap-[6px] px-[13px] py-[8px] font-sans text-[14px] font-medium leading-none text-[#0a0516] transition-colors duration-[180ms] ease-in-out hover:text-[#5b2dce]"
       >
-        <span>{locale.toUpperCase()}</span>
+        <span>{current.toUpperCase()}</span>
         <svg
           width="13"
           height="13"
@@ -466,8 +480,10 @@ function LangSwitcher() {
       </button>
 
       <AnimatePresence>
-        {open && (
+        {open &&
+          others.map((other, i) => (
           <motion.button
+            key={other}
             type="button"
             onClick={() => pick(other)}
             lang={other}
@@ -479,12 +495,15 @@ function LangSwitcher() {
               transition: { duration: 0.16, delay: 0.06 },
             }}
             exit={{ opacity: 0, y: -4, transition: { duration: 0.12 } }}
-            style={{ top: LANG_PILL_H - 4, height: LANG_OPTION_H }}
-            className="absolute inset-x-0 flex cursor-pointer items-center pl-[13px] font-sans text-[14px] font-medium leading-none text-[#0a0516] transition-colors hover:text-[#5b2dce]"
+            style={{
+              top: LANG_PILL_H - 4 + LANG_OPTION_H * i,
+              height: LANG_OPTION_H,
+            }}
+            className="absolute inset-x-0 flex cursor-pointer items-center ps-[13px] font-sans text-[14px] font-medium leading-none text-[#0a0516] transition-colors hover:text-[#5b2dce]"
           >
             {other.toUpperCase()}
           </motion.button>
-        )}
+          ))}
       </AnimatePresence>
     </div>
   );
@@ -514,6 +533,9 @@ export default function Navbar() {
     headerEl,
     pathname,
   );
+  /* The AR homepage is laid out right-to-left (see app/ar/page.tsx), so the
+     bar mirrors with it. Every other page keeps the default direction. */
+  const rtl = isArPath(pathname);
 
   useLenis((lenis) => {
     recheckTone();
@@ -562,6 +584,7 @@ export default function Navbar() {
   return (
     <header
       ref={setHeaderEl}
+      dir={rtl ? "rtl" : undefined}
       // The drawer lives in this stacking context, so while it is open the
       // header rises above the sticky Book / Start bar (z-1000) and the
       // WhatsApp FAB (z-1400); the cookie banner (z-2000) stays on top.
@@ -815,9 +838,9 @@ export default function Navbar() {
             className="fixed inset-0 z-[60] bg-white pointer-events-auto"
           >
             <motion.div
-              initial={{ x: "100%" }}
+              initial={{ x: rtl ? "-100%" : "100%" }}
               animate={{ x: 0 }}
-              exit={{ x: "100%" }}
+              exit={{ x: rtl ? "-100%" : "100%" }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               className="absolute inset-0 flex flex-col p-6"
             >
@@ -828,7 +851,7 @@ export default function Navbar() {
                     edge. */}
                 <button
                   aria-label="Close menu"
-                  className="-mr-2 inline-flex items-center justify-center w-12 h-12 rounded-md cursor-pointer"
+                  className="-me-2 inline-flex items-center justify-center w-12 h-12 rounded-md cursor-pointer"
                   onClick={() => setOpen(false)}
                 >
                   <svg

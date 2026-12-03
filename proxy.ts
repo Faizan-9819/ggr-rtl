@@ -209,7 +209,9 @@ function route(request: NextRequest): NextResponse {
 
   // Only auto-redirect on first visit (no cookie). If user has a cookie they've
   // made an explicit choice via the toggle — never override it with a redirect.
-  if (!cookieLocale && browserLocale === "nl") {
+  // /ar (the RTL homepage) is only reached by picking AR, so never redirect it.
+  const isAr = pathname === "/ar" || pathname.startsWith("/ar/");
+  if (!cookieLocale && browserLocale === "nl" && !isAr) {
     const redirectUrl = request.nextUrl.clone();
     // The same EN→NL mapping every link uses (NL slugs, designs), so this
     // lands on the current NL URL in one hop instead of an old NL slug that

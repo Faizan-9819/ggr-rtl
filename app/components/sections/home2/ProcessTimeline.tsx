@@ -223,7 +223,7 @@ export default function ProcessTimeline() {
                 aria-hidden
                 custom={i}
                 variants={drawX}
-                className={`absolute left-[28px] top-[28px] -z-10 hidden h-[2px] origin-left bg-[#ded8e7] md:block ${
+                className={`absolute start-[28px] top-[28px] -z-10 hidden h-[2px] origin-left rtl:origin-right bg-[#ded8e7] md:block ${
                   i < steps.length - 1
                     ? "md:w-[calc(100%+22px)] lg:w-[calc(100%+30px)]"
                     : "md:w-[calc(100%-56px)]"
@@ -239,7 +239,7 @@ export default function ProcessTimeline() {
                   aria-hidden
                   custom={i}
                   variants={drawY}
-                  className="absolute bottom-[-77px] left-[19px] top-[42px] -z-10 w-[2px] origin-top bg-[#ded8e7] md:hidden"
+                  className="absolute bottom-[-77px] start-[19px] top-[42px] -z-10 w-[2px] origin-top bg-[#ded8e7] md:hidden"
                 />
               )}
 

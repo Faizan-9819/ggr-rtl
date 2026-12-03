@@ -243,17 +243,17 @@ html.lenis body {
    the panel is stacked full-width it mirrors the left gutter so the headline
    cannot run into the panel edge. */
 .fix-left {
-  padding-left: 30px;
-  padding-right: 30px;
+  padding-inline-start: 30px;
+  padding-inline-end: 30px;
 }
 
 @media (min-width: 901px) {
   .fix-left {
-    padding-left: max(
+    padding-inline-start: max(
       clamp(32px, 5vw, 86px),
       calc(100% - var(--content-width) / 2)
     );
-    padding-right: 0;
+    padding-inline-end: 0;
   }
 }
 /*  */
@@ -359,6 +359,28 @@ html.lenis body {
   .gr-loop-strip-track {
     animation: none;
   }
+}
+
+/* RTL homepage: the track is laid out from the right edge, so it slides to
+   positive X instead — the type travels left to right. */
+@keyframes gr-loop-strip-rtl {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [dir="rtl"] .gr-loop-strip-track {
+    animation-name: gr-loop-strip-rtl;
+  }
+}
+
+/* RTL homepage: mirror the CTA arrows (and their hover swap) so "forward"
+   points to the left, the reading direction. */
+[dir="rtl"] .btn-arrow {
+  transform: scaleX(-1);
 }
 
 /* ---------- Button system ---------- */

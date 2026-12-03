@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
+import { useDirection } from "./direction";
 import { RevealGroup, RevealItem } from "../../../features/FeatureReveal";
 import { useLanguage } from "../../../i18n/LanguageProvider";
 import type { Locale } from "../../../i18n/config";
@@ -190,9 +191,9 @@ function ArrowButton({
       className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-black/[0.12] bg-white/70 text-[#0a0516] transition-[background-color,border-color,box-shadow] duration-200 hover:border-black/20 hover:bg-white hover:shadow-[0_2px_10px_rgba(10,5,22,0.12)] disabled:pointer-events-none disabled:opacity-40 disabled:shadow-none"
     >
       {dir === "prev" ? (
-        <ChevronLeft size={18} strokeWidth={2.25} />
+        <ChevronLeft className="rtl:-scale-x-100" size={18} strokeWidth={2.25} />
       ) : (
-        <ChevronRight size={18} strokeWidth={2.25} />
+        <ChevronRight className="rtl:-scale-x-100" size={18} strokeWidth={2.25} />
       )}
     </button>
   );
@@ -202,8 +203,10 @@ export default function TestimonialProof() {
   const { t, locale } = useLanguage();
   const quotes = QUOTES[locale];
   const headingLines = HEADING_LINES[locale];
+  const direction = useDirection();
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
+    direction,
     loop: true,
   });
 
@@ -265,7 +268,7 @@ export default function TestimonialProof() {
           >
           <div
             aria-hidden
-            className="flex items-center gap-[16px] text-left"
+            className="flex items-center gap-[16px] text-start"
           >
             <span className="grid h-[54px] w-[54px] flex-none place-items-center rounded-full bg-[#e4fa65] text-[28px] text-[#0a0516] lg:h-[62px] lg:w-[62px] lg:text-[31px]">
               ✳
@@ -329,11 +332,11 @@ export default function TestimonialProof() {
                 still starts at the margin. `[&>blockquote]:h-full` squares
                 the cards off against the tallest quote without QuoteCard
                 having to know it is in a carousel. */}
-            <div className="-ml-[20px] flex items-stretch">
+            <div className="-ms-[20px] flex items-stretch">
               {quotes.map((quote, i) => (
                 <div
                   key={`${quote.source}-${i}`}
-                  className="w-full shrink-0 pl-[20px] [&>blockquote]:h-full"
+                  className="w-full shrink-0 ps-[20px] [&>blockquote]:h-full"
                 >
                   <QuoteCard quote={quote} />
                 </div>

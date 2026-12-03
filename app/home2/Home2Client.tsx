@@ -32,12 +32,20 @@ import { buildPageSchema } from "../lib/seo";
 import LocaleMeta from "../components/LocaleMeta";
 import type { HomeBlogPosts } from "../lib/blog-posts";
 import { useLanguage } from "../i18n/LanguageProvider";
+import {
+  DirectionProvider,
+  type Direction,
+} from "../components/sections/home2/direction";
 
 export default function Home2Client({
   animationStyle = ANIMATION_STYLE_DEFAULT,
   blogPosts,
+  dir = "ltr",
 }: {
   animationStyle?: AnimationStyle;
+  /* "rtl" mirrors the whole homepage layout (Arabic-style). Only /ar passes
+     it; /, /nl and /home2 keep the default. */
+  dir?: Direction;
   /* Loaded by the server page (the blog registry reads its modules on the
      server) and handed straight to BlogTeaser. */
   blogPosts?: HomeBlogPosts;
@@ -51,7 +59,8 @@ export default function Home2Client({
 
   return (
     <AnimationStyleProvider value={animationStyle}>
-      <main className="relative min-h-screen lg:pb-0">
+      <DirectionProvider value={dir}>
+      <main dir={dir} className="relative min-h-screen lg:pb-0">
         <JsonLd
           data={buildPageSchema(
             "/",
@@ -92,6 +101,7 @@ export default function Home2Client({
           <Footer2 contactVariant="home" />
         </HomeShell>
       </main>
+      </DirectionProvider>
     </AnimationStyleProvider>
   );
 }

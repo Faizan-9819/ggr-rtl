@@ -1,14 +1,11 @@
-import { LEGAL_ORIGIN } from "../lib/legal";
-
 export const dynamic = "force-static";
 
-/** robots.txt of legal.getgrowthrocket.com (proxy.ts serves it there),
-    pointing crawlers at the legal sitemap. */
+/** robots.txt of legal.getgrowthrocket.com (proxy.ts serves it there).
+    Indexing is switched off for the whole site (see next.config.ts), so
+    every crawler is told to stay out. */
 export function GET() {
   const body = `User-Agent: *
-Allow: /
-
-Sitemap: ${LEGAL_ORIGIN}/sitemap.xml
+Disallow: /
 `;
   return new Response(body, {
     headers: {

@@ -15,7 +15,7 @@ export default function EyebrowLabel({
   return (
     <Reveal
       className={
-        (align === "left" ? "text-left" : "text-center") +
+        (align === "left" ? "text-start" : "text-center") +
         (className ? ` ${className}` : "")
       }
     >

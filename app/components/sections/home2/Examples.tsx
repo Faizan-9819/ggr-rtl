@@ -8,6 +8,7 @@ import { useLanguage } from "../../../i18n/LanguageProvider";
 import type { Translation } from "../../../i18n/config";
 import { withBreaks } from "@/app/lib/withBreaks";
 import { useCarouselAutoplay } from "./useCarouselAutoplay";
+import { useDirection } from "./direction";
 
 /**
  * Examples — ported from `section#work.legacy-examples` in grsolidvariant.html.
@@ -101,9 +102,9 @@ function ArrowButton({
       className="grid h-11 w-11 flex-none cursor-pointer place-items-center rounded-full border border-white/18 bg-white/6 text-white transition-colors hover:bg-white/12"
     >
       {dir === "prev" ? (
-        <ChevronLeft size={20} strokeWidth={2.25} />
+        <ChevronLeft className="rtl:-scale-x-100" size={20} strokeWidth={2.25} />
       ) : (
-        <ChevronRight size={20} strokeWidth={2.25} />
+        <ChevronRight className="rtl:-scale-x-100" size={20} strokeWidth={2.25} />
       )}
     </button>
   );
@@ -111,8 +112,10 @@ function ArrowButton({
 
 export default function Examples() {
   const { t } = useLanguage();
+  const direction = useDirection();
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
+    direction,
     loop: true,
   });
 
@@ -198,7 +201,7 @@ export default function Examples() {
                 track's -20px margin, not a flex `gap`: Embla's loop doesn't
                 count `gap` where the strip wraps, so the card looping round
                 landed flush against its neighbour. */}
-            <div className="-ml-5 flex">
+            <div className="-ms-5 flex">
               {SLIDES.map((c, i) => (
                 /* Cards are sized as a share of the track, not the source's flat
                  400px: at `--content-width` (1180px) three 400px cards plus
@@ -208,7 +211,7 @@ export default function Examples() {
                   // The second copy is only there for the loop; keep screen
                   // readers to the four real cases.
                   aria-hidden={i >= CASES.length || undefined}
-                  className="min-w-0 flex-none basis-full pl-5 sm:basis-1/2 lg:basis-1/3"
+                  className="min-w-0 flex-none basis-full ps-5 sm:basis-1/2 lg:basis-1/3"
                 >
                   <RevealItem
                     media

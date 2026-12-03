@@ -24,6 +24,23 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  /* Keep the whole site out of Google and every other search engine: every
+     response (pages, images, sitemaps, files, both hosts) carries a noindex
+     header. Remove this, the robots.txt Disallow rules and the layout's
+     `robots` metadata to allow indexing again. */
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow, noarchive, nosnippet, noimageindex",
+          },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       // The DPA moved to /dpa (and /nl/dpa). These run before proxy.ts, so

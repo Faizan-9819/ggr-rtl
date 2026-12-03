@@ -398,6 +398,7 @@ import type { Translation } from "../../../i18n/config";
 import { localizedHref } from "../../../i18n/locale-href";
 import { withBreaks } from "@/app/lib/withBreaks";
 import { AUDIENCE_ANCHOR } from "./anchors";
+import { useDirection } from "./direction";
 
 /* BlogTeaser's round arrow, repainted for this white fold: the lavender tile
    home2's light cards use, flipping to the brand violet on hover. */
@@ -425,9 +426,9 @@ function ArrowButton({
       className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#ded8e7] bg-[#f5f3ff] text-[#0a0516] transition-colors hover:border-[#5b2dce] hover:bg-[#5b2dce] hover:text-white disabled:pointer-events-none disabled:opacity-40"
     >
       {dir === "prev" ? (
-        <ChevronLeft size={18} strokeWidth={2.25} />
+        <ChevronLeft className="rtl:-scale-x-100" size={18} strokeWidth={2.25} />
       ) : (
-        <ChevronRight size={18} strokeWidth={2.25} />
+        <ChevronRight className="rtl:-scale-x-100" size={18} strokeWidth={2.25} />
       )}
     </button>
   );
@@ -494,8 +495,10 @@ const NUDGE_EASE = 0.12; // time constant for an arrow's one-card glide (~0.5s)
 
 export default function Audience() {
   const { t, locale } = useLanguage();
+  const direction = useDirection();
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
+    direction,
     dragFree: true,
     containScroll: "trimSnaps",
   });
@@ -546,6 +549,10 @@ export default function Audience() {
     if (!viewport || !track) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    /* `x` is a logical offset: negative runs toward the inline end. In RTL
+       the track is laid out from the right, so the on-screen transform and
+       the pointer's movement are mirrored into it. */
+    const sign = direction === "rtl" ? -1 : 1;
 
     let x = 0;
     let rendered = NaN;
@@ -587,7 +594,7 @@ export default function Audience() {
         x = wrap(x + step);
       }
       if (x !== rendered) {
-        track.style.transform = `translate3d(${x}px,0,0)`;
+        track.style.transform = `translate3d(${x * sign}px,0,0)`;
         rendered = x;
       }
       raf = requestAnimationFrame(tick);
@@ -618,7 +625,7 @@ export default function Audience() {
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerId !== pointerId) return;
-      x = wrap(x + e.clientX - lastX);
+      x = wrap(x + (e.clientX - lastX) * sign);
       lastX = e.clientX;
       samples.push({ t: e.timeStamp, x: e.clientX });
       while (samples.length > 2 && e.timeStamp - samples[0].t > 100) {
@@ -644,7 +651,7 @@ export default function Audience() {
         dragging = false;
         suppressClick = true;
         if (e.type === "pointerup" && !reducedMotion.matches) {
-          flingV = releaseVelocity(e.timeStamp);
+          flingV = releaseVelocity(e.timeStamp) * sign;
         }
       }
     };
@@ -698,7 +705,7 @@ export default function Audience() {
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onUp);
     };
-  }, []);
+  }, [direction]);
 
   return (
     <section
@@ -862,7 +869,7 @@ export default function Audience() {
           className="overflow-hidden pt-[8px] select-none touch-pan-y"
         >
           {/* Two rules keep the wrap seamless:
-              1. Spacing is `mr-4` on each card, never a flex `gap` — a gap
+              1. Spacing is `me-4` on each card, never a flex `gap` — a gap
                  leaves no space after the last card, so one run would be 16px
                  short of MARQUEE_PERIOD and the strip would hitch every lap.
               2. Four copies: the strip is full-bleed and one run is only
@@ -877,7 +884,7 @@ export default function Audience() {
               <div
                 key={`${trade.name.en}-${i}`}
                 aria-hidden={i >= TRADES.length}
-                className="relative shrink-0 mr-4 w-[220px] h-[300px] rounded-[26px] overflow-hidden flex flex-col justify-end p-[22px] cursor-pointer"
+                className="relative shrink-0 me-4 w-[220px] h-[300px] rounded-[26px] overflow-hidden flex flex-col justify-end p-[22px] cursor-pointer"
               >
                 <Image
                   src={trade.image}

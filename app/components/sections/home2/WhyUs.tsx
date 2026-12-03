@@ -404,7 +404,7 @@ export default function WhyUs() {
       aria-labelledby="why-heading"
       className="rounded-[13px] bg-[#5b2dce] py-[56px] lg:py-[64px]"
     >
-      <div className="fix flex flex-col items-center text-left">
+      <div className="fix flex flex-col items-center text-start">
         <RevealGroup>
           <RevealItem>
             <h2

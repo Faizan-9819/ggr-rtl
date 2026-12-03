@@ -312,7 +312,7 @@ export default function Solution() {
 
           <RevealItem
             as="p"
-            className="m-0 font-sans text-[16px] leading-[1.6] text-[#625a70] md:mb-[5px] md:ml-auto md:max-w-[340px]"
+            className="m-0 font-sans text-[16px] leading-[1.6] text-[#625a70] md:mb-[5px] md:ms-auto md:max-w-[340px]"
           >
             {t({
               en: "A professional website ",
@@ -449,7 +449,7 @@ export default function Solution() {
                   return (
                     <>
                       {price.was && (
-                        <s className="mr-[6px] font-bricolage text-[18px] font-medium text-[#625a70] md:text-[24px]">
+                        <s className="me-[6px] font-bricolage text-[18px] font-medium text-[#625a70] md:text-[24px]">
                           {price.was}
                         </s>
                       )}

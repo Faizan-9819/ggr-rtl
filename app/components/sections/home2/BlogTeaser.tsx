@@ -201,6 +201,7 @@ import { localizedHref } from "../../../i18n/locale-href";
 import { useLanguage } from "../../../i18n/LanguageProvider";
 import type { HomeBlogPosts } from "../../../lib/blog-posts";
 import { useCarouselAutoplay } from "./useCarouselAutoplay";
+import { useDirection } from "./direction";
 
 /* Fewest slides the looping track may hold: three in view plus three to wrap. */
 const MIN_SLIDES = 6;
@@ -227,9 +228,9 @@ function ArrowButton({
       className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/[0.12] bg-[#151021] text-white transition-colors hover:bg-[#1f1830]"
     >
       {dir === "prev" ? (
-        <ChevronLeft size={18} strokeWidth={2.25} />
+        <ChevronLeft className="rtl:-scale-x-100" size={18} strokeWidth={2.25} />
       ) : (
-        <ChevronRight size={18} strokeWidth={2.25} />
+        <ChevronRight className="rtl:-scale-x-100" size={18} strokeWidth={2.25} />
       )}
     </button>
   );
@@ -237,8 +238,10 @@ function ArrowButton({
 
 export default function BlogTeaser({ posts }: { posts?: HomeBlogPosts }) {
   const { t, locale } = useLanguage();
+  const direction = useDirection();
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
+    direction,
     loop: true,
   });
   const hoverPause = useCarouselAutoplay(emblaApi);
@@ -296,11 +299,11 @@ export default function BlogTeaser({ posts }: { posts?: HomeBlogPosts }) {
           >
             {/* Gutters are slide padding against the track's -20px margin, not
                 a flex `gap`, which Embla's loop drops at the wrap point. */}
-            <div className="-ml-[20px] flex">
+            <div className="-ms-[20px] flex">
               {slides.map((post, i) => (
                 <div
                   key={`${post.slug}-${i}`}
-                  className="min-w-0 flex-none basis-full pl-[20px] sm:basis-1/2 lg:basis-1/3"
+                  className="min-w-0 flex-none basis-full ps-[20px] sm:basis-1/2 lg:basis-1/3"
                 >
                   <RevealItem media className="h-full">
                     <BlogCard post={post} titleOnly />

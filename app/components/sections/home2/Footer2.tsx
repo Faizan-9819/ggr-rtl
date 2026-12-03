@@ -271,7 +271,7 @@ function ColumnLines({
           <div
             key={i}
             className={
-              "relative after:absolute after:inset-y-0 after:right-[calc(clamp(32px,4vw,72px)/-2)] after:w-px after:bg-white/[0.07]" +
+              "relative after:absolute after:inset-y-0 after:end-[calc(clamp(32px,4vw,72px)/-2)] after:w-px after:bg-white/[0.07]" +
               (hideNarrow?.includes(i) ? " max-[78.75rem]:after:hidden" : "")
             }
           />

@@ -85,7 +85,7 @@ const PARTNER_ROUTES = new Set(["/partner-network", "/partnernetwerk"]);
  */
 export default function SiteFooter() {
   const pathname = usePathname() || "/";
-  if (pathname === "/" || pathname === "/nl") return null;
+  if (pathname === "/" || pathname === "/nl" || pathname === "/ar") return null;
 
   // The NL routes are the same pages behind a locale prefix, so they match on
   // the unprefixed path rather than being listed twice.

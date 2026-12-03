@@ -58,7 +58,7 @@ function AnswerBody({ answer }: { answer: FaqAnswer }) {
         <RichParagraph key={i} text={t(p)} />
       ))}
       {answer.bullets && (
-        <ul className="m-0 ml-[20px] flex list-disc flex-col gap-[4px] p-0 marker:text-[#5b2dce]">
+        <ul className="m-0 ms-[20px] flex list-disc flex-col gap-[4px] p-0 marker:text-[#5b2dce]">
           {answer.bullets.map((b, i) => (
             <li key={i}>{t(b)}</li>
           ))}
@@ -151,7 +151,7 @@ function AccordionItem({
         onClick={onToggle}
         aria-expanded={isOpen}
         aria-controls={panelId}
-        className="flex w-full cursor-pointer items-center justify-between gap-[14px] px-[18px] py-[14px] text-left md:gap-[16px] md:px-[28px] md:py-[20px]"
+        className="flex w-full cursor-pointer items-center justify-between gap-[14px] px-[18px] py-[14px] text-start md:gap-[16px] md:px-[28px] md:py-[20px]"
       >
         <span
           className={
