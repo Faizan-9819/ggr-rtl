@@ -21,6 +21,7 @@ import {
   type PriceToken,
   type PriceView,
 } from "./view";
+import { navigateToKnownRoute } from "next/dist/client/components/segment-cache/navigation";
 
 export type { CurrencyCode, PriceLocale, Pricing } from "./types";
 export {
@@ -106,7 +107,7 @@ export function phraseSwaps(code: CurrencyCode, locale: PriceLocale): [string, s
     }
   }
   const list = [...pairs].sort((a, b) => b[0].length - a[0].length);
-  phraseCache.set(key, list);
+  phraseCache.set(key, list);navigateToKnownRoute
   return list;
 }
 

@@ -32,6 +32,33 @@ import { useCurrency } from "./CurrencyProvider";
 
 type Wrapper = "span" | "div";
 
+/* The /ar homepage shows prices in Arabic-Indic digits (٤٩٠ for 490), with
+   Arabic decimal and thousands separators between digits. Display only: the
+   currency, the amounts and how they are picked are unchanged. */
+const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+export function toArabicDigits(text: string): string {
+  return text
+    .replace(/(?<=\d)\.(?=\d)/g, "٫")
+    .replace(/(?<=\d),(?=\d)/g, "٬")
+    .replace(/\d/g, (d) => AR_DIGITS[Number(d)]);
+}
+
+/** The view with every figure in Arabic digits (currency, flags untouched). */
+function arabicView(view: PriceView): PriceView {
+  const out = { ...view };
+  for (const [key, value] of Object.entries(view)) {
+    if (typeof value === "string" && key !== "currency" && key !== "locale") {
+      (out as Record<string, unknown>)[key] = toArabicDigits(value);
+    }
+  }
+  return out;
+}
+
+/** Arabic digits for a rendered price when it is plain text. */
+function arabicNode(node: ReactNode): ReactNode {
+  return typeof node === "string" ? toArabicDigits(node) : node;
+}
+
 /**
  * Renders `render(view)` once per currency. Return `null` from `render` for
  * a currency that should show nothing (a launch-offer line outside EUR).
@@ -46,8 +73,9 @@ export function ByCurrency({
   /** Defaults to the page language. */
   locale?: PriceLocale;
 }) {
-  const { locale: pageLocale } = useLanguage();
+  const { locale: pageLocale, contentLocale } = useLanguage();
   const lang = locale ?? pageLocale;
+  const ar = contentLocale === "ar";
   return (
     <>
       {CURRENCY_CODES.map((code) => (
@@ -57,7 +85,9 @@ export function ByCurrency({
           // Search snippets quote the EUR copy only.
           data-nosnippet={code === "EUR" ? undefined : ""}
         >
-          {render(viewFor(code, lang))}
+          {ar
+            ? arabicNode(render(arabicView(viewFor(code, lang))))
+            : render(viewFor(code, lang))}
         </Tag>
       ))}
     </>
